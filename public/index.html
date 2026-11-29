@@ -275,6 +275,8 @@ coll._snap=(name,flt,cb,err)=>{
   return ()=>sb.removeChannel(ch)};
 const db={
   collection:coll,
+  /* F77 (k-202): senast ändrad per dokument i en samling, t.ex. profilregler. Läser bara id och updated_at. */
+  async andrad(c){const {data,error}=await sb.from('docs').select('id,updated_at').eq('collection',c);if(error)throw error;return Object.fromEntries((data||[]).map(r=>[r.id,r.updated_at]))},
   doc(path){const [c,id]=path.split('/');return {
     async set(data){const {error}=await sb.from('docs').upsert({collection:c,id,data,owner:uid});if(error)throw error},
     async delete(){const {error}=await sb.from('docs').delete().eq('collection',c).eq('id',id);if(error)throw error}}}};
@@ -647,6 +649,7 @@ function viewProfile(id,tab){
    </div><div style="min-width:0">
     <span class="label">${teamLinks(p)}</span>
     <h1 style="margin:6px 0">${esc(p.name)}</h1>
+    ${state.profilAndrad&&state.profilAndrad[p.id]?`<p class="hint profil-andrad" style="margin:0 0 8px">Profilen senast ändrad ${esc(new Date(state.profilAndrad[p.id]).toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'}))}</p>`:''}
     <p style="font-size:21px;margin:0 0 10px" class="muted">${esc(p.role)}</p>
     <div class="row">${elPill(p)}${j?`<span class="hint">Just nu: <b>${esc(platsNamn(j.plats))}${j.land&&j.land!=='Sverige'?', '+esc(j.land):''}</b>${j.handelse&&!j.hem?' · '+esc(j.handelse):''}</span>`:''}</div>
     <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" type="button" data-tab="${k}" aria-selected="${k===tab}">${esc(l)}</button>`).join('')}</div>
@@ -827,6 +830,7 @@ async function boot(){
     snapList('calendars',null,a=>{state.calendars=Object.fromEntries(a.map(x=>[x._id,x]))});
     loadYear();
     snapList('photo_requests',null,a=>{state.photos=Object.fromEntries(a.map(x=>[x._id,x]))});
+    if(db.andrad)db.andrad('profilregler').then(m=>{state.profilAndrad=m;scheduleRender()}).catch(()=>{});
     snapList('people_meta',null,a=>{state.meta=Object.fromEntries(a.map(x=>[x._id,x]))});
     if(state.uid)state.db.collection('messages').where('tittare','==',state.uid).onSnapshot(s=>{state.messages=s.docs.map(d=>({_id:d.id,...d.data()}));if(location.hash.startsWith('#p-')&&$('#dmlist')){$('#tabbody').innerHTML=profileTab(P[location.hash.slice(3)],'skriv')}},()=>{});
     render();
