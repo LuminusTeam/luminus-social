@@ -251,11 +251,23 @@ function coll(name){
     onSnapshot(cb,err){return coll._snap(name,[],cb,err)}
   };return api}
 coll._w=(name,flt)=>({where(f,op,v){return coll._w(name,flt.concat([[f,v]]))},onSnapshot(cb,err){return coll._snap(name,flt,cb,err)}});
+const FORSTA_LADDNING={posts:50,comments:300};
 coll._snap=(name,flt,cb,err)=>{
   let rows=new Map();
   const emit=()=>cb({docs:[...rows.values()].map(r=>({id:r.id,data:()=>r.data}))});
   const ok=r=>flt.every(([f,v])=>r.data&&r.data[f]===v);
-  (async()=>{let from=0;for(;;){const {data,error}=await sb.from('docs').select('id,data').eq('collection',name).order('created_at').range(from,from+999);if(error){err&&err(error);return}
+  /* Första laddningen: stora samlingar visar de senaste raderna direkt (inlägg högst 50), resten fylls på i bakgrunden. */
+  const FORST=FORSTA_LADDNING[name];
+  (async()=>{
+    if(FORST&&!flt.length){
+      let q=sb.from('docs').select('id,data').eq('collection',name);if(name==='posts')q=q.neq('data->>status','planerad');
+      const {data,error}=await q.order('created_at',{ascending:false}).range(0,FORST-1);
+      if(error){err&&err(error);return}
+      data.forEach(r=>rows.set(r.id,r));emit();
+      let from=0;for(;;){const {data,error}=await sb.from('docs').select('id,data').eq('collection',name).order('created_at',{ascending:false}).range(from,from+999);if(error){err&&err(error);return}
+        data.forEach(r=>rows.set(r.id,r));emit();if(data.length<1000)break;from+=1000}
+      return}
+    let from=0;for(;;){const {data,error}=await sb.from('docs').select('id,data').eq('collection',name).order('created_at').range(from,from+999);if(error){err&&err(error);return}
     data.forEach(r=>{if(ok(r))rows.set(r.id,r)});if(data.length<1000)break;from+=1000}emit()})();
   const ch=sb.channel('docs-'+name+'-'+rid()).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'collection=eq.'+name},p=>{
     if(p.eventType==='DELETE'){rows.delete(p.old.id)}else if(ok(p.new)){rows.set(p.new.id,p.new)}
