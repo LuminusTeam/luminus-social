@@ -70,6 +70,11 @@
   .knapp{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;font:600 1rem Inter,sans-serif;text-decoration:none;cursor:pointer}
   .knapp.fylld{background:var(--rod);border-color:var(--rod);color:#fff}
   .snart{border:1px dashed var(--kant);border-radius:8px;padding:.8rem 1rem;margin:.8rem 0}
+  .ruta .topp,.ruta footer{display:none}
+  .ruta .gard{padding-top:clamp(2.6rem,6vw,3rem)}
+  .ruta h1{font-size:clamp(1.8rem,4.5vw,2.6rem);padding-right:3rem}
+  .ruta .ingress{font-size:.95rem}
+  .ruta .scen{max-width:min(760px,calc((100vh - 3rem) * .75))}
   footer{max-width:1100px;margin:2rem auto 0;padding:1rem;border-top:1px solid var(--kant);color:var(--mut);font-size:.9rem}
   @media (prefers-reduced-motion:reduce){.lucka .dorr{transition:none;animation:none}}
 </style>
@@ -105,6 +110,7 @@
 <script>
 {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if (/[?&]ruta\b/.test(location.search)) document.documentElement.classList.add('ruta');
   const idag = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Stockholm'}).format(new Date());
   const alla = location.hash === '#alla';
   const rutnat = document.getElementById('rutnat'), fgrid = document.getElementById('fgrid'), dlg = document.getElementById('dlg'), dl = document.getElementById('dl'), hint = document.getElementById('hint');
