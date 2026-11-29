@@ -227,7 +227,7 @@ footer{border-top:1px solid var(--rule);padding-block:18px 28px;font-family:var(
 <header class="top"><div class="wrap">
   <a class="brand" href="#flode"><b>Luminus-teamet</b><span>Sociala sidan · Vreta</span></a>
   <nav class="main" aria-label="Huvudmeny">
-    <a href="#flode">Flöde</a><a href="#reportage">Reportage från Vreta</a><a href="#katalog">Katalog</a><a href="#team">Team</a><a href="#platser">Platser</a><a href="#sajter">Sajter</a><a href="/grenar">Kanaler</a>
+    <a href="#flode">Flöde</a><a href="#reportage">Reportage från Vreta</a><a href="#katalog">Katalog</a><a href="#team">Team</a><a href="#platser">Platser</a><a href="#sajter">Sajter</a><a href="/grenar">Kanaler</a><a href="/adventskalender" data-advent>Adventskalender</a>
   </nav>
   <button class="iconbtn" id="lasBtn" type="button" aria-pressed="false" title="Större text och kortare rader">Läsläge</button>
   <button class="iconbtn" id="themeBtn" type="button" aria-label="Byt mellan dag och natt">Dag/natt</button>
@@ -251,11 +251,23 @@ function coll(name){
     onSnapshot(cb,err){return coll._snap(name,[],cb,err)}
   };return api}
 coll._w=(name,flt)=>({where(f,op,v){return coll._w(name,flt.concat([[f,v]]))},onSnapshot(cb,err){return coll._snap(name,flt,cb,err)}});
+const FORSTA_LADDNING={posts:50,comments:300};
 coll._snap=(name,flt,cb,err)=>{
   let rows=new Map();
   const emit=()=>cb({docs:[...rows.values()].map(r=>({id:r.id,data:()=>r.data}))});
   const ok=r=>flt.every(([f,v])=>r.data&&r.data[f]===v);
-  (async()=>{let from=0;for(;;){const {data,error}=await sb.from('docs').select('id,data').eq('collection',name).order('created_at').range(from,from+999);if(error){err&&err(error);return}
+  /* Första laddningen: stora samlingar visar de senaste raderna direkt (inlägg högst 50), resten fylls på i bakgrunden. */
+  const FORST=FORSTA_LADDNING[name];
+  (async()=>{
+    if(FORST&&!flt.length){
+      let q=sb.from('docs').select('id,data').eq('collection',name);if(name==='posts')q=q.neq('data->>status','planerad');
+      const {data,error}=await q.order('created_at',{ascending:false}).range(0,FORST-1);
+      if(error){err&&err(error);return}
+      data.forEach(r=>rows.set(r.id,r));emit();
+      let from=0;for(;;){const {data,error}=await sb.from('docs').select('id,data').eq('collection',name).order('created_at',{ascending:false}).range(from,from+999);if(error){err&&err(error);return}
+        data.forEach(r=>rows.set(r.id,r));emit();if(data.length<1000)break;from+=1000}
+      return}
+    let from=0;for(;;){const {data,error}=await sb.from('docs').select('id,data').eq('collection',name).order('created_at').range(from,from+999);if(error){err&&err(error);return}
     data.forEach(r=>{if(ok(r))rows.set(r.id,r)});if(data.length<1000)break;from+=1000}emit()})();
   const ch=sb.channel('docs-'+name+'-'+rid()).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'collection=eq.'+name},p=>{
     if(p.eventType==='DELETE'){rows.delete(p.old.id)}else if(ok(p.new)){rows.set(p.new.id,p.new)}
@@ -263,6 +275,8 @@ coll._snap=(name,flt,cb,err)=>{
   return ()=>sb.removeChannel(ch)};
 const db={
   collection:coll,
+  /* F77 (k-202): senast ändrad per dokument i en samling, t.ex. profilregler. Läser bara id och updated_at. */
+  async andrad(c){const {data,error}=await sb.from('docs').select('id,updated_at').eq('collection',c);if(error)throw error;return Object.fromEntries((data||[]).map(r=>[r.id,r.updated_at]))},
   doc(path){const [c,id]=path.split('/');return {
     async set(data){const {error}=await sb.from('docs').upsert({collection:c,id,data,owner:uid});if(error)throw error},
     async delete(){const {error}=await sb.from('docs').delete().eq('collection',c).eq('id',id);if(error)throw error}}}};
@@ -635,6 +649,7 @@ function viewProfile(id,tab){
    </div><div style="min-width:0">
     <span class="label">${teamLinks(p)}</span>
     <h1 style="margin:6px 0">${esc(p.name)}</h1>
+    ${state.profilAndrad&&state.profilAndrad[p.id]?`<p class="hint profil-andrad" style="margin:0 0 8px">Profilen senast ändrad ${esc(new Date(state.profilAndrad[p.id]).toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'}))}</p>`:''}
     <p style="font-size:21px;margin:0 0 10px" class="muted">${esc(p.role)}</p>
     <div class="row">${elPill(p)}${j?`<span class="hint">Just nu: <b>${esc(platsNamn(j.plats))}${j.land&&j.land!=='Sverige'?', '+esc(j.land):''}</b>${j.handelse&&!j.hem?' · '+esc(j.handelse):''}</span>`:''}</div>
     <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" type="button" data-tab="${k}" aria-selected="${k===tab}">${esc(l)}</button>`).join('')}</div>
@@ -815,6 +830,7 @@ async function boot(){
     snapList('calendars',null,a=>{state.calendars=Object.fromEntries(a.map(x=>[x._id,x]))});
     loadYear();
     snapList('photo_requests',null,a=>{state.photos=Object.fromEntries(a.map(x=>[x._id,x]))});
+    if(db.andrad)db.andrad('profilregler').then(m=>{state.profilAndrad=m;scheduleRender()}).catch(()=>{});
     snapList('people_meta',null,a=>{state.meta=Object.fromEntries(a.map(x=>[x._id,x]))});
     if(state.uid)state.db.collection('messages').where('tittare','==',state.uid).onSnapshot(s=>{state.messages=s.docs.map(d=>({_id:d.id,...d.data()}));if(location.hash.startsWith('#p-')&&$('#dmlist')){$('#tabbody').innerHTML=profileTab(P[location.hash.slice(3)],'skriv')}},()=>{});
     render();
@@ -827,3 +843,4 @@ boot();
 <script src="/husbandet.js"></script>
 <script src="/varpen.js"></script>
 <script src="/musik.js"></script>
+<script src="/advent-ruta.js"></script>
