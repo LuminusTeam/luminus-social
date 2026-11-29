@@ -7,7 +7,7 @@ const finns = p => fs.existsSync('public' + p);
 const L = d.luckor, F = d.fika;
 const krav = {
   tjugosjuLuckor: L.length === 27 && L.every((x, i) => x.n === i + 1),
-  forstaOchSista: L[0].d === '2026-11-30' && L[26].d === '2026-12-26',
+  forstaOchSista: L[0].d === '2026-11-29' && L[26].d === '2026-12-25',
   datumIOrdning: L.every((x, i) => i === 0 || x.d > L[i - 1].d),
   treMusikerPerLucka: L.every(x => Array.isArray(x.trio) && x.trio.length === 3),
   bilderFinns: L.filter(x => x.bild).every(x => finns(x.bild)) && F.every(f => finns(f.bild)),

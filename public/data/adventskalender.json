@@ -3,7 +3,7 @@
  "luckor": [
   {
    "n": 1,
-   "d": "2026-11-30",
+   "d": "2026-11-29",
    "titel": "Tusen ljus i Vreta",
    "efter": "Nu tändas tusen juleljus",
    "trio": [
@@ -12,15 +12,15 @@
     "Wilmer Huamán"
    ],
    "klang": "Benga-gospel med nyatiti, guzheng och quena",
-   "bild": "/img/advent/lucka01.jpg",
    "bildtext": "Första ljuset i orangeriet, med nyatitin, guzhengen och quenan på bordet.",
+   "bild": "/img/advent/lucka01.jpg",
    "suno": "https://suno.com/song/99514d4c-ebb4-4649-8ff6-251c65b464e5",
-   "fika": 1,
-   "ljud": "/audio/advent-lucka01.mp3"
+   "ljud": "/audio/advent-lucka01.mp3",
+   "fika": 1
   },
   {
    "n": 2,
-   "d": "2026-12-01",
+   "d": "2026-11-30",
    "titel": "Hosianna i snön",
    "efter": "Hosianna",
    "trio": [
@@ -30,14 +30,14 @@
    ],
    "klang": "Waiata, khöömii och morin khuur, quena och zampoña",
    "bildtext": "Pepparkaksdeg på bordet i köket, med morin khuur, en flöjt av trä och andinska panflöjter som väntar på kvällens spel.",
-   "fika": 2,
    "bild": "/img/advent/lucka02.jpg",
    "suno": "https://suno.com/song/66f21e2b-4bc5-4094-8a5e-03e8ba339f71",
-   "ljud": "/audio/advent-lucka02.mp3"
+   "ljud": "/audio/advent-lucka02.mp3",
+   "fika": 2
   },
   {
    "n": 3,
-   "d": "2026-12-02",
+   "d": "2026-12-01",
    "titel": "",
    "efter": "Stilla natt",
    "trio": [
@@ -51,7 +51,7 @@
   },
   {
    "n": 4,
-   "d": "2026-12-03",
+   "d": "2026-12-02",
    "titel": "",
    "efter": "Bereden väg för Herran",
    "trio": [
@@ -65,7 +65,7 @@
   },
   {
    "n": 5,
-   "d": "2026-12-04",
+   "d": "2026-12-03",
    "titel": "",
    "efter": "Gläns över sjö och strand",
    "trio": [
@@ -79,7 +79,7 @@
   },
   {
    "n": 6,
-   "d": "2026-12-05",
+   "d": "2026-12-04",
    "titel": "",
    "efter": "Bjällerklang",
    "trio": [
@@ -93,7 +93,7 @@
   },
   {
    "n": 7,
-   "d": "2026-12-06",
+   "d": "2026-12-05",
    "titel": "",
    "efter": "Det är en ros utsprungen",
    "trio": [
@@ -107,7 +107,7 @@
   },
   {
    "n": 8,
-   "d": "2026-12-07",
+   "d": "2026-12-06",
    "titel": "",
    "efter": "Adeste fideles",
    "trio": [
@@ -120,7 +120,7 @@
   },
   {
    "n": 9,
-   "d": "2026-12-08",
+   "d": "2026-12-07",
    "titel": "",
    "efter": "Good King Wenceslas",
    "trio": [
@@ -133,7 +133,7 @@
   },
   {
    "n": 10,
-   "d": "2026-12-09",
+   "d": "2026-12-08",
    "titel": "",
    "efter": "In dulci jubilo",
    "trio": [
@@ -146,7 +146,7 @@
   },
   {
    "n": 11,
-   "d": "2026-12-10",
+   "d": "2026-12-09",
    "titel": "",
    "efter": "Deck the Halls",
    "trio": [
@@ -159,7 +159,7 @@
   },
   {
    "n": 12,
-   "d": "2026-12-11",
+   "d": "2026-12-10",
    "titel": "",
    "efter": "Staffan var en stalledräng",
    "trio": [
@@ -172,6 +172,19 @@
   },
   {
    "n": 13,
+   "d": "2026-12-11",
+   "titel": "",
+   "efter": "Joy to the World",
+   "trio": [
+    "Grace Achieng Otieno",
+    "Keola Kahananui",
+    "Kenji Moriyama"
+   ],
+   "klang": "Benga-gospel, ukulele och taiko",
+   "bildtext": "Keramikstudions ljuslyktor."
+  },
+  {
+   "n": 14,
    "d": "2026-12-12",
    "titel": "",
    "efter": "Hej tomtegubbar",
@@ -184,7 +197,7 @@
    "bildtext": "Julmarknaden: verkstädernas bord."
   },
   {
-   "n": 14,
+   "n": 15,
    "d": "2026-12-13",
    "titel": "",
    "efter": "Sankta Lucia",
@@ -197,21 +210,8 @@
    "bildtext": "Luciatåget kl. 17 ned mot dammen."
   },
   {
-   "n": 15,
-   "d": "2026-12-14",
-   "titel": "",
-   "efter": "Joy to the World",
-   "trio": [
-    "Grace Achieng Otieno",
-    "Keola Kahananui",
-    "Kenji Moriyama"
-   ],
-   "klang": "Benga-gospel, ukulele och taiko",
-   "bildtext": "Keramikstudions ljuslyktor."
-  },
-  {
    "n": 16,
-   "d": "2026-12-15",
+   "d": "2026-12-14",
    "titel": "",
    "efter": "O helga natt",
    "trio": [
@@ -224,7 +224,7 @@
   },
   {
    "n": 17,
-   "d": "2026-12-16",
+   "d": "2026-12-15",
    "titel": "",
    "efter": "God Rest Ye Merry Gentlemen",
    "trio": [
@@ -237,7 +237,7 @@
   },
   {
    "n": 18,
-   "d": "2026-12-17",
+   "d": "2026-12-16",
    "titel": "",
    "efter": "Personent hodie",
    "trio": [
@@ -250,7 +250,7 @@
   },
   {
    "n": 19,
-   "d": "2026-12-18",
+   "d": "2026-12-17",
    "titel": "",
    "efter": "Coventry Carol",
    "trio": [
@@ -263,7 +263,7 @@
   },
   {
    "n": 20,
-   "d": "2026-12-19",
+   "d": "2026-12-18",
    "titel": "",
    "efter": "Jul, jul, strålande jul",
    "trio": [
@@ -276,7 +276,7 @@
   },
   {
    "n": 21,
-   "d": "2026-12-20",
+   "d": "2026-12-19",
    "titel": "",
    "efter": "O Tannenbaum",
    "trio": [
@@ -289,7 +289,7 @@
   },
   {
    "n": 22,
-   "d": "2026-12-21",
+   "d": "2026-12-20",
    "titel": "",
    "efter": "Tomten",
    "trio": [
@@ -302,7 +302,7 @@
   },
   {
    "n": 23,
-   "d": "2026-12-22",
+   "d": "2026-12-21",
    "titel": "",
    "efter": "Gaudete",
    "trio": [
@@ -315,7 +315,7 @@
   },
   {
    "n": 24,
-   "d": "2026-12-23",
+   "d": "2026-12-22",
    "titel": "",
    "efter": "Il est né le divin enfant",
    "trio": [
@@ -328,6 +328,19 @@
   },
   {
    "n": 25,
+   "d": "2026-12-23",
+   "titel": "",
+   "efter": "Räven raskar över isen",
+   "trio": [
+    "Wilmer Huamán",
+    "Oyunchimeg Tserendorj",
+    "Elle-Márjá Jokkfors"
+   ],
+   "klang": "Dans i ring",
+   "bildtext": "Annandag: dansen runt granen."
+  },
+  {
+   "n": 26,
    "d": "2026-12-24",
    "titel": "",
    "efter": "Nu är det jul igen",
@@ -340,7 +353,7 @@
    "bildtext": "Julafton vid granen i Torpet."
   },
   {
-   "n": 26,
+   "n": 27,
    "d": "2026-12-25",
    "titel": "",
    "efter": "Var hälsad, sköna morgonstund",
@@ -351,25 +364,12 @@
    ],
    "klang": "Stilla gryning",
    "bildtext": "Juldagsmorgon, ljus i snön."
-  },
-  {
-   "n": 27,
-   "d": "2026-12-26",
-   "titel": "",
-   "efter": "Räven raskar över isen",
-   "trio": [
-    "Wilmer Huamán",
-    "Oyunchimeg Tserendorj",
-    "Elle-Márjá Jokkfors"
-   ],
-   "klang": "Dans i ring",
-   "bildtext": "Annandag: dansen runt granen."
   }
  ],
  "fika": [
   {
    "id": 1,
-   "dag": "Måndag 30 november",
+   "dag": "Söndag 29 november",
    "namn": "Lussekatter",
    "av": "Marisol Quispe",
    "mangd": "Ca 30 st",
@@ -396,7 +396,7 @@
   },
   {
    "id": 2,
-   "dag": "Tisdag 1 december",
+   "dag": "Måndag 30 november",
    "namn": "Pepparkakor",
    "av": "Marisol Quispe",
    "mangd": "Ca 150 st",
@@ -423,7 +423,7 @@
   },
   {
    "id": 3,
-   "dag": "Onsdag 2 december",
+   "dag": "Tisdag 1 december",
    "namn": "Mjuk pepparkaka med lingon",
    "av": "Peter Almén",
    "mangd": "1 form, 1,5 l",
@@ -448,7 +448,7 @@
   },
   {
    "id": 4,
-   "dag": "Torsdag 3 december",
+   "dag": "Onsdag 2 december",
    "namn": "Knäck med mandel",
    "av": "Peter Almén",
    "mangd": "Ca 50 formar",
@@ -467,7 +467,7 @@
   },
   {
    "id": 5,
-   "dag": "Fredag 4 december",
+   "dag": "Torsdag 3 december",
    "namn": "Havtornstryfflar till pralinbordet",
    "av": "Peter Almén",
    "mangd": "Ca 25 st",
@@ -486,7 +486,7 @@
   },
   {
    "id": 6,
-   "dag": "Lördag 5 december",
+   "dag": "Fredag 4 december",
    "namn": "Vretas äppelglögg, alkoholfri",
    "av": "Marisol Quispe",
    "mangd": "Ca 1,2 l",
@@ -508,7 +508,7 @@
   },
   {
    "id": 7,
-   "dag": "Söndag 6 december",
+   "dag": "Lördag 5 december",
    "namn": "Julstjärnor med plommonmos",
    "av": "Marisol Quispe",
    "mangd": "32 st",
