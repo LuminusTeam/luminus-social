@@ -65,6 +65,7 @@
   .dl video,.dl .media img{display:block;width:100%;height:100%;object-fit:contain;background:#000}
   .dl .stangx{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:3;width:48px;height:48px;border-radius:50%;border:2px solid #fbfaf7;background:rgba(0,0,0,.55);color:#fbfaf7;font:400 28px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .dl .mer{position:absolute;left:12px;top:max(16px,env(safe-area-inset-top));z-index:2;padding:.55rem 1rem;border-radius:99px;background:rgba(0,0,0,.6);color:#fbfaf7;font:600 .9rem Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.4)}
+  .dl .spela{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;min-height:56px;padding:0 1.6rem;border-radius:99px;border:0;background:var(--guld);color:#3a2306;font:700 1.1rem Inter,sans-serif;cursor:pointer}
   .dl .in{max-width:760px;margin:0 auto;padding:1.4rem clamp(1rem,3vw,1.8rem) 2.5rem}
   .dl h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:.2rem 0 .3rem}
   .dl .mut{color:#c9c3b8}
@@ -164,7 +165,6 @@
     const knapp = rutnat.querySelector(`.lucka[data-n="${n}"]`);
     if (knapp && !knapp.classList.contains('oppnad')) {
       knapp.classList.add('oppnad'); oppnade.add(n); spara();
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(() => visa(x), 850); return; }
     }
     visa(x);
   }
@@ -179,15 +179,24 @@
       <h2 id="dt">${esc(x.titel || 'Fri tolkning efter ' + x.efter)}</h2>
       <p class="mut">Fri tolkning efter ${esc(x.efter)} · ${esc(x.klang)}</p>
       <ul class="trio">${x.trio.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      ${!x.video && x.ljud ? `<audio controls preload="none" src="${esc(x.ljud)}"></audio>` : ''}
+      ${!x.video && x.ljud ? `<audio controls preload="auto" src="${esc(x.ljud)}"></audio>` : ''}
       <p>${esc(x.bildtext)}</p>
       ${klar ? '' : '<p class="snart">Låten läggs upp under morgonen.</p>'}
-      <div class="rad">${x.ljud ? `<a class="knapp" href="${esc(x.ljud)}" download>Ladda ner låten</a>` : ''}${x.suno ? `<a class="knapp" href="${esc(x.suno)}" rel="noopener">Lyssna på Suno</a>` : ''}${f ? `<a class="knapp" href="#fika" id="tillfika">Dagens fika: ${esc(f.namn)}</a>` : ''}</div>
+      <div class="rad">${x.ljud ? `<a class="knapp" href="${esc(x.ljud)}" download>Ladda ner låten</a>` : ''}${f ? `<a class="knapp" href="#fika" id="tillfika">Dagens fika: ${esc(f.namn)}</a>` : ''}</div>
     </div>`;
     dlg.showModal();
     dlg.scrollTop = 0;
-    const v = dl.querySelector('video');
-    if (v) { v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); }
+    const m = dl.querySelector('video,audio');
+    if (m) {
+      m.currentTime = 0;
+      const p = m.play();
+      if (p) p.catch(() => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'spela'; b.textContent = '▶ Spela musiken';
+        b.addEventListener('click', () => { m.play(); b.remove(); });
+        (dl.querySelector('.media') || dl.querySelector('.in')).appendChild(b);
+      });
+    }
     document.getElementById('stang').addEventListener('click', () => dlg.close());
     const tf = document.getElementById('tillfika'); if (tf) tf.addEventListener('click', () => dlg.close());
   }
