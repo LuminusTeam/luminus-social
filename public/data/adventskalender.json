@@ -16,7 +16,8 @@
    "bild": "/img/advent/lucka01.jpg",
    "suno": "https://suno.com/song/99514d4c-ebb4-4649-8ff6-251c65b464e5",
    "ljud": "/audio/advent-lucka01.mp3",
-   "fika": 1
+   "fika": 1,
+   "video": "/video/advent-lucka01.mp4"
   },
   {
    "n": 2,
@@ -33,7 +34,8 @@
    "bild": "/img/advent/lucka02.jpg",
    "suno": "https://suno.com/song/66f21e2b-4bc5-4094-8a5e-03e8ba339f71",
    "ljud": "/audio/advent-lucka02.mp3",
-   "fika": 2
+   "fika": 2,
+   "video": "/video/advent-lucka02.mp4"
   },
   {
    "n": 3,
@@ -116,7 +118,8 @@
     "Kenji Moriyama"
    ],
    "klang": "Andinsk sång, kora och taiko",
-   "bildtext": "Halmstjärnor i ateljéns fönster."
+   "bildtext": "Halmstjärnor i ateljéns fönster.",
+   "fika": 8
   },
   {
    "n": 9,
@@ -129,7 +132,8 @@
     "Grace Achieng Otieno"
    ],
    "klang": "Mor lam, khöömii och nyatiti",
-   "bildtext": "Bodhidagens stillhet: ett ljus i andliga salen."
+   "bildtext": "Bodhidagens stillhet: ett ljus i andliga salen.",
+   "fika": 9
   },
   {
    "n": 10,
@@ -142,7 +146,8 @@
     "Oyunchimeg Tserendorj"
    ],
    "klang": "Persisk klassisk sång, waiata och urtyn duu",
-   "bildtext": "Chanukian i orangeriet."
+   "bildtext": "Chanukian i orangeriet.",
+   "fika": 10
   },
   {
    "n": 11,
@@ -155,7 +160,8 @@
     "Elle-Márjá Jokkfors"
    ],
    "klang": "Ukulele, kora och goavddis",
-   "bildtext": "Granris och röda band på grinden."
+   "bildtext": "Granris och röda band på grinden.",
+   "fika": 11
   },
   {
    "n": 12,
@@ -168,7 +174,8 @@
     "Batbayar Dorj"
    ],
    "klang": "Benga, zampoña och morin khuur",
-   "bildtext": "Stallykta i snön."
+   "bildtext": "Stallykta i snön.",
+   "fika": 12
   },
   {
    "n": 13,
@@ -181,7 +188,8 @@
     "Kenji Moriyama"
    ],
    "klang": "Benga-gospel, ukulele och taiko",
-   "bildtext": "Keramikstudions ljuslyktor."
+   "bildtext": "Keramikstudions ljuslyktor.",
+   "fika": 13
   },
   {
    "n": 14,
@@ -194,7 +202,8 @@
     "Keola Kahananui"
    ],
    "klang": "Strupsång, khaen och pahu",
-   "bildtext": "Julmarknaden: verkstädernas bord."
+   "bildtext": "Julmarknaden: verkstädernas bord.",
+   "fika": 14
   },
   {
    "n": 15,
@@ -207,7 +216,8 @@
     "Zhou Yuting"
    ],
    "klang": "Ljus sång, mongolisk kör och erhu",
-   "bildtext": "Luciatåget kl. 17 ned mot dammen."
+   "bildtext": "Luciatåget kl. 17 ned mot dammen.",
+   "fika": 15
   },
   {
    "n": 16,
@@ -220,7 +230,8 @@
     "Shirin Rostami"
    ],
    "klang": "Griot, shakuhachi och santur",
-   "bildtext": "Ugnen i keramikstudion glöder."
+   "bildtext": "Ugnen i keramikstudion glöder.",
+   "fika": 16
   },
   {
    "n": 17,
@@ -233,7 +244,8 @@
     "Mere Tawhiri"
    ],
    "klang": "Mor lam, jojk och taonga pūoro",
-   "bildtext": "Rimfrost på växthuset."
+   "bildtext": "Rimfrost på växthuset.",
+   "fika": 17
   },
   {
    "n": 18,
@@ -246,7 +258,8 @@
     "Batbayar Dorj"
    ],
    "klang": "Huayno, guzheng och tovshuur",
-   "bildtext": "Verkstaden: täljda julbockar."
+   "bildtext": "Verkstaden: täljda julbockar.",
+   "fika": 18
   },
   {
    "n": 19,
@@ -259,7 +272,8 @@
     "Kenji Moriyama"
    ],
    "klang": "Persisk vaggsång, khim och shakuhachi",
-   "bildtext": "Julbordet dukas i orangeriet."
+   "bildtext": "Julbordet dukas i orangeriet.",
+   "fika": 19
   },
   {
    "n": 20,
@@ -272,7 +286,8 @@
     "Zhou Yuting"
    ],
    "klang": "Gospelkör, urtyn duu och erhu",
-   "bildtext": "Julbord, vegetariskt och traditionellt."
+   "bildtext": "Julbord, vegetariskt och traditionellt.",
+   "fika": 20
   },
   {
    "n": 21,
@@ -285,7 +300,8 @@
     "Nittaya Chaiyasit"
    ],
    "klang": "Slack key, morin khuur och ranat ek",
-   "bildtext": "Fjärde advent, sista caféhelgen."
+   "bildtext": "Fjärde advent, sista caféhelgen.",
+   "fika": 21
   },
   {
    "n": 22,
@@ -298,7 +314,8 @@
     "Ousmane Traoré"
    ],
    "klang": "Waiata, jojk och kora",
-   "bildtext": "Vintersolståndsvakan vid elden i ängen."
+   "bildtext": "Vintersolståndsvakan vid elden i ängen.",
+   "fika": 22
   },
   {
    "n": 23,
@@ -311,7 +328,8 @@
     "Zhou Yuting"
    ],
    "klang": "Huayno, jojk och guzheng",
-   "bildtext": "Dagen vänder: gryning över sjön."
+   "bildtext": "Dagen vänder: gryning över sjön.",
+   "fika": 23
   },
   {
    "n": 24,
@@ -324,7 +342,8 @@
     "Shirin Rostami"
    ],
    "klang": "Griot, khaen och daf",
-   "bildtext": "Paketen i ateljén, Freja vid dörren."
+   "bildtext": "Paketen i ateljén, Freja vid dörren.",
+   "fika": 24
   },
   {
    "n": 25,
@@ -337,7 +356,8 @@
     "Elle-Márjá Jokkfors"
    ],
    "klang": "Dans i ring",
-   "bildtext": "Annandag: dansen runt granen."
+   "bildtext": "Annandag: dansen runt granen.",
+   "fika": 25
   },
   {
    "n": 26,
@@ -350,7 +370,8 @@
     "Keola Kahananui"
    ],
    "klang": "Fest och dans, hela Karavanen i refrängen",
-   "bildtext": "Julafton vid granen i Torpet."
+   "bildtext": "Julafton vid granen i Torpet.",
+   "fika": 26
   },
   {
    "n": 27,
@@ -524,6 +545,411 @@
     "Pensla med ägg, strö pärlsocker och grädda 225 °C i 10 min."
    ],
    "bild": "/img/advent/fika07.jpg"
+  },
+  {
+   "id": 8,
+   "dag": "Söndag 6 december",
+   "namn": "Saffranskaka med mandelmassa",
+   "av": "Peter Almén",
+   "mangd": "1 form, 24 cm",
+   "ingr": [
+    "150 g smör",
+    "0,5 g saffran",
+    "3 ägg",
+    "2,5 dl strösocker",
+    "3 dl vetemjöl",
+    "1,5 tsk bakpulver",
+    "1,5 dl mjölk",
+    "100 g riven mandelmassa",
+    "pärlsocker och flagad mandel"
+   ],
+   "steg": [
+    "Smält smöret, mortla saffranet med lite socker och rör ner i smöret.",
+    "Vispa ägg och socker pösigt. Blanda mjöl och bakpulver och vänd ner växelvis med mjölken och saffranssmöret.",
+    "Häll smeten i smord och bröad form, strö riven mandelmassa, pärlsocker och mandel över.",
+    "Grädda 175 °C i nedre delen av ugnen ca 35 min."
+   ],
+   "bild": "/img/advent/fika08.jpg"
+  },
+  {
+   "id": 9,
+   "dag": "Måndag 7 december",
+   "namn": "Pepparkakshus som Vretas torp",
+   "av": "Marisol Quispe",
+   "mangd": "1 hus",
+   "ingr": [
+    "1 sats pepparkaksdeg (se 1 december)",
+    "Mallar: väggar 15 × 10 cm, gavlar 10 cm med spets 15 cm, tak 17 × 12 cm",
+    "Smält socker: 2 dl strösocker",
+    "Glasyr: 1 äggvita och ca 4 dl florsocker",
+    "Godis och mandel till pynt"
+   ],
+   "steg": [
+    "Kavla degen 3 mm tjock och skär ut delarna efter mallarna. Skär ut fönster och dörr.",
+    "Grädda 200 °C i 8–10 min och låt delarna svalna på plåten.",
+    "Smält sockret i en torr panna till ljus kola, doppa kanterna och foga ihop väggarna, sedan taket.",
+    "Spritsa snö på taket och vita knutar i hörnen som på torpet, och pynta med godis."
+   ],
+   "bild": "/img/advent/fika09.jpg"
+  },
+  {
+   "id": 10,
+   "dag": "Tisdag 8 december",
+   "namn": "Gräddkola",
+   "av": "Peter Almén",
+   "mangd": "Ca 40 bitar",
+   "ingr": [
+    "2 dl vispgrädde",
+    "2 dl strösocker",
+    "1 dl ljus sirap",
+    "25 g smör",
+    "flingsalt"
+   ],
+   "steg": [
+    "Koka grädde, socker och sirap i en tjockbottnad kastrull utan lock under omrörning till 121 °C (kulprov: mjuk men formbar kula).",
+    "Rör ner smöret och häll i en form klädd med bakplåtspapper (ca 15 × 20 cm).",
+    "Strö flingsalt över, låt stelna och skär i bitar. Slå in i bakplåtspapper."
+   ],
+   "bild": "/img/advent/fika10.jpg"
+  },
+  {
+   "id": 11,
+   "dag": "Onsdag 9 december",
+   "namn": "Ischoklad",
+   "av": "Peter Almén",
+   "mangd": "Ca 40 formar",
+   "ingr": [
+    "200 g mörk choklad",
+    "100 g kokosfett",
+    "små pappersformar"
+   ],
+   "steg": [
+    "Smält kokosfettet på svag värme och dra av plattan.",
+    "Rör ner den hackade chokladen tills den smält.",
+    "Fördela i små formar och ställ kallt tills de stelnat. Förvara i kylen."
+   ],
+   "bild": "/img/advent/fika11.jpg"
+  },
+  {
+   "id": 12,
+   "dag": "Torsdag 10 december",
+   "namn": "Marsipangrisar",
+   "av": "Marisol Quispe",
+   "mangd": "Ca 12 grisar",
+   "ingr": [
+    "300 g marsipan",
+    "röd hushållsfärg",
+    "lite smält mörk choklad till ögon"
+   ],
+   "steg": [
+    "Färga marsipanen ljust rosa genom att knåda in färgen droppe för droppe.",
+    "Rulla bollar till kroppar, forma små öron och trynen och tryck fast.",
+    "Gör en knorr av en tunn rulle och sätt ögon av choklad med en tandpetare."
+   ],
+   "bild": "/img/advent/fika12.jpg"
+  },
+  {
+   "id": 13,
+   "dag": "Fredag 11 december",
+   "namn": "Mandelmusslor",
+   "av": "Peter Almén",
+   "mangd": "Ca 30 st",
+   "ingr": [
+    "200 g rumsvarmt smör",
+    "1 dl strösocker",
+    "100 g mald mandel",
+    "1 ägg",
+    "ca 4 dl vetemjöl",
+    "sylt och vispad grädde till servering"
+   ],
+   "steg": [
+    "Rör smör och socker. Blanda i mandel och ägg, arbeta in mjölet och låt degen vila kallt 30 min.",
+    "Tryck ut degen tunt i smorda mandelmusselformar.",
+    "Grädda 200 °C i ca 10 min. Låt svalna en stund och knacka ur formarna.",
+    "Servera med sylt och vispad grädde."
+   ],
+   "bild": "/img/advent/fika13.jpg"
+  },
+  {
+   "id": 14,
+   "dag": "Lördag 12 december",
+   "namn": "Sirapslängder till julmarknaden",
+   "av": "Peter Almén",
+   "mangd": "Ca 40 st",
+   "ingr": [
+    "100 g smör",
+    "1 dl strösocker",
+    "1 msk ljus sirap",
+    "2,5 dl vetemjöl",
+    "1 tsk bikarbonat",
+    "1 tsk vaniljsocker"
+   ],
+   "steg": [
+    "Rör smör, socker och sirap. Blanda de torra ingredienserna och arbeta ihop till en deg.",
+    "Dela i två längder och lägg dem på plåt med gott om mellanrum, tryck ut lite.",
+    "Grädda 175 °C i ca 15 min och skär snett i bitar medan de är varma."
+   ],
+   "bild": "/img/advent/fika14.jpg"
+  },
+  {
+   "id": 15,
+   "dag": "Söndag 13 december",
+   "namn": "Lussebullar med vaniljkräm till Lucia",
+   "av": "Marisol Quispe",
+   "mangd": "Ca 24 st",
+   "ingr": [
+    "Degen till lussekatter (se 29 november)",
+    "Vaniljkräm: 3 dl mjölk, 3 äggulor, 0,75 dl socker, 2 msk maizena, 1 vaniljstång",
+    "pärlsocker"
+   ],
+   "steg": [
+    "Koka krämen: värm mjölk och vanilj, vispa äggulor, socker och maizena, häll i den varma mjölken och koka under omrörning tills den tjocknar. Låt svalna.",
+    "Forma degen till runda bullar i formar, tryck en grop i mitten och fyll med en klick kräm.",
+    "Jäs 30 min, pensla kanterna med ägg och strö pärlsocker.",
+    "Grädda 225 °C i 8–10 min."
+   ],
+   "bild": "/img/advent/fika15.jpg"
+  },
+  {
+   "id": 16,
+   "dag": "Måndag 14 december",
+   "namn": "Kokostoppar",
+   "av": "Peter Almén",
+   "mangd": "Ca 20 st",
+   "ingr": [
+    "2 ägg",
+    "1 dl strösocker",
+    "50 g smält smör",
+    "250 g kokosflingor",
+    "50 g mörk choklad till doppning"
+   ],
+   "steg": [
+    "Vispa ägg och socker. Rör ner smöret och kokosen.",
+    "Klicka toppar på plåt med bakplåtspapper.",
+    "Grädda 175 °C i ca 12 min till ljust gyllene. Doppa botten i smält choklad när de svalnat."
+   ],
+   "bild": "/img/advent/fika16.jpg"
+  },
+  {
+   "id": 17,
+   "dag": "Tisdag 15 december",
+   "namn": "Brysselkex",
+   "av": "Marisol Quispe",
+   "mangd": "Ca 40 st",
+   "ingr": [
+    "200 g rumsvarmt smör",
+    "1 dl strösocker",
+    "1 tsk vaniljsocker",
+    "4 dl vetemjöl",
+    "pärlsocker eller rött strössel"
+   ],
+   "steg": [
+    "Arbeta ihop smör, socker, vaniljsocker och mjöl till en deg.",
+    "Rulla två rullar, vänd dem i pärlsocker och låt dem vila kallt 30 min.",
+    "Skär skivor och grädda 200 °C i ca 8 min."
+   ],
+   "bild": "/img/advent/fika17.jpg"
+  },
+  {
+   "id": 18,
+   "dag": "Onsdag 16 december",
+   "namn": "Polkagrisar",
+   "av": "Peter Almén",
+   "mangd": "Ca 15 käppar",
+   "ingr": [
+    "4 dl strösocker",
+    "1 dl vatten",
+    "1 msk ättika",
+    "några droppar pepparmintsolja",
+    "röd hushållsfärg"
+   ],
+   "steg": [
+    "Koka socker, vatten och ättika utan omrörning till 150 °C. Häll ut på en oljad bänk.",
+    "Dela massan, färga en liten del röd och arbeta in mintoljan.",
+    "Dra den vita massan tills den blir vit och glansig, lägg på röda ränder och vrid till käppar.",
+    "Arbeta snabbt och försiktigt – sockret är mycket varmt."
+   ],
+   "bild": "/img/advent/fika18.jpg"
+  },
+  {
+   "id": 19,
+   "dag": "Torsdag 17 december",
+   "namn": "Kolasnittar",
+   "av": "Marisol Quispe",
+   "mangd": "Ca 40 st",
+   "ingr": [
+    "100 g smör",
+    "1 dl strösocker",
+    "2 msk ljus sirap",
+    "2,5 dl vetemjöl",
+    "1 tsk bakpulver",
+    "1 tsk vaniljsocker"
+   ],
+   "steg": [
+    "Rör smör, socker och sirap. Arbeta in de torra ingredienserna.",
+    "Forma två längder på en plåt och platta till dem lätt.",
+    "Grädda 175 °C i ca 15 min och skär snett i snittar medan de är varma."
+   ],
+   "bild": "/img/advent/fika19.jpg"
+  },
+  {
+   "id": 20,
+   "dag": "Fredag 18 december",
+   "namn": "Vörtbröd till julbordet",
+   "av": "Marisol Quispe",
+   "mangd": "2 limpor",
+   "ingr": [
+    "50 g jäst",
+    "3,3 dl mörk vört eller porter",
+    "50 g smör",
+    "1 dl mörk sirap",
+    "1 tsk salt",
+    "1 msk malen pomeransskal",
+    "1 tsk malen kryddpeppar",
+    "6 dl rågsikt",
+    "ca 6 dl vetemjöl",
+    "1 dl russin"
+   ],
+   "steg": [
+    "Värm vörten och smöret till 37 °C och rör ut jästen i lite av vätskan, sedan resten.",
+    "Tillsätt sirap, salt, kryddor, rågsikt och så mycket vetemjöl att degen släpper. Arbeta in russinen.",
+    "Jäs 45 min, forma två limpor och jäs 30 min till.",
+    "Grädda 200 °C i ca 35 min. Pensla med sirapsvatten direkt efter ugnen."
+   ],
+   "bild": "/img/advent/fika20.jpg"
+  },
+  {
+   "id": 21,
+   "dag": "Lördag 19 december",
+   "namn": "Klenäter",
+   "av": "Marisol Quispe",
+   "mangd": "Ca 40 st",
+   "ingr": [
+    "3 äggulor",
+    "3 msk strösocker",
+    "3 msk vispgrädde",
+    "25 g smält smör",
+    "1 msk konjak eller äppelmust",
+    "rivet skal av en citron",
+    "ca 3 dl vetemjöl",
+    "rapsolja till fritering"
+   ],
+   "steg": [
+    "Vispa äggulor och socker, rör ner grädde, smör, konjak och citronskal och arbeta in mjölet till en fast deg. Vila kallt en timme.",
+    "Kavla tunt, skär remsor med sporre, gör ett snitt i mitten och dra ena änden genom.",
+    "Fritera i 175 °C olja tills de är ljust gyllene, låt rinna av och strö florsocker över."
+   ],
+   "bild": "/img/advent/fika21.jpg"
+  },
+  {
+   "id": 22,
+   "dag": "Söndag 20 december",
+   "namn": "Spritsar till fjärde advent",
+   "av": "Peter Almén",
+   "mangd": "Ca 40 st",
+   "ingr": [
+    "200 g rumsvarmt smör",
+    "1 dl strösocker",
+    "1 äggula",
+    "1 tsk vaniljsocker",
+    "3,5 dl vetemjöl",
+    "smält choklad till doppning"
+   ],
+   "steg": [
+    "Rör smör, socker, äggula och vaniljsocker vitt. Arbeta in mjölet.",
+    "Spritsa kransar och S på plåt med stjärntyll.",
+    "Grädda 200 °C i 8–10 min. Doppa hälften i smält choklad."
+   ],
+   "bild": "/img/advent/fika22.jpg"
+  },
+  {
+   "id": 23,
+   "dag": "Måndag 21 december",
+   "namn": "Hasselnötsflarn",
+   "av": "Peter Almén",
+   "mangd": "Ca 30 st",
+   "ingr": [
+    "75 g smör",
+    "1 dl strösocker",
+    "1 msk ljus sirap",
+    "1 msk grädde",
+    "100 g hackade hasselnötter",
+    "1 msk vetemjöl"
+   ],
+   "steg": [
+    "Smält smöret och rör ner socker, sirap, grädde, nötter och mjöl.",
+    "Klicka små högar med gott om avstånd på bakplåtspapper.",
+    "Grädda 175 °C i 6–8 min tills de blir gyllene och tunna. Låt stelna på plåten."
+   ],
+   "bild": "/img/advent/fika23.jpg"
+  },
+  {
+   "id": 24,
+   "dag": "Tisdag 22 december",
+   "namn": "Dadelkonfekt med kardemumma",
+   "av": "Marisol Quispe",
+   "mangd": "Ca 25 st",
+   "ingr": [
+    "200 g urkärnade dadlar",
+    "100 g hackade mandlar",
+    "1 tsk stött kardemumma",
+    "2 msk kakao",
+    "kokosflingor"
+   ],
+   "steg": [
+    "Mixa dadlar, mandel, kardemumma och kakao till en smet.",
+    "Rulla små kulor och vänd dem i kokos.",
+    "Ställ kallt en timme innan servering."
+   ],
+   "bild": "/img/advent/fika24.jpg"
+  },
+  {
+   "id": 25,
+   "dag": "Onsdag 23 december",
+   "namn": "Kanelbullar med julkryddor",
+   "av": "Peter Almén",
+   "mangd": "Ca 30 st",
+   "ingr": [
+    "50 g jäst",
+    "5 dl mjölk",
+    "150 g smör",
+    "1 dl strösocker",
+    "1 tsk salt",
+    "1 tsk stött kardemumma",
+    "ca 14 dl vetemjöl",
+    "Fyllning: 150 g smör, 1 dl strösocker, 1 msk kanel, 1 tsk ingefära, 0,5 tsk nejlika",
+    "ägg och pärlsocker"
+   ],
+   "steg": [
+    "Smält smöret, häll i mjölken och värm till 37 °C. Rör ut jästen och tillsätt socker, salt, kardemumma och mjöl. Jäs 30 min.",
+    "Rör ihop fyllningen. Kavla ut degen, bred på fyllningen, rulla ihop och skär skivor.",
+    "Lägg i formar, jäs 30 min, pensla med ägg och strö pärlsocker.",
+    "Grädda 225 °C i 8–10 min."
+   ],
+   "bild": "/img/advent/fika25.jpg"
+  },
+  {
+   "id": 26,
+   "dag": "Torsdag 24 december",
+   "namn": "Risgrynsgröt till julafton",
+   "av": "Marisol Quispe",
+   "mangd": "6 portioner",
+   "ingr": [
+    "3 dl grötris",
+    "6 dl vatten",
+    "1 kanelstång",
+    "25 g smör",
+    "1 l mjölk",
+    "1 tsk salt",
+    "1 skalad mandel",
+    "kanel, socker och mjölk till servering"
+   ],
+   "steg": [
+    "Koka riset med vatten, kanelstång och smör under lock i 10 min.",
+    "Tillsätt mjölken och låt gröten sjuda under lock på svag värme i ca 40 min. Rör då och då.",
+    "Smaka av med salt, gömma mandeln i gröten och servera med kanel, socker och kall mjölk. Den som hittar mandeln får önska något."
+   ],
+   "bild": "/img/advent/fika26.jpg"
   }
  ]
 }
