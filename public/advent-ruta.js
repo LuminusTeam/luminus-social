@@ -72,7 +72,7 @@
     if (!period) return;
     var header = document.querySelector('header.top');
     if (header && !document.querySelector('.advent-banner')) {
-      var lucka = Math.round((new Date(idag + 'T12:00:00') - new Date('2026-11-29T12:00:00')) / 864e5);
+      var lucka = Math.round((new Date(idag + 'T12:00:00') - new Date('2026-11-28T12:00:00')) / 864e5);
       var rad = lucka >= 1 ? 'Lucka ' + lucka + ' är öppen. Karavanens musik, bilder från Vreta och veckans adventsfika.'
                            : 'Lucka 1 öppnas i morgon. 27 luckor med Karavanens musik, bilder från Vreta och adventsfika.';
       var banner = document.createElement('aside');

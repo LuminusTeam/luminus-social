@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vretas adventskalender – luminusloom.net</title>
-<meta name="description" content="27 luckor från första advent till annandag jul: Karavanen spelar fria tolkningar av julsånger till bilder från Vreta, och veckans adventsfika med recept.">
+<meta name="description" content="27 luckor från första advent till juldagen: Karavanen spelar fria tolkningar av julsånger till bilder från Vreta, och veckans adventsfika med recept.">
 <link rel="stylesheet" href="/fonts/typsnitt.css">
 <link rel="stylesheet" href="/css/hoppa.css">
 <style>
@@ -86,7 +86,7 @@
 <header class="gard">
   <div class="in">
     <h1>Vretas adventskalender</h1>
-    <p class="ingress">27 luckor från första advent till annandag jul. Varje dag spelar tre musiker ur Karavanen en fri tolkning av en julsång, med sina egna traditioner och instrument, till en bild från Vreta i julskrud. Luckorna gömmer sig i bilden. Leta upp dagens lucka och klicka för att öppna den.</p>
+    <p class="ingress">27 luckor från första advent till juldagen. Varje dag spelar tre musiker ur Karavanen en fri tolkning av en julsång, med sina egna traditioner och instrument, till en bild från Vreta i julskrud. Luckorna gömmer sig i bilden. Leta upp dagens lucka och klicka för att öppna den.</p>
     <div class="scen" id="rutnat" role="group" aria-label="Akvarell av Vreta i snö med 27 luckor"></div>
     <div class="knapprad"><button type="button" id="hittaidag">Hitta dagens lucka</button></div>
   </div>
@@ -134,7 +134,7 @@
       return `<button type="button" class="lucka ${o ? '' : 'stangd'} ${idagen ? 'idag' : ''} ${visad ? 'oppnad' : ''}" data-n="${n}" style="left:${l}%;top:${t}%;width:${w}%" ${o ? '' : 'aria-disabled="true"'} aria-label="Lucka ${n}, ${esc(datum(x.d))}${o ? '' : ', öppnas då'}"><span class="insida" style="${ins}"></span><span class="dorr" style="background-size:${bs}% auto;background-position:${bx}% ${by}%"><span>${n}</span></span></button>`;
     }).join('');
     const nasta = L.find(x => x.d >= idag);
-    hint.textContent = idag < L[0].d ? 'Första luckan öppnas måndag 30 november. Dagens lucka glöder i guld.'
+    hint.textContent = idag < L[0].d ? 'Första luckan öppnas första advent, söndag 29 november.'
       : nasta && nasta.d === idag ? `I dag är det lucka ${nasta.n}. Den glöder i guld någonstans i bilden.`
       : nasta ? `Nästa lucka öppnas ${datum(nasta.d)}.` : 'Alla luckor är öppna. God jul och gott nytt år!';
   }
@@ -179,7 +179,7 @@
   document.getElementById('hittaidag').addEventListener('click', () => {
     const b = rutnat.querySelector('.lucka.idag') || [...rutnat.querySelectorAll('.lucka:not(.stangd)')].pop();
     if (b) { b.scrollIntoView({block:'center', behavior:'smooth'}); b.focus({preventScroll:true}); }
-    else hint.textContent = 'Första luckan öppnas måndag 30 november.';
+    else hint.textContent = 'Första luckan öppnas första advent.';
   });
   rutnat.addEventListener('click', e => { const b = e.target.closest('.lucka'); if (b) oppna(+b.dataset.n); });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
