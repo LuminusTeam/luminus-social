@@ -27,21 +27,24 @@
   h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
   h1{font-size:clamp(2.2rem,6vw,3.6rem)}
   .ingress{max-width:62ch;margin:.7rem 0 0;opacity:.94}
-  .hus{position:relative;margin-top:2.4rem;background:var(--rod2);border-radius:6px 6px 0 0;padding:clamp(14px,3vw,32px);box-shadow:inset 0 -16px 0 rgba(0,0,0,.18)}
-  .hus::before{content:"";position:absolute;left:-2%;right:-2%;top:-28px;height:28px;background:var(--sno);clip-path:polygon(4% 100%,50% 0,96% 100%)}
-  .rutnat{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:clamp(10px,1.6vw,18px)}
-  .lucka{position:relative;aspect-ratio:3/4;border:4px solid var(--sno);border-radius:4px;background:#26302f;color:var(--sno);
-    font:700 clamp(1.5rem,3vw,2.1rem)/1 'Bodoni Moda',serif;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
-    padding:.5rem .6rem;cursor:pointer;overflow:hidden;text-align:left;transition:transform .2s}
-  .lucka::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
-    background:linear-gradient(90deg,transparent 48%,var(--sno) 48% 52%,transparent 52%),linear-gradient(transparent 48%,var(--sno) 48% 52%,transparent 52%)}
-  .lucka span,.lucka small{position:relative;z-index:1}
-  .lucka small{font:600 .7rem/1.2 Inter,sans-serif;opacity:.85;margin-top:.2rem}
-  .lucka.oppen{background:radial-gradient(circle at 50% 60%,#ffe6a3,var(--guld) 48%,#a9741a);color:#3a2306}
-  .lucka.idag{outline:4px solid var(--guld);outline-offset:4px}
-  .lucka.idag::before{content:"Öppna";position:absolute;top:.4rem;right:.4rem;z-index:2;background:var(--rod);color:#fff;font:700 .7rem/1 Inter,sans-serif;padding:.3rem .45rem;border-radius:99px}
-  .lucka.stangd{cursor:not-allowed;filter:saturate(.5)}
-  .lucka.oppen:hover{transform:translateY(-3px)}
+  .scen{position:relative;margin:1.6rem auto 0;max-width:760px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;
+    background:url(/img/advent/vreta-advent.jpg) center/cover no-repeat;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .lucka{position:absolute;aspect-ratio:3/4;padding:0;border:0;background:none;cursor:pointer;perspective:700px}
+  .lucka .insida{position:absolute;inset:0;border-radius:3px;background:radial-gradient(circle at 50% 55%,#fff1c4,var(--guld) 55%,#8a5a14) center/cover;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),inset 0 4px 12px rgba(0,0,0,.45)}
+  .lucka .dorr{position:absolute;inset:0;border-radius:3px;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1);
+    background-image:url(/img/advent/vreta-advent.jpg);background-repeat:no-repeat;
+    outline:2px dashed rgba(255,248,230,.9);outline-offset:-2px;box-shadow:0 0 0 1px rgba(60,30,10,.35),2px 3px 8px rgba(0,0,0,.35);
+    display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+  .lucka .dorr span{font:700 clamp(1rem,4.2vw,2rem)/1 'Bodoni Moda',serif;color:#fff8e6;
+    text-shadow:0 0 6px rgba(70,35,5,.95),0 0 2px #000,0 0 14px rgba(229,178,74,.8)}
+  .lucka.oppnad .dorr{transform:rotateY(-108deg)}
+  .lucka.idag .dorr{outline:3px solid var(--guld);animation:glod 2.4s ease-in-out infinite}
+  @keyframes glod{50%{box-shadow:0 0 0 2px rgba(229,178,74,.6),0 0 22px 6px rgba(255,214,120,.85)}}
+  .lucka.stangd{cursor:not-allowed}
+  .lucka:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+  .knapprad{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:.9rem 0 0}
+  .knapprad button{min-height:44px;padding:0 1rem;border-radius:99px;border:2px solid var(--sno);background:transparent;color:var(--sno);font:600 .95rem Inter,sans-serif;cursor:pointer}
   .sno{height:30px;background:var(--sno);border-radius:0 0 50% 50%/0 0 100% 100%}
   main{max-width:1100px;margin:0 auto;padding:1rem}
   .hint{color:var(--mut);margin:1rem 0 2rem}
@@ -68,7 +71,7 @@
   .knapp.fylld{background:var(--rod);border-color:var(--rod);color:#fff}
   .snart{border:1px dashed var(--kant);border-radius:8px;padding:.8rem 1rem;margin:.8rem 0}
   footer{max-width:1100px;margin:2rem auto 0;padding:1rem;border-top:1px solid var(--kant);color:var(--mut);font-size:.9rem}
-  @media (prefers-reduced-motion:reduce){.lucka{transition:none}}
+  @media (prefers-reduced-motion:reduce){.lucka .dorr{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -77,8 +80,9 @@
 <header class="gard">
   <div class="in">
     <h1>Vretas adventskalender</h1>
-    <p class="ingress">27 luckor från första advent till annandag jul. Varje dag spelar tre musiker ur Karavanen en fri tolkning av en julsång, med sina egna traditioner och instrument, till en bild från Vreta i julskrud. Klicka på dagens lucka för att öppna den.</p>
-    <div class="hus"><div class="rutnat" id="rutnat" aria-label="Luckorna 1 till 27"></div></div>
+    <p class="ingress">27 luckor från första advent till annandag jul. Varje dag spelar tre musiker ur Karavanen en fri tolkning av en julsång, med sina egna traditioner och instrument, till en bild från Vreta i julskrud. Luckorna gömmer sig i bilden. Leta upp dagens lucka och klicka för att öppna den.</p>
+    <div class="scen" id="rutnat" role="group" aria-label="Akvarell av Vreta i snö med 27 luckor"></div>
+    <div class="knapprad"><button type="button" id="hittaidag">Hitta dagens lucka</button></div>
   </div>
   <div class="sno"></div>
 </header>
@@ -109,14 +113,22 @@
   let L = [], F = [];
   const oppen = x => alla || x.d <= idag;
 
+  const POS = [[1,66.5,69.7,11.9],[2,30.5,56.6,10.3],[3,77.9,3.5,10.6],[4,76.1,57.4,10.0],[5,39.6,70.2,9.8],[6,53.9,57.4,11.9],[7,69.5,83.0,10.6],[8,83.7,43.5,10.5],[9,8.5,82.3,11.1],[10,30.0,3.5,10.2],[11,17.1,41.8,11.0],[12,5.4,5.0,10.9],[13,6.7,56.5,10.7],[14,53.0,30.8,10.8],[15,39.5,41.9,11.8],[16,83.2,67.5,11.4],[17,3.2,30.0,11.2],[18,56.9,2.8,10.5],[19,26.6,30.9,10.0],[20,63.4,41.7,9.9],[21,14.3,17.3,12.0],[22,62.7,16.7,9.9],[23,84.3,16.1,11.5],[24,39.9,16.8,10.5],[25,31.0,82.0,15.0],[26,76.6,29.7,11.0],[27,17.7,70.2,9.6]];
+  let oppnade = new Set();
+  try { oppnade = new Set(JSON.parse(localStorage.getItem('advent-oppnade') || '[]')); } catch (e) {}
+  const spara = () => { try { localStorage.setItem('advent-oppnade', JSON.stringify([...oppnade])); } catch (e) {} };
+
   function luckor() {
-    rutnat.innerHTML = L.map(x => {
-      const o = oppen(x), t = x.d === idag;
-      return `<button type="button" class="lucka ${o ? 'oppen' : 'stangd'} ${t ? 'idag' : ''}" data-n="${x.n}" ${o ? '' : 'aria-disabled="true"'} aria-label="Lucka ${x.n}, ${esc(datum(x.d))}${o ? '' : ', öppnas då'}"><span>${x.n}</span><small>${esc(kort(x.d))}</small></button>`;
+    rutnat.innerHTML = POS.map(([n, l, t, w]) => {
+      const x = L.find(y => y.n === n); if (!x) return '';
+      const o = oppen(x), idagen = x.d === idag, visad = o && (x.d < idag || oppnade.has(n));
+      const bx = (l / (100 - w) * 100).toFixed(2), by = (t / (100 - w) * 100).toFixed(2), bs = (100 / w * 100).toFixed(1);
+      const ins = x.bild ? `background-image:url(${esc(x.bild)})` : '';
+      return `<button type="button" class="lucka ${o ? '' : 'stangd'} ${idagen ? 'idag' : ''} ${visad ? 'oppnad' : ''}" data-n="${n}" style="left:${l}%;top:${t}%;width:${w}%" ${o ? '' : 'aria-disabled="true"'} aria-label="Lucka ${n}, ${esc(datum(x.d))}${o ? '' : ', öppnas då'}"><span class="insida" style="${ins}"></span><span class="dorr" style="background-size:${bs}% auto;background-position:${bx}% ${by}%"><span>${n}</span></span></button>`;
     }).join('');
     const nasta = L.find(x => x.d >= idag);
-    hint.textContent = idag < L[0].d ? 'Första luckan öppnas måndag 30 november. Dagens lucka lyser med ”Öppna”.'
-      : nasta && nasta.d === idag ? `I dag är det lucka ${nasta.n}. Klicka på den, eller på en tidigare lucka du missat.`
+    hint.textContent = idag < L[0].d ? 'Första luckan öppnas måndag 30 november. Dagens lucka glöder i guld.'
+      : nasta && nasta.d === idag ? `I dag är det lucka ${nasta.n}. Den glöder i guld någonstans i bilden.`
       : nasta ? `Nästa lucka öppnas ${datum(nasta.d)}.` : 'Alla luckor är öppna. God jul och gott nytt år!';
   }
 
@@ -132,6 +144,15 @@
     const x = L.find(l => l.n === n);
     if (!x) return;
     if (!oppen(x)) { hint.textContent = `Lucka ${x.n} öppnas ${datum(x.d)}. Ha tålamod!`; return; }
+    const knapp = rutnat.querySelector(`.lucka[data-n="${n}"]`);
+    if (knapp && !knapp.classList.contains('oppnad')) {
+      knapp.classList.add('oppnad'); oppnade.add(n); spara();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(() => visa(x), 850); return; }
+    }
+    visa(x);
+  }
+
+  function visa(x) {
     const f = F.find(f => f.id === x.fika), klar = !!(x.suno || x.ljud);
     dl.innerHTML = `${x.bild ? `<img src="${esc(x.bild)}" alt="${esc(x.bildtext)}" width="1280" height="720">` : ''}<div class="in">
       <p class="mut">Lucka ${x.n} · ${esc(datum(x.d))}</p>
@@ -148,6 +169,11 @@
     const tf = document.getElementById('tillfika'); if (tf) tf.addEventListener('click', () => dlg.close());
   }
 
+  document.getElementById('hittaidag').addEventListener('click', () => {
+    const b = rutnat.querySelector('.lucka.idag') || [...rutnat.querySelectorAll('.lucka:not(.stangd)')].pop();
+    if (b) { b.scrollIntoView({block:'center', behavior:'smooth'}); b.focus({preventScroll:true}); }
+    else hint.textContent = 'Första luckan öppnas måndag 30 november.';
+  });
   rutnat.addEventListener('click', e => { const b = e.target.closest('.lucka'); if (b) oppna(+b.dataset.n); });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { const a = dl.querySelector('audio'); if (a) a.pause(); });
