@@ -44,6 +44,8 @@
   document.head.appendChild(st);
 
   /* ---------- hjälp ---------- */
+  /* Kortfält kan vara lista eller text (t.ex. verktyg som skrivs som text) – visa båda. */
+  function lista(v) { return Array.isArray(v) ? v : (v === null || v === undefined || v === '') ? [] : [String(v)]; }
   function name(id) { return (typeof P !== 'undefined' && P[id]) ? P[id].name : id; }
   function teamOf(p) { return p && p.teams && p.teams[0] || ''; }
   function teamPeople(t) { return (typeof TEAM !== 'undefined' ? TEAM.people : []).filter(function (p) { return !p.special && p.id !== 'mattias-seger' && (p.teams || []).indexOf(t) >= 0; }); }
@@ -62,30 +64,52 @@
     return [-Infinity, Infinity];
   }
   function inR(t, r) { var x = Date.parse(t); return x >= r[0] && x < r[1]; }
-  function statsFor(id, key) {
-    var r = range(key);
-    var posts = (state.posts || []).filter(function (x) { return x.author === id && x.status !== 'planerad' && inR(x.planerad_tid || x.tid, r); });
-    var bilder = posts.filter(function (x) { return x.bildbestallning; }).length;
-    var comments = (state.comments || []).filter(function (x) { return x.author === id && inR(x.tid, r); }).length;
-    var reakGiven = 0, reakGot = 0, komGot = 0;
-    (state.posts || []).forEach(function (x) {
-      if (x.status === 'planerad' || !inR(x.planerad_tid || x.tid, r)) return;
-      var rk = x.reaktioner || {};
-      Object.keys(rk).forEach(function (k) { var l = rk[k] || []; if (l.indexOf(id) >= 0 && x.author !== id) reakGiven++; if (x.author === id) reakGot += l.length; });
+  function inRt(x, r) { return x >= r[0] && x < r[1]; }
+  /* Index: byggs en gång per dataläge i stället för att leta igenom alla inlägg per kommentar och person (Mattias 2026-11-29). */
+  var IDX = null, MEMO = {};
+  function idx() {
+    var ps = state.posts || [], cs = state.comments || [];
+    if (IDX && IDX.ps === ps && IDX.cs === cs && IDX.kb === KB) return IDX;
+    var byId = {}, postsBy = {}, commentsBy = {}, komGotBy = {}, reakAll = [];
+    ps.forEach(function (x) {
+      if (x.status === 'planerad') return;
+      var o = { t: Date.parse(x.planerad_tid || x.tid), raw: x.planerad_tid || x.tid, bild: !!x.bildbestallning, author: x.author, rk: x.reaktioner || null };
+      byId[x._id] = o; (postsBy[x.author] = postsBy[x.author] || []).push(o); if (o.rk) reakAll.push(o);
     });
-    (state.comments || []).forEach(function (c) { if (!inR(c.tid, r)) return; var p = (state.posts || []).find(function (x) { return x._id === c.post; }); if (p && p.author === id && c.author !== id) komGot++; });
+    cs.forEach(function (c) {
+      var t = Date.parse(c.tid); (commentsBy[c.author] = commentsBy[c.author] || []).push(t);
+      var p = byId[c.post]; if (p && p.author !== c.author) (komGotBy[p.author] = komGotBy[p.author] || []).push(t);
+    });
+    MEMO = {};
+    IDX = { ps: ps, cs: cs, kb: KB, postsBy: postsBy, commentsBy: commentsBy, komGotBy: komGotBy, reakAll: reakAll };
+    return IDX;
+  }
+  function statsFor(id, key) {
+    var ix = idx(), mk = id + '|' + key;
+    if (MEMO[mk]) return MEMO[mk];
+    var r = range(key);
+    var posts = (ix.postsBy[id] || []).filter(function (o) { return inRt(o.t, r); });
+    var bilder = posts.filter(function (o) { return o.bild; }).length;
+    var comments = (ix.commentsBy[id] || []).filter(function (t) { return inRt(t, r); }).length;
+    var komGot = (ix.komGotBy[id] || []).filter(function (t) { return inRt(t, r); }).length;
+    var reakGiven = 0, reakGot = 0;
+    ix.reakAll.forEach(function (o) {
+      if (!inRt(o.t, r)) return;
+      Object.keys(o.rk).forEach(function (k) { var l = o.rk[k] || []; if (o.author !== id && l.indexOf(id) >= 0) reakGiven++; if (o.author === id) reakGot += l.length; });
+    });
     var cal = (typeof calEvents === 'function' ? calEvents(id) : []).filter(function (e) { return e.typ === 'jobb' && inR(e.start, r) && /möte|samtal|coaching|mentorskap|reflektion|meditation|träningspass|fika|gåva|kunskapsdelning|arbetshjälp|feedback/i.test(e.titel || ''); }).length;
-    var kort = KB.filter(function (k) { return (k.personer || []).indexOf(id) >= 0; });
+    var kort = KB.filter(function (k) { return lista(k.personer).indexOf(id) >= 0; });
     var klara = kort.filter(function (k) { return k.status === 'klar' && (key === 'totalt' || inR(k.klar || k.skapad, r)); }).length;
     var pagar = kort.filter(function (k) { return k.status === 'pagar'; }).length;
-    return { inlagg: posts.length, bilder: bilder, kommentarer: comments, reakGiven: reakGiven, reakGot: reakGot, komGot: komGot, moten: cal, klara: klara, pagar: pagar,
-      poang: posts.length * 3 + bilder * 2 + comments * 2 + reakGiven + klara * 8 + cal };
+    return (MEMO[mk] = { inlagg: posts.length, bilder: bilder, kommentarer: comments, reakGiven: reakGiven, reakGot: reakGot, komGot: komGot, moten: cal, klara: klara, pagar: pagar,
+      poang: posts.length * 3 + bilder * 2 + comments * 2 + reakGiven + klara * 8 + cal });
   }
   function daily(id, days) {
     var t0 = startOfDay(new Date()).getTime() - (days - 1) * DAY, arr = [];
     for (var i = 0; i < days; i++) arr.push(0);
-    (state.posts || []).forEach(function (x) { if (x.author !== id || x.status === 'planerad') return; var d = Math.floor((Date.parse(x.planerad_tid || x.tid) - t0) / DAY); if (d >= 0 && d < days) arr[d] += 3; });
-    (state.comments || []).forEach(function (x) { if (x.author !== id) return; var d = Math.floor((Date.parse(x.tid) - t0) / DAY); if (d >= 0 && d < days) arr[d] += 2; });
+    var ix = idx();
+    (ix.postsBy[id] || []).forEach(function (o) { var d = Math.floor((o.t - t0) / DAY); if (d >= 0 && d < days) arr[d] += 3; });
+    (ix.commentsBy[id] || []).forEach(function (t) { var d = Math.floor((t - t0) / DAY); if (d >= 0 && d < days) arr[d] += 2; });
     return arr;
   }
   /* Väven: en tråd per dag, tjocklek efter aktivitet, i personens elementfärg */
@@ -124,12 +148,12 @@
   function personStats(p, full) {
     var s = statsFor(p.id, periodKey), el = elementVar(p);
     var ms = MIL.filter(function (m) { return m.person === p.id; }).sort(function (a, b) { return b.datum < a.datum ? -1 : 1; });
-    var first = (state.posts || []).filter(function (x) { return x.author === p.id && x.status !== 'planerad'; }).map(function (x) { return x.planerad_tid || x.tid; }).sort()[0];
+    var first = (idx().postsBy[p.id] || []).map(function (o) { return o.raw; }).sort()[0];
     if (first) ms.push({ datum: first.slice(0, 10), titel: 'Första inlägget', text: 'Första inlägget i flödet.', typ: 'person' });
     if (p.photo) ms.push({ datum: '2026-11-04', titel: 'Porträttet klart', text: 'AI-skapat porträtt i porträttregistret (R11).', typ: 'person' });
     ms.sort(function (a, b) { return b.datum < a.datum ? -1 : b.datum > a.datum ? 1 : 0; });
     var lard = LARD.filter(function (l) { return l.person === p.id || (l.niva === 'team' && l.team === teamOf(p)); }).sort(function (a, b) { return b.datum < a.datum ? -1 : 1; });
-    var kort = KB.filter(function (k) { return (k.personer || []).indexOf(p.id) >= 0 && k.status !== 'klar'; }).sort(function (a, b) { return (a.prioritet || 99) - (b.prioritet || 99); });
+    var kort = KB.filter(function (k) { return lista(k.personer).indexOf(p.id) >= 0 && k.status !== 'klar'; }).sort(function (a, b) { return (a.prioritet || 99) - (b.prioritet || 99); });
     var head = '<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:14px">' + wheel(s, 150) +
       '<div style="flex:1;min-width:220px"><span class="label">Senaste 30 dagarna</span><div style="margin:6px 0">' + weave(daily(p.id, 30), el, 320, 56) + '</div>' + periodBar(periodKey, 'period') + '</div></div>';
     var html = head + statCards(s);
@@ -175,21 +199,21 @@
   /* ---------- kanban 2.0 ---------- */
   var level = { kind: 'varpen', id: '' };
   function cardsFor() {
-    if (level.kind === 'team') return KB.filter(function (k) { return k.team === level.id || (k.personer || []).some(function (id) { return teamOf(P[id]) === level.id; }); });
-    if (level.kind === 'person') return KB.filter(function (k) { return (k.personer || []).indexOf(level.id) >= 0; });
+    if (level.kind === 'team') return KB.filter(function (k) { return k.team === level.id || lista(k.personer).some(function (id) { return teamOf(P[id]) === level.id; }); });
+    if (level.kind === 'person') return KB.filter(function (k) { return lista(k.personer).indexOf(level.id) >= 0; });
     return KB.slice();
   }
   function card(k) {
-    var faces = (k.personer || []).slice(0, 6).map(function (id) { return '<a href="#p-' + esc(id) + '" title="' + esc(name(id)) + '">' + avatar(P[id], 'xs') + '</a>'; }).join('');
-    var dep = (k.beroenden || []).length;
+    var faces = lista(k.personer).slice(0, 6).map(function (id) { return '<a href="#p-' + esc(id) + '" title="' + esc(name(id)) + '">' + avatar(P[id], 'xs') + '</a>'; }).join('');
+    var dep = lista(k.beroenden).length;
     return '<div class="vp-card ' + esc(k.status) + '" data-kort="' + esc(k.id) + '" role="button" tabindex="0" aria-expanded="false">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="vp-team">' + esc(k.team || '') + ' · ' + esc(k.id) + '</span><span class="vp-prio" title="Prioritet">' + (k.prioritet || '–') + '</span></div>' +
       '<h4>' + esc(k.titel) + '</h4>' +
       '<div class="faces">' + faces + '</div>' +
       '<div class="vp-meta"><span>' + esc(k.kapacitet || '') + '</span><span>Värde ' + (k.varde || '–') + '/5</span><span>Komplexitet ' + (k.komplexitet || '–') + '/5</span>' + (dep ? '<span>' + dep + ' beroende' + (dep > 1 ? 'n' : '') + '</span>' : '') + (k.dator ? '<span>Dator</span>' : '') + (k.status === 'pagar' && k.pagar_sedan ? '<span>Pågår sedan ' + esc(fmtDate(k.pagar_sedan)) + '</span>' : '') + '</div>' +
       '<div class="vp-detail"><p style="margin:0 0 6px">' + esc(k.syfte || '') + '</p><p class="hint" style="margin:0 0 4px">Ansvarig: ' + esc(k.ansvarig || '') + '</p>' +
-      (k.beroenden && k.beroenden.length ? '<p class="hint" style="margin:0 0 4px">Beroenden: ' + esc(k.beroenden.join('; ')) + '</p>' : '') +
-      (k.verktyg && k.verktyg.length ? '<p class="hint" style="margin:0 0 4px">Verktyg: ' + esc(k.verktyg.join(', ')) + '</p>' : '') +
+      (lista(k.beroenden).length ? '<p class="hint" style="margin:0 0 4px">Beroenden: ' + esc(lista(k.beroenden).join('; ')) + '</p>' : '') +
+      (lista(k.verktyg).length ? '<p class="hint" style="margin:0 0 4px">Verktyg: ' + esc(lista(k.verktyg).join(', ')) + '</p>' : '') +
       (k.uppskattning ? '<p class="hint" style="margin:0 0 4px">Uppskattning: ' + esc([k.uppskattning.tid, k.uppskattning.token, k.uppskattning.kostnad].filter(Boolean).join(' · ')) + '</p>' : '') +
       (k.logg && k.logg.length ? '<p class="hint" style="margin:0">Senast: ' + esc(k.logg[k.logg.length - 1].andring) + ' (' + esc(k.logg[k.logg.length - 1].av) + ')</p>' : '') + '</div></div>';
   }
@@ -219,11 +243,13 @@
   function fix() {
     var h = location.hash || '', app = document.getElementById('app'); if (!app) return;
     var html = null;
+    try {
     if (h === '#kanban') { level = { kind: 'varpen', id: '' }; html = viewKanban(); }
     else if (h.indexOf('#kanban-t-') === 0) { level = { kind: 'team', id: decodeURIComponent(h.slice(10)) }; html = viewKanban(); }
     else if (h.indexOf('#kanban-p-') === 0) { level = { kind: 'person', id: h.slice(10) }; html = viewKanban(); }
     else if (h === '#statistik') html = viewStatistik();
     else if (h.indexOf('#stat-') === 0) html = viewStat(h.slice(6));
+    } catch (e) { console.error('Varpen', e); html = '<div class="empty">Vyn kunde inte visas just nu. Försök ladda om sidan.</div>'; }
     if (html === null) return;
     app.innerHTML = html;
     document.querySelectorAll('nav.main a').forEach(function (a) { a.setAttribute('aria-current', (h.indexOf('#kanban') === 0 && a.getAttribute('href') === '#kanban') || (h.indexOf('#stat') === 0 && a.getAttribute('href') === '#statistik') ? 'page' : 'false'); });
@@ -251,8 +277,9 @@
   addNav();
   window.addEventListener('hashchange', function () { setTimeout(fix, 0); });
   window.addEventListener('load', function () { setTimeout(fix, 300); });
+  var fixT = null; function fixSnart() { clearTimeout(fixT); fixT = setTimeout(fix, 150); }
   function sub(col, set) {
-    try { state.db.collection(col).onSnapshot(function (s) { set(s.docs.map(function (d) { var x = d.data(); x._id = d.id; return x; })); fix(); }, function () {}); } catch (e) {}
+    try { state.db.collection(col).onSnapshot(function (s) { set(s.docs.map(function (d) { var x = d.data(); x._id = d.id; return x; })); fixSnart(); }, function () {}); } catch (e) {}
   }
   function waitDb(n) { if (typeof state !== 'undefined' && state.db) { sub('kanban', function (a) { KB = a; }); sub('lardomar', function (a) { LARD = a; }); sub('milstolpar', function (a) { MIL = a; }); } else if (n < 60) setTimeout(function () { waitDb(n + 1); }, 500); }
   waitDb(0);
