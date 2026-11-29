@@ -51,19 +51,26 @@
   .fika h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:1rem 0 .3rem}
   .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.2rem;margin-top:1.2rem}
   .rec{background:var(--kort);border:1px solid var(--kant);border-radius:10px;overflow:hidden}
-  .rec img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .rec img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
   .rec .ph{aspect-ratio:16/9;background:linear-gradient(135deg,var(--rod),var(--rod2));display:flex;align-items:center;justify-content:center;color:var(--guld);font:700 1.2rem 'Bodoni Moda',serif;padding:1rem;text-align:center}
   .rec .in{padding:.9rem 1.1rem 1.1rem}
   .rec h3{font-size:1.5rem}
   .mut{color:var(--mut);font-size:.92rem}
   details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-  dialog{border:0;padding:0;border-radius:12px;width:min(760px,94vw);max-height:92vh;background:var(--kort);color:var(--fg);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-  dialog::backdrop{background:rgba(10,14,13,.72)}
-  .dl img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-  .dl .in{padding:1.2rem clamp(1rem,3vw,1.8rem) 1.5rem}
+  dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#0b0d0c;color:#f3eee6;overflow-y:auto}
+  dialog::backdrop{background:#0b0d0c}
+  dialog[open]{animation:forstora .45s cubic-bezier(.2,.7,.2,1)}
+  @keyframes forstora{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+  .dl .media{position:relative;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;background:#000}
+  .dl video,.dl .media img{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+  .dl .stangx{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:3;width:48px;height:48px;border-radius:50%;border:2px solid #fbfaf7;background:rgba(0,0,0,.55);color:#fbfaf7;font:400 28px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .dl .mer{position:absolute;left:12px;top:max(16px,env(safe-area-inset-top));z-index:2;padding:.55rem 1rem;border-radius:99px;background:rgba(0,0,0,.6);color:#fbfaf7;font:600 .9rem Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.4)}
+  .dl .in{max-width:760px;margin:0 auto;padding:1.4rem clamp(1rem,3vw,1.8rem) 2.5rem}
   .dl h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:.2rem 0 .3rem}
+  .dl .mut{color:#c9c3b8}
+  .dl .knapp{color:#f3eee6}
   .trio{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:.6rem 0 1rem}
-  .trio li{border:1px solid var(--kant);border-radius:99px;padding:.25rem .75rem;font-size:.9rem}
+  .trio li{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.25rem .75rem;font-size:.9rem}
   .trio li:first-child{background:var(--guld);border-color:var(--guld);color:#3a2306;font-weight:600}
   audio{width:100%;margin:.6rem 0}
   .rad{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
@@ -96,8 +103,8 @@
 <main id="innehall">
   <p class="hint" id="hint" aria-live="polite">Kalendern laddas …</p>
   <section class="fika" id="fika">
-    <h2>Adventsfika och bakning, vecka 49</h2>
-    <p class="mut">Marisol Quispe i köket och Peter Almén i caféet bakar något nytt varje dag. Receptet öppnas samma dag som luckan.</p>
+    <h2>Julbak varje dag fram till julafton</h2>
+    <p class="mut">Marisol Quispe i köket och Peter Almén i caféet bakar något nytt varje dag från första advent till julafton. Receptet öppnas samma dag som luckan.</p>
     <div class="fgrid" id="fgrid"></div>
   </section>
 </main>
@@ -140,7 +147,10 @@
   }
 
   function fika() {
-    fgrid.innerHTML = F.map(f => {
+    const oppnaF = F.filter(f => { const x = L.find(l => l.fika === f.id); return x && oppen(x); }).reverse();
+    const nastaF = F.find(f => !oppnaF.includes(f));
+    const visas = nastaF ? [...oppnaF, nastaF] : oppnaF;
+    fgrid.innerHTML = visas.map(f => {
       const x = L.find(l => l.fika === f.id), o = x && oppen(x);
       if (!o) return `<article class="rec"><div class="ph">Öppnas ${esc(f.dag.toLowerCase())}</div><div class="in"><h3>Hemligt än så länge</h3><p class="mut">Marisol och Peter bakar.</p></div></article>`;
       return `<article class="rec"><img src="${esc(f.bild)}" alt="${esc(f.namn)}" loading="lazy" width="1280" height="720"><div class="in"><h3>${esc(f.namn)}</h3><p class="mut">${esc(f.dag)} · ${esc(f.av)} · ${esc(f.mangd)}</p><details><summary>Ingredienser och gör så här</summary><ul>${f.ingr.map(i => `<li>${esc(i)}</li>`).join('')}</ul><ol>${f.steg.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details></div></article>`;
@@ -161,17 +171,23 @@
 
   function visa(x) {
     const f = F.find(f => f.id === x.fika), klar = !!(x.suno || x.ljud);
-    dl.innerHTML = `${x.bild ? `<img src="${esc(x.bild)}" alt="${esc(x.bildtext)}" width="1280" height="720">` : ''}<div class="in">
+    const media = x.video ? `<video src="${esc(x.video)}" playsinline controls preload="auto" ${x.bild ? `poster="${esc(x.bild)}"` : ''}></video>`
+      : x.bild ? `<img src="${esc(x.bild)}" alt="${esc(x.bildtext)}">` : '';
+    dl.innerHTML = `<button type="button" class="stangx" id="stang" aria-label="Stäng luckan">\u00d7</button>
+      ${media ? `<div class="media">${media}<a class="mer" href="#luckatext">Om luckan ↓</a></div>` : ''}<div class="in" id="luckatext">
       <p class="mut">Lucka ${x.n} · ${esc(datum(x.d))}</p>
       <h2 id="dt">${esc(x.titel || 'Fri tolkning efter ' + x.efter)}</h2>
       <p class="mut">Fri tolkning efter ${esc(x.efter)} · ${esc(x.klang)}</p>
       <ul class="trio">${x.trio.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      ${x.ljud ? `<audio controls preload="none" src="${esc(x.ljud)}"></audio>` : ''}
+      ${!x.video && x.ljud ? `<audio controls preload="none" src="${esc(x.ljud)}"></audio>` : ''}
       <p>${esc(x.bildtext)}</p>
       ${klar ? '' : '<p class="snart">Låten läggs upp under morgonen.</p>'}
-      <div class="rad">${x.suno ? `<a class="knapp fylld" href="${esc(x.suno)}" rel="noopener">Lyssna på Suno</a>` : ''}${f ? `<a class="knapp" href="#fika" id="tillfika">Dagens fika: ${esc(f.namn)}</a>` : ''}<button type="button" class="knapp" id="stang">Stäng</button></div>
+      <div class="rad">${x.ljud ? `<a class="knapp" href="${esc(x.ljud)}" download>Ladda ner låten</a>` : ''}${x.suno ? `<a class="knapp" href="${esc(x.suno)}" rel="noopener">Lyssna på Suno</a>` : ''}${f ? `<a class="knapp" href="#fika" id="tillfika">Dagens fika: ${esc(f.namn)}</a>` : ''}</div>
     </div>`;
     dlg.showModal();
+    dlg.scrollTop = 0;
+    const v = dl.querySelector('video');
+    if (v) { v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); }
     document.getElementById('stang').addEventListener('click', () => dlg.close());
     const tf = document.getElementById('tillfika'); if (tf) tf.addEventListener('click', () => dlg.close());
   }
@@ -183,7 +199,7 @@
   });
   rutnat.addEventListener('click', e => { const b = e.target.closest('.lucka'); if (b) oppna(+b.dataset.n); });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => { const a = dl.querySelector('audio'); if (a) a.pause(); });
+  dlg.addEventListener('close', () => { dl.querySelectorAll('audio,video').forEach(m => m.pause()); });
 
   fetch('/data/adventskalender.json').then(r => r.json()).then(d => {
     L = d.luckor; F = d.fika; luckor(); fika();
