@@ -9,7 +9,7 @@ const krav = {
   tjugosjuLuckor: L.length === 27 && L.every((x, i) => x.n === i + 1),
   forstaOchSista: L[0].d === '2026-11-29' && L[26].d === '2026-12-25',
   datumIOrdning: L.every((x, i) => i === 0 || x.d > L[i - 1].d),
-  treMusikerPerLucka: L.every(x => Array.isArray(x.trio) && x.trio.length === 3),
+  musikerPerLucka: L.every(x => Array.isArray(x.trio) && x.trio.length >= 2),
   bilderFinns: L.filter(x => x.bild).every(x => finns(x.bild)) && F.every(f => finns(f.bild)),
   ljudFinns: L.filter(x => x.ljud).every(x => finns(x.ljud)),
   julbakTillJulafton: F.length === 26 && F.every(f => f.ingr.length && f.steg.length) && L.filter(x => x.fika).length === 26 && L.find(x => x.fika === 26).d === '2026-12-24',

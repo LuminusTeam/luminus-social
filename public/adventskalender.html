@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vretas adventskalender – luminusloom.net</title>
-<meta name="description" content="27 luckor från första advent till juldagen: Karavanen spelar fria tolkningar av julsånger till bilder från Vreta, och veckans adventsfika med recept.">
+<meta name="description" content="27 luckor från första advent till juldagen: Ek & Lin spelar unplugged-tolkningar av julsånger till bilder från Vreta, och veckans adventsfika med recept.">
 <link rel="stylesheet" href="/fonts/typsnitt.css">
 <link rel="stylesheet" href="/css/hoppa.css">
 <style>
@@ -111,7 +111,7 @@
 <header class="gard">
   <div class="in">
     <h1>Vretas adventskalender</h1>
-    <p class="ingress">27 luckor från första advent till juldagen. Varje dag spelar tre musiker ur Karavanen en fri tolkning av en julsång, med sina egna traditioner och instrument, till en bild från Vreta i julskrud. Luckorna gömmer sig i bilden. Leta upp dagens lucka och klicka för att öppna den.</p>
+    <p class="ingress">27 luckor från första advent till juldagen. Varje dag spelar Ek & Lin – Elsa Rydén och Micke Strand – en unplugged-tolkning av en julsång på två akustiska gitarrer, till en bild från Vreta i julskrud. Luckorna gömmer sig i bilden. Leta upp dagens lucka och klicka för att öppna den.</p>
     <div class="scen" id="rutnat" role="group" aria-label="Akvarell av Vreta i snö med 27 luckor"></div>
     <div class="knapprad"><button type="button" id="hittaidag">Hitta dagens lucka</button></div>
   </div>
@@ -193,7 +193,7 @@
       ${media ? `<div class="media">${media}<a class="mer" href="#luckatext">Om luckan ↓</a></div>` : ''}<div class="in" id="luckatext">
       <p class="mut">Lucka ${x.n} · ${esc(datum(x.d))}</p>
       <h2 id="dt">${esc(x.titel || 'Fri tolkning efter ' + x.efter)}</h2>
-      <p class="mut">Fri tolkning efter ${esc(x.efter)} · ${esc(x.klang)}</p>
+      <p class="mut">${esc(x.band || 'Karavanen')} · fri tolkning efter ${esc(x.efter)} · ${esc(x.klang)}</p>
       <ul class="trio">${x.trio.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       ${!x.video && x.ljud ? `<audio controls preload="auto" src="${esc(x.ljud)}"></audio>` : ''}
       <p>${esc(x.bildtext)}</p>
