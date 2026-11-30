@@ -73,8 +73,8 @@
     var header = document.querySelector('header.top');
     if (header && !document.querySelector('.advent-banner')) {
       var lucka = Math.round((new Date(idag + 'T12:00:00') - new Date('2026-11-28T12:00:00')) / 864e5);
-      var rad = lucka >= 1 ? 'Lucka ' + lucka + ' är öppen. Karavanens musik, bilder från Vreta och veckans adventsfika.'
-                           : 'Lucka 1 öppnas i morgon. 27 luckor med Karavanens musik, bilder från Vreta och adventsfika.';
+      var rad = lucka >= 1 ? 'Lucka ' + lucka + ' är öppen. Ek & Lins unplugged-julmusik, bilder från Vreta och veckans adventsfika.'
+                           : 'Lucka 1 öppnas i morgon. 27 luckor med Ek & Lins unplugged-julmusik, bilder från Vreta och adventsfika.';
       var banner = document.createElement('aside');
       banner.className = 'advent-banner';
       banner.setAttribute('aria-label', 'Vretas adventskalender');

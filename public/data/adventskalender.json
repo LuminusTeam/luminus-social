@@ -7,17 +7,17 @@
    "titel": "Tusen ljus i Vreta",
    "efter": "Nu tändas tusen juleljus",
    "trio": [
-    "Grace Achieng Otieno",
-    "Zhou Yuting",
-    "Wilmer Huamán"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Benga-gospel med nyatiti, guzheng och quena",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Gårdsbutiken med dörren på glänt – första ljuset tänt i adventsljusstaken, med nyatitin, guzhengen och quenan på bordet.",
    "bild": "/img/advent/lucka01.jpg",
-   "suno": "https://suno.com/song/99514d4c-ebb4-4649-8ff6-251c65b464e5",
+   "suno": "https://suno.com/song/55d285e8-6d3e-4628-b94f-70201c79c8b4",
    "ljud": "/audio/advent-lucka01.mp3",
    "fika": 1,
-   "video": "/video/advent-lucka01.mp4"
+   "video": "/video/advent-lucka01.mp4",
+   "band": "Ek & Lin"
   },
   {
    "n": 2,
@@ -25,17 +25,17 @@
    "titel": "Hosianna i snön",
    "efter": "Hosianna",
    "trio": [
-    "Mere Tawhiri",
-    "Batbayar Dorj",
-    "Wilmer Huamán"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Waiata, khöömii och morin khuur, quena och zampoña",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Backen söder om dammen med lyktor i snön – ett ljus tänt i adventsljusstaken bredvid morin khuur, träflöjten och panflöjterna.",
    "bild": "/img/advent/lucka02.jpg",
-   "suno": "https://suno.com/song/66f21e2b-4bc5-4094-8a5e-03e8ba339f71",
+   "suno": "https://suno.com/song/18cefc77-154d-4ba8-8074-9de340de6bb7",
    "ljud": "/audio/advent-lucka02.mp3",
    "fika": 2,
-   "video": "/video/advent-lucka02.mp4"
+   "video": "/video/advent-lucka02.mp4",
+   "band": "Ek & Lin"
   },
   {
    "n": 3,
@@ -43,17 +43,17 @@
    "titel": "Månskära över Vreta",
    "efter": "Stilla natt",
    "trio": [
-    "Mere Tawhiri",
-    "Kenji Moriyama",
-    "Nittaya Chaiyasit"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Waiata, shakuhachi och ranat ek",
-   "bildtext": "Natthimmel med en månskära över björk- och grantopparna – första ljuset tänt i adventsljusstaken bredvid shakuhachin och ranat ek.",
+   "klang": "unplugged, två akustiska gitarrer",
+   "bildtext": "Natthimmel med en månskära över björk- och grantopparna – första ljuset tänt i adventsljusstaken.",
    "fika": 3,
    "bild": "/img/advent/lucka03.jpg",
    "ljud": "/audio/advent-lucka03.mp3",
    "video": "/video/advent-lucka03.mp4",
-   "suno": "https://suno.com/song/179c269f-504c-40dc-a892-dfd3466eeb94"
+   "suno": "https://suno.com/song/1852b3ae-9155-46ec-9f7d-86eb24e8da24",
+   "band": "Ek & Lin"
   },
   {
    "n": 4,
@@ -61,13 +61,13 @@
    "titel": "",
    "efter": "Bereden väg för Herran",
    "trio": [
-    "Ousmane Traoré",
-    "Oyunchimeg Tserendorj",
-    "Keola Kahananui"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Kora, mongolisk körsång och ukulele",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Stigen till tipin med marschaller.",
-   "fika": 4
+   "fika": 4,
+   "band": "Ek & Lin"
   },
   {
    "n": 5,
@@ -75,13 +75,13 @@
    "titel": "",
    "efter": "Gläns över sjö och strand",
    "trio": [
-    "Shirin Rostami",
-    "Elle-Márjá Jokkfors",
-    "Thanakorn Saengthong"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Persisk sång, jojk och khaen",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Stjärnhimmel över ängen medan bastun eldas.",
-   "fika": 5
+   "fika": 5,
+   "band": "Ek & Lin"
   },
   {
    "n": 6,
@@ -89,13 +89,13 @@
    "titel": "",
    "efter": "Bjällerklang",
    "trio": [
-    "Keola Kahananui",
-    "Thanakorn Saengthong",
-    "Wilmer Huamán"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Slack key, mor lam och huayno",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Adventshelg: glögg i uteköket.",
-   "fika": 6
+   "fika": 6,
+   "band": "Ek & Lin"
   },
   {
    "n": 7,
@@ -103,13 +103,13 @@
    "titel": "",
    "efter": "Det är en ros utsprungen",
    "trio": [
-    "Nittaya Chaiyasit",
-    "Zhou Yuting",
-    "Ousmane Traoré"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Lanna-sång, guzheng och kora",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Kransar och bivaxljus i shopen.",
-   "fika": 7
+   "fika": 7,
+   "band": "Ek & Lin"
   },
   {
    "n": 8,
@@ -117,13 +117,13 @@
    "titel": "",
    "efter": "Adeste fideles",
    "trio": [
-    "Wilmer Huamán",
-    "Ousmane Traoré",
-    "Kenji Moriyama"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Andinsk sång, kora och taiko",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Halmstjärnor i ateljéns fönster.",
-   "fika": 8
+   "fika": 8,
+   "band": "Ek & Lin"
   },
   {
    "n": 9,
@@ -131,13 +131,13 @@
    "titel": "",
    "efter": "Good King Wenceslas",
    "trio": [
-    "Thanakorn Saengthong",
-    "Batbayar Dorj",
-    "Grace Achieng Otieno"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Mor lam, khöömii och nyatiti",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Bodhidagens stillhet: ett ljus i andliga salen.",
-   "fika": 9
+   "fika": 9,
+   "band": "Ek & Lin"
   },
   {
    "n": 10,
@@ -145,13 +145,13 @@
    "titel": "",
    "efter": "In dulci jubilo",
    "trio": [
-    "Shirin Rostami",
-    "Mere Tawhiri",
-    "Oyunchimeg Tserendorj"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Persisk klassisk sång, waiata och urtyn duu",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Chanukian i orangeriet.",
-   "fika": 10
+   "fika": 10,
+   "band": "Ek & Lin"
   },
   {
    "n": 11,
@@ -159,13 +159,13 @@
    "titel": "",
    "efter": "Deck the Halls",
    "trio": [
-    "Keola Kahananui",
-    "Ousmane Traoré",
-    "Elle-Márjá Jokkfors"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Ukulele, kora och goavddis",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Granris och röda band på grinden.",
-   "fika": 11
+   "fika": 11,
+   "band": "Ek & Lin"
   },
   {
    "n": 12,
@@ -173,13 +173,13 @@
    "titel": "",
    "efter": "Staffan var en stalledräng",
    "trio": [
-    "Grace Achieng Otieno",
-    "Wilmer Huamán",
-    "Batbayar Dorj"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Benga, zampoña och morin khuur",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Stallykta i snön.",
-   "fika": 12
+   "fika": 12,
+   "band": "Ek & Lin"
   },
   {
    "n": 13,
@@ -187,13 +187,13 @@
    "titel": "",
    "efter": "Joy to the World",
    "trio": [
-    "Grace Achieng Otieno",
-    "Keola Kahananui",
-    "Kenji Moriyama"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Benga-gospel, ukulele och taiko",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Keramikstudions ljuslyktor.",
-   "fika": 13
+   "fika": 13,
+   "band": "Ek & Lin"
   },
   {
    "n": 14,
@@ -201,13 +201,13 @@
    "titel": "",
    "efter": "Hej tomtegubbar",
    "trio": [
-    "Batbayar Dorj",
-    "Thanakorn Saengthong",
-    "Keola Kahananui"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Strupsång, khaen och pahu",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Julmarknaden: verkstädernas bord.",
-   "fika": 14
+   "fika": 14,
+   "band": "Ek & Lin"
   },
   {
    "n": 15,
@@ -215,13 +215,13 @@
    "titel": "",
    "efter": "Sankta Lucia",
    "trio": [
-    "Nittaya Chaiyasit",
-    "Oyunchimeg Tserendorj",
-    "Zhou Yuting"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Ljus sång, mongolisk kör och erhu",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Luciatåget kl. 17 ned mot dammen.",
-   "fika": 15
+   "fika": 15,
+   "band": "Ek & Lin"
   },
   {
    "n": 16,
@@ -229,13 +229,13 @@
    "titel": "",
    "efter": "O helga natt",
    "trio": [
-    "Ousmane Traoré",
-    "Kenji Moriyama",
-    "Shirin Rostami"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Griot, shakuhachi och santur",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Ugnen i keramikstudion glöder.",
-   "fika": 16
+   "fika": 16,
+   "band": "Ek & Lin"
   },
   {
    "n": 17,
@@ -243,13 +243,13 @@
    "titel": "",
    "efter": "God Rest Ye Merry Gentlemen",
    "trio": [
-    "Thanakorn Saengthong",
-    "Elle-Márjá Jokkfors",
-    "Mere Tawhiri"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Mor lam, jojk och taonga pūoro",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Rimfrost på växthuset.",
-   "fika": 17
+   "fika": 17,
+   "band": "Ek & Lin"
   },
   {
    "n": 18,
@@ -257,13 +257,13 @@
    "titel": "",
    "efter": "Personent hodie",
    "trio": [
-    "Wilmer Huamán",
-    "Zhou Yuting",
-    "Batbayar Dorj"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Huayno, guzheng och tovshuur",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Verkstaden: täljda julbockar.",
-   "fika": 18
+   "fika": 18,
+   "band": "Ek & Lin"
   },
   {
    "n": 19,
@@ -271,13 +271,13 @@
    "titel": "",
    "efter": "Coventry Carol",
    "trio": [
-    "Shirin Rostami",
-    "Nittaya Chaiyasit",
-    "Kenji Moriyama"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Persisk vaggsång, khim och shakuhachi",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Julbordet dukas i orangeriet.",
-   "fika": 19
+   "fika": 19,
+   "band": "Ek & Lin"
   },
   {
    "n": 20,
@@ -285,13 +285,13 @@
    "titel": "",
    "efter": "Jul, jul, strålande jul",
    "trio": [
-    "Grace Achieng Otieno",
-    "Oyunchimeg Tserendorj",
-    "Zhou Yuting"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Gospelkör, urtyn duu och erhu",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Julbord, vegetariskt och traditionellt.",
-   "fika": 20
+   "fika": 20,
+   "band": "Ek & Lin"
   },
   {
    "n": 21,
@@ -299,13 +299,13 @@
    "titel": "",
    "efter": "O Tannenbaum",
    "trio": [
-    "Keola Kahananui",
-    "Batbayar Dorj",
-    "Nittaya Chaiyasit"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Slack key, morin khuur och ranat ek",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Fjärde advent, sista caféhelgen.",
-   "fika": 21
+   "fika": 21,
+   "band": "Ek & Lin"
   },
   {
    "n": 22,
@@ -313,13 +313,13 @@
    "titel": "",
    "efter": "Tomten",
    "trio": [
-    "Mere Tawhiri",
-    "Elle-Márjá Jokkfors",
-    "Ousmane Traoré"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Waiata, jojk och kora",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Vintersolståndsvakan vid elden i ängen.",
-   "fika": 22
+   "fika": 22,
+   "band": "Ek & Lin"
   },
   {
    "n": 23,
@@ -327,13 +327,13 @@
    "titel": "",
    "efter": "Gaudete",
    "trio": [
-    "Wilmer Huamán",
-    "Elle-Márjá Jokkfors",
-    "Zhou Yuting"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Huayno, jojk och guzheng",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Dagen vänder: gryning över sjön.",
-   "fika": 23
+   "fika": 23,
+   "band": "Ek & Lin"
   },
   {
    "n": 24,
@@ -341,13 +341,13 @@
    "titel": "",
    "efter": "Il est né le divin enfant",
    "trio": [
-    "Ousmane Traoré",
-    "Thanakorn Saengthong",
-    "Shirin Rostami"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Griot, khaen och daf",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Paketen i ateljén, Freja vid dörren.",
-   "fika": 24
+   "fika": 24,
+   "band": "Ek & Lin"
   },
   {
    "n": 25,
@@ -355,13 +355,13 @@
    "titel": "",
    "efter": "Räven raskar över isen",
    "trio": [
-    "Wilmer Huamán",
-    "Oyunchimeg Tserendorj",
-    "Elle-Márjá Jokkfors"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Dans i ring",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Annandag: dansen runt granen.",
-   "fika": 25
+   "fika": 25,
+   "band": "Ek & Lin"
   },
   {
    "n": 26,
@@ -369,13 +369,13 @@
    "titel": "",
    "efter": "Nu är det jul igen",
    "trio": [
-    "Thanakorn Saengthong",
-    "Grace Achieng Otieno",
-    "Keola Kahananui"
+    "Micke Strand",
+    "Elsa Rydén"
    ],
-   "klang": "Fest och dans, hela Karavanen i refrängen",
+   "klang": "unplugged, två akustiska gitarrer",
    "bildtext": "Julafton vid granen i Torpet.",
-   "fika": 26
+   "fika": 26,
+   "band": "Ek & Lin"
   },
   {
    "n": 27,
@@ -383,12 +383,12 @@
    "titel": "",
    "efter": "Var hälsad, sköna morgonstund",
    "trio": [
-    "Nittaya Chaiyasit",
-    "Mere Tawhiri",
-    "Kenji Moriyama"
+    "Elsa Rydén",
+    "Micke Strand"
    ],
-   "klang": "Stilla gryning",
-   "bildtext": "Juldagsmorgon, ljus i snön."
+   "klang": "unplugged, två akustiska gitarrer",
+   "bildtext": "Juldagsmorgon, ljus i snön.",
+   "band": "Ek & Lin"
   }
  ],
  "fika": [
