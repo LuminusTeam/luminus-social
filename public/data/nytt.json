@@ -39,6 +39,14 @@
       "ai": true
     },
     {
+      "datum": "2026-11-23",
+      "titel": "Felskrivna adresser möter nu en svensk sida med tre vägar vidare",
+      "text": "Den som skriver fel adress till luminusloom.net får sidan \"Sidan finns inte här\" med länkar till flödet, marknadssidan och sidkartan. Sidan sparar inget.",
+      "team": "Myceliet",
+      "status": "forhandsgranskning",
+      "ai": true
+    },
+    {
       "datum": "2026-11-22",
       "titel": "Varje databasändring visar nu om Barken har läst den innan den körs",
       "text": "Varje migration i databasen börjar nu med en rad om Barken har läst den och en rad om den är körd. Ett test larmar om en körd ändring inte är läst.",
