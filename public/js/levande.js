@@ -95,7 +95,7 @@
       var ny = d.querySelector(cfg.partikelyta);
       if (!ny) { if (c.parentNode) c.parentNode.removeChild(c); yta = null; return false; }
       if (ny !== yta || c.parentNode !== ny) {
-        yta = ny; c.classList.add('lv-partiklar-yta');
+        yta = ny; iBild = true; c.classList.add('lv-partiklar-yta');
         if (getComputedStyle(yta).position === 'static') yta.style.position = 'relative';
         yta.insertBefore(c, yta.firstChild);
         if (ioYta) { ioYta.disconnect(); ioYta.observe(yta); }
@@ -111,7 +111,7 @@
         vx: (Math.random() - .5) * .3 * dpr, vy: (upp ? -1 : 1) * (.2 + Math.random() * .6) * dpr,
         fas: Math.random() * 6.28, liv: 1 };
     }
-    function starta() { if (!raf && !d.hidden && iBild && hittaYta()) raf = requestAnimationFrame(rita); }
+    function starta() { if (!hittaYta()) return; if (!raf && !d.hidden && iBild) raf = requestAnimationFrame(rita); }
     function rita() {
       raf = 0;
       if (d.hidden || !iBild || !hittaYta()) return;
