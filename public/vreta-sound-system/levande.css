@@ -47,7 +47,8 @@ html.lv.lv-vaken .hero .lead { animation: lv-upp .9s var(--lv-ease) backwards .8
 html.lv.lv-vaken .hero .cta > * { animation: lv-upp .8s var(--lv-ease) backwards; animation-delay: calc(1.05s + var(--lv-i, 0) * 90ms); }
 /* knappen in till banden andas i fyra slag */
 html.lv.lv-vaken .hero .cta > .btn.primary { animation: lv-upp .8s var(--lv-ease) backwards 1.05s, lv-andas calc(var(--beat) * 4) ease-in-out infinite 2.6s; }
-@keyframes lv-andas { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--gold) 18%, transparent); } }
+/* Andningen är en hårlinje i guld runt knappen, inte ett sken: designsystemet har linjer, inga skuggor. */
+@keyframes lv-andas { 0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 0%, transparent); } 50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent); } }
 
 /* ---------- 3. In i bild: rubriker ord för ord, raderna under i tur och ordning ---------- */
 html.lv .lv-ord .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(6px);
