@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-01",
+ "uppdaterad": "2026-12-02",
  "luckor": [
   {
    "n": 1,
@@ -76,16 +76,20 @@
   {
    "n": 5,
    "d": "2026-12-03",
-   "titel": "",
+   "titel": "Lyktan vid dammen",
    "efter": "Gläns över sjö och strand",
    "trio": [
     "Elsa Rydén",
     "Micke Strand"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Stjärnhimmel över ängen medan bastun eldas.",
+   "bildtext": "Stigen mellan snöiga buskar söder om den frusna dammen med en lykta i skymningen – första ljuset tänt i adventsljusstaken på stubben, två akustiska gitarrer lutade mot den.",
    "fika": 5,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka05.jpg",
+   "ljud": "/audio/advent-lucka05.mp3",
+   "video": "/video/advent-lucka05.mp4",
+   "suno": "https://suno.com/song/3461bffd-91e4-4e82-850b-750f39d82f50"
   },
   {
    "n": 6,
