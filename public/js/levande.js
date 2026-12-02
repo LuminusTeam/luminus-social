@@ -19,16 +19,20 @@
     markera(cfg.knappar, 'lv-knapp');
     markera(cfg.lankar, 'lv-lank');
     markera(cfg.bilder, 'lv-bild');
+    vy = location.pathname + location.hash;
     inglidning();
     if (stilla) return;
     lutning();
     ringar();
     if (cfg.partiklar) partiklar(cfg.partiklar);
   }
-  var io = null;
-  function inglidning() {
+  var io = null, vy = null;
+  function inglidning(direkt) {
+    // Element som tappat klasserna (t.ex. React) men har data-lv tas med igen.
+    var tappade = d.querySelectorAll('[data-lv]:not(.lv-synlig)');
+    for (var t = 0; t < tappade.length; t++) if (!tappade[t].classList.contains('lv-in') || direkt) tappade[t].classList.add('lv-synlig');
     var el = d.querySelectorAll('.lv-in:not([data-lv])');
-    if (!('IntersectionObserver' in w) || stilla) { for (var i = 0; i < el.length; i++) { el[i].setAttribute('data-lv', '1'); el[i].classList.add('lv-synlig'); } return; }
+    if (!('IntersectionObserver' in w) || stilla || direkt) { for (var i = 0; i < el.length; i++) { el[i].setAttribute('data-lv', '1'); el[i].classList.add('lv-synlig'); } return; }
     if (!io) io = new IntersectionObserver(function (poster) {
       poster.forEach(function (p) { if (p.isIntersecting) { p.target.classList.add('lv-synlig'); io.unobserve(p.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
@@ -44,12 +48,17 @@
   function lutning() {
     if (!w.matchMedia('(hover: hover)').matches) return;
     var max = cfg.lutning == null ? 5 : cfg.lutning;
+    var senast = null, vantar = 0;
     d.addEventListener('pointermove', function (e) {
-      var k = e.target.closest && e.target.closest('.lv-lyft');
-      if (!k) return;
-      var r = k.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      k.style.transform = 'perspective(800px) rotateX(' + (-y * max) + 'deg) rotateY(' + (x * max) + 'deg) translateY(-4px)';
+      senast = e; if (vantar) return;
+      vantar = requestAnimationFrame(function () {
+        vantar = 0; var ev = senast;
+        var k = ev.target.closest && ev.target.closest('.lv-lyft');
+        if (!k) return;
+        var r = k.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+        k.style.transform = 'perspective(800px) rotateX(' + (-y * max) + 'deg) rotateY(' + (x * max) + 'deg) translateY(-4px)';
+      });
     }, { passive: true });
     d.addEventListener('pointerout', function (e) {
       var k = e.target.closest && e.target.closest('.lv-lyft');
@@ -71,16 +80,29 @@
     }, { passive: true });
   }
   // Partiklar: 'sno' (snö), 'gnistor' (gnistor som stiger), 'ljus' (svävande ljuspunkter), 'frön' (frön som driver).
+  var dukar = null;
   function partiklar(typ) {
     var c = d.createElement('canvas');
     c.className = 'lv-partiklar';
     c.setAttribute('aria-hidden', 'true');
-    var yta = cfg.partikelyta && d.querySelector(cfg.partikelyta);
-    if (yta) { c.classList.add('lv-partiklar-yta'); if (getComputedStyle(yta).position === 'static') yta.style.position = 'relative'; yta.insertBefore(c, yta.firstChild); }
-    else d.body.insertBefore(c, d.body.firstChild);
-    var x = c.getContext('2d'), W, H, dpr = Math.min(w.devicePixelRatio || 1, 2), p = [];
+    var x = c.getContext('2d'), W = 0, H = 0, dpr = Math.min(w.devicePixelRatio || 1, 2), p = [];
     var farg = cfg.partikelfarg || 'rgba(255,255,255,.8)';
     var antal = cfg.partikelantal || (w.innerWidth < 700 ? 28 : 60);
+    var yta = null, iBild = true, raf = 0, ioYta = null;
+    // Med partikelyta ritas bara i den ytan, aldrig över hela sidan.
+    function hittaYta() {
+      if (!cfg.partikelyta) { if (c.parentNode !== d.body) d.body.insertBefore(c, d.body.firstChild); yta = null; return true; }
+      var ny = d.querySelector(cfg.partikelyta);
+      if (!ny) { if (c.parentNode) c.parentNode.removeChild(c); yta = null; return false; }
+      if (ny !== yta || c.parentNode !== ny) {
+        yta = ny; c.classList.add('lv-partiklar-yta');
+        if (getComputedStyle(yta).position === 'static') yta.style.position = 'relative';
+        yta.insertBefore(c, yta.firstChild);
+        if (ioYta) { ioYta.disconnect(); ioYta.observe(yta); }
+        storlek();
+      }
+      return true;
+    }
     function storlek() { var bw = yta ? yta.clientWidth : innerWidth, bh = yta ? yta.clientHeight : innerHeight; W = c.width = bw * dpr; H = c.height = bh * dpr; c.style.width = bw + 'px'; c.style.height = bh + 'px'; }
     function ny(slump) {
       var upp = typ === 'gnistor';
@@ -89,14 +111,11 @@
         vx: (Math.random() - .5) * .3 * dpr, vy: (upp ? -1 : 1) * (.2 + Math.random() * .6) * dpr,
         fas: Math.random() * 6.28, liv: 1 };
     }
-    storlek(); for (var i = 0; i < antal; i++) p.push(ny(true));
-    w.addEventListener('resize', storlek);
-    var synlig = true;
-    d.addEventListener('visibilitychange', function () { synlig = !d.hidden; if (synlig) requestAnimationFrame(rita); });
-    function rita(t) {
-      if (!synlig) return;
-      // Sidor som ritar om sin yta (kalendrar) tar bort duken; sätt tillbaka den.
-      if (yta && c.parentNode !== yta) { yta = d.querySelector(cfg.partikelyta) || yta; yta.insertBefore(c, yta.firstChild); storlek(); }
+    function starta() { if (!raf && !d.hidden && iBild && hittaYta()) raf = requestAnimationFrame(rita); }
+    function rita() {
+      raf = 0;
+      if (d.hidden || !iBild || !hittaYta()) return;
+      if (yta && !yta.isConnected) return;
       x.clearRect(0, 0, W, H);
       for (var i = 0; i < p.length; i++) {
         var q = p[i];
@@ -111,23 +130,35 @@
         if (typ === 'frön') x.ellipse(q.x, q.y, q.r * 1.8, q.r * .8, q.fas, 0, 6.28); else x.arc(q.x, q.y, q.r, 0, 6.28);
         x.fill();
       }
-      requestAnimationFrame(rita);
+      raf = requestAnimationFrame(rita);
     }
-    requestAnimationFrame(rita);
+    hittaYta(); storlek(); for (var i = 0; i < antal; i++) p.push(ny(true));
+    if (cfg.partikelyta && 'IntersectionObserver' in w) {
+      ioYta = new IntersectionObserver(function (es) { iBild = es[es.length - 1].isIntersecting; starta(); });
+      if (yta) ioYta.observe(yta);
+    }
+    w.addEventListener('resize', storlek);
+    d.addEventListener('visibilitychange', starta);
+    dukar = starta;
+    starta();
   }
   // Sajter som ritar innehåll efteråt (kalendrar, listor) anropar LEVANDE.uppdatera().
-  cfg.uppdatera = function () {
+  cfg.uppdatera = function (direkt) {
+    var nu = location.pathname + location.hash;
+    if (direkt == null) direkt = vy !== null && vy === nu && !!cfg.bevaka;
+    vy = nu;
     markera(cfg.inglid, 'lv-in'); markera(cfg.kort, 'lv-lyft'); markera(cfg.knappar, 'lv-knapp'); markera(cfg.lankar, 'lv-lank'); markera(cfg.bilder, 'lv-bild');
-    inglidning();
+    inglidning(direkt);
+    if (dukar) dukar();
   };
   w.LEVANDE = cfg;
   // Ensidessajter som byter vy i JS: bevaka en behållare och märk nya element.
   if (cfg.bevaka && 'MutationObserver' in w) {
     var tid = 0;
     var bevaka = function () { var b = d.querySelector(cfg.bevaka); if (!b) return;
-      new MutationObserver(function () { clearTimeout(tid); tid = setTimeout(cfg.uppdatera, 60); }).observe(b, { childList: true, subtree: true }); };
+      new MutationObserver(function () { clearTimeout(tid); tid = setTimeout(function () { cfg.uppdatera(); }, 60); }).observe(b, { childList: true, subtree: true }); };
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bevaka); else bevaka();
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
-  w.addEventListener('load', function () { cfg.uppdatera(); });
+  w.addEventListener('load', function () { cfg.uppdatera(false); });
 })(window, document);

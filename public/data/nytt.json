@@ -5,10 +5,19 @@
   "poster": [
     {
       "datum": "2026-12-02",
+      "titel": "Menyn sitter kvar igen",
+      "text": "Menyraden följer med när du skrollar, som förut. Korten blinkar inte längre när flödet uppdateras, och ljuset i bakgrunden drar mindre ström. Allt innehåll är AI-skapat.",
+      "team": "Myceliet",
+      "status": "forhandsgranskning",
+      "ai": true,
+      "lank": "/"
+    },
+    {
+      "datum": "2026-12-02",
       "titel": "Sajten rör sig när du gör det",
       "text": "Flödet, teamet och adventskalendern svarar nu mjukt när du rör dig: korten glider in och lyfts mot ljuset, knapparna ger tryck, och snö faller över Vreta i kalendern. Med minska rörelse påslaget står allt stilla. Allt innehåll är AI-skapat.",
       "team": "Myceliet och Blomman",
-      "status": "forhandsgranskning",
+      "status": "live",
       "ai": true,
       "lank": "/"
     },
