@@ -1,7 +1,9 @@
 /* Vreta Sound System – rörelselagret "natten lever" (Myceliet och Blomman, 2026-12-02). AI-skapat (B-051).
    Direction, Ideas, text and design by MS, editing and generation by AI.
-   Byggstenarna kommer från systemicactions.com (assets/motion) och Looms levande-lager, omritade i sajtens
-   eget designsystem. Inga kakor, ingen lagring, inga externa anrop.
+   Byggstenarna kommer från systemicactions.com (assets/motion) och Looms levande-lager, men uttrycket är
+   Vreta Sound Systems eget designsystem: långsamt och andat (600 till 1200 ms), inget studsar och inget blinkar,
+   ringen är det enda ornamentet, korten står raka, och det som pulserar följer låtens tempo.
+   Inga kakor, ingen lagring, inga externa anrop.
    Följer prefers-reduced-motion: då sätts aldrig klassen .lv, och sidan ser ut och fungerar som förut.
    Skriptet laddas efter sidans eget skript och läser dess globala setFilter, setTheme, audio, bpm och VSS_HERO.
    Saknas någon av dem hoppas den delen över. Varje del går i sin egen del(), så att ett fel inte stoppar resten. */
@@ -9,11 +11,15 @@
   'use strict';
   var w = window, d = document, rot = d.documentElement;
   if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Utan stilmallen ska lagret inte röra sidan alls (levande.css sätter --lv-ease på :root)
+  if (!getComputedStyle(rot).getPropertyValue('--lv-ease').trim()) return;
 
   var fin = !!(w.matchMedia && w.matchMedia('(hover: hover) and (pointer: fine)').matches);
   var kanAnimera = !!Element.prototype.animate;
   var harIO = 'IntersectionObserver' in w;
-  var EASE = 'cubic-bezier(.2,.7,.2,1)';
+  var EASE = 'cubic-bezier(.2,.7,.2,1)', MJUK = 'cubic-bezier(.45,0,.25,1)';
+  // ett slag i låtens tempo, i millisekunder (sidans eget skript håller bpm)
+  function slag() { return 60000 / (typeof bpm === 'number' && bpm > 0 ? bpm : 62); }
   var $ = function (q, el) { return (el || d).querySelector(q); };
   var $$ = function (q, el) { return [].slice.call((el || d).querySelectorAll(q)); };
   function del(fn) { try { fn(); } catch (e) { if (w.console) console.warn('levande.js:', e); } }
@@ -21,8 +27,8 @@
 
   var HERO = w.VSS_HERO || null;
   var ljud = typeof audio !== 'undefined' ? audio : null;
-  var hero = $('.hero'), entre = $('#entre'), ringarna = $('#rings'), heroInre = $('.hero .wrap');
-  var pollenPekare = function () {}, pollenSkur = function () {};
+  var hero = $('.hero'), entre = $('#entre'), ringarna = $('#rings');
+  var pollenPekare = function () {}, pollenSkur = function () {}, pollenBand = function () {}, pollenAvsnitt = function () {};
   var lyssnare = [];   // funktioner som vill veta när sidan skrollar: (y, dy, heroHöjd)
 
   /* ---------- Sidan vaknar ---------- */
@@ -45,13 +51,14 @@
   function ringar(x, y, c, n, stor) {
     if (!kanAnimera) return;
     for (var i = 0; i < n; i++) (function (i) {
-      if (ringAntal >= 10) return;
+      if (ringAntal >= 14) return;
       ringAntal++;
       var el = d.createElement('i'); el.className = 'lv-ring'; el.setAttribute('aria-hidden', 'true');
       el.style.setProperty('--lv-c', c); el.style.setProperty('--lv-r', stor + 'px');
       el.style.left = x + 'px'; el.style.top = y + 'px';
       d.body.appendChild(el);
-      var a = el.animate([{ transform: 'scale(.1)', opacity: .9 }, { transform: 'scale(1)', opacity: 0 }], { duration: 650 + i * 240, delay: i * 120, easing: EASE });
+      // ekot: varje ring kommer en fjärdedels slag efter den förra, lite svagare, och breder ut sig långsamt
+      var a = el.animate([{ transform: 'scale(.1)', opacity: .9 - i * .14 }, { transform: 'scale(1)', opacity: 0 }], { duration: 900 + i * 75, delay: i * slag() / 4, easing: EASE });
       a.onfinish = a.oncancel = function () { if (el.parentNode) { el.parentNode.removeChild(el); ringAntal--; } };
     })(i);
   }
@@ -76,7 +83,7 @@
       var p = tryck || [w.innerWidth / 2, w.innerHeight * .55];
       entre.style.setProperty('--lv-ex', p[0] + 'px'); entre.style.setProperty('--lv-ey', p[1] + 'px');
       vakna();
-      ringar(p[0], p[1], guld(), 3, 520);
+      ringar(p[0], p[1], guld(), 5, 560);
       if (HERO) HERO.pulses.push({ t: performance.now() + 250, a: 1.4 });
     }).observe(entre, { attributes: true, attributeFilter: ['class'] });
   });
@@ -131,7 +138,7 @@
     var ioSov = new IntersectionObserver(function (poster) {
       poster.forEach(function (p) { p.target.classList.toggle('lv-sover', !p.isIntersecting); });
     }, { rootMargin: '240px 0px 240px 0px' });
-    $$('.flow, .band, .person, .album, .dial, .vid, .genres, .pano').forEach(function (el) { ioSov.observe(el); });
+    $$('.hero, .flow, .band, .person, .album, .dial, .vid, .genres, .pano').forEach(function (el) { ioSov.observe(el); });
     // ringarna i toppen ritas bara när toppen är i bild
     if (HERO && hero) new IntersectionObserver(function (p) {
       HERO.on = p[p.length - 1].isIntersecting;
@@ -148,10 +155,8 @@
       var y = w.scrollY || 0, dy = y - sy;
       sy = y;
       if (linje) { var max = rot.scrollHeight - w.innerHeight; linje.style.transform = 'scaleX(' + (max > 0 ? klamp(y / max, 0, 1) : 0).toFixed(4) + ')'; }
-      if (hh && y <= hh) {
-        if (ringarna) ringarna.style.translate = '0px ' + (y * .18).toFixed(1) + 'px';
-        if (heroInre) heroInre.style.opacity = klamp(1 - (y - hh * .35) / (hh * .5), 0, 1).toFixed(3);
-      }
+      // ringarna får djup: de följer med lite långsammare än texten. Texten rörs inte, den ska gå att läsa och trycka på hela vägen.
+      if (hh && y <= hh && ringarna) ringarna.style.translate = '0px ' + (y * .18).toFixed(1) + 'px';
       for (var i = 0; i < lyssnare.length; i++) lyssnare[i](y, dy, hh);
     }
     w.addEventListener('scroll', function () { if (!vantar) vantar = requestAnimationFrame(skroll); }, { passive: true });
@@ -178,7 +183,7 @@
       satt(Math.round(fart * 5) / 5);
     }
     lyssnare.push(function (y, dy) {
-      var v = 1 + Math.min(2.4, Math.abs(dy) / 22);
+      var v = 1 + Math.min(1, Math.abs(dy) / 40);
       if (v > mal) mal = v;
       if (!tid && mal > 1.1) tid = setInterval(steg, 120);
     });
@@ -190,6 +195,7 @@
     var knappar = $$('.nav button[data-go], #drawer button[data-go]'), aktuell = null;
     var ioNu = new IntersectionObserver(function (poster) {
       poster.forEach(function (p) { if (p.isIntersecting) aktuell = p.target === hero ? 'topp' : p.target.id; });
+      pollenAvsnitt(aktuell);
       knappar.forEach(function (b) {
         var pa = b.getAttribute('data-go') === aktuell;
         b.classList.toggle('lv-nu', pa);
@@ -200,11 +206,11 @@
     if (hero) ioNu.observe(hero);
   });
 
-  /* ---------- Pekaren: lampljus och lutning på korten, och flödena i toppen viker undan ---------- */
+  /* ---------- Pekaren: ringar på kortens yta, och flödena i toppen viker undan ---------- */
   del(function () {
     if (!fin) return;
     var sista = null, vantar = 0, kort = null;
-    function slapp() { if (kort) { kort.style.setProperty('--lv-rx', '0deg'); kort.style.setProperty('--lv-ry', '0deg'); kort = null; } }
+    function slapp() { kort = null; }
     function utanfor() { slapp(); if (HERO) { HERO.px = HERO.py = -1e4; HERO.tx = HERO.ty = 0; } pollenPekare(-1e4, -1e4); }
     function flytta() {
       vantar = 0;
@@ -213,15 +219,10 @@
       var m = t.closest('.band, .person, .cover');
       if (m !== kort) slapp();
       if (m) {   // layouten läses en gång per bildruta
-        var r = m.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        // omslaget får bara ljuset: i skivans 3D-rum skulle en lutning ställa det delvis bakom sin egen sida
-        var lut = m.classList.contains('cover') ? 0 : m.classList.contains('person') ? 2.2 : 3.5;
+        // korten står raka: pekaren flyttar bara ringarna på ytan
+        var r = m.getBoundingClientRect();
         kort = m;
-        m.style.setProperty('--lv-mx', x.toFixed(0) + 'px'); m.style.setProperty('--lv-my', y.toFixed(0) + 'px');
-        if (lut) {
-          m.style.setProperty('--lv-ry', ((x / r.width - .5) * 2 * lut).toFixed(2) + 'deg');
-          m.style.setProperty('--lv-rx', ((.5 - y / r.height) * 2 * lut).toFixed(2) + 'deg');
-        }
+        m.style.setProperty('--lv-mx', (e.clientX - r.left).toFixed(0) + 'px'); m.style.setProperty('--lv-my', (e.clientY - r.top).toFixed(0) + 'px');
       }
       if (HERO && ringarna) {
         if (t.closest('.hero')) {
@@ -241,20 +242,23 @@
   });
 
   /* ---------- Trycket: en ljudring i rätt färg, en puls genom ringarna i toppen, pollen på bar mark ---------- */
-  d.addEventListener('pointerdown', function (e) {
+  var beroring = false;
+  function tryck(e) {
     del(function () {
       var t = e.target;
       if (e.button || !t || !t.closest || t.closest('input, .entre')) return;
       var k = t.closest('button, a, summary, .person');
-      if (k) { ringar(e.clientX, e.clientY, farg(k), 2, k.matches('.band, .person, .cover, .track') ? 190 : 110); return; }
+      if (k) { ringar(e.clientX, e.clientY, farg(k), 3, k.matches('.band, .person, .cover, .track') ? 190 : 110); return; }
       if (t.closest('.hero')) {
-        ringar(e.clientX, e.clientY, guld(), 2, 260);
+        ringar(e.clientX, e.clientY, guld(), 3, 260);
         if (HERO) HERO.pulses.push({ t: performance.now(), a: 1 });
         return;
       }
       pollenSkur(e.clientX, e.clientY);
     });
-  }, { passive: true });
+  }
+  d.addEventListener('pointerdown', function (e) { beroring = e.pointerType === 'touch'; if (!beroring) tryck(e); }, { passive: true });
+  d.addEventListener('click', function (e) { if (beroring) { beroring = false; tryck(e); } }, { passive: true });
 
   /* ---------- Filtret: korten glider till sina nya platser, nya kort kommer in efter varandra ---------- */
   del(function () {
@@ -266,6 +270,7 @@
       var bild = $('#fphoto'), bildDold = !bild || bild.hidden, rakna = $('#count');
       if (iBild) alla.forEach(function (k) { if (!k.hidden) forst.set(k, k.getBoundingClientRect()); });
       gammal(f);
+      pollenBand(f);
       var visas = alla.filter(function (k) { return !k.hidden; });
       visas.forEach(synlig);
       if (!iBild) return;
@@ -278,11 +283,11 @@
           var dx = a.left - b.left, dy = a.top - b.top;
           if (Math.abs(dx) > 1 || Math.abs(dy) > 1) k.animate([{ translate: dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px' }, { translate: '0px 0px' }], { duration: 700, easing: EASE });
         } else {
-          k.animate([{ opacity: 0, scale: '.92', translate: '0px 22px' }, { opacity: 1, scale: '1', translate: '0px 0px' }], { duration: 600, delay: Math.min(nya++, 10) * 45, easing: EASE, fill: 'backwards' });
+          k.animate([{ opacity: 0, scale: '.92', translate: '0px 22px' }, { opacity: 1, scale: '1', translate: '0px 0px' }], { duration: 700, delay: Math.min(nya++, 10) * 45, easing: EASE, fill: 'backwards' });
         }
       });
-      if (bild && !bild.hidden && bildDold) bild.animate([{ opacity: 0, translate: '0px -14px' }, { opacity: 1, translate: '0px 0px' }], { duration: 600, easing: EASE });
-      if (rakna) rakna.animate([{ opacity: 0, translate: '0px 6px' }, { opacity: 1, translate: '0px 0px' }], { duration: 450, easing: EASE });
+      if (bild && !bild.hidden && bildDold) bild.animate([{ opacity: 0, translate: '0px -14px' }, { opacity: 1, translate: '0px 0px' }], { duration: 700, easing: EASE });
+      if (rakna) rakna.animate([{ opacity: 0, translate: '0px 6px' }, { opacity: 1, translate: '0px 0px' }], { duration: 600, easing: EASE });
     };
   });
 
@@ -327,14 +332,14 @@
       var mitt = det._lvA ? c.getBoundingClientRect().height : -1;
       if (det._lvA) { det._lvA.cancel(); det._lvA = null; }
       if (oppna) det.open = true;
-      var h = c.offsetHeight, fran = mitt >= 0 ? mitt : (oppna ? 0 : h), tid = Math.min(850, 320 + h * .35);
+      var h = c.offsetHeight, fran = mitt >= 0 ? mitt : (oppna ? 0 : h), tid = klamp(450 + h * .35, 600, 1200);
       var ihop = { height: '0px', paddingBottom: '0px', opacity: 0 }, ute = { height: h + 'px', opacity: 1 };
       var start = oppna ? { height: fran + 'px', paddingBottom: fran ? undefined : '0px', opacity: fran ? .6 : 0 } : { height: fran + 'px', opacity: 1 };
       if (start.paddingBottom === undefined) delete start.paddingBottom;
       c.style.overflow = 'hidden';
       var a = det._lvA = c.animate([start, oppna ? ute : ihop], { duration: tid, easing: EASE });
       a.onfinish = function () { c.style.overflow = ''; if (det._lvA === a) det._lvA = null; if (!oppna) det.open = false; };
-      a.oncancel = function () { c.style.overflow = ''; };
+      a.oncancel = function () { if (!det._lvA) c.style.overflow = ''; };
     }
     al.addEventListener('click', function (e) {
       var s = e.target.closest('.tdetail summary'), det = s && s.parentNode;
@@ -349,16 +354,21 @@
   del(function () {
     var gammalt = w.setTheme, knapp = $('#theme');
     if (typeof gammalt !== 'function' || !knapp || !d.startViewTransition || !kanAnimera) return;
+    var pagar = false;
     w.setTheme = function (t) {
+      // Ett byte i taget. Kommer nästa tryck medan ringen breder ut sig byts temat direkt, utan ny övergång:
+      // två övergångar i varandra kan fälla hela fliken (granskningen 2 dec, Enter två gånger på knappen).
+      if (pagar) { gammalt(t); return; }
       var r = knapp.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       var R = Math.hypot(Math.max(cx, w.innerWidth - cx), Math.max(cy, w.innerHeight - cy));
-      var klar = function () { rot.classList.remove('lv-tema'); };
+      var klar = function () { pagar = false; rot.classList.remove('lv-tema'); };
+      pagar = true;
       rot.classList.add('lv-tema');
       try {
         var vt = d.startViewTransition(function () { gammalt(t); });
         vt.ready.then(function () {
           rot.animate({ clipPath: ['circle(0px at ' + cx + 'px ' + cy + 'px)', 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)'] },
-            { duration: 850, easing: 'cubic-bezier(.3,.6,.2,1)', pseudoElement: '::view-transition-new(root)' });
+            { duration: 1000, easing: MJUK, pseudoElement: '::view-transition-new(root)' });
         }).catch(function () {});
         vt.finished.then(klar, klar);
       } catch (e) { klar(); gammalt(t); }
@@ -374,13 +384,13 @@
     ljud.addEventListener('play', function () {
       if (ljud.muted) return;
       var pp = $('#pp'), r = pp && pp.getBoundingClientRect();
-      if (r && r.top < w.innerHeight && r.width) ringar(r.left + r.width / 2, r.top + r.height / 2, guld(), 3, 300);
+      if (r && r.top < w.innerHeight && r.width) ringar(r.left + r.width / 2, r.top + r.height / 2, guld(), 5, 300);
     });
     hors();
     // titeln i spelaren byts med en mjuk rörelse
     var titel = $('#nt');
     if (titel && kanAnimera && 'MutationObserver' in w) new MutationObserver(function () {
-      titel.animate([{ opacity: 0, translate: '0px 8px' }, { opacity: 1, translate: '0px 0px' }], { duration: 450, easing: EASE });
+      titel.animate([{ opacity: 0, translate: '0px 8px' }, { opacity: 1, translate: '0px 0px' }], { duration: 600, easing: EASE });
     }).observe(titel, { childList: true, characterData: true, subtree: true });
   });
 
@@ -400,6 +410,8 @@
     var c = d.createElement('canvas'), x = c.getContext && c.getContext('2d');
     if (!x) return;
     c.className = 'lv-pollen'; c.setAttribute('aria-hidden', 'true');
+    // läget sätts också här, så att duken aldrig knuffar ner sidan om stilmallen skulle utebli
+    c.style.position = 'fixed'; c.style.pointerEvents = 'none';
     d.body.insertBefore(c, d.body.firstChild);
     var dpr = Math.min(w.devicePixelRatio || 1, 1.5), W = 0, H = 0, P = [], raf = 0, senast = 0;
     var styrka = 0, mal = 0, px = -1e4, py = -1e4, skrollat = 0, ljust = false, prickar = [], R = Math.random;
@@ -419,8 +431,16 @@
       ljust = rot.getAttribute('data-theme') === 'gryning';
       prickar = ['--husbandet', '--karavanen', '--orchid', '--eklin', '--leonid', '--gold'].map(function (n) { return prick(egen(rot, n) || '#D9B36A'); });
     }
+    // Designsystemet: pollen i bandfärgerna, honung i guld, och en bandfärg i taget på ett bands yta.
+    // 0 husbandet, 1 karavanen, 2 orkidé (labelns egen), 3 ek & lin, 4 leonid, 5 guld.
+    var BAND = { husbandet: 0, karavanen: 1, eklin: 3, leonid: 4 }, ALLA = [0, 1, 2, 3, 4, 5], lov = ALLA, valtBand = 'alla', avsnitt = null;
+    function valj() { return lov[Math.floor(R() * lov.length)]; }
+    function lovligt() {
+      // på bandets yta (Musikerna med ett band valt) flyger bara det bandets färg och guld
+      lov = avsnitt === 'musikerna' && BAND[valtBand] != null ? [BAND[valtBand], BAND[valtBand], 5] : ALLA;
+    }
     function ny() {
-      return { x: R() * W, y: R() * H, r: .6 + R() * 1.6, vx: 3 + R() * 9, vy: -(3 + R() * 10), fas: R() * 6.283, tw: .5 + R() * 1.3, a: .3 + R() * .5, s: Math.floor(R() * 6), liv: Infinity };
+      return { x: R() * W, y: R() * H, r: .6 + R() * 1.6, vx: 3 + R() * 9, vy: -(3 + R() * 10), fas: R() * 6.283, tw: .5 + R() * 1.3, a: .3 + R() * .5, s: valj(), liv: Infinity };
     }
     function matt() {
       var bw = c.clientWidth, bh = c.clientHeight;
@@ -437,7 +457,7 @@
       senast = nu;
       styrka += (mal - styrka) * Math.min(1, dt * 3);
       var hors = rot.classList.contains('lv-spelar'), slag = typeof bpm === 'number' ? bpm : 62;
-      var kick = hors ? Math.pow(1 - ((nu / 60000 * slag) % 1), 3) : 0, dy = klamp(skrollat, -120, 120), kvar = false;
+      var kick = hors ? Math.pow(1 - ((nu / 60000 * slag) % 1), 3) : 0, dy = klamp(skrollat, -120, 120), kvar = false, bytt = false;
       skrollat = 0;
       x.clearRect(0, 0, W, H);
       x.globalCompositeOperation = ljust ? 'source-over' : 'lighter';
@@ -445,7 +465,7 @@
         var p = P[i], gnista = p.liv !== Infinity;
         p.fas += p.tw * dt;
         if (gnista) {
-          p.liv -= dt; p.vx *= (1 - 2.4 * dt); p.vy = p.vy * (1 - 2.4 * dt) - 10 * dt;
+          p.liv -= dt; p.vx *= (1 - 1.4 * dt); p.vy = p.vy * (1 - 1.4 * dt) - 6 * dt;
           if (p.liv <= 0) { P.splice(i, 1); continue; }
           kvar = true;
         }
@@ -456,8 +476,10 @@
         if (!gnista) {
           if (p.y < -16) p.y = H + 14; else if (p.y > H + 16) p.y = -14;
           if (p.x > W + 16) p.x = -14; else if (p.x < -16) p.x = W + 14;
+          // färgen byts ett korn i taget när besökaren kommer till eller lämnar ett bands yta
+          if (!bytt && lov.indexOf(p.s) < 0) { p.s = valj(); bytt = true; }
         }
-        var al = p.a * (.55 + .45 * Math.sin(p.fas * 2)) * (gnista ? Math.min(1, p.liv * 1.8) : styrka) * (ljust ? .6 : 1);
+        var al = p.a * (.55 + .45 * Math.sin(p.fas * 2)) * (gnista ? Math.min(1, p.liv * .9) : styrka) * (ljust ? .6 : 1);
         if (al < .01) continue;
         var sz = p.r * (9 + kick * 4);
         x.globalAlpha = al;
@@ -470,7 +492,7 @@
     function starta() { if (!raf && !d.hidden) { senast = performance.now(); skrollat = 0; raf = requestAnimationFrame(rita); } }
     farger(); matt();
     w.addEventListener('resize', matt, { passive: true });
-    d.addEventListener('visibilitychange', function () { if (mal > 0) starta(); });
+    d.addEventListener('visibilitychange', starta);
     if ('MutationObserver' in w) new MutationObserver(farger).observe(rot, { attributes: true, attributeFilter: ['data-theme'] });
     lyssnare.push(function (y, dy, hh) {
       if (raf) skrollat += dy;
@@ -478,13 +500,16 @@
       if (mal > 0) starta();
     });
     pollenPekare = function (a, b) { px = a; py = b; };
+    // en pust pollen där man trycker på bar mark: sju korn som lyfter långsamt och tonar bort
     pollenSkur = function (cx, cy) {
-      for (var i = 0; i < 9; i++) {
-        var v = R() * 6.283, s = 40 + R() * 130;
-        P.push({ x: cx, y: cy, r: .7 + R() * 1.5, vx: Math.cos(v) * s, vy: Math.sin(v) * s, fas: R() * 6.283, tw: 2 + R() * 3, a: .7 + R() * .3, s: Math.floor(R() * 6), liv: .6 + R() * .8 });
+      for (var i = 0; i < 7; i++) {
+        var v = R() * 6.283, s = 14 + R() * 46;
+        P.push({ x: cx, y: cy, r: .7 + R() * 1.4, vx: Math.cos(v) * s, vy: Math.sin(v) * s - 8, fas: R() * 6.283, tw: .8 + R() * 1.4, a: .6 + R() * .3, s: valj(), liv: 1.2 + R() * 1 });
       }
       starta();
     };
+    pollenBand = function (f) { valtBand = f; lovligt(); };
+    pollenAvsnitt = function (a) { avsnitt = a; lovligt(); };
     // första läget: om sidan öppnas en bit ner ska pollen redan synas
     var y0 = w.scrollY || 0, h0 = hero ? hero.offsetHeight : 0;
     mal = h0 ? klamp((y0 - h0 * .3) / (h0 * .45), 0, 1) : 1;
