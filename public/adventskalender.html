@@ -13,6 +13,7 @@
 <meta name="description" content="27 luckor från första advent till juldagen: Ek & Lin spelar unplugged-tolkningar av julsånger till bilder från Vreta, och veckans adventsfika med recept.">
 <link rel="stylesheet" href="/fonts/typsnitt.css">
 <link rel="stylesheet" href="/css/hoppa.css">
+<link rel="stylesheet" href="/css/levande.css">
 <style>
   :root{--bg:#f7f3ec;--fg:#1d211f;--mut:#555a56;--rod:#8f2b1f;--rod2:#6b1f16;--guld:#e5b24a;--sno:#fbfaf7;--kort:#fff;--kant:#ddd5c8;--fokus:#ffbf47}
   @media (prefers-color-scheme:dark){:root{--bg:#121716;--fg:#efeae2;--mut:#b5b0a7;--kort:#1b2321;--kant:#34403c}}
@@ -84,7 +85,14 @@
   .ruta .gard{padding-top:1rem}
   .ruta .scen{margin-top:1rem;max-width:min(760px,calc((100vh - 6.5rem) * .75))}
   footer{max-width:1100px;margin:2rem auto 0;padding:1rem;border-top:1px solid var(--kant);color:var(--mut);font-size:.9rem}
-  @media (prefers-reduced-motion:reduce){.lucka .dorr{transition:none;animation:none}}
+  /* Levande sajt (k-levande-loom-20261202): dörren kikar upp vid hovring, stängda luckor skakar lätt, dialogen tonar in */
+  .lucka:not(.stangd):not(.oppnad):hover .dorr,.lucka:not(.stangd):not(.oppnad):focus-visible .dorr{transform:rotateY(-18deg)}
+  .lucka.stangd:hover .dorr{animation:lvskaka .45s}
+  @keyframes lvskaka{25%{transform:translateX(-2px) rotate(-1deg)}75%{transform:translateX(2px) rotate(1deg)}}
+  dialog[open]{animation:lvdlg .5s cubic-bezier(.2,.7,.2,1)}
+  @keyframes lvdlg{from{opacity:0;transform:translateY(18px) scale(.97)}}
+  .scen .lv-partiklar{z-index:2}
+  @media (prefers-reduced-motion:reduce){.lucka .dorr{transition:none;animation:none}dialog[open]{animation:none}}
   /* F60 utskrift start – samma block på alla fristående sidor, AI-skapat (B-051) */
   @media print {
     *, *::before, *::after { background: #fff !important; color: #000 !important; box-shadow: none !important; text-shadow: none !important; }
@@ -233,5 +241,7 @@
   }).catch(() => { hint.textContent = 'Kalendern kunde inte laddas just nu. Försök igen om en stund.'; });
 }
 </script>
+<script>window.LEVANDE = { inglid: ".trio > *, .mer", knappar: "button.knapp, #hittaidag", partiklar: "sno", partikelyta: ".scen", partikelfarg: "rgba(255,255,255,.85)", partikelantal: 34 };</script>
+<script src="/js/levande.js" defer></script>
 </body>
 </html>
