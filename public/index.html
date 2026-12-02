@@ -8,6 +8,7 @@
 <script src="/js/laslage.js"></script><!-- k-028: Läsläge. Valet sparas bara i besökarens webbläsare. -->
 <script defer src="/_vercel/insights/script.js"></script><!-- k-052: Vercel Web Analytics, utan kakor. Slås på i Vercel av Mattias. -->
 <link rel="stylesheet" href="/fonts/typsnitt.css">
+<link rel="stylesheet" href="/css/levande.css"><!-- Levande sajt (k-levande-loom-20261202): rörelse vid interaktion, stängs av i lugnt läge. -->
 <style>
 /* Layout: en smal läsfåra (flöde) med pergamentark, porträtt i bågramar; profil = bokuppslag som staplas på mobil. */
 :root{
@@ -843,4 +844,18 @@ boot();
 <script src="/husbandet.js"></script>
 <script src="/varpen.js"></script>
 <script src="/musik.js"></script>
+<style>
+/* Levande sajt i Luminus uttryck: ljus som svävar, trådar som vävs, kort som lyfts mot ljuset */
+:root { --lv-accent: var(--gold); --lv-accent-2: var(--lantern-gold); --lv-skugga: 0 14px 30px rgba(23,27,51,.16); }
+#app, header.top, footer { position: relative; z-index: 1; }
+nav.main a { background-image: linear-gradient(var(--gold), var(--gold)); background-size: 0 2px; background-position: 50% 100%; background-repeat: no-repeat; transition: background-size .4s cubic-bezier(.2,.7,.2,1); }
+nav.main a:hover, nav.main a:focus-visible, nav.main a[aria-current] { background-size: 100% 2px; }
+.brand b { transition: letter-spacing .5s cubic-bezier(.2,.7,.2,1); }
+.brand:hover b { letter-spacing: .02em; }
+.faces img, .person img, .ini { transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+.person:hover img, .faces img:hover { transform: scale(1.06); }
+</style>
+<script>window.LEVANDE = { bevaka: "#app", inglid: "#app .post, #app .panel, #app .person, #app .tcard, #app .sajt, #app .vp-card, #app .teamhero, #app .shelf > *", kort: "#app .post, #app .person, #app .tcard, #app .sajt, #app .vp-card", knappar: ".btn, .chip, .react, .iconbtn", lankar: "footer a", partiklar: "ljus", partikelfarg: "rgba(217,188,114,.55)", partikelantal: 22, lutning: 3 };</script>
+<script src="/js/levande.js" defer></script>
+
 <script src="/advent-ruta.js"></script>
