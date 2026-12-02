@@ -26,7 +26,8 @@
     ringar();
     if (cfg.partiklar) partiklar(cfg.partiklar);
   }
-  var io = null, vy = null;
+  var io = null, vy = null, bevakade = new Set();
+  // Omritning i samma vy (direkt) visar allt som väntar, även under vecket, så att inget glider in på nytt.
   function inglidning(direkt) {
     // Element som tappat klasserna (t.ex. React) men har data-lv tas med igen.
     var tappade = d.querySelectorAll('[data-lv]:not(.lv-synlig)');
@@ -34,15 +35,16 @@
     var el = d.querySelectorAll('.lv-in:not([data-lv])');
     if (!('IntersectionObserver' in w) || stilla || direkt) { for (var i = 0; i < el.length; i++) { el[i].setAttribute('data-lv', '1'); el[i].classList.add('lv-synlig'); } return; }
     if (!io) io = new IntersectionObserver(function (poster) {
-      poster.forEach(function (p) { if (p.isIntersecting) { p.target.classList.add('lv-synlig'); io.unobserve(p.target); } });
+      poster.forEach(function (p) { if (p.isIntersecting) { p.target.classList.add('lv-synlig'); io.unobserve(p.target); bevakade.delete(p.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     // Syskon kommer in i tur och ordning.
+    bevakade.forEach(function (e) { if (!e.isConnected) { io.unobserve(e); bevakade.delete(e); } });
     for (var j = 0; j < el.length; j++) {
       var n = 0, s = el[j].previousElementSibling;
       while (s && n < 6) { if (s.classList.contains('lv-in')) n++; s = s.previousElementSibling; }
       el[j].style.setProperty('--lv-delay', (n * 70) + 'ms');
       el[j].setAttribute('data-lv', '1');
-      io.observe(el[j]);
+      io.observe(el[j]); bevakade.add(el[j]);
     }
   }
   function lutning() {
@@ -62,7 +64,7 @@
     }, { passive: true });
     d.addEventListener('pointerout', function (e) {
       var k = e.target.closest && e.target.closest('.lv-lyft');
-      if (k && !k.contains(e.relatedTarget)) k.style.transform = '';
+      if (k && !k.contains(e.relatedTarget)) { if (vantar) { cancelAnimationFrame(vantar); vantar = 0; } k.style.transform = ''; }
     }, { passive: true });
   }
   function ringar() {
