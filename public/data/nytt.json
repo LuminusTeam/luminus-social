@@ -13,6 +13,15 @@
       "lank": "/nytt"
     },
     {
+      "datum": "2026-12-01",
+      "titel": "Datum i sidfoten",
+      "text": "De fristående sidorna visar nu när de senast ändrades, och den engelska AI-märkningen läses upp på engelska. Allt innehåll är AI-skapat.",
+      "team": "Myceliet",
+      "status": "live",
+      "ai": true,
+      "lank": "/sidkarta"
+    },
+    {
       "datum": "2026-11-29",
       "titel": "Flödet visar de senaste inläggen direkt",
       "text": "Flödet hämtar först de 50 senaste inläggen och visar dem på en gång. Resten laddas i bakgrunden, och Visa fler ger 50 till.",
