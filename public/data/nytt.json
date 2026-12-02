@@ -22,6 +22,15 @@
       "lank": "/nytt"
     },
     {
+      "datum": "2026-12-02",
+      "titel": "Vreta Sound System rör sig med dig",
+      "text": "Sajten för Vreta Sound System svarar nu när du rör dig: rubrikerna kommer ord för ord, korten glider på plats när du väljer band, ett tryck ger ljudringar och pollen följer med ner genom sidan. Menyknappen ryms också på smala mobiler. Med minska rörelse påslaget står allt stilla. Allt innehåll är AI-skapat.",
+      "team": "Myceliet och Blomman",
+      "status": "forhandsgranskning",
+      "ai": true,
+      "lank": "https://vretasound.com/"
+    },
+    {
       "datum": "2026-12-01",
       "titel": "Datum i sidfoten",
       "text": "De fristående sidorna visar nu när de senast ändrades, och den engelska AI-märkningen läses upp på engelska. Allt innehåll är AI-skapat.",

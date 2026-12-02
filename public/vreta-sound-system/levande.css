@@ -1,0 +1,167 @@
+/* Vreta Sound System – rörelselagret "natten lever" (Myceliet och Blomman, 2026-12-02). AI-skapat (B-051).
+   Direction, Ideas, text and design by MS, editing and generation by AI.
+   Byggstenarna kommer från systemicactions.com (assets/motion) och Looms levande-lager, omritade i sajtens
+   eget designsystem: ringen är ornamentet, hårlinjer i stället för skuggor, en färg per band.
+   Klassen .lv sätts av levande.js, och bara när besökaren inte har bett om minskad rörelse.
+   Utan skriptet, eller med minskad rörelse, ser sidan ut och fungerar som förut. */
+
+:root { --lv-ease: cubic-bezier(.2, .7, .2, 1); --lv-studs: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* ---------- 1. Mellan sidorna: svenska, engelska och mixerbordet tonar över i stället för att hoppa ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: lv-vt-ut .28s ease both; }
+  ::view-transition-new(root) { animation: lv-vt-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes lv-vt-ut { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes lv-vt-in { from { opacity: 0; transform: translateY(18px); } }
+
+/* Temabytet: gryningen breder ut sig som en ring från knappen. levande.js ritar ringen. */
+html.lv-tema::view-transition-old(root), html.lv-tema::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.lv-tema::view-transition-old(root) { z-index: 1; }
+html.lv-tema::view-transition-new(root) { z-index: 2; }
+html.lv-tema, html.lv-tema *, html.lv-tema *::before, html.lv-tema *::after { transition: none !important; }
+
+/* ---------- 2. Sidan vaknar: raderna i toppen kommer en i taget ---------- */
+@keyframes lv-upp { from { opacity: 0; translate: 0 22px; } }
+@keyframes lv-rad { from { opacity: 0; translate: 0 .32em; filter: blur(10px); } }
+@keyframes lv-ton { from { opacity: 0; } }
+html.lv:not(.lv-vaken) .hero .wrap > *, html.lv:not(.lv-vaken) #rings { opacity: 0; transition: opacity .5s ease; }
+html.lv .hero h1 .lv-rad { display: inline-block; }
+html.lv.lv-vaken #rings { animation: lv-ton 2.4s ease backwards; }
+html.lv.lv-vaken .hero .eyebrow { animation: lv-upp .9s var(--lv-ease) backwards .15s; }
+html.lv.lv-vaken .hero h1 .lv-rad { animation: lv-rad 1.1s var(--lv-ease) backwards .3s; }
+html.lv.lv-vaken .hero h1 i { animation: lv-rad 1.2s var(--lv-ease) backwards .48s, drift 14s ease-in-out infinite alternate; }
+html.lv.lv-vaken .hero .lead { animation: lv-upp .9s var(--lv-ease) backwards .85s; }
+html.lv.lv-vaken .hero .cta > * { animation: lv-upp .8s var(--lv-ease) backwards; animation-delay: calc(1.05s + var(--lv-i, 0) * 90ms); }
+/* knappen in till banden andas i fyra slag */
+html.lv.lv-vaken .hero .cta > .btn.primary { animation: lv-upp .8s var(--lv-ease) backwards 1.05s, lv-andas calc(var(--beat) * 4) ease-in-out infinite 2.6s; }
+@keyframes lv-andas { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--gold) 18%, transparent); } }
+
+/* ---------- 3. In i bild: rubriker ord för ord, raderna under i tur och ordning ---------- */
+html.lv .lv-ord .w { display: inline-block; opacity: 0; transform: translateY(.45em) rotate(2deg); filter: blur(6px);
+  transition: opacity .7s ease, transform .9s var(--lv-ease), filter .7s ease; transition-delay: calc(var(--lv-i, 0) * 60ms + 80ms); }
+html.lv .in .lv-ord .w, html.lv .lv-ord.lv-syns .w { opacity: 1; transform: none; filter: none; }
+html.lv .sec-head .eyebrow, html.lv .sec-head .lead { opacity: 0; translate: 0 14px; transition: opacity .8s ease, translate .9s var(--lv-ease); }
+html.lv .sec-head .lead { transition-delay: .4s; }
+html.lv .sec-head.in .eyebrow, html.lv .sec-head.in .lead { opacity: 1; translate: none; }
+
+/* Led i en följd (.lv-st): levande.js sätter .lv-syns och fördröjningen --lv-sd när de kommer in i bild */
+html.lv .lv-st { opacity: 0; translate: 0 26px; scale: .98;
+  transition: opacity .7s ease var(--lv-sd, 0ms), translate .9s var(--lv-ease) var(--lv-sd, 0ms), scale .9s var(--lv-ease) var(--lv-sd, 0ms); }
+html.lv .lv-st.lv-syns { opacity: 1; translate: none; scale: none; }
+
+/* Låtraderna på en skiva kommer efter omslaget */
+html.lv .album .tracks li { opacity: 0; translate: 0 14px; transition: opacity .6s ease, translate .7s var(--lv-ease); transition-delay: calc(var(--lv-n, 0) * 60ms + .3s); }
+html.lv .album.in .tracks li { opacity: 1; translate: none; }
+html.lv .tracks li:nth-child(2) { --lv-n: 1; } html.lv .tracks li:nth-child(3) { --lv-n: 2; } html.lv .tracks li:nth-child(4) { --lv-n: 3; }
+html.lv .tracks li:nth-child(5) { --lv-n: 4; } html.lv .tracks li:nth-child(6) { --lv-n: 5; } html.lv .tracks li:nth-child(n+7) { --lv-n: 6; }
+
+/* ---------- 4. Knappar: tryck, lyft och ett guldblänk ---------- */
+html.lv :is(.btn, .chip, .theme, .tog, .turn, .rs, .tb, .menu-btn, .now .pp, .now .nx, .entre button) {
+  transition: transform .35s var(--lv-studs), border-color .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease; -webkit-tap-highlight-color: transparent; }
+html.lv .chip.lv-st { transition: transform .35s var(--lv-studs), border-color .3s ease, background .3s ease,
+  opacity .7s ease var(--lv-sd, 0ms), translate .9s var(--lv-ease) var(--lv-sd, 0ms), scale .9s var(--lv-ease) var(--lv-sd, 0ms); }
+@media (hover: hover) {
+  html.lv :is(.btn, .chip, .tog, .turn, .rs):hover { transform: translateY(-2px); }
+}
+html.lv :is(.btn, .chip, .theme, .tog, .turn, .rs, .tb, .menu-btn, .now .pp, .now .nx, .entre button):active { transform: scale(.95); transition-duration: .08s; }
+html.lv .chip::before { transition: scale .45s var(--lv-studs); }
+html.lv .chip[aria-pressed="true"]::before { scale: 1.5; }
+html.lv .btn.primary { position: relative; overflow: hidden; }
+html.lv .btn.primary::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--gold) 55%, transparent) 50%, transparent 65%); }
+@media (hover: hover) { html.lv .btn.primary:hover::after { transform: translateX(120%); transition: transform .8s ease; } }
+
+/* Ljudringen där man trycker: en hårlinje som breder ut sig, i bandets eller skivans färg */
+.lv-ring { position: fixed; z-index: 210; left: 0; top: 0; width: var(--lv-r, 120px); height: var(--lv-r, 120px);
+  margin: calc(var(--lv-r, 120px) / -2) 0 0 calc(var(--lv-r, 120px) / -2); border: 1px solid var(--lv-c, var(--gold)); border-radius: 50%; pointer-events: none; opacity: 0; }
+
+/* ---------- 5. Kort: lampljus som följer pekaren och en lätt lutning ---------- */
+html.lv .band, html.lv .person { isolation: isolate;
+  transition: opacity .7s ease var(--lv-sd, 0ms), translate .9s var(--lv-ease) var(--lv-sd, 0ms), scale .9s var(--lv-ease) var(--lv-sd, 0ms),
+    transform .5s var(--lv-ease), border-color .35s ease; }
+html.lv .person { position: relative; }
+html.lv :is(.band, .person)::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+  background: radial-gradient(320px circle at var(--lv-mx, 50%) var(--lv-my, 50%), color-mix(in srgb, var(--c) 17%, transparent), transparent 70%); }
+html.lv .cover { transition: transform .6s var(--lv-ease), box-shadow .6s ease; }
+html.lv .cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s ease;
+  background: radial-gradient(420px circle at var(--lv-mx, 50%) var(--lv-my, 50%), rgba(244, 237, 224, .16), transparent 65%); }
+@media (hover: hover) {
+  html.lv :is(.band, .person):hover::before, html.lv .cover:hover::after { opacity: 1; }
+  html.lv :is(.band, .person, .cover):hover { will-change: transform; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.lv .band:hover { transform: perspective(1000px) translateY(-6px) rotateX(var(--lv-rx, 0deg)) rotateY(var(--lv-ry, 0deg)); }
+  html.lv .person:hover { transform: perspective(1100px) rotateX(var(--lv-rx, 0deg)) rotateY(var(--lv-ry, 0deg)); }
+  html.lv .cover:hover { transform: perspective(900px) translateY(-4px) rotateX(var(--lv-rx, 0deg)) rotateY(var(--lv-ry, 0deg)); }
+}
+/* Sigillen: levande.js ökar farten utan hopp (playbackRate), så längden ligger kvar vid hovring */
+html.lv .person:hover .sigil .rot, html.lv .person.open .sigil .rot { animation-duration: var(--sp, 40s); }
+html.lv .person:hover .sigil .orb, html.lv .person.open .sigil .orb { animation-duration: var(--osp, 12s); }
+
+/* "Läs mer" fälls ut mjukt i stället för att slå upp */
+html.lv .person .lv-mer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--lv-ease); }
+html.lv .person.open .lv-mer { grid-template-rows: 1fr; }
+html.lv .person .lv-mer > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .6s; }
+html.lv .person.open .lv-mer > div { visibility: visible; transition-delay: 0s; }
+html.lv .person .more { display: block; opacity: 0; translate: 0 -8px; transition: opacity .4s ease, translate .6s var(--lv-ease); }
+html.lv .person.open .more { opacity: 1; translate: none; transition-delay: .12s; }
+
+/* Bilderna tonar in när de har laddat */
+html.lv .ph img { transition: transform 2.4s cubic-bezier(.2, .7, .2, 1), filter 1.2s, opacity .9s ease; }
+html.lv .ph img:not(.lv-klar) { opacity: 0; }
+
+/* Den stora bilden får djup när man skrollar förbi (webbläsare som stöder det) */
+@supports (animation-timeline: view()) {
+  html.lv .pano .ph img { scale: 1.1; animation: lv-djup linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  @keyframes lv-djup { from { translate: 0 -3.5%; } to { translate: 0 3.5%; } }
+}
+
+/* Låtrader svarar snabbare */
+html.lv .track, html.lv .song { transition: background .35s ease, padding .45s var(--lv-ease); }
+
+/* ---------- 6. Menyraden: hur långt man har kommit, och var man är ---------- */
+html.lv .top .lv-linje { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+html.lv .nav button { position: relative; transition: color .3s ease; }
+html.lv .nav button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: 100% 50%; transition: transform .45s var(--lv-ease); }
+html.lv .nav button.lv-nu { color: var(--ink); }
+html.lv .nav button.lv-nu::after { transform: scaleX(1); transform-origin: 0 50%; }
+@media (hover: hover) { html.lv .nav button:hover::after { transform: scaleX(1); transform-origin: 0 50%; } }
+html.lv .drawer button { opacity: 0; translate: 0 10px; transition: opacity .3s ease, translate .4s var(--lv-ease); }
+html.lv .drawer.open button { opacity: 1; translate: none; transition: opacity .45s ease, translate .55s var(--lv-ease); transition-delay: calc(var(--lv-i, 0) * 45ms + 80ms); }
+html.lv .drawer button.lv-nu b { color: var(--gold); }
+/* En liten lampa vid namnet när musiken hörs */
+@media (min-width: 520px) {
+  html.lv .mark::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 10px; border-radius: 50%; background: var(--gold); vertical-align: middle; opacity: 0; }
+  html.lv.lv-spelar .mark::after { animation: beat var(--beat) cubic-bezier(.2, .7, .2, 1) infinite; }
+}
+html.lv .links a { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat border-box; transition: background-size .5s var(--lv-ease), border-color .3s ease, padding-left .4s var(--lv-ease); }
+@media (hover: hover) { html.lv .links a:hover { background-size: 100% 1px; padding-left: 6px; } }
+
+/* ---------- 7. Det som inte syns vilar: rörelser ur bild pausas så att skrollen går mjukt ---------- */
+html.lv .lv-sover, html.lv .lv-sover *, html.lv .lv-sover *::before, html.lv .lv-sover *::after { animation-play-state: paused !important; }
+
+/* ---------- 8. Pollen genom hela sidan (ritas av levande.js bakom innehållet) ---------- */
+.lv-pollen { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; }
+html.lv main, html.lv footer { position: relative; z-index: 1; }
+
+/* ---------- 9. Ingången: ljudet öppnar sig som en ring där man trycker ---------- */
+html.lv .entre:not(.gone) .in > * { animation: lv-upp .8s var(--lv-ease) backwards; }
+html.lv .entre:not(.gone) .in > :nth-child(1) { animation-delay: .15s; }
+html.lv .entre:not(.gone) .in > :nth-child(2) { animation-delay: .25s; }
+html.lv .entre:not(.gone) .in > :nth-child(3) { animation-delay: .4s; }
+html.lv .entre:not(.gone) .in > button { animation: lv-upp .8s var(--lv-ease) backwards .55s, entreAnda var(--beat, 968ms) ease-in-out infinite alternate; }
+html.lv .entre .in { transition: scale .9s var(--lv-ease), opacity .5s ease; }
+html.lv .entre.gone .in { scale: 1.06; opacity: 0; }
+/* .lv-prop sätts bara när webbläsaren kan tona en registrerad egenskap; annars gäller den vanliga toningen */
+html.lv.lv-prop .entre { --lv-ex: 50%; --lv-ey: 55%;
+  -webkit-mask-image: radial-gradient(circle at var(--lv-ex) var(--lv-ey), transparent var(--lv-er), #000 calc(var(--lv-er) + 70px));
+  mask-image: radial-gradient(circle at var(--lv-ex) var(--lv-ey), transparent var(--lv-er), #000 calc(var(--lv-er) + 70px));
+  transition: opacity .6s ease, visibility 0s, --lv-er .9s cubic-bezier(.3, .6, .2, 1); }
+html.lv.lv-prop .entre.gone { --lv-er: 170vmax; transition: opacity .7s ease .5s, visibility 0s 1.25s, --lv-er 1.25s cubic-bezier(.3, .6, .2, 1); }
+
+/* ---------- Stilla och utskrift ---------- */
+@media (prefers-reduced-motion: reduce) { .lv-ring, .lv-pollen { display: none; } }
+@media print { .lv-ring, .lv-pollen { display: none; } html.lv .lv-st, html.lv .lv-ord .w, html.lv .rev, html.lv .album .tracks li, html.lv .sec-head .eyebrow, html.lv .sec-head .lead, html.lv .ph img { opacity: 1 !important; translate: none !important; scale: none !important; transform: none !important; filter: none !important; } }
