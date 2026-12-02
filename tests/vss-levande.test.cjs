@@ -63,7 +63,10 @@ ut.storlekBaraVidAndring = sidor.every((h) => h.includes('if(w === W && h === H 
 // Smal skärm: menyknappen ryms och skivorna håller inte sidan bredare än skärmen (felet fanns till 2 dec).
 ut.smalSkarm = sidor.every((h) => /@media\(max-width:380px\)\{\.top\{[^}]*\}[^@]*\.menu-btn\{[^}]*flex:none/.test(h)
   && h.includes('.albums,.album,.flipper,.face,.front,.ainfo,.liner,.credits,.tdetail{min-width:0}'));
-ut.mixernTonarOver = mixer.every((h) => /@media \(prefers-reduced-motion:no-preference\)\{@view-transition\{navigation:auto\}/.test(h));
+// Skivans dolda sida går inte att nå med tangentbordet (sju omslag hade fokusbara knappar bakom aria-hidden till 2 dec).
+ut.doldSidaInert = sidor.every((h) => h.includes('<div class="face back" aria-hidden="true" inert>')
+  && h.includes('al.querySelector(".back").inert = !on; al.querySelector(".front").inert = on;'));
+ut.mixernTonarOver =mixer.every((h) => /@media \(prefers-reduced-motion:no-preference\)\{@view-transition\{navigation:auto\}/.test(h));
 
 const varianter = [
   [js.replace("matches) return;", 'matches) {}'), css],

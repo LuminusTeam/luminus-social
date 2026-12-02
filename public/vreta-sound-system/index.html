@@ -936,7 +936,7 @@ function albumHTML(a){
         <ul class="tracks">${rows}</ul>
       </div>
     </div>
-    <div class="face back" aria-hidden="true">
+    <div class="face back" aria-hidden="true" inert>
       <div class="back-head"><button class="mini" data-flip aria-label="Vänd tillbaka">${coverArt(a, 1, true)}</button><div><h3>${esc(a.name)}</h3><p class="eyebrow">${a.cat} · Konvolutets baksida</p></div><button class="turn" data-flip>Vänd tillbaka</button></div>
       <div class="liner">
         <div class="credits">
@@ -958,6 +958,9 @@ $("#albums").addEventListener("click", e => {
   if(f){
     const al = f.closest(".album"), on = al.classList.toggle("flipped");
     al.querySelector(".back").setAttribute("aria-hidden", !on); al.querySelector(".front").setAttribute("aria-hidden", on);
+    // den dolda sidan ska inte gå att nå med tangentbordet, och fokus följer med till den sida som syns
+    al.querySelector(".back").inert = !on; al.querySelector(".front").inert = on;
+    (on ? al.querySelector(".back .turn") : al.querySelector(".front .cover")).focus({preventScroll: true});
     const top = al.getBoundingClientRect().top;
     if(top < 60 || top > innerHeight * .5) al.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
     return;

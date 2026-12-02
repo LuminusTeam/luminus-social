@@ -89,13 +89,14 @@ html.lv .cover::after { content: ""; position: absolute; inset: 0; pointer-event
   background: radial-gradient(420px circle at var(--lv-mx, 50%) var(--lv-my, 50%), rgba(244, 237, 224, .16), transparent 65%); }
 @media (hover: hover) {
   html.lv :is(.band, .person):hover::before, html.lv .cover:hover::after { opacity: 1; }
-  html.lv :is(.band, .person, .cover):hover { will-change: transform; }
+  html.lv :is(.band, .person):hover { will-change: transform; }
 }
 @media (hover: hover) and (pointer: fine) {
   html.lv .band:hover { transform: perspective(1000px) translateY(-6px) rotateX(var(--lv-rx, 0deg)) rotateY(var(--lv-ry, 0deg)); }
   html.lv .person:hover { transform: perspective(1100px) rotateX(var(--lv-rx, 0deg)) rotateY(var(--lv-ry, 0deg)); }
-  html.lv .cover:hover { transform: perspective(900px) translateY(-4px) rotateX(var(--lv-rx, 0deg)) rotateY(var(--lv-ry, 0deg)); }
 }
+/* Omslaget lutas inte i djupled: skivan vänds i ett 3D-rum (.flipper), och där hamnar en lutad yta delvis bakom sin
+   egen sida så att trycket inte når knappen. Omslaget behåller sidans lyft och får bara ljuset som följer pekaren. */
 /* Sigillen: levande.js ökar farten utan hopp (playbackRate), så längden ligger kvar vid hovring */
 html.lv .person:hover .sigil .rot, html.lv .person.open .sigil .rot { animation-duration: var(--sp, 40s); }
 html.lv .person:hover .sigil .orb, html.lv .person.open .sigil .orb { animation-duration: var(--osp, 12s); }

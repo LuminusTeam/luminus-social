@@ -213,11 +213,15 @@
       var m = t.closest('.band, .person, .cover');
       if (m !== kort) slapp();
       if (m) {   // layouten läses en gång per bildruta
-        var r = m.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, lut = m.classList.contains('person') ? 2.2 : 3.5;
+        var r = m.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        // omslaget får bara ljuset: i skivans 3D-rum skulle en lutning ställa det delvis bakom sin egen sida
+        var lut = m.classList.contains('cover') ? 0 : m.classList.contains('person') ? 2.2 : 3.5;
         kort = m;
         m.style.setProperty('--lv-mx', x.toFixed(0) + 'px'); m.style.setProperty('--lv-my', y.toFixed(0) + 'px');
-        m.style.setProperty('--lv-ry', ((x / r.width - .5) * 2 * lut).toFixed(2) + 'deg');
-        m.style.setProperty('--lv-rx', ((.5 - y / r.height) * 2 * lut).toFixed(2) + 'deg');
+        if (lut) {
+          m.style.setProperty('--lv-ry', ((x / r.width - .5) * 2 * lut).toFixed(2) + 'deg');
+          m.style.setProperty('--lv-rx', ((.5 - y / r.height) * 2 * lut).toFixed(2) + 'deg');
+        }
       }
       if (HERO && ringarna) {
         if (t.closest('.hero')) {
