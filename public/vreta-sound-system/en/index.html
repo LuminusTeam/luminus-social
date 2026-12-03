@@ -413,6 +413,15 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
 @media (prefers-reduced-motion:reduce){.entre button{animation:none}}
 .theme.lang{text-decoration:none;color:inherit;padding:0 12px}.theme.lang::before{display:none}
 @media(max-width:420px){.top .mark{font-size:15px}.right{gap:6px}.theme{padding:0 10px}}
+/* strax över 860 px var menyraden bredare än skärmen, så att temaknappen klipptes */
+@media(min-width:860px) and (max-width:980px){.nav{gap:var(--s3)}.top{padding-inline:var(--s4)}}
+/* under 380 px rymdes inte menyknappen: raden dras ihop så att den alltid går att nå */
+@media(max-width:380px){.top{gap:8px;padding-inline:14px}.top .mark{font-size:14px}.right{gap:5px}.theme,.theme.lang{height:34px;padding:0 8px;gap:0;letter-spacing:.06em}.theme::before{display:none}.menu-btn{width:36px;height:36px;flex:none}}
+@media(max-width:340px){.top{padding-inline:10px}.top .mark{font-size:13px}.theme,.theme.lang{padding:0 7px;letter-spacing:.04em}}
+/* långa ord i spåren och i medverkande höll hela sidan bredare än en 320 px skärm: kedjan får krympa och orden bryts hellre */
+.albums,.album,.flipper,.face,.front,.ainfo,.liner,.credits,.tdetail{min-width:0}
+.track>span,.credits dd,.tdetail summary b{min-width:0}
+@media(max-width:380px){.track>span,.credits dd,.tdetail summary b{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}.track{grid-template-columns:40px 1fr auto;gap:10px}.track .art{width:40px;height:40px}.credits dl div{grid-template-columns:104px 1fr}}
 
 /* tempo: drag i reglaget för att ändra BPM på låten som spelas */
 .now{grid-template-columns:auto 1fr auto auto auto}
@@ -434,6 +443,8 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
 .tempo .rs:hover{border-color:var(--gold)}
 @media(max-width:480px){.now .tm{display:none}.now{grid-template-columns:auto 1fr auto auto;gap:10px}.tempo{bottom:80px}}
 </style>
+<link rel="stylesheet" href="/vreta-sound-system/levande.css"><!-- Rörelselagret: sidan svarar när du rör dig. Stängs av vid minskad rörelse. -->
+<script src="/vreta-sound-system/levande.js" defer></script><!-- defer: körs efter sidans eget skript längst ner, men hämtas redan nu -->
 </head>
 <body>
 <div class="entre gone" id="entre" role="dialog" aria-modal="true" aria-labelledby="entreT">
@@ -739,6 +750,7 @@ $("#people").addEventListener("click", e => {
 // filter
 const chips = [["alla","All",23], ...Object.entries(BANDS).map(([k, b]) => [k, b.name, b.n])];
 $("#chips").innerHTML = chips.map(([k, n]) => `<button class="chip" data-f="${k}" aria-pressed="${k === "alla"}" style="--c:var(--${k === "alla" ? "gold" : k})">${esc(n)}</button>`).join("");
+// levande.js lindar in setFilter (window.setFilter) så att korten glider till sina nya platser.
 function setFilter(f){
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === f));
   let n = 0;
@@ -930,7 +942,7 @@ function albumHTML(a){
         <ul class="tracks">${rows}</ul>
       </div>
     </div>
-    <div class="face back" aria-hidden="true">
+    <div class="face back" aria-hidden="true" inert>
       <div class="back-head"><button class="mini" data-flip aria-label="Turn back">${coverArt(a, 1, true)}</button><div><h3>${esc(a.name)}</h3><p class="eyebrow">${a.cat} · Back of the sleeve</p></div><button class="turn" data-flip>Turn back</button></div>
       <div class="liner">
         <div class="credits">
@@ -952,6 +964,9 @@ $("#albums").addEventListener("click", e => {
   if(f){
     const al = f.closest(".album"), on = al.classList.toggle("flipped");
     al.querySelector(".back").setAttribute("aria-hidden", !on); al.querySelector(".front").setAttribute("aria-hidden", on);
+    // den dolda sidan ska inte gå att nå med tangentbordet, och fokus följer med till den sida som syns
+    al.querySelector(".back").inert = !on; al.querySelector(".front").inert = on;
+    (on ? al.querySelector(".back .turn") : al.querySelector(".front .cover")).focus({preventScroll: true});
     const top = al.getBoundingClientRect().top;
     if(top < 60 || top > innerHeight * .5) al.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
     return;
@@ -1085,7 +1100,9 @@ const hex = h => { h = h.trim().replace("#", ""); return [0, 2, 4].map(i => pars
 let GOLD = [217,179,106];
 function readPalette(){ const cs = getComputedStyle(document.documentElement); GOLD = hex(cs.getPropertyValue("--gold")); return ["--husbandet","--karavanen","--orchid","--eklin","--leonid"].map(v => hex(cs.getPropertyValue(v))); }
 let palette = readPalette(), W = 0, H = 0, dpr = 1;
-function size(){ dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+// size() svarar true bara när ytan har bytt mått. Mobilens adressfält skickar resize mitt i en skroll,
+// och då ska flödena inte börja om.
+function size(){ const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; if(w === W && h === H && d === dpr) return false; dpr = d; W = w; H = h; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return true; }
 function col(u){ u = ((u % 1) + 1) % 1 * palette.length; const i = Math.floor(u), f = u - i, a = palette[i], b = palette[(i + 1) % palette.length]; return a.map((x, j) => Math.round(x + (b[j] - x) * f)); }
 // flöden: partiklar som följer ett mjukt strömfält, som pollen i vind, vatten och honung
 const MOTES = [];
@@ -1113,17 +1130,22 @@ function drawMotes(t, light, still){
     for(let s = 0; s < steps; s++){
       const a = field(m.x, m.y, t) + gung * (m.honey ? .3 : .6), v = m.sp * (m.honey ? .45 : 1) * (1 + kick * 1.8);
       m.x += Math.cos(a) * v + .35; m.y += Math.sin(a) * v * .8;
+      { const dx = m.x - HERO.px, dy = m.y - HERO.py, d2 = dx * dx + dy * dy;
+        if(d2 < 19600 && d2 > 1){ const d = Math.sqrt(d2), f = (1 - d / 140) * 2.2; m.x += (dx - dy * .6) / d * f; m.y += (dy + dx * .6) / d * f; } }
       m.tr.push(m.x, m.y); if(m.tr.length > (m.honey ? 70 : 44)) m.tr.splice(0, 2);
     }
     m.life++;
     if(m.x > W + 30 || m.y < -30 || m.y > H + 30){ Object.assign(m, newMote(false)); continue; }
     const c = m.honey ? GOLD : col(m.u + t * .00002);
-    const n = m.tr.length / 2;
-    for(let i = 1; i < n; i++){
-      const al = (i / n) * (m.honey ? .55 : .32) * (light ? 1.3 : 1);
-      ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${al})`;
-      ctx.lineWidth = m.honey ? 1.6 : .8;
-      ctx.beginPath(); ctx.moveTo(m.tr[i * 2 - 2], m.tr[i * 2 - 1]); ctx.lineTo(m.tr[i * 2], m.tr[i * 2 + 1]); ctx.stroke();
+    const n = m.tr.length / 2, B = 5;
+    ctx.lineWidth = m.honey ? 1.6 : .8;
+    for(let b = 0; b < B; b++){
+      const i0 = Math.floor(b * (n - 1) / B), i1 = Math.floor((b + 1) * (n - 1) / B);
+      if(i1 <= i0) continue;
+      ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${((b + 1) / B) * (m.honey ? .55 : .32) * (light ? 1.3 : 1)})`;
+      ctx.beginPath(); ctx.moveTo(m.tr[i0 * 2], m.tr[i0 * 2 + 1]);
+      for(let i = i0 + 1; i <= i1; i++) ctx.lineTo(m.tr[i * 2], m.tr[i * 2 + 1]);
+      ctx.stroke();
     }
     ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${m.seed ? .9 : .75})`;
     if(m.seed){
@@ -1184,13 +1206,23 @@ function drawAnts(t, beat){
     }
   }
 }
+// Pekaren och trycken. levande.js sätter värdena (window.VSS_HERO); utan det skriptet står de stilla
+// och ringarna rör sig som förut. px/py: pekaren på ritytan. tx/ty: dit mitten dras, -1 till 1.
+// pulses: ljudringar på väg utåt, långsamt som ringar på en damm. on: ytan är i bild. raf: den enda ritslingan.
+const HERO = window.VSS_HERO = {px: -1e4, py: -1e4, tx: 0, ty: 0, mx: 0, my: 0, pulses: [], on: true, raf: 0};
 function frame(t){
+  HERO.raf = 0;
   ctx.clearRect(0, 0, W, H);
-  const beat = (t / 60000) * bpm, kick = Math.pow(1 - (beat % 1), 3), gung = Math.sin(beat * Math.PI);
-  const cx = W * (W > 800 ? .68 : .5), cy = H * .38, R = Math.max(W, H) * .78, N = 34;
+  // pulsen slår hårdare när musiken hörs och lugnare när det är tyst
+  const beat = (t / 60000) * bpm, kick = Math.pow(1 - (beat % 1), 3) * (!audio.paused && !audio.muted ? 1.5 : .7), gung = Math.sin(beat * Math.PI);
+  HERO.mx += (HERO.tx - HERO.mx) * .05; HERO.my += (HERO.ty - HERO.my) * .05;
+  for(let i = HERO.pulses.length - 1; i >= 0; i--) if(t - HERO.pulses[i].t > 3600) HERO.pulses.splice(i, 1);
+  const cx = W * (W > 800 ? .68 : .5) + HERO.mx * 26, cy = H * .38 + HERO.my * 18, R = Math.max(W, H) * .78, N = 34;
   const light = document.documentElement.dataset.theme === "gryning";
   for(let i = 0; i < N; i++){
-    const u = i / N, base = 18 + u * R + kick * 10 * (1 - u), amp = 6 + u * 46;
+    const u = i / N; let bump = 0;
+    for(const p of HERO.pulses){ const age = t - p.t, d = u * R - age * .5; if(age >= 0) bump += Math.exp(-d * d / 9000) * p.a * (1 - age / 3600); }
+    const base = 18 + u * R + kick * 10 * (1 - u) + bump * 20, amp = 6 + u * 46;
     ctx.beginPath();
     for(let s = 0; s <= 140; s++){
       const a = s / 140 * Math.PI * 2;
@@ -1199,18 +1231,22 @@ function frame(t){
       s ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
     }
     const c = col(u * 1.4 + t * .000028);
-    ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${(light ? .5 : .62) * (1 - u * .55)})`;
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${Math.min(1, (light ? .5 : .62) * (1 - u * .55) * (1 + bump * 1.2))})`;
+    ctx.lineWidth = 1 + bump * .8;
     ctx.stroke();
   }
   { const bt = (t / 60000) * bpm; drawCurrents(t, light, Math.pow(1 - (bt % 1), 3), Math.sin(bt * Math.PI)); drawAnts(t, bt); }
   drawMotes(t, light, reduce);
-  if(!reduce) requestAnimationFrame(frame);
+  // en enda slinga: den vilar när ytan är ur bild eller fliken är dold, och väcks av HERO.wake()
+  if(!reduce && HERO.on && !document.hidden) HERO.raf = requestAnimationFrame(frame);
 }
-addEventListener("resize", () => { size(); seedMotes(); seedCurrents(); seedCurrents(); if(reduce) frame(4000); });
+HERO.wake = () => { if(!reduce && !HERO.raf && HERO.on && !document.hidden) HERO.raf = requestAnimationFrame(frame); };
+document.addEventListener("visibilitychange", HERO.wake);
+addEventListener("pageshow", HERO.wake);
+addEventListener("resize", () => { if(!size()) return; seedMotes(); seedCurrents(); if(reduce) frame(4000); });
 size(); seedMotes(); seedCurrents();
 try{ const s = localStorage.getItem("vss-tema"); if(s === "gryning") setTheme(s); }catch(e){}
-reduce ? frame(4000) : requestAnimationFrame(frame);
+reduce ? frame(4000) : HERO.wake();
 
 // mjuk infasning
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
