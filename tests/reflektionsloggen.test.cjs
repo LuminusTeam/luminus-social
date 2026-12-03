@@ -11,7 +11,7 @@ k.prenumererar_veckor = s.includes("sub('reflektion_vecka', function (a) { REFV 
 k.ruta_bredvid_milstolpar = s.indexOf('<span class="label">Reflektioner</span>') > s.indexOf('<span class="label">Milstolpar</span>');
 k.text_escapas = /reflektionsruta[\s\S]*esc\(nu\.sammanfattning/.test(s) && /reflektionsruta[\s\S]*esc\(r\.text/.test(s);
 k.tomt_lage = s.includes('Reflektionerna fylls på efter varje avstämning och varje kväll.');
-k.prenumererar_inspiration = s.includes("sub('inspiration_kallor', function (a) { INSP = a; })");
+k.laddar_inspiration = s.includes("fetch('/data/inspiration-kallor.json')") && JSON.parse(fs.readFileSync('public/data/inspiration-kallor.json', 'utf8')).length === 75;
 
 // Kör funktionen fristående med två veckor och tre rader för en person och en rad för en annan.
 const start = s.indexOf('  function veckoNamn(v)');

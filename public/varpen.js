@@ -313,6 +313,9 @@
   function sub(col, set) {
     try { state.db.collection(col).onSnapshot(function (s) { set(s.docs.map(function (d) { var x = d.data(); x._id = d.id; return x; })); fixSnart(); }, function () {}); } catch (e) {}
   }
-  function waitDb(n) { if (typeof state !== 'undefined' && state.db) { sub('kanban', function (a) { KB = a; }); sub('lardomar', function (a) { LARD = a; }); sub('milstolpar', function (a) { MIL = a; }); sub('reflektioner', function (a) { REF = a; }); sub('reflektion_vecka', function (a) { REFV = a; }); sub('inspiration_kallor', function (a) { INSP = a; }); } else if (n < 60) setTimeout(function () { waitDb(n + 1); }, 500); }
+  /* Inspirationskällorna ligger som statisk fil i sajten (public/data/inspiration-kallor.json) */
+  function laddaInspiration() { try { fetch('/data/inspiration-kallor.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { INSP = (a || []).map(function (x) { return x.data || x; }); if (typeof render === 'function') render(); }).catch(function () {}); } catch (e) {} }
+  laddaInspiration();
+  function waitDb(n) { if (typeof state !== 'undefined' && state.db) { sub('kanban', function (a) { KB = a; }); sub('lardomar', function (a) { LARD = a; }); sub('milstolpar', function (a) { MIL = a; }); sub('reflektioner', function (a) { REF = a; }); sub('reflektion_vecka', function (a) { REFV = a; }); } else if (n < 60) setTimeout(function () { waitDb(n + 1); }, 500); }
   waitDb(0);
 })();
