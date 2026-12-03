@@ -176,6 +176,18 @@
       (ex.length ? '<details><summary>Exempel (' + ex.length + ')</summary>' + ex.map(function (e) { return '<p class="vp-ref-rad">' + esc(e.verk) + '<br><span class="hint">' + esc(e.insikt) + '</span><br>' + esc(e.bidrag) + '</p>'; }).join('') + '</details>' : '') + '</div>';
   }
 
+  /* Profilsidans flikar Reflektioner och Inspiration (Mattias 2026-12-03 05:20) */
+  function inspirationFull(p) {
+    var k = INSP.find(function (x) { return x.person === p.id; });
+    if (!k || !k.inspiration) return '<p class="hint">Inspirationskällan hämtas …</p>';
+    var i = k.inspiration;
+    var kanaler = (i.kanaler || []).filter(function (c) { return /^https:\/\/[^\s"'<>]+$/.test(c.url || ''); }).map(function (c) { return '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.typ) + '<span class="sr-only"> (öppnas i ny flik)</span></a>'; }).join(' · ');
+    var typ = { sajt: 'Funktion på sajterna', vreta: 'Vreta och vri.earth', verkstad: 'Verkstad och produktion', kompetens: 'Kompetens' };
+    return '<div class="vp-ref"><span class="label">Följer och inspireras av</span><h3 style="margin:6px 0 4px">' + esc(i.namn) + '</h3><span class="hint">' + esc(i.land || '') + (i.domaner && i.domaner.length ? ' · ' + esc(i.domaner.join(', ')) : '') + '</span>' + (kanaler ? '<br><span class="hint">Kanaler: </span>' + kanaler : '') + '</div>' +
+      (k.exempel || []).map(function (e) { return '<div class="vp-ref"><b style="font-size:14px">' + esc(e.verk) + '</b><br><span style="font-size:14px">' + esc(e.insikt) + '</span><br><span class="hint">' + esc(typ[e.typ] || 'Bidrag') + ':</span> <span style="font-size:14px">' + esc(e.bidrag) + '</span></div>'; }).join('');
+  }
+  window.luminusProfil = { reflektioner: function (p) { return reflektionsruta(p); }, inspiration: function (p) { return inspirationFull(p); } };
+
   function personStats(p, full) {
     var s = statsFor(p.id, periodKey), el = elementVar(p);
     var ms = MIL.filter(function (m) { return m.person === p.id; }).sort(function (a, b) { return b.datum < a.datum ? -1 : 1; });

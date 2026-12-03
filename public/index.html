@@ -665,7 +665,7 @@ function viewProfile(id,tab){
   if(p.special) return `<div class="lantern"><div>${lanternSvg(200)}</div><div><span class="label">${esc(p.eyebrow||'')}</span><h1 style="font-size:64px;margin:8px 0">${esc(p.name)}</h1>${(p.sections[0]?.items||[]).map(i=>`<p style="font-size:20px">${esc(i.text)}</p>`).join('')}<p class="label">Avbildas aldrig som människa</p></div></div>`;
   const j=justNu(p);
   tab=tab||store.get('profilflik','om');
-  const tabs=[['om','Om'],['profil','Elementprofil'],['hylla','Spelhyllan och musik'],['kalender','Kalender'],['inlagg','Inlägg'],...(NO_AI_REPLY.has(p.id)?[]:[['skriv','Skriv till '+p.name.split(' ')[0]]])];
+  const tabs=[['om','Om'],['profil','Elementprofil'],['hylla','Spelhyllan och musik'],['kalender','Kalender'],['inlagg','Inlägg'],['reflektioner','Reflektioner'],['inspiration','Inspiration'],...(NO_AI_REPLY.has(p.id)?[]:[['skriv','Skriv till '+p.name.split(' ')[0]]])];
   return `<div class="prof"><div class="portrait">
     <div class="arch big">${p.photo?`<img src="${esc(p.photo)}" alt="Fotoporträtt av ${esc(p.name)}">`:`<span class="ini">${esc(initials(p.name))}</span>`}</div>
     ${p.photo?(p.id==='mattias-seger'?'':'<span class="hint">AI-skapat porträtt</span>'):'<span class="hint">Porträtt målas senare.</span>'}
@@ -686,6 +686,8 @@ function profileTab(p,tab){
   if(tab==='kalender')return calendarView(p);
   if(tab==='inlagg'){const l=sortPosts(state.posts).filter(x=>x.author===p.id);return `<div class="feed">${l.length?l.map(postCard).join(''):'<div class="empty">Inga inlägg ännu.</div>'}</div>`}
   if(tab==='skriv')return dmView(p);
+  if(tab==='reflektioner')return `<div class="sec"><p class="hint" style="margin-top:0">Vad ${esc(p.name.split(' ')[0])} provade, såg och gör annorlunda, efter avstämningarna och varje kväll, med veckans sammanfattning och förslagen som växer ur reflektionerna.</p>${window.luminusProfil?window.luminusProfil.reflektioner(p):'<p class="hint">Reflektionerna hämtas …</p>'}</div>`;
+  if(tab==='inspiration'){const l=sortPosts(state.posts).filter(x=>x.typ==='inspiration'&&x.author===p.id);return `<div class="sec">${window.luminusProfil?window.luminusProfil.inspiration(p):'<p class="hint">Inspirationen hämtas …</p>'}</div><h3 style="margin:22px 0 10px">Inspirationsinlägg</h3><div class="feed">${l.length?l.map(postCard).join(''):'<div class="empty">Inga inspirationsinlägg ännu. Ett kommer varje vecka.</div>'}</div>`}
   const secs=(p.sections||[]).filter(s=>s.items.length);
   return `<div class="secs">${secs.map(s=>`<div class="sec"><h3 style="color:var(--${EL[p.element]||'gold'}-text)">${esc(s.title)}</h3>${s.items.map(i=>`<p>${i.label?`<span class="k">${esc(i.label)}</span> `:''}${esc(i.text)}</p>`).join('')}</div>`).join('')}${p.summary?`<div class="sec"><p>${esc(p.summary)}</p></div>`:''}</div>`;
 }
