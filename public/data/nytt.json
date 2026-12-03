@@ -5,6 +5,15 @@
  "poster": [
   {
    "datum": "2026-12-03",
+   "titel": "Tre förebilder per person",
+   "text": "Alla i teamet följer nu tre förebilder, minst en på LinkedIn, och läser deras flöden varje vecka för att få idéer. Profilens flik Inspiration visar alla tre med exempel, och personer som ännu inte är verifierade märks. Allt innehåll är AI-skapat.",
+   "team": "Myceliet och Pollen",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/#katalog"
+  },
+  {
+   "datum": "2026-12-03",
    "titel": "Reflektioner och Inspiration på varje profil",
    "text": "Varje persons sida har nu två nya flikar. Reflektioner visar veckans sammanfattning, raderna och förslagen. Inspiration visar vem personen följer, tre exempel och hens inspirationsinlägg. Allt innehåll är AI-skapat.",
    "team": "Myceliet och Lunden",

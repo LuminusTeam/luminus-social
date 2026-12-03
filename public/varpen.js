@@ -168,23 +168,29 @@
     var f = (r.forslag || []).filter(function (x) { return x && x.text; });
     return f.length ? '<br>' + f.map(function (x) { return '<span class="hint">' + esc(FORSLAG_TYP[x.typ] || 'Förslag') + ':</span> ' + esc(x.text); }).join('<br>') : '';
   }
+  /* Tre förebilder per person (Mattias 2026-12-03 05:32): inspirationer[], äldre data har bara inspiration + exempel */
+  function forebilder(k) {
+    if (!k) return [];
+    if (Array.isArray(k.inspirationer) && k.inspirationer.length) return k.inspirationer;
+    return k.inspiration ? [Object.assign({}, k.inspiration, { exempel: k.exempel || [] })] : [];
+  }
+  var OVERIFIERAD = '<span class="hint">Uppgifterna om personen och exemplen är inte verifierade än.</span>';
   function inspirationsrad(p) {
-    var k = INSP.find(function (x) { return x.person === p.id; });
-    if (!k || !k.inspiration) return '';
-    var i = k.inspiration, ex = (k.exempel || []).slice(0, 3);
-    return '<div class="vp-ref"><span class="hint">Inspireras av</span> <b>' + esc(i.namn) + '</b>' + (i.domaner && i.domaner.length ? ' <span class="hint">· ' + esc(i.domaner.join(', ')) + '</span>' : '') +
-      (ex.length ? '<details><summary>Exempel (' + ex.length + ')</summary>' + ex.map(function (e) { return '<p class="vp-ref-rad">' + esc(e.verk) + '<br><span class="hint">' + esc(e.insikt) + '</span><br>' + esc(e.bidrag) + '</p>'; }).join('') + '</details>' : '') + '</div>';
+    var f = forebilder(INSP.find(function (x) { return x.person === p.id; }));
+    if (!f.length) return '';
+    return '<div class="vp-ref"><span class="hint">Inspireras av</span> ' + f.map(function (i) { return '<b>' + esc(i.namn) + '</b>' + (i.linkedin ? ' <span class="hint">(LinkedIn)</span>' : '') + (i.status === 'att verifiera' ? ' <span class="hint">(inte verifierad)</span>' : ''); }).join(', ') + '</div>';
   }
 
   /* Profilsidans flikar Reflektioner och Inspiration (Mattias 2026-12-03 05:20) */
   function inspirationFull(p) {
-    var k = INSP.find(function (x) { return x.person === p.id; });
-    if (!k || !k.inspiration) return '<p class="hint">' + (inspLaddad ? 'Ingen inspirationskälla är vald ännu.' : 'Inspirationskällan hämtas …') + '</p>';
-    var i = k.inspiration;
-    var kanaler = (i.kanaler || []).filter(function (c) { return /^https:\/\/[^\s"'<>]+$/.test(c.url || ''); }).map(function (c) { return '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.typ) + '<span class="sr-only"> (öppnas i ny flik)</span></a>'; }).join(' · ');
+    var f = forebilder(INSP.find(function (x) { return x.person === p.id; }));
+    if (!f.length) return '<p class="hint">' + (inspLaddad ? 'Ingen inspirationskälla är vald ännu.' : 'Inspirationskällan hämtas …') + '</p>';
     var typ = { sajt: 'Funktion på sajterna', vreta: 'Vreta och vri.earth', verkstad: 'Verkstad och produktion', kompetens: 'Kompetens' };
-    return '<div class="vp-ref"><span class="label">Följer och inspireras av</span><h3 style="margin:6px 0 4px">' + esc(i.namn) + '</h3><span class="hint">' + esc(i.land || '') + (i.domaner && i.domaner.length ? ' · ' + esc(i.domaner.join(', ')) : '') + '</span>' + (kanaler ? '<br><span class="hint">Kanaler: </span>' + kanaler : '') + (i.status === 'att verifiera' ? '<br><span class="hint">Uppgifterna om personen och exemplen är inte verifierade än.</span>' : '') + '</div>' +
-      (k.exempel || []).map(function (e) { return '<div class="vp-ref"><b style="font-size:14px">' + esc(e.verk) + '</b><br><span style="font-size:14px">' + esc(e.insikt) + '</span><br><span class="hint">' + esc(typ[e.typ] || 'Bidrag') + ':</span> <span style="font-size:14px">' + esc(e.bidrag) + '</span></div>'; }).join('');
+    return '<p class="hint" style="margin-top:0">' + esc(String(p.name || 'Personen').split(' ')[0]) + ' följer ' + f.length + ' förebilder och läser deras flöden varje vecka för att få idéer.</p>' + f.map(function (i) {
+      var kanaler = (i.kanaler || []).filter(function (c) { return /^https:\/\/[^\s"'<>]+$/.test(c.url || ''); }).map(function (c) { return '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.typ) + '<span class="sr-only"> (öppnas i ny flik)</span></a>'; }).join(' · ');
+      return '<div class="vp-ref"><span class="label">Följer och inspireras av</span><h3 style="margin:6px 0 4px">' + esc(i.namn) + '</h3><span class="hint">' + esc(i.land || '') + (i.domaner && i.domaner.length ? ' · ' + esc(i.domaner.join(', ')) : '') + (i.linkedin ? ' · följs på LinkedIn' : '') + '</span>' + (kanaler ? '<br><span class="hint">Kanaler: </span>' + kanaler : '') + (i.status === 'att verifiera' ? '<br>' + OVERIFIERAD : '') +
+        (i.exempel || []).map(function (e) { return '<p class="vp-ref-rad"><b style="font-size:14px">' + esc(e.verk) + '</b><br><span style="font-size:14px">' + esc(e.insikt) + '</span><br><span class="hint">' + esc(typ[e.typ] || 'Bidrag') + ':</span> <span style="font-size:14px">' + esc(e.bidrag) + '</span></p>'; }).join('') + '</div>';
+    }).join('');
   }
   window.luminusProfil = { reflektioner: function (p) { return reflektionsruta(p); }, inspiration: function (p) { return inspirationFull(p); } };
 
