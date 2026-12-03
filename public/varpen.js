@@ -1,9 +1,9 @@
 /* Varpen – kanban 2.0 och statistik per medlem på luminusloom.net (R21, B-118).
-   Läser samlingarna kanban, lardomar och milstolpar ur databasen och räknar statistik ur posts, comments, photo_requests
+   Läser samlingarna kanban, lardomar, milstolpar, reflektioner och reflektion_vecka ur databasen och räknar statistik ur posts, comments, photo_requests
    och kalendrar som sidan redan har. Visualiseringar 2.0: SVG utan bibliotek, elementfärgerna ur Luminushjulet,
    text som bär betydelsen. Läggs till utan att röra resten av sidan. Alla personer är AI-skapade (B-051). */
 (function () {
-  var KB = [], LARD = [], MIL = [];
+  var KB = [], LARD = [], MIL = [], REF = [], REFV = [];
   var TEAMS = ['Etern', 'Källan', 'Myceliet', 'Blomman', 'Lunden', 'Barken', 'Pollen'];
   var COLS = [['backlog', 'Backlog'], ['planerad', 'Planerad'], ['pagar', 'Pågår'], ['blockerad', 'Blockerad'], ['klar', 'Klar']];
   var TEAM_ID = { Etern: 'etern', 'Källan': 'kallan', Myceliet: 'myceliet', Blomman: 'blomman', Lunden: 'lunden', Barken: 'barken', Pollen: 'pollen' };
@@ -39,7 +39,8 @@
     '.vp-nums{display:flex;gap:14px;font-family:var(--f-label);font-size:12px;color:var(--ink-soft);margin-top:8px}.vp-nums b{display:block;font-size:20px;color:var(--ink);font-weight:600}',
     '.vp-period{display:flex;gap:6px;flex-wrap:wrap}.vp-period button{font-family:var(--f-label);font-size:13px;padding:6px 12px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;border-radius:999px}.vp-period button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}',
     '.vp-ms{border-left:2px solid var(--gold);padding-left:14px;margin:0 0 12px;position:relative}.vp-ms::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold)}',
-    '.vp-lard{background:var(--bg-alt);padding:10px 14px;margin-bottom:8px;border-top:1px solid var(--rule)}'
+    '.vp-lard{background:var(--bg-alt);padding:10px 14px;margin-bottom:8px;border-top:1px solid var(--rule)}',
+    '.vp-ref{border-left:2px solid var(--luft);padding-left:14px;margin:0 0 12px}.vp-ref-rad{font-size:14px;margin:6px 0}.vp-ref details{margin-top:8px}.vp-ref summary{cursor:pointer;font-family:var(--f-label);font-size:12px;color:var(--ink-soft)}'
   ].join('\n');
   document.head.appendChild(st);
 
@@ -145,6 +146,22 @@
   }
   var periodKey = 'vecka';
 
+  /* Reflektionsloggen: personens egna reflektioner per avstämning och veckans sammanfattning (R21 punkt 9, Mattias 2026-12-03). */
+  function veckoNamn(v) { var m = /^(\d{4})-v(\d+)$/.exec(v || ''); return m ? 'Vecka ' + Number(m[2]) : (v || ''); }
+  function reflektionsruta(p) {
+    var veckor = REFV.filter(function (v) { return v.person === p.id; }).sort(function (a, b) { return a.vecka < b.vecka ? 1 : a.vecka > b.vecka ? -1 : 0; });
+    var rader = REF.filter(function (r) { return r.person === p.id; }).sort(function (a, b) { var x = (a.datum || '') + (a.tid || ''), y = (b.datum || '') + (b.tid || ''); return x < y ? 1 : x > y ? -1 : 0; });
+    if (!veckor.length && !rader.length) return '<p class="hint">Reflektionerna fylls på efter varje avstämning (R21).</p>';
+    var nu = veckor[0], aktuell = nu ? nu.vecka : (rader[0] && rader[0].vecka);
+    var html = '';
+    if (nu) html += '<div class="vp-ref"><b>' + esc(veckoNamn(nu.vecka)) + '</b> <span class="hint">' + esc(nu.status || '') + '</span><br><span style="font-size:14px">' + esc(nu.sammanfattning || '') + '</span>' + (nu.nasta ? '<br><span class="hint">Nästa: ' + esc(nu.nasta) + '</span>' : '') + '</div>';
+    var veckansRader = rader.filter(function (r) { return r.vecka === aktuell; }).slice(0, 6);
+    html += veckansRader.map(function (r) { return '<p class="vp-ref-rad"><span class="hint">' + esc(fmtDate(r.datum)) + ' kl ' + esc(r.tid || '') + '</span><br>' + esc(r.text || '') + (r.kort ? ' <span class="hint">– ' + esc(r.kort) + '</span>' : '') + '</p>'; }).join('');
+    var tidigare = veckor.slice(1);
+    if (tidigare.length) html += '<div class="vp-ref"><details><summary>Tidigare veckor (' + tidigare.length + ')</summary>' + tidigare.map(function (v) { return '<p class="vp-ref-rad"><b>' + esc(veckoNamn(v.vecka)) + '</b><br>' + esc(v.sammanfattning || '') + '</p>'; }).join('') + '</details></div>';
+    return html;
+  }
+
   function personStats(p, full) {
     var s = statsFor(p.id, periodKey), el = elementVar(p);
     var ms = MIL.filter(function (m) { return m.person === p.id; }).sort(function (a, b) { return b.datum < a.datum ? -1 : 1; });
@@ -161,7 +178,8 @@
       html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:24px">' +
         '<div><span class="label">Kort på min tavla</span>' + (kort.length ? kort.map(function (k) { return '<p style="margin:8px 0"><span class="vp-prio">' + (k.prioritet || '–') + '</span> <a href="#kanban-p-' + esc(p.id) + '">' + esc(k.titel) + '</a><br><span class="hint">' + esc(k.team) + ' · ' + esc(colName(k.status)) + '</span></p>'; }).join('') : '<p class="hint">Inga öppna kort.</p>') + '</div>' +
         '<div><span class="label">Milstolpar</span><div style="margin-top:10px">' + (ms.length ? ms.map(function (m) { return '<div class="vp-ms"><b>' + esc(m.titel) + '</b> <span class="hint">' + esc(fmtDate(m.datum)) + '</span><br><span style="font-size:14px">' + esc(m.text || '') + '</span></div>'; }).join('') : '<p class="hint">Inga milstolpar ännu.</p>') + '</div></div>' +
-        '<div><span class="label">Lärdomar</span><div style="margin-top:10px">' + (lard.length ? lard.map(function (l) { return '<div class="vp-lard"><b style="font-size:14px">' + esc(l.titel || '') + '</b><br><span style="font-size:14px">' + esc(l.text) + '</span><br><span class="hint">' + esc(fmtDate(l.datum)) + (l.niva === 'team' ? ' · teamets' : '') + '</span></div>'; }).join('') : '<p class="hint">Lärdomarna fylls på efter reflektionsrundorna (R21).</p>') + '</div></div></div>';
+        '<div><span class="label">Lärdomar</span><div style="margin-top:10px">' + (lard.length ? lard.map(function (l) { return '<div class="vp-lard"><b style="font-size:14px">' + esc(l.titel || '') + '</b><br><span style="font-size:14px">' + esc(l.text) + '</span><br><span class="hint">' + esc(fmtDate(l.datum)) + (l.niva === 'team' ? ' · teamets' : '') + '</span></div>'; }).join('') : '<p class="hint">Lärdomarna fylls på efter reflektionsrundorna (R21).</p>') + '</div></div>' +
+        '<div><span class="label">Reflektioner</span><div style="margin-top:10px">' + reflektionsruta(p) + '</div></div></div>';
     }
     return html;
   }
@@ -259,7 +277,7 @@
     profileTab = function (p, tab) {
       var html = origTab(p, tab);
       if (tab !== 'profil' || !p || p.special) return html;
-      return html + '<div class="panel" style="margin:20px 0"><span class="label">Statistik, milstolpar och lärdomar</span><div style="margin-top:10px">' + personStats(p, false) + '</div><p style="margin:12px 0 0"><a href="#stat-' + esc(p.id) + '">Hela statistiken för ' + esc(p.name.split(' ')[0]) + '</a> · <a href="#kanban-p-' + esc(p.id) + '">Min tavla</a></p></div>';
+      return html + '<div class="panel" style="margin:20px 0"><span class="label">Statistik, milstolpar, lärdomar och reflektioner</span><div style="margin-top:10px">' + personStats(p, false) + '</div><p style="margin:12px 0 0"><a href="#stat-' + esc(p.id) + '">Hela statistiken för ' + esc(p.name.split(' ')[0]) + '</a> · <a href="#kanban-p-' + esc(p.id) + '">Min tavla</a></p></div>';
     };
   }
   if (typeof render === 'function') { var orig = render; render = function () { orig(); fix(); }; }
@@ -281,6 +299,6 @@
   function sub(col, set) {
     try { state.db.collection(col).onSnapshot(function (s) { set(s.docs.map(function (d) { var x = d.data(); x._id = d.id; return x; })); fixSnart(); }, function () {}); } catch (e) {}
   }
-  function waitDb(n) { if (typeof state !== 'undefined' && state.db) { sub('kanban', function (a) { KB = a; }); sub('lardomar', function (a) { LARD = a; }); sub('milstolpar', function (a) { MIL = a; }); } else if (n < 60) setTimeout(function () { waitDb(n + 1); }, 500); }
+  function waitDb(n) { if (typeof state !== 'undefined' && state.db) { sub('kanban', function (a) { KB = a; }); sub('lardomar', function (a) { LARD = a; }); sub('milstolpar', function (a) { MIL = a; }); sub('reflektioner', function (a) { REF = a; }); sub('reflektion_vecka', function (a) { REFV = a; }); } else if (n < 60) setTimeout(function () { waitDb(n + 1); }, 500); }
   waitDb(0);
 })();
