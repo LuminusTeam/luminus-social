@@ -151,6 +151,12 @@ figcaption,.cap{font-family:var(--f-label);font-size:12px;color:var(--ink-soft);
 .tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:18px 0}
 .tabs button{border:0;background:transparent;padding:8px 12px;font-family:var(--f-label);font-size:14px;cursor:pointer;color:var(--ink-soft);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.flodesflikar{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:0 0 18px}
+.flodesflikar a{padding:8px 14px;font-family:var(--f-label);font-size:14px;color:var(--ink-soft);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.flodesflikar a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
+.insp-kalla{display:block;margin:6px 0 10px;font-size:14px}
+.insp-bidrag{border-left:2px solid var(--luft,var(--gold));padding:4px 0 4px 12px;margin:10px 0;font-size:14px}
+.insp-bidrag b{font-family:var(--f-label);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .sec h3{font-family:var(--f-label);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:8px}
 .sec p{margin:0 0 6px}
@@ -228,7 +234,7 @@ footer{border-top:1px solid var(--rule);padding-block:18px 28px;font-family:var(
 <header class="top"><div class="wrap">
   <a class="brand" href="#flode"><b>Luminus-teamet</b><span>Sociala sidan · Vreta</span></a>
   <nav class="main" aria-label="Huvudmeny">
-    <a href="#flode">Flöde</a><a href="#reportage">Reportage från Vreta</a><a href="#katalog">Katalog</a><a href="#team">Team</a><a href="#platser">Platser</a><a href="#sajter">Sajter</a><a href="/grenar">Kanaler</a><a href="/adventskalender" data-advent>Adventskalender</a>
+    <a href="#flode">Flöde</a><a href="#katalog">Katalog</a><a href="#team">Team</a><a href="#platser">Platser</a><a href="#sajter">Sajter</a><a href="/grenar">Kanaler</a><a href="/adventskalender" data-advent>Adventskalender</a>
   </nav>
   <button class="iconbtn" id="lasBtn" type="button" aria-pressed="false" title="Större text och kortare rader">Läsläge</button>
   <button class="iconbtn" id="themeBtn" type="button" aria-label="Byt mellan dag och natt">Dag/natt</button>
@@ -393,10 +399,19 @@ function capOf(r){return [r.nar?fmt(r.nar):'',r.var,r.vader,r.temperatur&&!(r.va
 function ctxLine(x){const parts=[x.vader,x.temperatur&&!(x.vader||'').includes(x.temperatur)?x.temperatur:'',x.ljus,x.arstid,x.hogtid].filter(Boolean);return parts.length?`<span class="ctx" title="${esc(x.vader_kalla?'Väder: '+x.vader_kalla:'')}">${parts.map(esc).join(' · ')}</span>`:''}
 
 /* inläggskort */
+/* Inspiration (Mattias 2026-12-03): källa och bidrag till ekosystemet */
+const BIDRAG_TYP={sajt:'Funktion på sajterna',vreta:'Aktivitet på Vreta och vri.earth',verkstad:'Verkstad och produktion',kompetens:'Kompetens'};
+function sakerUrl(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
+function inspExtra(x){
+  if(x.typ!=='inspiration')return '';const i=x.inspiration||{};const u=sakerUrl(i.url);
+  const kalla=i.namn?`<span class="insp-kalla hint">Källa: ${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(i.namn)}${i.kanal?' på '+esc(i.kanal):''}<span class="sr-only"> (öppnas i ny flik)</span></a>`:esc(i.namn)+(i.kanal?' på '+esc(i.kanal):'')}${i.verk?' · '+esc(i.verk):''}</span>`:'';
+  const b=(x.bidrag||[]).filter(y=>y&&y.text).map(y=>`<div class="insp-bidrag"><b>${esc(BIDRAG_TYP[y.typ]||'Bidrag')}</b><br>${esc(y.text)}</div>`).join('');
+  return kalla+b;
+}
 function postCard(x){
   const au=authorOf(x.author);const via=x.postat_av&&x.author&&!x.author.startsWith('u:')?authorOf(x.postat_av):null;
   const cms=state.comments.filter(c=>c.post===x._id&&visible(c)).sort((a,b)=>Date.parse(postTime(a))-Date.parse(postTime(b)));
-  const kindLabel={reportage:'Reportage från Vreta',team:x.team?('Teamet · '+x.team):'Teamet',svar:'Svar'}[x.typ]||'';
+  const kindLabel={reportage:'Reportage från Vreta',team:x.team?('Teamet · '+x.team):'Teamet',svar:'Svar',inspiration:'Inspiration'+(x.inspiration&&x.inspiration.namn?' · '+x.inspiration.namn:'')}[x.typ]||'';
   return `<article class="post ${esc(x.typ||'')}" id="post-${esc(x._id)}">
    <div class="phead">${au.href?`<a href="${au.href}" aria-label="${esc(au.name)}">${authorAvatar(au)}</a>`:authorAvatar(au)}
     <div class="who">${kindLabel?`<span class="kind">${esc(kindLabel)}</span>`:''}
@@ -406,6 +421,7 @@ function postCard(x){
    ${ctxLine(x)}
    ${x.rubrik?`<h2 class="ptitle">${esc(x.rubrik)}</h2>`:''}
    <div class="ptext">${esc(x.text)}</div>
+   ${inspExtra(x)}
    ${photoBlock(x)}
    ${reactBar('post:'+x._id,x)}
    <div class="comments">${cms.map(c=>{const ca=authorOf(c.author);return `<div class="cmt">${ca.href?`<a href="${ca.href}" aria-label="${esc(ca.name)}">${authorAvatar(ca,'xs')}</a>`:authorAvatar(ca,'xs')}<div class="body">${ca.href?`<a class="n1" href="${ca.href}">${esc(ca.name)}</a>`:`<span class="n1">${esc(ca.name)}</span>`}<span>${esc(c.text)}</span><span class="meta"><time>${esc(fmt(postTime(c)))}</time></span>${reactBar('comment:'+c._id,c,true)}</div></div>`}).join('')}
@@ -470,7 +486,7 @@ function feedMatches(x,q){
 store.set('platsfilter','');/* varje besök startar med Alla platser */
 function feedItems(){
   const pf=store.get('platsfilter','');
-  let list=sortPosts(state.posts);
+  let list=sortPosts(state.posts).filter(x=>x.typ!=='inspiration');
   if(pf)list=list.filter(x=>platsNamn(x.plats)===platsNamn(pf));
   const q=feedUi.q.trim().toLowerCase();
   if(q)list=list.filter(x=>feedMatches(x,q));
@@ -496,13 +512,19 @@ function fillFeed(){
   const box=$('#feedbox');if(!box)return;const r=feedBoxHtml();box.innerHTML=r.html;const c=$('#fcount');if(c)c.textContent=r.count;
   const fr=$('#frensa');if(fr)fr.hidden=!(feedUi.taggar.length||feedUi.team||feedUi.band||feedUi.gaster);
 }
+function flodesFlikar(akt){const f=[['flode','Flödet'],['inspiration','Inspiration'],['reportage','Reportage']];return `<nav class="flodesflikar" aria-label="Flödets flikar">${f.map(([k,l])=>`<a href="#${k}"${k===akt?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`}
+function viewInspiration(){
+  const list=sortPosts(state.posts).filter(x=>x.typ==='inspiration');
+  return `<div class="grid2"><section>${flodesFlikar('inspiration')}${loginNote()}<span class="label">Varje vecka delar alla i teamet något som någon annan har gjort</span><h1 style="font-size:46px;margin:6px 0 8px">Inspiration</h1><p class="muted" style="max-width:62ch;margin:0 0 18px">Vad vi har sett hos människor vi följer på LinkedIn, Substack, Instagram och Facebook, vad vi drar för slutsatser och hur det kan bidra till Luminus Loom, Vreta och vri.earth. Alla kan kommentera.</p><div class="feed">${list.length?list.map(postCard).join(''):`<div class="empty">${state.dbReady?'Inga inspirationsinlägg ännu. De första kommer under veckan.':'Inspirationen hämtas …'}</div>`}</div></section>${sidebar()}</div>`;
+}
 function viewFeed(filterPlace){
   const pf=filterPlace??store.get('platsfilter','');
-  const all=sortPosts(state.posts);
+  const all=sortPosts(state.posts).filter(x=>x.typ!=='inspiration');
   const places=[...new Set(all.map(x=>platsNamn(x.plats)).filter(Boolean))].sort((a,b)=>a===VS?-1:b===VS?1:a.localeCompare(b,'sv'));
   const people=[...new Set(all.flatMap(x=>[authorOf(x.author).name]).filter(n=>n&&n!=='Okänd'&&n!=='Någon'))].sort((a,b)=>a.localeCompare(b,'sv'));
   const fb=feedBoxHtml();
   return `<div class="grid2"><section>
+   ${flodesFlikar('flode')}
    ${loginNote()}
    <form class="composer" id="composer"><span class="label">Nytt inlägg</span>
     <label class="hint" for="ptext" hidden>Text</label><textarea id="ptext" placeholder="Vad händer på Vreta, i teamet eller i livet?" maxlength="4000"></textarea>
@@ -527,6 +549,7 @@ function sidebar(){
   return `<aside class="side">
    <div class="panel"><h3>Teamleads</h3><div class="faces">${leads.map(id=>`<a href="#p-${id}" title="${esc(P[id]?.name)}">${avatar(P[id],'sm')}</a>`).join('')}</div><p class="hint">Frågor mellan teamen går via teamleaderna.</p></div>
    <div class="panel"><h3>Senaste reportagen</h3>${rep.length?rep.map(r=>`<p style="margin:0 0 8px"><a href="#post-${esc(r._id)}" data-jump="${esc(r._id)}">${esc(r.rubrik||r.text.slice(0,60))}</a><br><span class="hint">${esc(fmt(postTime(r)))}</span></p>`).join(''):'<p class="hint">Tor Ekvall publicerar tre reportage om dagen.</p>'}<a class="chip" href="#reportage">Alla reportage</a></div>
+   <div class="panel"><h3>Senaste inspirationen</h3>${(()=>{const l=sortPosts(state.posts).filter(x=>x.typ==='inspiration').slice(0,3);return l.length?l.map(r=>`<p style="margin:0 0 8px"><a href="#inspiration">${esc(r.rubrik||r.text.slice(0,60))}</a><br><span class="hint">${esc(authorOf(r.author).name)} · ${esc(fmt(postTime(r)))}</span></p>`).join(''):'<p class="hint">Varje vecka delar alla något de inspirerats av.</p>'})()}<a class="chip" href="#inspiration">All inspiration</a></div>
    <div class="panel"><h3>Just nu</h3>${placeSummary(6)}<a class="chip" href="#platser">Alla platser</a></div>
   </aside>`;
 }
@@ -567,7 +590,7 @@ function viewPlaces(){
 }
 function viewReportage(){
   const list=sortPosts(state.posts).filter(x=>x.typ==='reportage'||x.author==='ines-navarro'||x.author==='tor-ekvall');
-  return `<div class="grid2"><section><span class="label">Tor Ekvall skriver · Ines Navarro fotograferar</span><h1 style="font-size:46px;margin:6px 0 18px">Reportage från Vreta</h1><div class="feed">${list.length?list.map(postCard).join(''):'<div class="empty">Reportagen hämtas …</div>'}</div></section>${sidebar()}</div>`;
+  return `<div class="grid2"><section>${flodesFlikar('reportage')}${loginNote()}<span class="label">Tor Ekvall skriver · Ines Navarro fotograferar</span><h1 style="font-size:46px;margin:6px 0 18px">Reportage från Vreta</h1><div class="feed">${list.length?list.map(postCard).join(''):'<div class="empty">Reportagen hämtas …</div>'}</div></section>${sidebar()}</div>`;
 }
 function viewCatalog(){
   const f=store.get('katalogfilter',{q:'',team:'',el:'',kar:''});
@@ -642,7 +665,7 @@ function viewProfile(id,tab){
   if(p.special) return `<div class="lantern"><div>${lanternSvg(200)}</div><div><span class="label">${esc(p.eyebrow||'')}</span><h1 style="font-size:64px;margin:8px 0">${esc(p.name)}</h1>${(p.sections[0]?.items||[]).map(i=>`<p style="font-size:20px">${esc(i.text)}</p>`).join('')}<p class="label">Avbildas aldrig som människa</p></div></div>`;
   const j=justNu(p);
   tab=tab||store.get('profilflik','om');
-  const tabs=[['om','Om'],['profil','Elementprofil'],['hylla','Spelhyllan och musik'],['kalender','Kalender'],['inlagg','Inlägg'],...(NO_AI_REPLY.has(p.id)?[]:[['skriv','Skriv till '+p.name.split(' ')[0]]])];
+  const tabs=[['om','Om'],['profil','Elementprofil'],['hylla','Spelhyllan och musik'],['kalender','Kalender'],['inlagg','Inlägg'],['reflektioner','Reflektioner'],['inspiration','Inspiration'],...(NO_AI_REPLY.has(p.id)?[]:[['skriv','Skriv till '+p.name.split(' ')[0]]])];
   return `<div class="prof"><div class="portrait">
     <div class="arch big">${p.photo?`<img src="${esc(p.photo)}" alt="Fotoporträtt av ${esc(p.name)}">`:`<span class="ini">${esc(initials(p.name))}</span>`}</div>
     ${p.photo?(p.id==='mattias-seger'?'':'<span class="hint">AI-skapat porträtt</span>'):'<span class="hint">Porträtt målas senare.</span>'}
@@ -663,6 +686,8 @@ function profileTab(p,tab){
   if(tab==='kalender')return calendarView(p);
   if(tab==='inlagg'){const l=sortPosts(state.posts).filter(x=>x.author===p.id);return `<div class="feed">${l.length?l.map(postCard).join(''):'<div class="empty">Inga inlägg ännu.</div>'}</div>`}
   if(tab==='skriv')return dmView(p);
+  if(tab==='reflektioner')return `<div class="sec"><p class="hint" style="margin-top:0">Vad ${esc(p.name.split(' ')[0])} provade, såg och gör annorlunda, efter avstämningarna och varje kväll, med veckans sammanfattning och förslagen som växer ur reflektionerna.</p>${window.luminusProfil?window.luminusProfil.reflektioner(p):'<p class="hint">Reflektionerna hämtas …</p>'}</div>`;
+  if(tab==='inspiration'){const l=sortPosts(state.posts).filter(x=>x.typ==='inspiration'&&x.author===p.id);return `<div class="sec">${window.luminusProfil?window.luminusProfil.inspiration(p):'<p class="hint">Inspirationen hämtas …</p>'}</div><h3 style="margin:22px 0 10px">Inspirationsinlägg</h3><div class="feed">${l.length?l.map(postCard).join(''):'<div class="empty">Inga inspirationsinlägg ännu. Ett kommer varje vecka.</div>'}</div>`}
   const secs=(p.sections||[]).filter(s=>s.items.length);
   return `<div class="secs">${secs.map(s=>`<div class="sec"><h3 style="color:var(--${EL[p.element]||'gold'}-text)">${esc(s.title)}</h3>${s.items.map(i=>`<p>${i.label?`<span class="k">${esc(i.label)}</span> `:''}${esc(i.text)}</p>`).join('')}</div>`).join('')}${p.summary?`<div class="sec"><p>${esc(p.summary)}</p></div>`:''}</div>`;
 }
@@ -736,7 +761,7 @@ Svara med enbart JSON: {"svar":"...","foto":null} eller, om det är naturligt at
 /* routing */
 function route(){
   const h=(location.hash||'#flode').slice(1);
-  document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href').slice(1)===h.split('-')[0]||(h.startsWith('team')&&a.getAttribute('href')==='#team')?'page':'false'));
+  document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href').slice(1)===h.split('-')[0]||(h.startsWith('team')&&a.getAttribute('href')==='#team')||((h==='inspiration'||h==='reportage'||h==='')&&a.getAttribute('href')==='#flode')?'page':'false'));
   return h;
 }
 let lastHash='';
@@ -748,6 +773,7 @@ function render(){
   let html;
   if(h==='flode'||h==='')html=viewFeed();
   else if(h==='reportage')html=viewReportage();
+  else if(h==='inspiration')html=viewInspiration();
   else if(h==='katalog')html=viewCatalog();
   else if(h==='team')html=viewTeams();
   else if(h.startsWith('team-'))html=viewTeam(h.slice(5));
