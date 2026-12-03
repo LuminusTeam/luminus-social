@@ -17,6 +17,7 @@ k.profilflikar = s.includes("['reflektioner','Reflektioner'],['inspiration','Ins
 k.profil_inspirationsinlagg = s.includes("x.typ==='inspiration'&&x.author===p.id");
 const vj = fs.readFileSync('public/varpen.js', 'utf8');
 k.varpen_exponerar_profil = vj.includes('window.luminusProfil = { reflektioner:') && /inspirationFull[\s\S]*esc\(e\.verk\)/.test(vj) && /inspirationFull[\s\S]*\^https/.test(vj);
+k.profil_tomlage_och_verifiering = vj.includes('Ingen inspirationskälla är vald ännu.') && vj.includes("i.status === 'att verifiera'") && vj.includes('function profilReflektionerOm(h)');
 k.sidkarta = fs.readFileSync('public/sidkarta.html', 'utf8').includes('/#inspiration');
 
 // inspExtra fristående: källa, bidrag, escaping och bara https-länkar
