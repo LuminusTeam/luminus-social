@@ -3,7 +3,7 @@
    och kalendrar som sidan redan har. Visualiseringar 2.0: SVG utan bibliotek, elementfärgerna ur Luminushjulet,
    text som bär betydelsen. Läggs till utan att röra resten av sidan. Alla personer är AI-skapade (B-051). */
 (function () {
-  var KB = [], LARD = [], MIL = [], REF = [], REFV = [], INSP = [];
+  var KB = [], LARD = [], MIL = [], REF = [], REFV = [], INSP = [], inspLaddad = false;
   var TEAMS = ['Etern', 'Källan', 'Myceliet', 'Blomman', 'Lunden', 'Barken', 'Pollen'];
   var COLS = [['backlog', 'Backlog'], ['planerad', 'Planerad'], ['pagar', 'Pågår'], ['blockerad', 'Blockerad'], ['klar', 'Klar']];
   var TEAM_ID = { Etern: 'etern', 'Källan': 'kallan', Myceliet: 'myceliet', Blomman: 'blomman', Lunden: 'lunden', Barken: 'barken', Pollen: 'pollen' };
@@ -176,6 +176,18 @@
       (ex.length ? '<details><summary>Exempel (' + ex.length + ')</summary>' + ex.map(function (e) { return '<p class="vp-ref-rad">' + esc(e.verk) + '<br><span class="hint">' + esc(e.insikt) + '</span><br>' + esc(e.bidrag) + '</p>'; }).join('') + '</details>' : '') + '</div>';
   }
 
+  /* Profilsidans flikar Reflektioner och Inspiration (Mattias 2026-12-03 05:20) */
+  function inspirationFull(p) {
+    var k = INSP.find(function (x) { return x.person === p.id; });
+    if (!k || !k.inspiration) return '<p class="hint">' + (inspLaddad ? 'Ingen inspirationskälla är vald ännu.' : 'Inspirationskällan hämtas …') + '</p>';
+    var i = k.inspiration;
+    var kanaler = (i.kanaler || []).filter(function (c) { return /^https:\/\/[^\s"'<>]+$/.test(c.url || ''); }).map(function (c) { return '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.typ) + '<span class="sr-only"> (öppnas i ny flik)</span></a>'; }).join(' · ');
+    var typ = { sajt: 'Funktion på sajterna', vreta: 'Vreta och vri.earth', verkstad: 'Verkstad och produktion', kompetens: 'Kompetens' };
+    return '<div class="vp-ref"><span class="label">Följer och inspireras av</span><h3 style="margin:6px 0 4px">' + esc(i.namn) + '</h3><span class="hint">' + esc(i.land || '') + (i.domaner && i.domaner.length ? ' · ' + esc(i.domaner.join(', ')) : '') + '</span>' + (kanaler ? '<br><span class="hint">Kanaler: </span>' + kanaler : '') + (i.status === 'att verifiera' ? '<br><span class="hint">Uppgifterna om personen och exemplen är inte verifierade än.</span>' : '') + '</div>' +
+      (k.exempel || []).map(function (e) { return '<div class="vp-ref"><b style="font-size:14px">' + esc(e.verk) + '</b><br><span style="font-size:14px">' + esc(e.insikt) + '</span><br><span class="hint">' + esc(typ[e.typ] || 'Bidrag') + ':</span> <span style="font-size:14px">' + esc(e.bidrag) + '</span></div>'; }).join('');
+  }
+  window.luminusProfil = { reflektioner: function (p) { return reflektionsruta(p); }, inspiration: function (p) { return inspirationFull(p); } };
+
   function personStats(p, full) {
     var s = statsFor(p.id, periodKey), el = elementVar(p);
     var ms = MIL.filter(function (m) { return m.person === p.id; }).sort(function (a, b) { return b.datum < a.datum ? -1 : 1; });
@@ -282,9 +294,15 @@
     else if (h === '#statistik') html = viewStatistik();
     else if (h.indexOf('#stat-') === 0) html = viewStat(h.slice(6));
     } catch (e) { console.error('Varpen', e); html = '<div class="empty">Vyn kunde inte visas just nu. Försök ladda om sidan.</div>'; }
-    if (html === null) return;
+    if (html === null) { profilReflektionerOm(h); return; }
     app.innerHTML = html;
     document.querySelectorAll('nav.main a').forEach(function (a) { a.setAttribute('aria-current', (h.indexOf('#kanban') === 0 && a.getAttribute('href') === '#kanban') || (h.indexOf('#stat') === 0 && a.getAttribute('href') === '#statistik') ? 'page' : 'false'); });
+  }
+  /* Reflektionerna kommer via Firestore efter att profilen ritats: rita om fliken när de anländer */
+  function profilReflektionerOm(h) {
+    var tb = document.getElementById('tabbody'), sel = document.querySelector('[data-tab][aria-selected="true"]');
+    if (!tb || !sel || sel.getAttribute('data-tab') !== 'reflektioner' || h.indexOf('#p-') !== 0) return;
+    try { var p = P[h.slice(3)]; if (p) tb.innerHTML = profileTab(p, 'reflektioner'); } catch (e) {}
   }
   if (typeof profileTab === 'function') {
     var origTab = profileTab;
@@ -314,7 +332,7 @@
     try { state.db.collection(col).onSnapshot(function (s) { set(s.docs.map(function (d) { var x = d.data(); x._id = d.id; return x; })); fixSnart(); }, function () {}); } catch (e) {}
   }
   /* Inspirationskällorna ligger som statisk fil i sajten (public/data/inspiration-kallor.json) */
-  function laddaInspiration() { try { fetch('/data/inspiration-kallor.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { INSP = (a || []).map(function (x) { return x.data || x; }); if (typeof render === 'function') render(); }).catch(function () {}); } catch (e) {} }
+  function laddaInspiration() { try { fetch('/data/inspiration-kallor.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { INSP = (a || []).map(function (x) { return x.data || x; }); inspLaddad = true; if (typeof render === 'function') render(); }).catch(function () { inspLaddad = true; }); } catch (e) {} }
   laddaInspiration();
   function waitDb(n) { if (typeof state !== 'undefined' && state.db) { sub('kanban', function (a) { KB = a; }); sub('lardomar', function (a) { LARD = a; }); sub('milstolpar', function (a) { MIL = a; }); sub('reflektioner', function (a) { REF = a; }); sub('reflektion_vecka', function (a) { REFV = a; }); } else if (n < 60) setTimeout(function () { waitDb(n + 1); }, 500); }
   waitDb(0);

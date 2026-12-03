@@ -30,7 +30,8 @@ const ctx = {
   ],
   INSP: [{ person: 'eon', inspiration: { namn: 'Niclas <Hermansson>', domaner: ['framtid'] }, exempel: [{ verk: 'Learning in 2049', insikt: 'Långt perspektiv', bidrag: 'Brev från 2049' }] }],
   esc: (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
-  fmtDate: (d) => d
+  fmtDate: (d) => d,
+  window: {}
 };
 vm.createContext(ctx);
 vm.runInContext(kod + '\nthis.ut = reflektionsruta({ id: "eon" }); this.tom = reflektionsruta({ id: "ingen" });', ctx);
@@ -44,6 +45,7 @@ k.tom_person_far_tomt_lage = ctx.tom.includes('Reflektionerna fylls på');
 k.inspiration_visas_escapad = ut.includes('Inspireras av') && ut.includes('Niclas &lt;Hermansson&gt;') && ut.includes('<summary>Exempel (1)</summary>');
 k.forslag_visas_escapat = ut.includes('Vreta:</span> Framtidskväll &lt;vid&gt; elden') && !ut.includes('Sajten:');
 k.tom_person_utan_inspiration = !ctx.tom.includes('Inspireras av');
+k.profil_inspiration = ctx.window.luminusProfil && ctx.window.luminusProfil.inspiration({ id: 'eon' }).includes('Niclas &lt;Hermansson&gt;') && ctx.window.luminusProfil.reflektioner({ id: 'eon' }) === ut;
 k.ok = Object.values(k).every(Boolean);
 console.log(JSON.stringify(k));
 process.exit(k.ok ? 0 : 1);

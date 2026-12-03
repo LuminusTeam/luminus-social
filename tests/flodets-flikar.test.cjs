@@ -13,6 +13,11 @@ k.flode_markerad_for_flikarna = s.includes("(h==='inspiration'||h==='reportage'|
 k.inspiration_inte_i_flodet = s.includes("let list=sortPosts(state.posts).filter(x=>x.typ!=='inspiration');");
 k.kommentarer_via_postcard = /function viewInspiration[\s\S]*list\.map\(postCard\)/.test(s) && /function viewReportage[\s\S]*list\.map\(postCard\)/.test(s) && s.includes('<form class="cform" data-post=');
 k.loginnote_i_flikarna = /function viewInspiration[\s\S]*loginNote\(\)/.test(s) && /function viewReportage\(\)\{[\s\S]*?loginNote\(\)/.test(s);
+k.profilflikar = s.includes("['reflektioner','Reflektioner'],['inspiration','Inspiration']") && s.includes("if(tab==='reflektioner')") && s.includes("if(tab==='inspiration')");
+k.profil_inspirationsinlagg = s.includes("x.typ==='inspiration'&&x.author===p.id");
+const vj = fs.readFileSync('public/varpen.js', 'utf8');
+k.varpen_exponerar_profil = vj.includes('window.luminusProfil = { reflektioner:') && /inspirationFull[\s\S]*esc\(e\.verk\)/.test(vj) && /inspirationFull[\s\S]*\^https/.test(vj);
+k.profil_tomlage_och_verifiering = vj.includes('Ingen inspirationskälla är vald ännu.') && vj.includes("i.status === 'att verifiera'") && vj.includes('function profilReflektionerOm(h)');
 k.sidkarta = fs.readFileSync('public/sidkarta.html', 'utf8').includes('/#inspiration');
 
 // inspExtra fristående: källa, bidrag, escaping och bara https-länkar
