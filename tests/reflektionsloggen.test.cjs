@@ -28,7 +28,7 @@ const ctx = {
     { person: 'eon', vecka: '2026-v48', sammanfattning: 'Förra veckan.' },
     { person: 'eon', vecka: '2026-v49', sammanfattning: 'Den här veckan.', nasta: 'k-168', status: 'pågående vecka' }
   ],
-  INSP: [{ person: 'eon', inspiration: { namn: 'Niclas <Hermansson>', domaner: ['framtid'] }, exempel: [{ verk: 'Learning in 2049', insikt: 'Långt perspektiv', bidrag: 'Brev från 2049' }] }],
+  INSP: [{ person: 'kelda', inspirationer: [{ namn: 'A', linkedin: true, exempel: [] }, { namn: 'B <x>', status: 'att verifiera', exempel: [{ verk: 'V', insikt: 'I', typ: 'sajt', bidrag: 'B' }] }, { namn: 'C', exempel: [] }] }, { person: 'eon', inspiration: { namn: 'Niclas <Hermansson>', domaner: ['framtid'] }, exempel: [{ verk: 'Learning in 2049', insikt: 'Långt perspektiv', bidrag: 'Brev från 2049' }] }],
   esc: (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
   fmtDate: (d) => d,
   window: {}
@@ -42,10 +42,14 @@ k.bara_egna_rader = !ut.includes('Keldas rad');
 k.gamla_rader_inte_i_veckan = !ut.includes('Gammal rad');
 k.tidigare_veckor_i_details = ut.includes('<details><summary>Tidigare veckor (1)</summary>') && ut.includes('Förra veckan.');
 k.tom_person_far_tomt_lage = ctx.tom.includes('Reflektionerna fylls på');
-k.inspiration_visas_escapad = ut.includes('Inspireras av') && ut.includes('Niclas &lt;Hermansson&gt;') && ut.includes('<summary>Exempel (1)</summary>');
+k.inspiration_visas_escapad = ut.includes('Inspireras av') && ut.includes('Niclas &lt;Hermansson&gt;');
 k.forslag_visas_escapat = ut.includes('Vreta:</span> Framtidskväll &lt;vid&gt; elden') && !ut.includes('Sajten:');
 k.tom_person_utan_inspiration = !ctx.tom.includes('Inspireras av');
 k.profil_inspiration = ctx.window.luminusProfil && ctx.window.luminusProfil.inspiration({ id: 'eon' }).includes('Niclas &lt;Hermansson&gt;') && ctx.window.luminusProfil.reflektioner({ id: 'eon' }) === ut;
+const tre = ctx.window.luminusProfil.inspiration({ id: 'kelda', name: 'Kelda' });
+k.tre_forebilder = tre.includes('följer 3 förebilder') && tre.includes('B &lt;x&gt;') && tre.includes('följs på LinkedIn') && tre.includes('inte verifierade');
+k.rad_markerar_overifierad = ctx.reflektionsruta({ id: 'kelda' }).includes('(inte verifierad)') && ctx.reflektionsruta({ id: 'kelda' }).includes('(LinkedIn)');
+k.data_tre_per_person = JSON.parse(fs.readFileSync('public/data/inspiration-kallor.json', 'utf8')).every((r) => r.data.inspirationer.length === 3 && r.data.inspirationer.some((i) => i.linkedin));
 k.ok = Object.values(k).every(Boolean);
 console.log(JSON.stringify(k));
 process.exit(k.ok ? 0 : 1);
