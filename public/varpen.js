@@ -3,7 +3,7 @@
    och kalendrar som sidan redan har. Visualiseringar 2.0: SVG utan bibliotek, elementfärgerna ur Luminushjulet,
    text som bär betydelsen. Läggs till utan att röra resten av sidan. Alla personer är AI-skapade (B-051). */
 (function () {
-  var KB = [], LARD = [], MIL = [], REF = [], REFV = [];
+  var KB = [], LARD = [], MIL = [], REF = [], REFV = [], INSP = [];
   var TEAMS = ['Etern', 'Källan', 'Myceliet', 'Blomman', 'Lunden', 'Barken', 'Pollen'];
   var COLS = [['backlog', 'Backlog'], ['planerad', 'Planerad'], ['pagar', 'Pågår'], ['blockerad', 'Blockerad'], ['klar', 'Klar']];
   var TEAM_ID = { Etern: 'etern', 'Källan': 'kallan', Myceliet: 'myceliet', Blomman: 'blomman', Lunden: 'lunden', Barken: 'barken', Pollen: 'pollen' };
@@ -151,15 +151,29 @@
   function reflektionsruta(p) {
     var veckor = REFV.filter(function (v) { return v.person === p.id; }).sort(function (a, b) { return a.vecka < b.vecka ? 1 : a.vecka > b.vecka ? -1 : 0; });
     var rader = REF.filter(function (r) { return r.person === p.id; }).sort(function (a, b) { var x = (a.datum || '') + (a.tid || ''), y = (b.datum || '') + (b.tid || ''); return x < y ? 1 : x > y ? -1 : 0; });
-    if (!veckor.length && !rader.length) return '<p class="hint">Reflektionerna fylls på efter varje avstämning (R21).</p>';
+    var insp = inspirationsrad(p);
+    if (!veckor.length && !rader.length) return insp + '<p class="hint">Reflektionerna fylls på efter varje avstämning och varje kväll.</p>';
     var nu = veckor[0], aktuell = nu ? nu.vecka : (rader[0] && rader[0].vecka);
     var html = '';
     if (nu) html += '<div class="vp-ref"><b>' + esc(veckoNamn(nu.vecka)) + '</b> <span class="hint">' + esc(nu.status || '') + '</span><br><span style="font-size:14px">' + esc(nu.sammanfattning || '') + '</span>' + (nu.nasta ? '<br><span class="hint">Nästa: ' + esc(nu.nasta) + '</span>' : '') + '</div>';
     var veckansRader = rader.filter(function (r) { return r.vecka === aktuell; }).slice(0, 6);
-    html += veckansRader.map(function (r) { return '<p class="vp-ref-rad"><span class="hint">' + esc(fmtDate(r.datum)) + ' kl ' + esc(r.tid || '') + '</span><br>' + esc(r.text || '') + (r.kort ? ' <span class="hint">– ' + esc(r.kort) + '</span>' : '') + '</p>'; }).join('');
+    html += veckansRader.map(function (r) { return '<p class="vp-ref-rad"><span class="hint">' + esc(fmtDate(r.datum)) + ' kl ' + esc(r.tid || '') + '</span><br>' + esc(r.text || '') + (r.kort ? ' <span class="hint">– ' + esc(r.kort) + '</span>' : '') + forslagRad(r) + '</p>'; }).join('');
     var tidigare = veckor.slice(1);
     if (tidigare.length) html += '<div class="vp-ref"><details><summary>Tidigare veckor (' + tidigare.length + ')</summary>' + tidigare.map(function (v) { return '<p class="vp-ref-rad"><b>' + esc(veckoNamn(v.vecka)) + '</b><br>' + esc(v.sammanfattning || '') + '</p>'; }).join('') + '</details></div>';
-    return html;
+    return insp + html;
+  }
+  /* Reflektionens utfall (Mattias 2026-12-03): förslag till Vreta, sajterna, verkstaden och kompetens */
+  var FORSLAG_TYP = { vreta: 'Vreta', sajt: 'Sajten', verkstad: 'Verkstad', kompetens: 'Kompetens', inlagg: 'Inlägg' };
+  function forslagRad(r) {
+    var f = (r.forslag || []).filter(function (x) { return x && x.text; });
+    return f.length ? '<br>' + f.map(function (x) { return '<span class="hint">' + esc(FORSLAG_TYP[x.typ] || 'Förslag') + ':</span> ' + esc(x.text); }).join('<br>') : '';
+  }
+  function inspirationsrad(p) {
+    var k = INSP.find(function (x) { return x.person === p.id; });
+    if (!k || !k.inspiration) return '';
+    var i = k.inspiration, ex = (k.exempel || []).slice(0, 3);
+    return '<div class="vp-ref"><span class="hint">Inspireras av</span> <b>' + esc(i.namn) + '</b>' + (i.domaner && i.domaner.length ? ' <span class="hint">· ' + esc(i.domaner.join(', ')) + '</span>' : '') +
+      (ex.length ? '<details><summary>Exempel (' + ex.length + ')</summary>' + ex.map(function (e) { return '<p class="vp-ref-rad">' + esc(e.verk) + '<br><span class="hint">' + esc(e.insikt) + '</span><br>' + esc(e.bidrag) + '</p>'; }).join('') + '</details>' : '') + '</div>';
   }
 
   function personStats(p, full) {
@@ -299,6 +313,9 @@
   function sub(col, set) {
     try { state.db.collection(col).onSnapshot(function (s) { set(s.docs.map(function (d) { var x = d.data(); x._id = d.id; return x; })); fixSnart(); }, function () {}); } catch (e) {}
   }
+  /* Inspirationskällorna ligger som statisk fil i sajten (public/data/inspiration-kallor.json) */
+  function laddaInspiration() { try { fetch('/data/inspiration-kallor.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { INSP = (a || []).map(function (x) { return x.data || x; }); if (typeof render === 'function') render(); }).catch(function () {}); } catch (e) {} }
+  laddaInspiration();
   function waitDb(n) { if (typeof state !== 'undefined' && state.db) { sub('kanban', function (a) { KB = a; }); sub('lardomar', function (a) { LARD = a; }); sub('milstolpar', function (a) { MIL = a; }); sub('reflektioner', function (a) { REF = a; }); sub('reflektion_vecka', function (a) { REFV = a; }); } else if (n < 60) setTimeout(function () { waitDb(n + 1); }, 500); }
   waitDb(0);
 })();
