@@ -151,9 +151,18 @@ figcaption,.cap{font-family:var(--f-label);font-size:12px;color:var(--ink-soft);
 .tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:18px 0}
 .tabs button{border:0;background:transparent;padding:8px 12px;font-family:var(--f-label);font-size:14px;cursor:pointer;color:var(--ink-soft);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
-.flodesflikar{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:0 0 18px}
-.flodesflikar a{padding:8px 14px;font-family:var(--f-label);font-size:14px;color:var(--ink-soft);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
-.flodesflikar a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
+.flodesflikar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;margin:0 0 18px;background:var(--paper-2,rgba(0,0,0,.04));border:1px solid var(--rule);border-radius:14px}
+.flodesflikar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:8px 6px;border-radius:10px;font-family:var(--f-label);font-size:15px;font-weight:600;color:var(--ink-soft);text-decoration:none;text-align:center;line-height:1.15}
+.flodesflikar a small{font-weight:400;font-size:12px;opacity:.8}
+.flodesflikar a:hover{color:var(--ink);background:rgba(0,0,0,.04)}
+.flodesflikar a[aria-current="page"]{color:var(--ink);background:var(--paper,#fff);box-shadow:0 1px 3px rgba(0,0,0,.12),inset 0 -3px 0 var(--gold)}
+.flodesflikar a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.insp-teaser{border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin:0 0 18px}
+.insp-teaser h3{margin:0 0 8px;font-size:16px}
+.insp-teaser .it{margin:0 0 10px}
+.insp-teaser .it:last-of-type{margin-bottom:6px}
+.insp-teaser .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px}
+.vreta-chip{display:inline-block;margin:6px 0 0;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);font-size:12px;color:var(--ink-soft)}
 .insp-kalla{display:block;margin:6px 0 10px;font-size:14px}
 .insp-bidrag{border-left:2px solid var(--luft,var(--gold));padding:4px 0 4px 12px;margin:10px 0;font-size:14px}
 .insp-bidrag b{font-family:var(--f-label);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
@@ -421,6 +430,7 @@ function postCard(x){
    ${ctxLine(x)}
    ${x.rubrik?`<h2 class="ptitle">${esc(x.rubrik)}</h2>`:''}
    <div class="ptext">${esc(x.text)}</div>
+   ${vretaChip(x)}
    ${inspExtra(x)}
    ${photoBlock(x)}
    ${reactBar('post:'+x._id,x)}
@@ -512,7 +522,11 @@ function fillFeed(){
   const box=$('#feedbox');if(!box)return;const r=feedBoxHtml();box.innerHTML=r.html;const c=$('#fcount');if(c)c.textContent=r.count;
   const fr=$('#frensa');if(fr)fr.hidden=!(feedUi.taggar.length||feedUi.team||feedUi.band||feedUi.gaster);
 }
-function flodesFlikar(akt){const f=[['flode','Flödet'],['inspiration','Inspiration'],['reportage','Reportage']];return `<nav class="flodesflikar" aria-label="Flödets flikar">${f.map(([k,l])=>`<a href="#${k}"${k===akt?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`}
+function flodesFlikar(akt){const n=t=>state.posts.filter(x=>t==='flode'?x.typ!=='inspiration':t==='reportage'?(x.typ==='reportage'||x.author==='ines-navarro'||x.author==='tor-ekvall'):x.typ==='inspiration').filter(x=>typeof visible!=='function'||visible(x)).length;const f=[['flode','Flöde'],['reportage','Reportage'],['inspiration','Inspiration']];return `<nav class="flodesflikar" aria-label="Flödets flikar">${f.map(([k,l])=>`<a href="#${k}"${k===akt?' aria-current="page"':''}>${l}<small>${n(k)} inlägg</small></a>`).join('')}</nav>`}
+const VRETA_FAS={produktion:'Produktion',skapande:'Skapande',forberedelse:'Förberedelse',uppfoljning:'Uppföljning'};
+const VRETA_OMR={aktivitet:'Aktivitet',fastighet:'Fastigheten',odling:'Odling'};
+function vretaChip(x){const v=x.vreta;if(!v||typeof v!=='object')return '';const d=[Object.hasOwn(VRETA_OMR,v.omrade)&&VRETA_OMR[v.omrade],Object.hasOwn(VRETA_FAS,v.fas)&&VRETA_FAS[v.fas]].filter(Boolean);return d.length?`<span class="vreta-chip">På Vreta · ${esc(d.join(' · '))}</span>`:''}
+function inspTeaser(){const l=sortPosts(state.posts).filter(x=>x.typ==='inspiration'&&(x.bidrag||[]).some(b=>b&&b.text)).slice(0,2);if(!l.length)return '';return `<aside class="insp-teaser" aria-label="Förslag från inspirationen"><h3>Förslag från inspirationen</h3>${l.map(x=>{const b=(x.bidrag||[]).find(y=>y&&y.text);return `<p class="it"><b>${esc(authorOf(x.author).name)}</b>${x.inspiration&&x.inspiration.namn?` om ${esc(x.inspiration.namn)}`:''}: ${esc(b.text)}</p>`}).join('')}<a class="chip" href="#inspiration">Alla förslag i Inspiration</a></aside>`}
 function viewInspiration(){
   const list=sortPosts(state.posts).filter(x=>x.typ==='inspiration');
   return `<div class="grid2"><section>${flodesFlikar('inspiration')}${loginNote()}<span class="label">Varje vecka delar alla i teamet något som någon annan har gjort</span><h1 style="font-size:46px;margin:6px 0 8px">Inspiration</h1><p class="muted" style="max-width:62ch;margin:0 0 18px">Vad vi har sett hos människor vi följer på LinkedIn, Substack, Instagram och Facebook, vad vi drar för slutsatser och hur det kan bidra till Luminus Loom, Vreta och vri.earth. Alla kan kommentera.</p><div class="feed">${list.length?list.map(postCard).join(''):`<div class="empty">${state.dbReady?'Inga inspirationsinlägg ännu. De första kommer under veckan.':'Inspirationen hämtas …'}</div>`}</div></section>${sidebar()}</div>`;
@@ -525,6 +539,7 @@ function viewFeed(filterPlace){
   const fb=feedBoxHtml();
   return `<div class="grid2"><section>
    ${flodesFlikar('flode')}
+   ${inspTeaser()}
    ${loginNote()}
    <form class="composer" id="composer"><span class="label">Nytt inlägg</span>
     <label class="hint" for="ptext" hidden>Text</label><textarea id="ptext" placeholder="Vad händer på Vreta, i teamet eller i livet?" maxlength="4000"></textarea>
