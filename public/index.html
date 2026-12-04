@@ -431,7 +431,7 @@ function posterHero(){return `<div class="poster">${window.VCSymboler?`<div clas
 function postCard(x){
   const au=authorOf(x.author);const via=x.postat_av&&x.author&&!x.author.startsWith('u:')?authorOf(x.postat_av):null;
   const cms=state.comments.filter(c=>c.post===x._id&&visible(c)).sort((a,b)=>Date.parse(postTime(a))-Date.parse(postTime(b)));
-  const kindLabel={reportage:'Reportage från Vreta',team:x.team?('Teamet · '+x.team):'Teamet',svar:'Svar',inspiration:'Inspiration'+(x.inspiration&&x.inspiration.namn?' · '+x.inspiration.namn:'')}[x.typ]||'';
+  const kindLabel={forslag:'Förslag till Vreta Collective'+(x.bidragTyp&&BIDRAG_TYP[x.bidragTyp]?' · '+BIDRAG_TYP[x.bidragTyp]:''),reportage:'Reportage från Vreta',team:x.team?('Teamet · '+x.team):'Teamet',svar:'Svar',inspiration:'Inspiration'+(x.inspiration&&x.inspiration.namn?' · '+x.inspiration.namn:'')}[x.typ]||'';
   const tk=teamNyckel(au);
   const sig=tk&&window.VCSymboler&&au.p?`<span class="tile-sigil" aria-hidden="true">${VCSymboler.sigil(au.p.name,au.p.role||'',au.p.element||'',SIGILL_FARG[tk])}</span>`:'';
   return `<article class="post ${esc(x.typ||'')}"${tk?` data-team="${tk}"`:''} id="post-${esc(x._id)}">${sig}
@@ -444,6 +444,7 @@ function postCard(x){
    ${x.rubrik?`<h2 class="ptitle">${esc(x.rubrik)}</h2>`:''}
    <div class="ptext">${esc(x.text)}</div>
    ${vretaChip(x)}
+   ${x._forslag?`<p class="forslag-rad">${x.saknas?'Förslaget skrivs fram ur inspirationen och prövas sedan av Årsringen.':'Årsringen prövar förslaget på tisdagar och fredagar.'} <a href="#inspiration">Läs inspirationen</a></p>`:''}
    ${inspExtra(x)}
    ${photoBlock(x)}
    ${reactBar('post:'+x._id,x)}
@@ -507,9 +508,20 @@ function feedMatches(x,q){
   return q.split(/\s+/).every(w=>hay.includes(w));
 }
 store.set('platsfilter','');/* varje besök startar med Alla platser */
+/* Varje inspiration leder till ett förslag i flödet (Mattias 2026-12-04): förslaget om hur Vreta Collective
+   och ekosystemet kan utvecklas visas som en egen platta i Flöde, med länk till inspirationen. Årsringen prövar det (R25). */
+function forslagUrInspiration(){
+  return state.posts.filter(x=>x.typ==='inspiration').map(x=>{
+    const b=(x.bidrag||[]).filter(y=>y&&y.text);const i=x.inspiration||{};
+    return {_id:'forslag-'+x._id,_forslag:true,_kalla:x._id,typ:'forslag',author:x.author,tid:x.tid,planerad_tid:x.planerad_tid,status:x.status,
+      rubrik:b.length?b[0].text:'Förslag till Vreta Collective',
+      text:(b.length>1?b.slice(1).map(y=>(BIDRAG_TYP[y.typ]||'Bidrag')+': '+y.text).join('\n')+'\n\n':'')+(i.namn?'Ur min inspiration från '+i.namn+(x.rubrik?': '+x.rubrik:'')+'.':'Ur min inspiration'+(x.rubrik?': '+x.rubrik:'')+'.'),
+      bidragTyp:b.length?b[0].typ:'',saknas:!b.length};
+  });
+}
 function feedItems(){
   const pf=store.get('platsfilter','');
-  let list=sortPosts(state.posts).filter(x=>x.typ!=='inspiration');
+  let list=sortPosts(state.posts.filter(x=>x.typ!=='inspiration').concat(forslagUrInspiration()));
   if(pf)list=list.filter(x=>platsNamn(x.plats)===platsNamn(pf));
   const q=feedUi.q.trim().toLowerCase();
   if(q)list=list.filter(x=>feedMatches(x,q));

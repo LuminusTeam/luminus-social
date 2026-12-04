@@ -10,7 +10,8 @@ k.flikar_i_alla_tre_vyer = (s.match(/flodesFlikar\('(flode|inspiration|reportage
 k.route_inspiration = s.includes("else if(h==='inspiration')html=viewInspiration();");
 k.reportage_inte_i_huvudmenyn = !s.includes('<a href="#reportage">Reportage från Vreta</a>');
 k.flode_markerad_for_flikarna = s.includes("(h==='inspiration'||h==='reportage'||h==='')&&a.getAttribute('href')==='#flode'");
-k.inspiration_inte_i_flodet = s.includes("let list=sortPosts(state.posts).filter(x=>x.typ!=='inspiration');");
+// Inspirationsinläggen visas i fliken Inspiration; i Flöde syns bara förslaget som varje inspiration leder till (2026-12-04).
+k.inspiration_inte_i_flodet = s.includes("let list=sortPosts(state.posts.filter(x=>x.typ!=='inspiration').concat(forslagUrInspiration()));");
 k.kommentarer_via_postcard = /function viewInspiration[\s\S]*list\.map\(postCard\)/.test(s) && /function viewReportage[\s\S]*list\.map\(postCard\)/.test(s) && s.includes('<form class="cform" data-post=');
 k.loginnote_i_flikarna = /function viewInspiration[\s\S]*loginNote\(\)/.test(s) && /function viewReportage\(\)\{[\s\S]*?loginNote\(\)/.test(s);
 k.profilflikar = s.includes("['reflektioner','Reflektioner'],['inspiration','Inspiration']") && s.includes("if(tab==='reflektioner')") && s.includes("if(tab==='inspiration')");
