@@ -79,6 +79,28 @@
    ],
    "destination": "https://vretasound.com/$1",
    "permanent": false
+  },
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "luminusloom.net"
+    }
+   ],
+   "destination": "https://vretacollective.com/$1",
+   "permanent": false
+  },
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.luminusloom.net"
+    }
+   ],
+   "destination": "https://vretacollective.com/$1",
+   "permanent": false
   }
  ]
 }

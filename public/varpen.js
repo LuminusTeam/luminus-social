@@ -1,4 +1,4 @@
-/* Varpen – kanban 2.0 och statistik per medlem på luminusloom.net (R21, B-118).
+/* Varpen – kanban 2.0 och statistik per medlem på vretacollective.com (R21, B-118).
    Läser samlingarna kanban, lardomar, milstolpar, reflektioner och reflektion_vecka ur databasen och räknar statistik ur posts, comments, photo_requests
    och kalendrar som sidan redan har. Visualiseringar 2.0: SVG utan bibliotek, elementfärgerna ur Luminushjulet,
    text som bär betydelsen. Läggs till utan att röra resten av sidan. Alla personer är AI-skapade (B-051). */

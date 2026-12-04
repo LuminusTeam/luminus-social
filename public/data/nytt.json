@@ -5,6 +5,15 @@
  "poster": [
   {
    "datum": "2026-12-04",
+   "titel": "Luminus Loom heter nu Vreta Collective",
+   "text": "Sajten byter namn till Vreta Collective och flyttar till vretacollective.com. Gamla länkar till luminusloom.net leder vidare till den nya adressen, så lappar och QR-koder fungerar som förut.",
+   "team": "Etern, Blomman och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/"
+  },
+  {
+   "datum": "2026-12-04",
    "titel": "Flöde, Reportage och Inspiration som tydliga flikar",
    "text": "Flödet har tre stora flikar med antal inlägg: Flöde, Reportage och Inspiration. Överst i flödet syns de senaste förslagen från inspirationen, och inlägg om något som händer på Vreta får ett märke med område och fas, till exempel Odling · Förberedelse.",
    "team": "Myceliet och Blomman",

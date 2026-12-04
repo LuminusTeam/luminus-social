@@ -1,4 +1,4 @@
-// Läsläge (F9b, k-028) – luminusloom.net
+// Läsläge (F9b, k-028) – vretacollective.com
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 // Slår på och av större text och kortare rader. Valet sparas bara i besökarens webbläsare
 // (localStorage, nyckeln "laslage"), i samma format som Dag/natt. Inget skickas till servern, inget mäts.

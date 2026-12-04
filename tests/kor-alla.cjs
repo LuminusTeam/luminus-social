@@ -1,4 +1,4 @@
-// F37 – gemensam testkörare för luminusloom.net.
+// F37 – gemensam testkörare för vretacollective.com.
 // Kör varje tests/*.test.cjs från repots rot och skriver en rad per test: OK eller FEL, antal kontroller och tid.
 // Avslutar med kod 1 om något test fallerar, annars 0. Inga beroenden, bara Node.
 // Används i läskontrollen F35: `node tests/kor-alla.cjs` (eller `node tests/kor-alla.cjs --json`).

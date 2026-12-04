@@ -1,4 +1,4 @@
-// F34 – rena länkar på hela luminusloom.net.
+// F34 – rena länkar på hela vretacollective.com.
 // Går igenom varje .html-fil under public/ och larmar om en intern länk slutar på .html,
 // eftersom vercel.json har cleanUrls: "/besok-vreta", inte "/besok-vreta.html".
 // Externa länkar (http, https, //), mailto:, tel: och ankare (#) räknas inte. Kommentarer räknas inte.

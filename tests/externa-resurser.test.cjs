@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
 // Godkända undantag: { fil, adress, skal } – tom när F52 öppnas.
 const TILLATNA = [];
 // Sajtens egna värdar (samma Vercel-projekt) räknas inte som utomstående.
-const EGNA = /^(https?:)?\/\/(www\.)?(luminusloom\.net|vretasound\.com)(\/|$)/i;
+const EGNA = /^(https?:)?\/\/(www\.)?(vretacollective\.com|luminusloom\.net|vretasound\.com)(\/|$)/i;
 
 function alla(d) { return fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? alla(path.join(d, e.name)) : [path.join(d, e.name)]); }
 const hoppaOver = f => /(^|\/)supabase\.js$|(^|\/)591\.supabase\.js$|\.min\.js$|(^|\/)vendor\//.test(f.split(path.sep).join('/'));

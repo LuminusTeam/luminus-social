@@ -8,7 +8,7 @@ const path = require('path');
 const pub = 'public';
 const START = '/* F60 utskrift start';
 const SLUT = '/* F60 utskrift slut */';
-const SLUTTEXT = 'Utskrift från luminusloom.net. Allt innehåll är AI-skapat.';
+const SLUTTEXT = 'Utskrift från vretacollective.com. Allt innehåll är AI-skapat.';
 const RATSIDOR = ['besok-vreta.html', 'grenar.html', 'marknad.html', 'nytt.html', 'sa-marker-vi-ai.html', 'sidkarta.html', 'tillganglighet.html'];
 
 // Plockar ut blocket ur en sida; null om det saknas, finns flera gånger eller ligger utanför <style> i <head>.

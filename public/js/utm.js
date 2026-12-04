@@ -1,4 +1,4 @@
-/* UTM-standard för luminusloom.net (SM-19, LUM-23, k-052).
+/* UTM-standard för vretacollective.com (SM-19, LUM-23, k-052).
    AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
    Källa: "Fristerna 12 nov – jourlista, social_posts och UTM (2026-11-12)" avsnitt 3.
    Fyra parametrar, gemener, bindestreck, inga å, ä, ö. Biografilänkar: utm_medium=profil och ingen utm_content. */
