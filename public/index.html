@@ -243,7 +243,8 @@ footer{border-top:1px solid var(--rule);padding-block:18px 28px;font-family:var(
 <a class="hoppa" href="#app">Hoppa till innehållet</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#flode"><b>Vreta Collective</b><span>Sociala sidan · Vreta</span></a>
-  <nav class="main" aria-label="Huvudmeny">
+  <button class="hamburger" id="menyBtn" type="button" aria-expanded="false" aria-controls="huvudmeny" aria-label="Öppna menyn"><span></span><span></span><span></span></button>
+  <nav class="main" id="huvudmeny" aria-label="Huvudmeny">
     <a href="#flode">Flöde</a><a href="#katalog">Katalog</a><a href="#team">Team</a><a href="#platser">Platser</a><a href="#sajter">Sajter</a><a href="/grenar">Kanaler</a><a href="/adventskalender" data-advent>Adventskalender</a>
   </nav>
   <button class="iconbtn" id="lasBtn" type="button" aria-pressed="false" title="Större text och kortare rader">Läsläge</button>
@@ -252,6 +253,7 @@ footer{border-top:1px solid var(--rule);padding-block:18px 28px;font-family:var(
 <main class="wrap" id="app" tabindex="-1" aria-live="polite"></main>
 <footer><div class="wrap">Personerna är AI-skapade. Platsen och arbetet är verkliga. · <a href="#integritet">Integritetspolicy</a> · <a href="#villkor">Villkor</a> · <a href="/sa-marker-vi-ai">Så märker vi AI</a> · <a href="/sidkarta">Sidkarta</a></div></footer>
 
+<script src="/js/symboler.js"></script>
 <script src="/js/supabase.js"></script>
 <script>
 /* Adapter: gör att sidans db/user/sample-anrop går mot Supabase (tabellen docs) i stället för claude.ai */
@@ -323,7 +325,9 @@ const store = { get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JS
 
 /* tema */
 (function(){const t=store.get('tema',null); if(t) document.documentElement.setAttribute('data-theme',t);
- $('#themeBtn').onclick=()=>{const cur=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);store.set('tema',n)};})();
+ $('#themeBtn').onclick=()=>{const cur=document.documentElement.getAttribute('data-theme')||'dark';const n=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);store.set('tema',n)};})();
+/* Hamburgermenyn (Väven 3.1): öppnas som helsida under 1100 px, stängs med Esc, länkval eller ny vy. */
+(function(){const b=$('#menyBtn');if(!b)return;const oppen=()=>document.body.classList.contains('meny-oppen');const satt=o=>{document.body.classList.toggle('meny-oppen',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Stäng menyn':'Öppna menyn')};b.onclick=()=>satt(!oppen());document.addEventListener('keydown',e=>{if(e.key==='Escape'&&oppen()){satt(false);b.focus()}});document.addEventListener('click',e=>{if(oppen()&&e.target.closest&&e.target.closest('#huvudmeny a'))satt(false)});addEventListener('hashchange',()=>satt(false));})();
 
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 const fmt = iso=>{if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';return d.toLocaleString('sv-SE',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Stockholm'})};
@@ -418,11 +422,19 @@ function inspExtra(x){
   const b=(x.bidrag||[]).filter(y=>y&&y.text).map(y=>`<div class="insp-bidrag"><b>${esc(BIDRAG_TYP[y.typ]||'Bidrag')}</b><br>${esc(y.text)}</div>`).join('');
   return kalla+b;
 }
+/* Väven 3.1 (Sju färger): inläggets platta får författarens teamfärg. */
+const SJU_TEAM=['etern','kallan','myceliet','blomman','lunden','barken','pollen'];
+const SIGILL_FARG={etern:'#F7EDE6',kallan:'#F7EDE6',lunden:'#F7EDE6',myceliet:'#141210',blomman:'#141210',barken:'#141210',pollen:'#141210'};
+function lagForSymbol(){const l={};(TEAM.people||[]).forEach(p=>(p.teams||[]).forEach(t=>(l[t]=l[t]||[]).push(p.id)));return l}
+function teamNyckel(au){const t=((au&&au.p&&au.p.teams)||[])[0]||'';const k=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return SJU_TEAM.includes(k)?k:''}
+function posterHero(){return `<div class="poster">${window.VCSymboler?`<div class="poster-sym" aria-hidden="true">${VCSymboler.helhet(lagForSymbol())}</div>`:''}<h1 class="poster-h"><span class="rad">Sju team.</span><span class="rad"><em>En</em> plats.</span></h1><div class="poster-band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Etern, Källan, Myceliet, Blomman, Lunden, Barken och Pollen bygger Vreta tillsammans. Varje platta i flödet har sitt teams färg.</p></div>`}
 function postCard(x){
   const au=authorOf(x.author);const via=x.postat_av&&x.author&&!x.author.startsWith('u:')?authorOf(x.postat_av):null;
   const cms=state.comments.filter(c=>c.post===x._id&&visible(c)).sort((a,b)=>Date.parse(postTime(a))-Date.parse(postTime(b)));
   const kindLabel={reportage:'Reportage från Vreta',team:x.team?('Teamet · '+x.team):'Teamet',svar:'Svar',inspiration:'Inspiration'+(x.inspiration&&x.inspiration.namn?' · '+x.inspiration.namn:'')}[x.typ]||'';
-  return `<article class="post ${esc(x.typ||'')}" id="post-${esc(x._id)}">
+  const tk=teamNyckel(au);
+  const sig=tk&&window.VCSymboler&&au.p?`<span class="tile-sigil" aria-hidden="true">${VCSymboler.sigil(au.p.name,au.p.role||'',au.p.element||'',SIGILL_FARG[tk])}</span>`:'';
+  return `<article class="post ${esc(x.typ||'')}"${tk?` data-team="${tk}"`:''} id="post-${esc(x._id)}">${sig}
    <div class="phead">${au.href?`<a href="${au.href}" aria-label="${esc(au.name)}">${authorAvatar(au)}</a>`:authorAvatar(au)}
     <div class="who">${kindLabel?`<span class="kind">${esc(kindLabel)}</span>`:''}
      ${au.href?`<a class="name" href="${au.href}">${esc(au.name)}</a>`:`<span class="name">${esc(au.name)}</span>`}
@@ -539,6 +551,7 @@ function viewFeed(filterPlace){
   const people=[...new Set(all.flatMap(x=>[authorOf(x.author).name]).filter(n=>n&&n!=='Okänd'&&n!=='Någon'))].sort((a,b)=>a.localeCompare(b,'sv'));
   const fb=feedBoxHtml();
   return `<div class="grid2"><section>
+   ${posterHero()}
    ${flodesFlikar('flode')}
    ${inspTeaser()}
    ${loginNote()}
