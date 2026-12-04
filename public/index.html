@@ -255,6 +255,7 @@ footer{border-top:1px solid var(--rule);padding-block:18px 28px;font-family:var(
 <footer><div class="wrap">Personerna är AI-skapade. Platsen och arbetet är verkliga. · <a href="#integritet">Integritetspolicy</a> · <a href="#villkor">Villkor</a> · <a href="/sa-marker-vi-ai">Så märker vi AI</a> · <a href="/sidkarta">Sidkarta</a></div></footer>
 
 <script src="/js/symboler.js"></script>
+<script src="/js/kartor.js"></script>
 <script src="/js/supabase.js"></script>
 <script>
 /* Adapter: gör att sidans db/user/sample-anrop går mot Supabase (tabellen docs) i stället för claude.ai */
@@ -622,12 +623,53 @@ function statusOf(p){
   if(e.typ==='ledig'||e.typ==='hogtid'){const t=(e.typ==='hogtid'?'Högtid: ':'Ledig: ')+(e.titel||'');return pavreta?{k:'fri',t:t+' (på Vreta, tillgänglig)'}:{k:'av',t}}
   if(e.typ==='resa'||/möte|workshop|kurs|ceremoni/i.test(e.titel||''))return {k:'upptagen',t:'Arbetar, inte tillgänglig: '+(e.titel||'')};
   return {k:'ledig',t:'Arbetar, tillgänglig: '+(e.titel||'')}}
+
+/* Läget just nu i tre delar (Mattias 2026-12-04): plats (på Vreta / annan ort / på väg), arbete (på jobb / ledig)
+   och tillgänglighet (tillgänglig / upptagen / frånvarande), plus vilket rum på Vreta och vad personen gör. */
+const RUM_ORD=[[/varpen|stormöte|ledningsgrupp|retro|kickoff|standup|demo|avstämning|dashboard|utvecklingssamtal|överlämning/i,'motesplatsen'],[/orangeri|mårten|stjärnkarta|musikkväll|musikafton/i,'orangeriet'],[/verkstad/i,'verkstaderna'],[/café|fika/i,'cafeet'],[/kök|middag|gåsmiddag|bak/i,'koken'],[/odling|vinterförberedelse|stamskydd|löv|skörd/i,'odlingen'],[/damm|morgonpromenad/i,'dammen'],[/ceremoni|elden|meditation|tipi/i,'andligheten'],[/övernattning|sängplats|natt/i,'boendet']];
+const TEAM_RUM={etern:'motesplatsen',kallan:'cafeet',myceliet:'verkstaderna',blomman:'orangeriet',lunden:'andligheten',barken:'motesplatsen',pollen:'cafeet'};
+function lageFor(p){
+  if(!p||p.special||p.id==='mattias-seger')return null; /* Mattias är en verklig person: hans plats visas aldrig */const e=currentEvent(p.id),j=justNu(p),s=statusOf(p);if(!j&&!e)return null;
+  const plats=String((j&&j.plats)||(e&&e.plats)||'');const rorelse=plats.includes('→');
+  const [fran,till]=rorelse?plats.split('→').map(x=>x.trim()):[null,null];
+  const paVreta=!rorelse&&/Vreta/i.test(plats)&&!(j&&j.hem&&!/Vreta/i.test(plats));
+  const vad=(e&&e.titel)||(j&&!j.hem?j.handelse:'')||'';
+  const hemresa=/^Resa hem/i.test(vad);const typ=e?e.typ:null;
+  const jobb=typ==='jobb'||(typ==='resa'&&!hemresa);
+  const k=s?s.k:'av';const tillg=k==='ledig'||k==='fri'?'tillganglig':k==='upptagen'||k==='aktiv'?'upptagen':'franvarande';
+  let rum=null;if(paVreta){const m=plats.match(/\(([^)]+)\)/);const txt=(m?m[1]:'')+' '+vad;const r=RUM_ORD.find(([re])=>re.test(txt));rum=r?r[1]:(TEAM_RUM[teamNyckel({p})]||'motesplatsen')}
+  let frac=.5;if(rorelse&&e){const a=Date.parse(e.start),b=Date.parse(e.slut||e.start);if(b>a)frac=Math.max(0,Math.min(1,(Date.now()-a)/(b-a)))}
+  const land=j&&j.land&&j.land!=='Sverige'&&!new RegExp('^'+j.land+'$','i').test(ortNamn(plats))?', '+j.land:'';
+  const ortNamnV=rorelse?ortNamn(till):(paVreta?'Vreta':ortNamn(plats));
+  const rumNamn=rum&&window.VCKartor?VCKartor.RUM[rum].namn:'';
+  return {paVreta,rorelse,fran:fran&&ortNamn(fran),till:till&&ortNamn(till),frac,vad,rum,rumNamn,ortNamn:ortNamnV+(land&&!rorelse?land:''),
+    platsText:rorelse?'På väg':paVreta?'På Vreta':'Annan ort',
+    ortText:rorelse?ortNamn(fran)+' → '+ortNamn(till):paVreta?'Vreta'+(rumNamn?' · '+rumNamn:''):ortNamnV+land,
+    arbete:jobb?'jobb':'ledig',arbeteText:jobb?'På jobb':'Ledig',tillg,tillgText:{tillganglig:'Tillgänglig',upptagen:'Upptagen',franvarande:'Frånvarande'}[tillg]};
+}
+const IKON={plats:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  resa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c5-10 11-10 16 0"/><path d="M16 13l4 4-4 1"/></svg>',
+  jobb:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg>',
+  ledig:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'};
+function lageChips(L,kort){if(!L)return '';
+  const pl=`<span class="vc-chip vc-plats${L.paVreta?' vreta':''}" title="${esc(L.ortText)}">${L.rorelse?IKON.resa:IKON.plats}<span>${esc(kort?L.platsText:L.platsText+' · '+L.ortText)}</span></span>`;
+  const ar=`<span class="vc-chip vc-arbete ${L.arbete}">${L.arbete==='jobb'?IKON.jobb:IKON.ledig}<span>${esc(L.arbeteText)}</span></span>`;
+  const ti=`<span class="vc-chip vc-tillg"><i class="vc-dot ${L.tillg}"></i><span>${esc(L.tillgText)}</span></span>`;
+  return `<span class="vc-lage${kort?' kort':''}">${pl}${ar}${ti}</span>`}
+function favoriterBlock(p){const f=state.favoriter;if(!f){loadFavoriter();return ''}const x=f.personer[p.id];if(!x)return '';
+  const ev=x.evenemang.map(id=>f.evenemang[id]).filter(Boolean);
+  return `<div class="vc-fav"><div><span class="label">Smultronställen</span><ul>${x.smultron.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+   <div><span class="label">Årliga favoriter</span><ul>${ev.map(e=>`<li><b>${esc(e.namn)}</b><small>${esc(e.ort)} · ${esc(e.manad)} · ca ${e.dagar} dagar · ${esc(e.typ)}</small></li>`).join('')}</ul></div></div>`}
+async function loadFavoriter(){if(state.favLaddar)return;state.favLaddar=true;try{const r=await fetch('/data/favoriter.json');state.favoriter=await r.json();render()}catch(e){state.favLaddar=false}}
+function kartLista(){return TEAM.people.filter(p=>!p.special).map(p=>({id:p.id,namn:p.name,foto:p.photo,ini:initials(p.name),tk:teamNyckel({p}),lage:lageFor(p)})).filter(x=>x.lage)}
 function ortNamn(x){x=String(x||'').trim();if(x.includes('→'))return 'På väg';x=x.replace(/\s*\(.*?\)\s*/g,'').split(',')[0].trim();return platsNamn(x)}
 function placeGroups(){const g={};for(const p of TEAM.people){if(p.special)continue;const j=justNu(p);if(!j)continue;const k=ortNamn(j.plats)+(j.land&&j.land!=='Sverige'?', '+j.land:'');(g[k]=g[k]||[]).push(p)}if(!g[VS])g[VS]=[];return Object.entries(g).sort((a,b)=>a[0]===VS?-1:b[0]===VS?1:b[1].length-a[1].length)}
 function placeSummary(n){const g=placeGroups();if(!g.length)return '<p class="hint">Platser läses in.</p>';return g.slice(0,n).map(([k,ps])=>`<p style="margin:0 0 6px"><b>${esc(k)}</b> <span class="hint">${ps.length} personer</span></p>`).join('')}
 function viewPlaces(){
   const g=placeGroups();const counts={};for(const x of sortPosts(state.posts))if(x.plats){const n=platsNamn(x.plats);counts[n]=(counts[n]||0)+1}
-  return `<h1 style="font-size:44px;margin-bottom:6px">Var alla är just nu</h1><p class="muted">Utifrån varje persons kalender. Saknas en händelse visas hemorten.</p>
+  return `<h1 style="font-size:44px;margin-bottom:6px">Var alla är just nu</h1><p class="muted">Utifrån varje persons kalender. Saknas en händelse visas hemorten. Peka på ett porträtt för att se vad personen gör.</p>
+  <div class="vc-kartor" id="kartor">${window.__kartHtml||'<p class="hint">Kartorna ritas …</p>'}</div>
+  <h2 style="font-size:30px;margin:28px 0 10px">Orter</h2>
   <div class="places">${g.map(([k,ps])=>`<div class="place"><div><h3 style="font-size:24px">${esc(k)}</h3><span class="hint">${ps.length?ps.length+' personer':'ingen här just nu'}${counts[k.split(',')[0]]?` · <a href="#plats-${encodeURIComponent(k.split(',')[0]).replace(/%/g,'_')}" class="chip" data-place="${esc(k.split(',')[0])}">${counts[k.split(',')[0]]} inlägg</a>`:''}</span></div><div class="faces">${ps.map(p=>`<a href="#p-${p.id}" title="${esc(p.name)} – ${esc(justNu(p)?.handelse||'')}">${avatar(p,'sm')}</a>`).join('')}</div></div>`).join('')}</div>
   <h2 style="font-size:30px;margin:28px 0 10px">Inlägg per plats</h2><div class="faces">${Object.entries(counts).sort((a,b)=>a[0]===VS?-1:b[0]===VS?1:b[1]-a[1]).map(([k,n])=>`<button class="btn ghost" data-place="${esc(k)}" type="button">${esc(k)} · ${n}</button>`).join('')}</div>`;
 }
@@ -650,7 +692,7 @@ function viewCatalog(){
 /* Personkort i Vreta Sound Systems anda, för katalogen och teamsidorna (Mattias 2026-12-04) */
 function personKort(p){const tk=teamNyckel({p});const sig=window.VCSymboler&&!p.special?VCSymboler.sigil(p.name,p.role||'',p.element||'',''):'';
     const foto=p.special?lanternSvg(64):p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}, AI-skapat porträtt" loading="lazy">`:`<span class="ini">${esc(initials(p.name))}</span>`;
-    return `<a class="person vc-kort"${tk?` data-team="${tk}"`:''} href="#p-${p.id}"><span class="kort-foto">${foto}</span><span class="kort-kropp">${sig?`<span class="kort-sigil" aria-hidden="true">${sig}</span>`:''}<b>${esc(p.name)}</b><small>${esc(p.role)}</small><small class="kort-team">${esc((p.teams||[]).join(' · '))}</small>${elPill(p)}</span></a>`}
+    return `<a class="person vc-kort"${tk?` data-team="${tk}"`:''} href="#p-${p.id}"><span class="kort-foto">${foto}</span><span class="kort-kropp">${sig?`<span class="kort-sigil" aria-hidden="true">${sig}</span>`:''}<b>${esc(p.name)}</b>${lageChips(lageFor(p),true)}<small>${esc(p.role)}</small><small class="kort-team">${esc((p.teams||[]).join(' · '))}</small>${elPill(p)}</span></a>`}
 function fillCatalog(){
   const f={q:$('#fq').value.trim(),team:$('#ft').value,el:$('#fe').value,kar:$('#fk').value};store.set('katalogfilter',f);
   const q=f.q.toLowerCase();
@@ -725,7 +767,9 @@ function viewProfile(id,tab){
     <h1 style="margin:6px 0">${esc(p.name)}</h1>
     ${state.profilAndrad&&state.profilAndrad[p.id]?`<p class="hint profil-andrad" style="margin:0 0 8px">Profilen senast ändrad ${esc(new Date(state.profilAndrad[p.id]).toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'}))}</p>`:''}
     <p style="font-size:21px;margin:0 0 10px" class="muted">${esc(p.role)}</p>
-    <div class="row">${elPill(p)}${j?`<span class="hint">Just nu: <b>${esc(platsNamn(j.plats))}${j.land&&j.land!=='Sverige'?', '+esc(j.land):''}</b>${j.handelse&&!j.hem?' · '+esc(j.handelse):''}</span>`:''}</div>
+    <div class="row">${elPill(p)}</div>
+    ${(()=>{const L=lageFor(p);return L?`<div class="vc-justnu"><span class="label">Just nu</span>${lageChips(L)}${L.vad?`<p>${esc(L.vad)}</p>`:''}</div>`:''})()}
+    ${favoriterBlock(p)}
     <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" type="button" data-tab="${k}" aria-selected="${k===tab}">${esc(l)}</button>`).join('')}</div>
     <div id="tabbody">${profileTab(p,tab)}</div>
    </div></div>`;
@@ -840,6 +884,7 @@ function render(){
   for(const id in drafts){const el=document.getElementById(id);if(el)el.value=drafts[id]}
   if(keep){const el=document.getElementById(keep.id);if(el){el.value=keep.v;el.focus();try{el.setSelectionRange(keep.s,keep.s)}catch(e){}}}
   if(h==='katalog')fillCatalog();
+  if(h==='platser'&&window.VCKartor)VCKartor.rita($('#kartor'),kartLista()).then(x=>{window.__kartHtml=x});
   if(h!==lastHash){window.scrollTo(0,0);lastHash=h}else window.scrollTo(0,sy);
 }
 window.addEventListener('hashchange',render);
