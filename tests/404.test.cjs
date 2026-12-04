@@ -22,7 +22,7 @@ function kontrollera(html) {
   const lankar = hrefs.filter((h) => !h.startsWith('#'));
   return {
     sidanFinns: /<html lang="sv">/.test(html) && /<meta charset="utf-8">/i.test(html) &&
-      html.includes('<title>Sidan finns inte här – luminusloom.net</title>') &&
+      html.includes('<title>Sidan finns inte här – vretacollective.com</title>') &&
       html.includes('<h1>Sidan finns inte här</h1>') && hrefs.includes('#innehall') && /id="innehall"/.test(html),
     noindex: /<meta name="robots" content="noindex">/.test(html),
     ingetSkript: !/<script/i.test(kod) && !/\son[a-z]+\s*=/i.test(kod) &&

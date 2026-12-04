@@ -1,4 +1,4 @@
-// Flödets filter: åtta taggar som kryssrutor, Gäst, Team och Band på luminusloom.net.
+// Flödets filter: åtta taggar som kryssrutor, Gäst, Team och Band på vretacollective.com.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
 const s = fs.readFileSync('public/index.html', 'utf8');

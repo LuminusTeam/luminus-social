@@ -6,7 +6,7 @@ const html = fs.readFileSync('public/tillganglighet.html', 'utf8');
 const utanKommentarer = html.replace(/<!--[\s\S]*?-->/g, '');
 const krav = {
   svenska: /<html lang="sv">/.test(html),
-  titel: /<title>Tillgänglighet – luminusloom\.net<\/title>/.test(html),
+  titel: /<title>Tillgänglighet – vretacollective\.com<\/title>/.test(html),
   hopplankForst: html.indexOf('class="hoppa"') > -1 && html.indexOf('class="hoppa"') < html.indexOf('<header'),
   mainId: /<main id="innehall">/.test(html),
   aiEtiketter: (html.match(/class="etikett">AI-skapat</g) || []).length >= 2,

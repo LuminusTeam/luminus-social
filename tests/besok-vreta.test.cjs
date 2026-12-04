@@ -6,7 +6,7 @@ const html = fs.readFileSync('public/besok-vreta.html', 'utf8');
 const utanKommentarer = html.replace(/<!--[\s\S]*?-->/g, '');
 const krav = {
   svenska: /<html lang="sv">/.test(html),
-  titel: /<title>Besök Vreta – luminusloom\.net<\/title>/.test(html),
+  titel: /<title>Besök Vreta – vretacollective\.com<\/title>/.test(html),
   hopplankForst: html.indexOf('class="hoppa"') > -1 && html.indexOf('class="hoppa"') < html.indexOf('<header'),
   aiEtiketter: (html.match(/class="etikett">AI-skapat</g) || []).length >= 2,
   signatur: (html.match(/Direction, Ideas, text and design by MS, editing and generation by AI/g) || []).length >= 2,

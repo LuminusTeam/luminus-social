@@ -9,7 +9,7 @@ const externa = [...utanKommentarer.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(
 const tillatna = ['https://systemicactions.com/', 'https://vretasound.com/', 'https://vri.earth/', 'https://www.instagram.com/luminus.loom1/', 'https://www.regenerativevoices.com/'];
 const krav = {
   svenska: /<html lang="sv">/.test(html),
-  titel: /<title>Kanaler – luminusloom\.net<\/title>/.test(html),
+  titel: /<title>Kanaler – vretacollective\.com<\/title>/.test(html),
   hopplankForst: html.indexOf('class="hoppa"') > -1 && html.indexOf('class="hoppa"') < html.indexOf('<header'),
   attaGrenarIOrdning: grenar.join(',') === 'luminus-loom,luminus-301,regenerative-voices,systemic-actions,vreta,vreta-sound-system,karavanen,ek-och-lin,leonid,vreta-kok',
   engelskRadPerGrupp: (utanKommentarer.match(/<p class="en" lang="en">/g) || []).length >= 9,
