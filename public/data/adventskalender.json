@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-02",
+ "uppdaterad": "2026-12-04",
  "luckor": [
   {
    "n": 1,
@@ -94,16 +94,20 @@
   {
    "n": 6,
    "d": "2026-12-04",
-   "titel": "",
+   "titel": "Bjällror över Vreta",
    "efter": "Bjällerklang",
    "trio": [
     "Micke Strand",
     "Elsa Rydén"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Adventshelg: glögg i uteköket.",
+   "bildtext": "En snöig bänk med lykta sydost om den frusna dammen i skymningen – första ljuset tänt i adventsljusstaken på bänken, två akustiska gitarrer lutade intill.",
    "fika": 6,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka06.jpg",
+   "ljud": "/audio/advent-lucka06.mp3",
+   "video": "/video/advent-lucka06.mp4",
+   "suno": "https://suno.com/song/c865e3e8-f0aa-4d6a-930d-f69b9d619080"
   },
   {
    "n": 7,
