@@ -326,6 +326,8 @@ const store = { get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JS
 /* tema */
 (function(){const t=store.get('tema',null); if(t) document.documentElement.setAttribute('data-theme',t);
  $('#themeBtn').onclick=()=>{const cur=document.documentElement.getAttribute('data-theme')||'dark';const n=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);store.set('tema',n)};})();
+/* Affischens intro spelas en gång per sidvisning (Mattias 2026-12-04: den upprepade sig vid omritning). */
+(function(){const h=document.documentElement;h.classList.add('vc-intro');setTimeout(()=>h.classList.remove('vc-intro'),2600)})();
 /* Hamburgermenyn (Väven 3.1): öppnas som helsida under 1100 px, stängs med Esc, länkval eller ny vy. */
 (function(){const b=$('#menyBtn');if(!b)return;const oppen=()=>document.body.classList.contains('meny-oppen');const satt=o=>{document.body.classList.toggle('meny-oppen',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Stäng menyn':'Öppna menyn')};b.onclick=()=>satt(!oppen());document.addEventListener('keydown',e=>{if(e.key==='Escape'&&oppen()){satt(false);b.focus()}});document.addEventListener('click',e=>{if(oppen()&&e.target.closest&&e.target.closest('#huvudmeny a'))satt(false)});addEventListener('hashchange',()=>satt(false));})();
 
@@ -427,7 +429,7 @@ const SJU_TEAM=['etern','kallan','myceliet','blomman','lunden','barken','pollen'
 const SIGILL_FARG={etern:'#F7EDE6',kallan:'#F7EDE6',lunden:'#F7EDE6',myceliet:'#141210',blomman:'#141210',barken:'#141210',pollen:'#141210'};
 function lagForSymbol(){const l={};(TEAM.people||[]).forEach(p=>(p.teams||[]).forEach(t=>(l[t]=l[t]||[]).push(p.id)));return l}
 function teamNyckel(au){const t=((au&&au.p&&au.p.teams)||[])[0]||'';const k=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return SJU_TEAM.includes(k)?k:''}
-function posterHero(){return `<div class="poster">${window.VCSymboler?`<div class="poster-sym" aria-hidden="true">${VCSymboler.helhet(lagForSymbol())}</div>`:''}<h1 class="poster-h"><span class="rad">Sju team.</span><span class="rad"><em>En</em> plats.</span></h1><div class="poster-band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Etern, Källan, Myceliet, Blomman, Lunden, Barken och Pollen bygger Vreta tillsammans. Varje platta i flödet har sitt teams färg.</p></div>`}
+function posterHero(){return `<div class="poster">${window.VCSymboler?`<div class="poster-sym" aria-hidden="true" style="--vc-varv-delay:-${(Date.now()/1000%120).toFixed(1)}s">${VCSymboler.helhet(lagForSymbol())}</div>`:''}<h1 class="poster-h"><span class="rad">Sju team.</span><span class="rad"><em>En</em> plats.</span></h1><div class="poster-band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Etern, Källan, Myceliet, Blomman, Lunden, Barken och Pollen bygger Vreta tillsammans. Varje platta i flödet har sitt teams färg.</p></div>`}
 function postCard(x){
   const au=authorOf(x.author);const via=x.postat_av&&x.author&&!x.author.startsWith('u:')?authorOf(x.postat_av):null;
   const cms=state.comments.filter(c=>c.post===x._id&&visible(c)).sort((a,b)=>Date.parse(postTime(a))-Date.parse(postTime(b)));

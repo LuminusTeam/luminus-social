@@ -17,6 +17,7 @@ function kontroll(html, css) {
   r.sjuTeamfarger = ['etern','kallan','myceliet','blomman','lunden','barken','pollen'].every(t => new RegExp('\\.post\\[data-team="' + t + '"\\]\\{background:var\\(--t-' + t + '\\)').test(css));
   r.symboler = html.includes('<script src="/js/symboler.js"></script>') && html.includes('VCSymboler.sigil(') && html.includes('VCSymboler.helhet(');
   r.lugntLage = /@media \(prefers-reduced-motion:no-preference\)\{[^]*animation:vc-varv/.test(css);
+  r.introEnGang = /h\.classList\.add\('vc-intro'\);setTimeout\(\(\)=>h\.classList\.remove\('vc-intro'\)/.test(html) && /\.vc-intro \.poster-h \.rad\{animation:vc-upp/.test(css) && !/\n  \.poster-h \.rad\{animation/.test(css);
   r.ingenExternResurs = !/https?:\/\//.test(css) && !/@import/.test(css);
   return r;
 }
@@ -33,6 +34,7 @@ const varianter = [
   [html, css + '\n@import url("https://fonts.example/x.css");'],
   [html.replace('aria-expanded="false" aria-controls="huvudmeny"', ''), css],
   [html.replace("VCSymboler.sigil(", "VCSymboler.x("), css],
+  [html, css.replace('.vc-intro .poster-h .rad{animation:vc-upp', '.poster-h .rad{animation:vc-upp')],
 ];
 ut.testetFangar = varianter.every(([h, c]) => !Object.values(kontroll(h, c)).every(Boolean));
 ut.ok = Object.values(ut).every(Boolean);

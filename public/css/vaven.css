@@ -157,12 +157,14 @@ footer{border-top:0;color:var(--ink-soft)}
 
 /* Rörelse: affischen vävs fram, plattorna lyfter, symbolen vrider sig långsamt. Allt stängs av i lugnt läge. */
 @media (prefers-reduced-motion:no-preference){
-  .poster-h .rad{animation:vc-upp .9s cubic-bezier(.2,.7,.2,1) both}
-  .poster-h .rad:nth-child(2){animation-delay:.12s}
-  .poster-band i{transform-origin:left;animation:vc-trad .7s cubic-bezier(.2,.7,.2,1) both}
-  .poster-band i:nth-child(2){animation-delay:.06s}.poster-band i:nth-child(3){animation-delay:.12s}.poster-band i:nth-child(4){animation-delay:.18s}.poster-band i:nth-child(5){animation-delay:.24s}.poster-band i:nth-child(6){animation-delay:.3s}.poster-band i:nth-child(7){animation-delay:.36s}
-  .poster-sym svg{animation:vc-varv 120s linear infinite}
-  .poster-sym .vc-lag{animation:vc-tona 1.2s ease-out both}
+  /* Introt spelas bara en gång per sidvisning: klassen vc-intro finns de första sekunderna, sedan ritas affischen om utan rörelse */
+  .vc-intro .poster-h .rad{animation:vc-upp .9s cubic-bezier(.2,.7,.2,1) both}
+  .vc-intro .poster-h .rad:nth-child(2){animation-delay:.12s}
+  .vc-intro .poster-band i{transform-origin:left;animation:vc-trad .7s cubic-bezier(.2,.7,.2,1) both}
+  .vc-intro .poster-band i:nth-child(2){animation-delay:.06s}.vc-intro .poster-band i:nth-child(3){animation-delay:.12s}.vc-intro .poster-band i:nth-child(4){animation-delay:.18s}.vc-intro .poster-band i:nth-child(5){animation-delay:.24s}.vc-intro .poster-band i:nth-child(6){animation-delay:.3s}.vc-intro .poster-band i:nth-child(7){animation-delay:.36s}
+  .vc-intro .poster-sym .vc-lag{animation:vc-tona 1.2s ease-out both}
+  /* Symbolens varv fortsätter där det var när sidan ritas om (fördröjningen räknas från klockan) */
+  .poster-sym svg{animation:vc-varv 120s linear infinite;animation-delay:var(--vc-varv-delay,0s)}
   .post[data-team]{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
   .post[data-team]:hover{transform:translateY(-3px) rotate(-.3deg);box-shadow:0 18px 40px rgba(0,0,0,.28)}
   .meny-oppen nav.main a{animation:vc-in .45s cubic-bezier(.2,.7,.2,1) both}
