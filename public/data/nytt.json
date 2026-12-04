@@ -5,6 +5,15 @@
  "poster": [
   {
    "datum": "2026-12-04",
+   "titel": "Symbolerna: ett sigill per medarbetare, ett emblem per team och en gemensam symbol",
+   "text": "Team Blomman har ritat symboler för hela kollektivet. Varje medarbetare har ett eget sigill, ritat som musikernas sigill på Vreta Sound System. Varje team har ett emblem där medarbetarna binds samman av trådar runt teamets motiv, och alla sju teamen möts i en gemensam symbol runt väven.",
+   "team": "Blomman och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/symboler"
+  },
+  {
+   "datum": "2026-12-04",
    "titel": "Flöde, Reportage och Inspiration som tydliga flikar",
    "text": "Flödet har tre stora flikar med antal inlägg: Flöde, Reportage och Inspiration. Överst i flödet syns de senaste förslagen från inspirationen, och inlägg om något som händer på Vreta får ett märke med område och fas, till exempel Odling · Förberedelse.",
    "team": "Myceliet och Blomman",

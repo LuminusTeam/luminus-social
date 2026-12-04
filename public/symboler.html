@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  Symbolerna – Vreta Collective (luminusloom.net)
+  Mattias 2026-12-04: en symbol per team som binder samman medarbetarna, alla i en gemensam symbol,
+  och ett eget sigill per medarbetare som på Vreta Sound System. Team Blomman, designsystem 3.0.
+  Direction, Ideas, text and design by MS, editing and generation by AI.
+  Fristående sida: inga externa resurser, inga kakor, ingen spårning. Data: /data/team-symboler.json.
+-->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symbolerna – Vreta Collective</title>
+<meta name="description" content="En gemensam symbol för hela kollektivet, ett emblem för vart och ett av de sju teamen och ett eget sigill för varje medarbetare.">
+<link rel="stylesheet" href="/fonts/typsnitt.css">
+<style>
+  :root { --ground:#12152A; --raised:#1B2040; --sunk:#0C0F20; --ink:#EDE6D8; --muted:#B8B2C8; --hair:#343B63; --weft:#D9BC72; --weft-text:#E2C886; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--ink); font:17px/27px "Instrument Sans", system-ui, sans-serif; }
+  .hoppa { position:absolute; left:-999px; top:0; padding:.5rem 1rem; background:var(--ink); color:var(--ground); }
+  .hoppa:focus { left:1rem; top:1rem; }
+  a { color:var(--ink); }
+  a:focus-visible, button:focus-visible, .hoppa:focus-visible { outline:2px solid var(--weft); outline-offset:2px; }
+  header, main, footer { max-width:1120px; margin:0 auto; padding:16px; }
+  header p { margin:0; }
+  .label { font:500 12px/16px "DM Mono", ui-monospace, monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--weft-text); }
+  h1 { font:italic 500 clamp(44px, 8vw, 72px)/1 "Bodoni Moda", Didot, Georgia, serif; margin:8px 0 16px; }
+  h2 { font:italic 500 clamp(30px, 5vw, 44px)/1.05 "Bodoni Moda", Didot, Georgia, serif; margin:0 0 6px; }
+  .lead { max-width:62ch; color:var(--muted); margin:0 0 24px; }
+  .hel { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:center; margin:16px 0 48px; }
+  @media (min-width:800px) { .hel { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } }
+  .vc-helhet { width:100%; max-width:520px; height:auto; display:block; margin:0 auto; }
+  .lagnav { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+  .lagnav a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1px solid var(--hair); border-radius:999px; text-decoration:none; font:500 13px/1 "DM Mono", ui-monospace, monospace; }
+  .lagnav a::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--c); }
+  .lag { border-top:1px solid var(--hair); padding:40px 0; scroll-margin-top:16px; }
+  .laghuvud { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:center; margin-bottom:24px; }
+  @media (min-width:700px) { .laghuvud { grid-template-columns:220px minmax(0,1fr); } }
+  .vc-emblem { width:100%; max-width:220px; height:auto; display:block; }
+  .lag .ord { color:var(--c); font:500 13px/1 "DM Mono", ui-monospace, monospace; letter-spacing:.08em; margin:0 0 8px; }
+  .lag .om { color:var(--muted); margin:0; max-width:60ch; }
+  .folk { display:grid; grid-template-columns:repeat(auto-fill, minmax(128px, 1fr)); gap:12px; margin:0; padding:0; list-style:none; }
+  .folk li { background:var(--raised); border:1px solid var(--hair); border-radius:12px; padding:12px; text-align:center; }
+  .vc-sigil { width:84px; height:84px; display:block; margin:0 auto 6px; color:var(--c); }
+  .folk b { display:block; font:600 15px/20px "Instrument Sans", system-ui, sans-serif; }
+  .folk span { display:block; font:400 12px/16px "DM Mono", ui-monospace, monospace; color:var(--muted); }
+  .forklaring { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin:0 0 40px; padding:0; list-style:none; }
+  .forklaring li { border:1px solid var(--hair); border-radius:12px; padding:16px; color:var(--muted); }
+  .forklaring b { color:var(--ink); display:block; margin-bottom:4px; }
+  footer { border-top:1px solid var(--hair); color:var(--muted); font-size:15px; }
+  footer p { margin:8px 0; }
+  .etikett { display:inline-block; padding:0 8px; border:1px solid var(--hair); border-radius:6px; font:500 12px/20px "DM Mono", ui-monospace, monospace; }
+  /* rörelse: lugn, som en väv som andas */
+  .vc-spin { transform-origin:0 0; animation:vc-varv var(--sp, 60s) linear infinite; }
+  .vc-orb { transform-origin:0 0; animation:vc-varv var(--sp, 9s) linear infinite; }
+  .vc-rg { animation:vc-andas 6s ease-in-out infinite; animation-delay:calc(var(--i) * -.6s); transform-origin:0 0; }
+  .vc-motiv { transform-origin:0 0; animation:vc-varv 120s linear infinite; }
+  .vc-helhet .vc-lag { transition:transform .28s cubic-bezier(.2,.7,.2,1); }
+  .vc-trad { stroke-dasharray:140; stroke-dashoffset:140; animation:vc-rita 1.2s cubic-bezier(.65,0,.35,1) .3s forwards; }
+  @keyframes vc-varv { to { transform:rotate(360deg); } }
+  @keyframes vc-andas { 0%,100% { transform:scale(1); opacity:.85; } 50% { transform:scale(1.04); opacity:1; } }
+  @keyframes vc-rita { to { stroke-dashoffset:0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .vc-spin, .vc-orb, .vc-rg, .vc-motiv { animation:none; }
+    .vc-trad { animation:none; stroke-dashoffset:0; }
+  }
+  /* F60 utskrift start – samma block på alla fristående sidor, AI-skapat (B-051) */
+  @media print {
+    *, *::before, *::after { background: #fff !important; color: #000 !important; box-shadow: none !important; text-shadow: none !important; }
+    body { font-size: 11pt; line-height: 1.45; }
+    .hoppa { display: none !important; }
+    header, main, footer { max-width: none; margin: 0; padding: 0 0 .5rem; }
+    a { text-decoration: underline; }
+    a[href^='/']::after { content: " (luminusloom.net" attr(href) ")"; font-size: .9em; }
+    a[href='/']::after { content: " (luminusloom.net)"; }
+    header > a[href='/']::after { content: ""; }
+    a[href^='http']::after { content: " (" attr(href) ")"; font-size: .9em; overflow-wrap: anywhere; }
+    .etikett, .ai { border: 1px solid #000 !important; }
+    h1, h2 { break-after: avoid; }
+    li, section { break-inside: avoid; }
+    footer { border-top: 1px solid #000; }
+    footer::after { content: "Utskrift från luminusloom.net. Allt innehåll är AI-skapat."; display: block; margin-top: .5rem; }
+  }
+  /* F60 utskrift slut */
+</style>
+</head>
+<body>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<header>
+  <p class="label"><a href="/">Vreta Collective</a> · tidigare Luminus Loom</p>
+</header>
+<main id="innehall">
+  <p class="label">Designsystem 3.0 · Team Blomman</p>
+  <h1>Symbolerna</h1>
+  <p class="lead">Kollektivet är en väv. Varje medarbetare har ett eget sigill, varje team ett emblem där medarbetarna binds samman av trådar, och alla sju teamen möts i en gemensam symbol runt väven i mitten.</p>
+
+  <section class="hel" aria-labelledby="helhet-rubrik">
+    <div id="helhet"></div>
+    <div>
+      <h2 id="helhet-rubrik">Helheten</h2>
+      <p class="lead">Sju team i en krets. Trådarna mellan dem är alla de samarbeten som korsar teamgränserna, och guldtråden i mitten är inslaget som går genom allt vi gör på Vreta.</p>
+      <ul class="lagnav" id="lagnav" aria-label="Gå till ett team"></ul>
+    </div>
+  </section>
+
+  <ul class="forklaring" aria-label="Så läser du symbolerna">
+    <li><b>Sigillet</b>Ritas ur namnet och rollen, som musikernas sigill på Vreta Sound System. Ringarna och strålarna följer elementet: hela ringar för Eld, streckade för Luft, vågor för Vatten och kvadrater för Jord.</li>
+    <li><b>Emblemet</b>Teamets motiv i mitten kommer från teamets skiva på Vreta Sound System. Runt det sitter en punkt per medarbetare i elementets färg, och trådarna binder ihop dem.</li>
+    <li><b>Färgerna</b>Varje team har skivans färg. Punkterna och sigillen har elementets färg: Eld, Luft, Vatten och Jord.</li>
+  </ul>
+
+  <div id="lagen"><p class="lead">Symbolerna ritas …</p></div>
+</main>
+<footer>
+  <p><span class="etikett">AI-skapat</span> Teamet består av AI-skapade karaktärer och symbolerna är AI-skapade. <span lang="en">Direction, Ideas, text and design by MS, editing and generation by AI</span>.</p>
+  <p><a href="/sidkarta">Sidkarta</a> · <a href="/sa-marker-vi-ai">Så märker vi AI</a></p>
+  <p>Senast ändrad <time datetime="2026-12-04">4 december 2026</time>.</p>
+</footer>
+<script src="/js/symboler.js"></script>
+<script>
+(function(){
+  var S = window.VCSymboler, esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var slugTeam = function(t){ return t.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+  fetch("/data/team-symboler.json").then(function(r){ return r.json(); }).then(function(d){
+    var lag = {};
+    S.ORDNING.forEach(function(t){ lag[t] = []; });
+    d.personer.forEach(function(p){ (p.teams || []).forEach(function(t){ if(lag[t]) lag[t].push(p); }); });
+    document.getElementById("helhet").innerHTML = S.helhet(lag);
+    document.getElementById("lagnav").innerHTML = S.ORDNING.map(function(t){ return '<li><a href="#lag-' + slugTeam(t) + '" style="--c:' + S.TEAMS[t].farg + '">' + esc(t) + ' · ' + lag[t].length + '</a></li>'; }).join("");
+    document.getElementById("lagen").innerHTML = S.ORDNING.map(function(t){
+      var T = S.TEAMS[t], m = lag[t];
+      return '<section class="lag" id="lag-' + slugTeam(t) + '" style="--c:' + T.farg + '" aria-labelledby="rub-' + slugTeam(t) + '">' +
+        '<div class="laghuvud">' + S.teamEmblem(t, m) + '<div><p class="ord">' + esc(T.ord) + '</p><h2 id="rub-' + slugTeam(t) + '">' + esc(t) + '</h2><p class="om">' + m.length + ' medarbetare, sammanbundna i teamets emblem.</p></div></div>' +
+        '<ul class="folk">' + m.map(function(p){ return '<li>' + S.sigil(p.name, p.role, p.element, S.EL[p.element] || T.farg) + '<b>' + esc(p.name) + '</b><span>' + esc(p.element || "–") + '</span></li>'; }).join("") + '</ul></section>';
+    }).join("");
+  }).catch(function(){ document.getElementById("lagen").innerHTML = '<p class="lead">Symbolerna kunde inte hämtas just nu. Ladda om sidan.</p>'; });
+})();
+</script>
+</body>
+</html>

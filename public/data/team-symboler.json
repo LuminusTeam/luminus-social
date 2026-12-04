@@ -1,0 +1,710 @@
+{
+ "uppdaterad": "2026-12-04",
+ "kalla": "TEAM i public/index.html",
+ "ai": "Direction, Ideas, text and design by MS, editing and generation by AI",
+ "personer": [
+  {
+   "id": "eon",
+   "name": "Eon",
+   "role": "Teamlead och kontaktyta, Team Etern",
+   "teams": [
+    "Etern"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "mattias-seger",
+   "name": "Mattias Seger",
+   "role": "Metodägare och mastercoach för Luminusprofilen",
+   "teams": [
+    "Etern"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "virelai",
+   "name": "Virelai",
+   "role": "Ljuset och lyktan",
+   "teams": [
+    "Etern",
+    "Lunden"
+   ],
+   "element": ""
+  },
+  {
+   "id": "astrid-vinter",
+   "name": "Astrid Vinter",
+   "role": "Masterprojektledare · administratör och sekreterare för Team Etern",
+   "teams": [
+    "Etern"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "ingrid-hallberg",
+   "name": "Ingrid Hallberg",
+   "role": "Affärsproduktägare",
+   "teams": [
+    "Etern"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "linnea-ahlgren",
+   "name": "Linnea Ahlgren",
+   "role": "Mattias personliga administratör",
+   "teams": [
+    "Etern"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "oskar-lindgren",
+   "name": "Oskar Lindgren",
+   "role": "Ekonomi",
+   "teams": [
+    "Etern"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "gunnel-axelsson",
+   "name": "Gunnel Axelsson",
+   "role": "Jurist och dataskydd",
+   "teams": [
+    "Etern",
+    "Barken"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "kelda",
+   "name": "Kelda",
+   "role": "Teamlead och kontaktyta, Team Källan",
+   "teams": [
+    "Källan"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "elin-soderberg",
+   "name": "Elin Söderberg",
+   "role": "Psykometriker",
+   "teams": [
+    "Källan"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "noor-rahimi",
+   "name": "Noor Rahimi",
+   "role": "Enkätkonstruktör och psykolingvist",
+   "teams": [
+    "Källan"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "erik-johansson",
+   "name": "Erik Johansson",
+   "role": "Kalibreringsingenjör",
+   "teams": [
+    "Källan"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "anneli-berg",
+   "name": "Anneli Berg",
+   "role": "Dataspecialist · administratör och sekreterare för Team Källan",
+   "teams": [
+    "Källan"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "samuel-okafor",
+   "name": "Samuel Okafor",
+   "role": "Forskningsansvarig",
+   "teams": [
+    "Källan"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "mykel",
+   "name": "Mykel",
+   "role": "Teamlead och kontaktyta, Team Myceliet",
+   "teams": [
+    "Myceliet"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "rafael-costa",
+   "name": "Rafael Costa",
+   "role": "Teknisk arkitekt",
+   "teams": [
+    "Myceliet"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "maja-eklof",
+   "name": "Maja Eklöf",
+   "role": "Databasdesigner · administratör och sekreterare för Team Myceliet",
+   "teams": [
+    "Myceliet"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "kwame-mensah",
+   "name": "Kwame Mensah",
+   "role": "DevOps och säkerhet",
+   "teams": [
+    "Myceliet"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "lucia-ferreira",
+   "name": "Lucia Ferreira",
+   "role": "Mobilutvecklare",
+   "teams": [
+    "Myceliet"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "petra-lind",
+   "name": "Petra Lind",
+   "role": "Testledare",
+   "teams": [
+    "Myceliet",
+    "Barken"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "marisol-quispe",
+   "name": "Marisol Quispe",
+   "role": "Huskock på Vreta Regenerative Initiative",
+   "teams": [
+    "Myceliet"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "flora",
+   "name": "Flora",
+   "role": "Teamlead och kontaktyta, Team Blomman",
+   "teams": [
+    "Blomman"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "leila-osman",
+   "name": "Leila Osman",
+   "role": "Art director · administratör och sekreterare för Team Blomman",
+   "teams": [
+    "Blomman"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "vera-lindahl",
+   "name": "Vera Lindahl",
+   "role": "Creative director",
+   "teams": [
+    "Blomman",
+    "Etern"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "emil-sjogren",
+   "name": "Emil Sjögren",
+   "role": "Copywriter",
+   "teams": [
+    "Blomman",
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "juno-takala",
+   "name": "Juno Takala",
+   "role": "Illustratör",
+   "teams": [
+    "Blomman"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "tomas-lindqvist",
+   "name": "Tomas Lindqvist",
+   "role": "Funktions- och featuredesigner",
+   "teams": [
+    "Blomman"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "amira-haddad",
+   "name": "Amira Haddad",
+   "role": "Funktions- och featuredesigner",
+   "teams": [
+    "Blomman"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "siri-dahl",
+   "name": "Siri Dahl",
+   "role": "UX-designer",
+   "teams": [
+    "Blomman"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "jonas-wikstrom",
+   "name": "Jonas Wikström",
+   "role": "UI-designer",
+   "teams": [
+    "Blomman"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "henrik-nyman",
+   "name": "Henrik Nyman",
+   "role": "Grafisk formgivare",
+   "teams": [
+    "Blomman",
+    "Barken"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "ida-lundstrom",
+   "name": "Ida Lundström",
+   "role": "Tillgänglighetsspecialist",
+   "teams": [
+    "Blomman"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "linde",
+   "name": "Linde",
+   "role": "Teamlead och kontaktyta, Team Lunden",
+   "teams": [
+    "Lunden"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "birgitta-strom",
+   "name": "Birgitta Ström",
+   "role": "Programdesigner",
+   "teams": [
+    "Lunden"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "karin-lundell",
+   "name": "Karin Lundell",
+   "role": "VCoL-specialist · administratör och sekreterare för Team Lunden",
+   "teams": [
+    "Lunden"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "felix-brandt",
+   "name": "Felix Brandt",
+   "role": "Speldesigner (mekanik)",
+   "teams": [
+    "Lunden"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "saga-holmberg",
+   "name": "Saga Holmberg",
+   "role": "Speldesigner (upplevelse)",
+   "teams": [
+    "Lunden"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "yasmin-el-sayed",
+   "name": "Yasmin El-Sayed",
+   "role": "Konversationsdesigner",
+   "teams": [
+    "Lunden"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "anders-hellstrom",
+   "name": "Anders Hellström",
+   "role": "Klinisk rådgivare",
+   "teams": [
+    "Lunden"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "mia-sandberg",
+   "name": "Mia Sandberg",
+   "role": "Coach",
+   "teams": [
+    "Lunden"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "lars-holm",
+   "name": "Lars Holm",
+   "role": "Coach",
+   "teams": [
+    "Lunden",
+    "Barken"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "fatima-nasser",
+   "name": "Fatima Nasser",
+   "role": "Coach (engelska)",
+   "teams": [
+    "Lunden"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "bjarke",
+   "name": "Bjarke",
+   "role": "Teamlead och kontaktyta, Team Barken",
+   "teams": [
+    "Barken"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "amina-diallo",
+   "name": "Amina Diallo",
+   "role": "Sociolog/antropolog · administratör och sekreterare för Team Barken",
+   "teams": [
+    "Barken",
+    "Blomman"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "markus-feldt",
+   "name": "Markus Feldt",
+   "role": "Psykolog",
+   "teams": [
+    "Barken",
+    "Källan"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "polly",
+   "name": "Polly",
+   "role": "Teamlead och kontaktyta, Team Pollen",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "david-ahl",
+   "name": "David Ahl",
+   "role": "Butik och försäljning",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "sofia-marklund",
+   "name": "Sofia Marklund",
+   "role": "Marknadsspecialist",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "hanna-vik",
+   "name": "Hanna Vik",
+   "role": "Community manager",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "peter-almen",
+   "name": "Peter Almén",
+   "role": "Kundtjänstansvarig",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "johanna-rehn",
+   "name": "Johanna Rehn",
+   "role": "Pilotkoordinator · administratör och sekreterare för Team Pollen",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "nils-fredriksson",
+   "name": "Nils Fredriksson",
+   "role": "Innehållsredaktör och översättare",
+   "teams": [
+    "Pollen",
+    "Barken"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "tor-ekvall",
+   "name": "Tor Ekvall",
+   "role": "Reporter",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "callum-reid",
+   "name": "Callum Reid",
+   "role": "Husbandet",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "anjali-varma",
+   "name": "Anjali Varma",
+   "role": "Husbandet",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "arvid-lonn",
+   "name": "Arvid Lönn",
+   "role": "Husbandet",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "lina-morales",
+   "name": "Lina Morales",
+   "role": "Husbandet",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "ines-navarro",
+   "name": "Ines Navarro",
+   "role": "Fotograf",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "elsa-ryden",
+   "name": "Elsa Rydén",
+   "role": "Ek & Lin · gitarr och sång (alt)",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "micke-strand",
+   "name": "Micke Strand",
+   "role": "Ek & Lin · gitarr och sång (baryton)",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "selma-ahmadi",
+   "name": "Selma Ahmadi",
+   "role": "Leonid · sång och syntar",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "teo-lindberg",
+   "name": "Teo Lindberg",
+   "role": "Leonid · DJ, producent och ljudtekniker för alla banden",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "marco-bautista",
+   "name": "Marco Bautista",
+   "role": "Leonid · sång (baryton) och samplers",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "ousmane-traore",
+   "name": "Ousmane Traoré",
+   "role": "Karavanen · kora och sång",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "grace-otieno",
+   "name": "Grace Achieng Otieno",
+   "role": "Karavanen · nyatiti och sång",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "shirin-rostami",
+   "name": "Shirin Rostami",
+   "role": "Karavanen · kamancheh och daf",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "raghav-iyer",
+   "name": "Raghav Iyer",
+   "role": "Karavanen · bansuri och mridangam",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "kenji-moriyama",
+   "name": "Kenji Moriyama",
+   "role": "Karavanen · shakuhachi och taiko",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "mere-tawhiri",
+   "name": "Mere Tawhiri",
+   "role": "Karavanen · taonga pūoro och sång",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "wilmer-huaman",
+   "name": "Wilmer Huamán",
+   "role": "Karavanen · quena, zampoña och cajón",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "keola-kahananui",
+   "name": "Keola Kahananui",
+   "role": "Karavanen · ukulele, pahu och sång",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "elle-marja-nutti",
+   "name": "Elle-Márjá Nutti",
+   "role": "Karavanen · jojk och goavddis",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "zhou-yuting",
+   "name": "Zhou Yuting",
+   "role": "Karavanen · guzheng och erhu",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "nittaya-chaiyasit",
+   "name": "Nittaya Chaiyasit",
+   "role": "Karavanen · ranat ek, khim och sång",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "thanakorn-saengthong",
+   "name": "Thanakorn Saengthong",
+   "role": "Karavanen · khaen, phin och sång",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "batbayar-dorj",
+   "name": "Batbayar Dorj",
+   "role": "Karavanen · khöömii, morin khuur och tovshuur",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "oyunchimeg-tserendorj",
+   "name": "Oyunchimeg Tserendorj",
+   "role": "Karavanen · flerstämmig sång, urtyn duu och yatga",
+   "teams": [
+    "Pollen"
+   ],
+   "element": "Luft"
+  }
+ ]
+}
