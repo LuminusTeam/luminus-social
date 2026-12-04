@@ -5,8 +5,17 @@
  "poster": [
   {
    "datum": "2026-12-04",
-   "titel": "Vreta Collective heter nu Vreta Collective",
-   "text": "Sajten byter namn till Vreta Collective och flyttar till vretacollective.com. Gamla länkar till vretacollective.com leder vidare till den nya adressen, så lappar och QR-koder fungerar som förut.",
+   "titel": "Ny väv: designsystem 3.0 på sociala sidan",
+   "text": "Sociala sidan får Vreta Collectives designsystem 3.0. Porträtten är nu runda med en tunn ring i stället för valvbågar, rubrikerna sätts i Bodoni och korten har mjukare hörn. Dag- och nattläget följer de nya färgerna för varp och väft.",
+   "team": "Blomman och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/"
+  },
+  {
+   "datum": "2026-12-04",
+   "titel": "Luminus Loom heter nu Vreta Collective",
+   "text": "Sajten byter namn till Vreta Collective och flyttar till vretacollective.com. Gamla länkar till luminusloom.net leder vidare till den nya adressen, så lappar och QR-koder fungerar som förut.",
    "team": "Etern, Blomman och Myceliet",
    "status": "forhandsgranskning",
    "ai": true,
