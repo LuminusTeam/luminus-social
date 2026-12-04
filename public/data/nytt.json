@@ -1,16 +1,25 @@
 {
  "version": 1,
  "uppdaterad": "2026-12-04",
- "ai_markning": "Allt innehåll på luminusloom.net är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
+ "ai_markning": "Allt innehåll på vretacollective.com är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
  "poster": [
   {
    "datum": "2026-12-04",
-   "titel": "Luminus Loom heter nu Vreta Collective",
-   "text": "Sajten byter namn till Vreta Collective och flyttar till vretacollective.com. Gamla länkar till luminusloom.net leder vidare till den nya adressen, så lappar och QR-koder fungerar som förut.",
+   "titel": "Vreta Collective heter nu Vreta Collective",
+   "text": "Sajten byter namn till Vreta Collective och flyttar till vretacollective.com. Gamla länkar till vretacollective.com leder vidare till den nya adressen, så lappar och QR-koder fungerar som förut.",
    "team": "Etern, Blomman och Myceliet",
    "status": "forhandsgranskning",
    "ai": true,
    "lank": "/"
+  },
+  {
+   "datum": "2026-12-04",
+   "titel": "Symbolerna: ett sigill per medarbetare, ett emblem per team och en gemensam symbol",
+   "text": "Team Blomman har ritat symboler för hela kollektivet. Varje medarbetare har ett eget sigill, ritat som musikernas sigill på Vreta Sound System. Varje team har ett emblem där medarbetarna binds samman av trådar runt teamets motiv, och alla sju teamen möts i en gemensam symbol runt väven.",
+   "team": "Blomman och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/symboler"
   },
   {
    "datum": "2026-12-04",
@@ -86,8 +95,8 @@
   },
   {
    "datum": "2026-12-02",
-   "titel": "Förklaring på Nytt på Loom",
-   "text": "Sidan Nytt på Loom förklarar nu vad förhandsgranskning betyder: att ändringen är byggd men inte granskad och godkänd än. Allt innehåll är AI-skapat.",
+   "titel": "Förklaring på Nytt i kollektivet",
+   "text": "Sidan Nytt i kollektivet förklarar nu vad förhandsgranskning betyder: att ändringen är byggd men inte granskad och godkänd än. Allt innehåll är AI-skapat.",
    "team": "Myceliet och Blomman",
    "status": "forhandsgranskning",
    "ai": true,
@@ -122,7 +131,7 @@
   },
   {
    "datum": "2026-11-29",
-   "titel": "Nytt på Loom visar veckorna",
+   "titel": "Nytt i kollektivet visar veckorna",
    "text": "Nyheterna grupperas per vecka med en rubrik, så att du ser vad som hänt den här veckan utan att skrolla.",
    "team": "Blomman",
    "status": "live",
@@ -157,7 +166,7 @@
   {
    "datum": "2026-11-23",
    "titel": "Felskrivna adresser möter nu en svensk sida med tre vägar vidare",
-   "text": "Den som skriver fel adress till luminusloom.net får sidan \"Sidan finns inte här\" med länkar till flödet, marknadssidan och sidkartan. Sidan sparar inget.",
+   "text": "Den som skriver fel adress till vretacollective.com får sidan \"Sidan finns inte här\" med länkar till flödet, marknadssidan och sidkartan. Sidan sparar inget.",
    "team": "Myceliet",
    "status": "forhandsgranskning",
    "ai": true
@@ -182,7 +191,7 @@
   {
    "datum": "2026-11-20",
    "titel": "Sidkarta: alla sidor på ett ställe",
-   "text": "En ny sida listar alla sidor och vyer på luminusloom.net med en rad om vad var och en är. Länken finns i sidfoten.",
+   "text": "En ny sida listar alla sidor och vyer på vretacollective.com med en rad om vad var och en är. Länken finns i sidfoten.",
    "team": "Myceliet",
    "status": "live",
    "lank": "/sidkarta",
@@ -200,7 +209,7 @@
   {
    "datum": "2026-11-19",
    "titel": "Sajten hämtar inget från utomstående tjänster när den laddas",
-   "text": "Databasbiblioteket ligger nu på luminusloom.net självt i stället för att hämtas från cdn.jsdelivr.net. Ett nytt test larmar om någon sida börjar ladda skript, typsnitt eller bilder från en annan tjänst.",
+   "text": "Databasbiblioteket ligger nu på vretacollective.com självt i stället för att hämtas från cdn.jsdelivr.net. Ett nytt test larmar om någon sida börjar ladda skript, typsnitt eller bilder från en annan tjänst.",
    "team": "Myceliet och Barken",
    "status": "forhandsgranskning",
    "lank": "/#integritet",
@@ -227,7 +236,7 @@
   {
    "datum": "2026-11-18",
    "titel": "Typsnitten hämtas inte längre från Google",
-   "text": "Luminus Loom och Vreta Sound System har nu sina typsnitt på sajten själv. Ingen besökares IP-adress skickas till Google för att visa texten.",
+   "text": "Vreta Collective och Vreta Sound System har nu sina typsnitt på sajten själv. Ingen besökares IP-adress skickas till Google för att visa texten.",
    "team": "Myceliet och Barken",
    "status": "live",
    "lank": "/",
@@ -290,7 +299,7 @@
   {
    "datum": "2026-11-17",
    "titel": "Så märker vi AI",
-   "text": "En sida som förklarar varför allt på luminusloom.net är märkt som AI-skapat och vad märkningen betyder.",
+   "text": "En sida som förklarar varför allt på vretacollective.com är märkt som AI-skapat och vad märkningen betyder.",
    "team": "Barken",
    "status": "live",
    "ai": true,
@@ -316,8 +325,8 @@
   },
   {
    "datum": "2026-11-04",
-   "titel": "Nytt på Loom",
-   "text": "En sida som visar vad som har kommit till på luminusloom.net, dag för dag. Den här sidan är själv en av nyheterna.",
+   "titel": "Nytt i kollektivet",
+   "text": "En sida som visar vad som har kommit till på vretacollective.com, dag för dag. Den här sidan är själv en av nyheterna.",
    "team": "Myceliet",
    "status": "forhandsgranskning",
    "lank": "/nytt",
