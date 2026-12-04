@@ -1,4 +1,5 @@
-// Väven: designsystem 3.0 på sociala sidan (Mattias 2026-12-04: bort med de välvda "gravstens"-porträtten).
+// Väven: designsystem 3.0 och 3.1 Sju färger på sociala sidan (Mattias 2026-12-04: bort med de välvda porträtten,
+// djärvare grepp, hamburgermeny, rörelse och symboler, färger inspirerade av gjutjärnsgrytornas emalj).
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
 function kontroll(html, css) {
@@ -11,7 +12,11 @@ function kontroll(html, css) {
   r.ingaValvbagar = !/999px 999px 0 0/.test(css);
   r.storaPortratt45 = /\.arch\.big[^{]*\{[^}]*aspect-ratio:4\/5/.test(css);
   r.typsnitt = /--f-display:[^;]*Bodoni/.test(css) && /--f-body:[^;]*Instrument Sans/.test(css);
-  r.dagOchNatt = /:root\{/.test(css) && /(\[data-theme="?(dark|natt)"?\]|prefers-color-scheme:\s*dark)/.test(css);
+  r.dagOchNatt = /:root[,{]/.test(css) && /(\[data-theme="?(dark|natt)"?\]|prefers-color-scheme:\s*dark)/.test(css);
+  r.hamburger = /id="menyBtn"[^>]*aria-expanded="false"[^>]*aria-controls="huvudmeny"/.test(html) && html.includes('<nav class="main" id="huvudmeny"') && /e\.key==='Escape'/.test(html);
+  r.sjuTeamfarger = ['etern','kallan','myceliet','blomman','lunden','barken','pollen'].every(t => new RegExp('\\.post\\[data-team="' + t + '"\\]\\{background:var\\(--t-' + t + '\\)').test(css));
+  r.symboler = html.includes('<script src="/js/symboler.js"></script>') && html.includes('VCSymboler.sigil(') && html.includes('VCSymboler.helhet(');
+  r.lugntLage = /@media \(prefers-reduced-motion:no-preference\)\{[^]*animation:vc-varv/.test(css);
   r.ingenExternResurs = !/https?:\/\//.test(css) && !/@import/.test(css);
   return r;
 }
@@ -26,6 +31,8 @@ const varianter = [
   [html.replace('<link rel="stylesheet" href="/css/vaven.css">', '').replace('</style>', '</style>').replace(/<style>/, '<link rel="stylesheet" href="/css/vaven.css"><style>'), css],
   [html, css.replace('border-radius:50%', 'border-radius:999px 999px 0 0')],
   [html, css + '\n@import url("https://fonts.example/x.css");'],
+  [html.replace('aria-expanded="false" aria-controls="huvudmeny"', ''), css],
+  [html.replace("VCSymboler.sigil(", "VCSymboler.x("), css],
 ];
 ut.testetFangar = varianter.every(([h, c]) => !Object.values(kontroll(h, c)).every(Boolean));
 ut.ok = Object.values(ut).every(Boolean);
