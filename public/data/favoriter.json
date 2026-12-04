@@ -1,0 +1,1091 @@
+{
+ "uppdaterad": "2026-12-04",
+ "ai": "Direction, Ideas, text and design by MS, editing and generation by AI",
+ "not": "Evenemangen återkommer varje år; längd och månad är ungefärliga och kan skifta mellan åren.",
+ "evenemang": {
+  "way-out-west": {
+   "namn": "Way Out West",
+   "ort": "Göteborg",
+   "manad": "augusti",
+   "dagar": 3,
+   "typ": "festival"
+  },
+  "sweden-rock": {
+   "namn": "Sweden Rock Festival",
+   "ort": "Sölvesborg",
+   "manad": "juni",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "storsjoyran": {
+   "namn": "Storsjöyran",
+   "ort": "Östersund",
+   "manad": "juli",
+   "dagar": 3,
+   "typ": "festival"
+  },
+  "urkult": {
+   "namn": "Urkult",
+   "ort": "Näsåker",
+   "manad": "augusti",
+   "dagar": 3,
+   "typ": "festival"
+  },
+  "falun-folk": {
+   "namn": "Falun Folk Music Festival",
+   "ort": "Falun",
+   "manad": "juli",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "bokmassan": {
+   "namn": "Bokmässan",
+   "ort": "Göteborg",
+   "manad": "september",
+   "dagar": 4,
+   "typ": "mässa"
+  },
+  "olands-skordefest": {
+   "namn": "Ölands skördefest",
+   "ort": "Öland",
+   "manad": "september",
+   "dagar": 4,
+   "typ": "marknad"
+  },
+  "jokkmokks-marknad": {
+   "namn": "Jokkmokks marknad",
+   "ort": "Jokkmokk",
+   "manad": "februari",
+   "dagar": 3,
+   "typ": "marknad"
+  },
+  "tonder": {
+   "namn": "Tønder Festival",
+   "ort": "Tønder",
+   "manad": "augusti",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "oya": {
+   "namn": "Øyafestivalen",
+   "ort": "Oslo",
+   "manad": "augusti",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "flow": {
+   "namn": "Flow Festival",
+   "ort": "Helsingfors",
+   "manad": "augusti",
+   "dagar": 3,
+   "typ": "festival"
+  },
+  "kaustinen": {
+   "namn": "Kaustinen Folk Music Festival",
+   "ort": "Kaustinen",
+   "manad": "juli",
+   "dagar": 6,
+   "typ": "festival"
+  },
+  "womad": {
+   "namn": "WOMAD",
+   "ort": "Charlton Park, England",
+   "manad": "juli",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "glastonbury": {
+   "namn": "Glastonbury Festival",
+   "ort": "Pilton, England",
+   "manad": "juni",
+   "dagar": 5,
+   "typ": "festival"
+  },
+  "salone": {
+   "namn": "Salone del Mobile",
+   "ort": "Milano",
+   "manad": "april",
+   "dagar": 6,
+   "typ": "mässa"
+  },
+  "ars-electronica": {
+   "namn": "Ars Electronica Festival",
+   "ort": "Linz",
+   "manad": "september",
+   "dagar": 5,
+   "typ": "festival"
+  },
+  "buchmesse": {
+   "namn": "Frankfurter Buchmesse",
+   "ort": "Frankfurt",
+   "manad": "oktober",
+   "dagar": 5,
+   "typ": "mässa"
+  },
+  "riddu-riddu": {
+   "namn": "Riddu Riđđu",
+   "ort": "Manndalen, Norge",
+   "manad": "juli",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "stockholm-design-week": {
+   "namn": "Stockholm Design Week",
+   "ort": "Stockholm",
+   "manad": "februari",
+   "dagar": 6,
+   "typ": "mässa"
+  },
+  "osterlen-konstrunda": {
+   "namn": "Österlens konstrunda",
+   "ort": "Österlen",
+   "manad": "påsk",
+   "dagar": 4,
+   "typ": "konstrunda"
+  },
+  "stockholm-pride": {
+   "namn": "Stockholm Pride",
+   "ort": "Stockholm",
+   "manad": "augusti",
+   "dagar": 6,
+   "typ": "festival"
+  },
+  "musikhjalpen": {
+   "namn": "Musikhjälpen",
+   "ort": "olika städer",
+   "manad": "december",
+   "dagar": 6,
+   "typ": "insamling"
+  },
+  "ystad-jazz": {
+   "namn": "Ystad Sweden Jazz Festival",
+   "ort": "Ystad",
+   "manad": "juli–augusti",
+   "dagar": 5,
+   "typ": "festival"
+  },
+  "lafolk": {
+   "namn": "LaFolk Festival",
+   "ort": "Vasa",
+   "manad": "augusti",
+   "dagar": 7,
+   "typ": "festival"
+  },
+  "fordefestivalen": {
+   "namn": "Førdefestivalen",
+   "ort": "Førde, Norge",
+   "manad": "juli",
+   "dagar": 5,
+   "typ": "festival"
+  },
+  "kelburn": {
+   "namn": "Kelburn Garden Party",
+   "ort": "Largs, Skottland",
+   "manad": "juli",
+   "dagar": 5,
+   "typ": "festival"
+  }
+ },
+ "personer": {
+  "eon": {
+   "smultron": [
+    "Ekoln",
+    "Hågadalen",
+    "Upplandsmuseet"
+   ],
+   "evenemang": [
+    "buchmesse",
+    "urkult",
+    "riddu-riddu"
+   ]
+  },
+  "astrid-vinter": {
+   "smultron": [
+    "Fjällnora",
+    "Lövstabruk",
+    "Skokloster slott"
+   ],
+   "evenemang": [
+    "ars-electronica",
+    "riddu-riddu",
+    "osterlen-konstrunda"
+   ]
+  },
+  "ingrid-hallberg": {
+   "smultron": [
+    "Uppsala domkyrka",
+    "Ekoln",
+    "Gräsö"
+   ],
+   "evenemang": [
+    "urkult",
+    "bokmassan",
+    "riddu-riddu"
+   ]
+  },
+  "linnea-ahlgren": {
+   "smultron": [
+    "Ledskärs fågelskyddsområde",
+    "Tierps köping",
+    "Linnéträdgården i Uppsala"
+   ],
+   "evenemang": [
+    "osterlen-konstrunda",
+    "ars-electronica",
+    "buchmesse"
+   ]
+  },
+  "oskar-lindgren": {
+   "smultron": [
+    "Ängsö slott",
+    "Strömsholms slott",
+    "Linnéträdgården i Uppsala"
+   ],
+   "evenemang": [
+    "riddu-riddu",
+    "ars-electronica",
+    "ystad-jazz"
+   ]
+  },
+  "gunnel-axelsson": {
+   "smultron": [
+    "Linnés Hammarby",
+    "Ulva kvarn",
+    "Skokloster slott"
+   ],
+   "evenemang": [
+    "sweden-rock",
+    "olands-skordefest",
+    "urkult"
+   ]
+  },
+  "kelda": {
+   "smultron": [
+    "Botaniska trädgården i Uppsala",
+    "Linnés Hammarby",
+    "Sigtuna"
+   ],
+   "evenemang": [
+    "ars-electronica",
+    "buchmesse",
+    "kaustinen"
+   ]
+  },
+  "elin-soderberg": {
+   "smultron": [
+    "Hjälstaviken",
+    "Botaniska trädgården i Uppsala",
+    "Öregrund"
+   ],
+   "evenemang": [
+    "bokmassan",
+    "ars-electronica",
+    "buchmesse"
+   ]
+  },
+  "noor-rahimi": {
+   "smultron": [
+    "Öregrund",
+    "Linnéträdgården i Uppsala",
+    "Linnés Hammarby"
+   ],
+   "evenemang": [
+    "flow",
+    "buchmesse",
+    "ars-electronica"
+   ]
+  },
+  "erik-johansson": {
+   "smultron": [
+    "Florarna",
+    "Öregrund",
+    "Sala silvergruva"
+   ],
+   "evenemang": [
+    "stockholm-pride",
+    "bokmassan",
+    "kaustinen"
+   ]
+  },
+  "anneli-berg": {
+   "smultron": [
+    "Tantolunden",
+    "Djurgården",
+    "Uppsala Botaniska trädgården"
+   ],
+   "evenemang": [
+    "stockholm-pride",
+    "bokmassan",
+    "ars-electronica"
+   ]
+  },
+  "samuel-okafor": {
+   "smultron": [
+    "Ulva kvarn",
+    "Biotopia i Uppsala",
+    "Fjällnora"
+   ],
+   "evenemang": [
+    "bokmassan",
+    "kaustinen",
+    "buchmesse"
+   ]
+  },
+  "mykel": {
+   "smultron": [
+    "Enköpings parker",
+    "Ängsö slott",
+    "Hjälstaviken"
+   ],
+   "evenemang": [
+    "kelburn",
+    "sweden-rock",
+    "oya"
+   ]
+  },
+  "rafael-costa": {
+   "smultron": [
+    "Tyresta nationalpark",
+    "Söderfors vid Dalälven",
+    "Sigtuna"
+   ],
+   "evenemang": [
+    "flow",
+    "way-out-west",
+    "kelburn"
+   ]
+  },
+  "maja-eklof": {
+   "smultron": [
+    "Hälleskogsbrännan",
+    "Sala silvergruva",
+    "Österbybruk"
+   ],
+   "evenemang": [
+    "way-out-west",
+    "glastonbury",
+    "flow"
+   ]
+  },
+  "kwame-mensah": {
+   "smultron": [
+    "Tyresta nationalpark",
+    "Fjällnora",
+    "Skansen"
+   ],
+   "evenemang": [
+    "olands-skordefest",
+    "sweden-rock",
+    "kelburn"
+   ]
+  },
+  "lucia-ferreira": {
+   "smultron": [
+    "Biotopia i Uppsala",
+    "Sunnersta badplats vid Ekoln",
+    "Vallby friluftsmuseum i Västerås"
+   ],
+   "evenemang": [
+    "way-out-west",
+    "ars-electronica",
+    "olands-skordefest"
+   ]
+  },
+  "petra-lind": {
+   "smultron": [
+    "Wiks slott",
+    "Drömparken i Enköping",
+    "Strängnäs domkyrka"
+   ],
+   "evenemang": [
+    "kelburn",
+    "ars-electronica",
+    "flow"
+   ]
+  },
+  "marisol-quispe": {
+   "smultron": [
+    "Uppsala saluhall",
+    "Österbybruk",
+    "Gräsö"
+   ],
+   "evenemang": [
+    "olands-skordefest",
+    "sweden-rock",
+    "way-out-west"
+   ]
+  },
+  "flora": {
+   "smultron": [
+    "Fotografiska",
+    "Djurgården",
+    "Millesgården"
+   ],
+   "evenemang": [
+    "kelburn",
+    "osterlen-konstrunda",
+    "salone"
+   ]
+  },
+  "leila-osman": {
+   "smultron": [
+    "Millesgården",
+    "Gustavsbergs porslinsfabrik",
+    "Moderna museet"
+   ],
+   "evenemang": [
+    "salone",
+    "way-out-west",
+    "flow"
+   ]
+  },
+  "vera-lindahl": {
+   "smultron": [
+    "Artipelag",
+    "Wiks slott",
+    "Uppsala konstmuseum"
+   ],
+   "evenemang": [
+    "flow",
+    "riddu-riddu",
+    "urkult"
+   ]
+  },
+  "emil-sjogren": {
+   "smultron": [
+    "Engelska parken i Uppsala",
+    "Skokloster",
+    "Sigtuna"
+   ],
+   "evenemang": [
+    "fordefestivalen",
+    "salone",
+    "oya"
+   ]
+  },
+  "juno-takala": {
+   "smultron": [
+    "Lövstabruk",
+    "Österbybruk",
+    "Gräsö"
+   ],
+   "evenemang": [
+    "bokmassan",
+    "flow",
+    "osterlen-konstrunda"
+   ]
+  },
+  "tomas-lindqvist": {
+   "smultron": [
+    "Älvkarleby",
+    "Färnebofjärden nationalpark",
+    "Örbyhus slott"
+   ],
+   "evenemang": [
+    "bokmassan",
+    "stockholm-design-week",
+    "osterlen-konstrunda"
+   ]
+  },
+  "amira-haddad": {
+   "smultron": [
+    "Grisslehamn",
+    "Bergianska trädgården",
+    "Fjällnora"
+   ],
+   "evenemang": [
+    "osterlen-konstrunda",
+    "stockholm-design-week",
+    "way-out-west"
+   ]
+  },
+  "siri-dahl": {
+   "smultron": [
+    "Florarna",
+    "Hammarskog",
+    "Fjäderholmarna"
+   ],
+   "evenemang": [
+    "osterlen-konstrunda",
+    "stockholm-design-week",
+    "bokmassan"
+   ]
+  },
+  "jonas-wikstrom": {
+   "smultron": [
+    "Dannemora gruva",
+    "Ekoln",
+    "Fjäderholmarna"
+   ],
+   "evenemang": [
+    "stockholm-design-week",
+    "flow",
+    "osterlen-konstrunda"
+   ]
+  },
+  "henrik-nyman": {
+   "smultron": [
+    "Carolina Rediviva",
+    "Lövstabruk",
+    "Sigtuna"
+   ],
+   "evenemang": [
+    "osterlen-konstrunda",
+    "olands-skordefest",
+    "way-out-west"
+   ]
+  },
+  "ida-lundstrom": {
+   "smultron": [
+    "Hammarskog",
+    "Wiks slott",
+    "Vaxholm"
+   ],
+   "evenemang": [
+    "stockholm-design-week",
+    "osterlen-konstrunda",
+    "way-out-west"
+   ]
+  },
+  "linde": {
+   "smultron": [
+    "Fårö",
+    "Stadsträdgården i Uppsala",
+    "Lövstabruk"
+   ],
+   "evenemang": [
+    "falun-folk",
+    "olands-skordefest",
+    "fordefestivalen"
+   ]
+  },
+  "birgitta-strom": {
+   "smultron": [
+    "Sigtuna",
+    "Gamla Uppsala",
+    "Ängsö nationalpark"
+   ],
+   "evenemang": [
+    "fordefestivalen",
+    "storsjoyran",
+    "olands-skordefest"
+   ]
+  },
+  "karin-lundell": {
+   "smultron": [
+    "Sigtunastiftelsen",
+    "Örbyhus slott",
+    "Strängnäs domkyrka"
+   ],
+   "evenemang": [
+    "olands-skordefest",
+    "lafolk",
+    "kaustinen"
+   ]
+  },
+  "felix-brandt": {
+   "smultron": [
+    "Gamla Uppsala",
+    "Skokloster slott",
+    "Vasaparken i Västerås"
+   ],
+   "evenemang": [
+    "glastonbury",
+    "lafolk",
+    "fordefestivalen"
+   ]
+  },
+  "saga-holmberg": {
+   "smultron": [
+    "Fjällnora",
+    "Mariakyrkan i Sigtuna",
+    "Furuvik"
+   ],
+   "evenemang": [
+    "olands-skordefest",
+    "fordefestivalen",
+    "urkult"
+   ]
+  },
+  "yasmin-el-sayed": {
+   "smultron": [
+    "Djurgården",
+    "Sigtuna",
+    "Uppsala domkyrka"
+   ],
+   "evenemang": [
+    "kaustinen",
+    "urkult",
+    "fordefestivalen"
+   ]
+  },
+  "anders-hellstrom": {
+   "smultron": [
+    "Söderfors vid Dalälven",
+    "Älvkarleby",
+    "Lövstabruk"
+   ],
+   "evenemang": [
+    "lafolk",
+    "kaustinen",
+    "fordefestivalen"
+   ]
+  },
+  "mia-sandberg": {
+   "smultron": [
+    "Mariefred och Gripsholms slott",
+    "Ekoln",
+    "Wiks slott"
+   ],
+   "evenemang": [
+    "urkult",
+    "glastonbury",
+    "jokkmokks-marknad"
+   ]
+  },
+  "lars-holm": {
+   "smultron": [
+    "Grisslehamn",
+    "Öregrund",
+    "Skokloster slott"
+   ],
+   "evenemang": [
+    "musikhjalpen",
+    "ystad-jazz",
+    "lafolk"
+   ]
+  },
+  "fatima-nasser": {
+   "smultron": [
+    "Botaniska trädgården i Uppsala",
+    "Stadsträdgården i Uppsala",
+    "Wiks slott"
+   ],
+   "evenemang": [
+    "storsjoyran",
+    "jokkmokks-marknad",
+    "womad"
+   ]
+  },
+  "bjarke": {
+   "smultron": [
+    "Fyrisån",
+    "Uppsala slott",
+    "Sunnersta"
+   ],
+   "evenemang": [
+    "musikhjalpen",
+    "sweden-rock",
+    "bokmassan"
+   ]
+  },
+  "amina-diallo": {
+   "smultron": [
+    "Engelska parken i Uppsala",
+    "Etnografiska museet",
+    "Skansen"
+   ],
+   "evenemang": [
+    "salone",
+    "stockholm-pride",
+    "kelburn"
+   ]
+  },
+  "markus-feldt": {
+   "smultron": [
+    "Furuvik",
+    "Älvkarleby",
+    "Ekoln"
+   ],
+   "evenemang": [
+    "buchmesse",
+    "ars-electronica",
+    "ystad-jazz"
+   ]
+  },
+  "polly": {
+   "smultron": [
+    "Södermalm",
+    "Hornstull",
+    "Artipelag"
+   ],
+   "evenemang": [
+    "falun-folk",
+    "ystad-jazz",
+    "fordefestivalen"
+   ]
+  },
+  "david-ahl": {
+   "smultron": [
+    "Fjäderholmarna",
+    "Vaxholm",
+    "Ekoln"
+   ],
+   "evenemang": [
+    "urkult",
+    "oya",
+    "womad"
+   ]
+  },
+  "sofia-marklund": {
+   "smultron": [
+    "Slottsbacken i Uppsala",
+    "Skansen",
+    "Sigtuna"
+   ],
+   "evenemang": [
+    "womad",
+    "oya",
+    "lafolk"
+   ]
+  },
+  "hanna-vik": {
+   "smultron": [
+    "Biotopia i Uppsala",
+    "Örbyhus slott",
+    "Hälleskogsbrännan"
+   ],
+   "evenemang": [
+    "musikhjalpen",
+    "urkult",
+    "storsjoyran"
+   ]
+  },
+  "peter-almen": {
+   "smultron": [
+    "Sala silvergruva",
+    "Fjällnora",
+    "Gamla Uppsala"
+   ],
+   "evenemang": [
+    "storsjoyran",
+    "oya",
+    "musikhjalpen"
+   ]
+  },
+  "johanna-rehn": {
+   "smultron": [
+    "Upplandsleden",
+    "Ängsö nationalpark",
+    "Hjälstaviken"
+   ],
+   "evenemang": [
+    "oya",
+    "lafolk",
+    "musikhjalpen"
+   ]
+  },
+  "nils-fredriksson": {
+   "smultron": [
+    "Carolina Rediviva",
+    "Ulva kvarn",
+    "Gamla Uppsala"
+   ],
+   "evenemang": [
+    "musikhjalpen",
+    "urkult",
+    "buchmesse"
+   ]
+  },
+  "tor-ekvall": {
+   "smultron": [
+    "Florarna",
+    "Gräsö",
+    "Hjälstaviken"
+   ],
+   "evenemang": [
+    "womad",
+    "urkult",
+    "ystad-jazz"
+   ]
+  },
+  "callum-reid": {
+   "smultron": [
+    "Öregrund",
+    "Gräsö",
+    "Lövstabruk"
+   ],
+   "evenemang": [
+    "musikhjalpen",
+    "lafolk",
+    "storsjoyran"
+   ]
+  },
+  "anjali-varma": {
+   "smultron": [
+    "Västerås Vasaparken",
+    "Strömsholm",
+    "Wiks slott"
+   ],
+   "evenemang": [
+    "musikhjalpen",
+    "oya",
+    "lafolk"
+   ]
+  },
+  "arvid-lonn": {
+   "smultron": [
+    "Sala silvergruva",
+    "Mälaren vid Kungsör",
+    "Hälleskogsbrännan"
+   ],
+   "evenemang": [
+    "lafolk",
+    "way-out-west",
+    "urkult"
+   ]
+  },
+  "lina-morales": {
+   "smultron": [
+    "Gävle",
+    "Älvkarleby",
+    "Hälleskogsbrännan"
+   ],
+   "evenemang": [
+    "fordefestivalen",
+    "glastonbury",
+    "womad"
+   ]
+  },
+  "ines-navarro": {
+   "smultron": [
+    "Enköping",
+    "Mälaren vid Ängsö",
+    "Sigtuna"
+   ],
+   "evenemang": [
+    "tonder",
+    "glastonbury",
+    "falun-folk"
+   ]
+  },
+  "elsa-ryden": {
+   "smultron": [
+    "Hälsingland – gårdarna och skogen kring Delsbo",
+    "Enköpings parker – kvällspromenader",
+    "Vretas tipi – akustiken en vinterkväll"
+   ],
+   "evenemang": [
+    "oya",
+    "musikhjalpen",
+    "tonder"
+   ]
+  },
+  "micke-strand": {
+   "smultron": [
+    "Västerås – Kyrkbacken och Mälarhamnen",
+    "Göteborgs skärgård – Styrsö",
+    "Vretas orangeri – akustiken och värmen"
+   ],
+   "evenemang": [
+    "kaustinen",
+    "musikhjalpen",
+    "tonder"
+   ]
+  },
+  "selma-ahmadi": {
+   "smultron": [
+    "Södermalm – Mariatorget och klubbarna",
+    "Örebro – slottet och Svartån",
+    "Vretas damm – i vintermörkret"
+   ],
+   "evenemang": [
+    "storsjoyran",
+    "fordefestivalen",
+    "musikhjalpen"
+   ]
+  },
+  "teo-lindberg": {
+   "smultron": [
+    "Malmö – Möllevången",
+    "Uppsala – Kungsgärdet och Ekonomikumparken",
+    "Vretas ateljé – studiohörnan"
+   ],
+   "evenemang": [
+    "lafolk",
+    "kaustinen",
+    "oya"
+   ]
+  },
+  "marco-bautista": {
+   "smultron": [
+    "Gävle – Brynäs och Gavleån",
+    "Furuvik – havet en vinterdag",
+    "Vretas damm – dansen vid elden"
+   ],
+   "evenemang": [
+    "fordefestivalen",
+    "storsjoyran",
+    "ystad-jazz"
+   ]
+  },
+  "ousmane-traore": {
+   "smultron": [
+    "Ségou – Nigerflodens strand",
+    "Tensta – torget och biblioteket",
+    "Vretas tipi – elden en vinterkväll"
+   ],
+   "evenemang": [
+    "ystad-jazz",
+    "fordefestivalen",
+    "kaustinen"
+   ]
+  },
+  "grace-otieno": {
+   "smultron": [
+    "Kisumu – Victoriasjöns strand",
+    "Bäckby – kolonilotten",
+    "Vretas kök – där hon hjälper Marisol ibland"
+   ],
+   "evenemang": [
+    "fordefestivalen",
+    "storsjoyran",
+    "lafolk"
+   ]
+  },
+  "shirin-rostami": {
+   "smultron": [
+    "Shiraz – Hafez trädgård",
+    "Uppsala – Luthagen och Stadsträdgården",
+    "Vretas orangeri – akustiken för stråkar"
+   ],
+   "evenemang": [
+    "urkult",
+    "fordefestivalen",
+    "womad"
+   ]
+  },
+  "raghav-iyer": {
+   "smultron": [
+    "Chennai – Marina Beach i gryningen",
+    "Uppsala – Sunnerstaåsen",
+    "Vretas bibliotek – tyst rum för övning"
+   ],
+   "evenemang": [
+    "way-out-west",
+    "musikhjalpen",
+    "lafolk"
+   ]
+  },
+  "kenji-moriyama": {
+   "smultron": [
+    "Kyoto – bambuskogen i Arashiyama",
+    "Sigtuna – strandpromenaden",
+    "Vretas ateljé – verkstadsbänken"
+   ],
+   "evenemang": [
+    "oya",
+    "storsjoyran",
+    "lafolk"
+   ]
+  },
+  "mere-tawhiri": {
+   "smultron": [
+    "Rotorua – sjöarna och de varma källorna",
+    "Uppsala – Fyrisåns stränder",
+    "Vretas skog – lyssnar efter fåglar"
+   ],
+   "evenemang": [
+    "lafolk",
+    "urkult",
+    "kaustinen"
+   ]
+  },
+  "wilmer-huaman": {
+   "smultron": [
+    "Cusco – Plaza de Armas",
+    "Knivsta – skogen bakom huset",
+    "Vretas kök – med Marisol och peruansk mat"
+   ],
+   "evenemang": [
+    "fordefestivalen",
+    "way-out-west",
+    "falun-folk"
+   ]
+  },
+  "keola-kahananui": {
+   "smultron": [
+    "Hilo – Rainbow Falls",
+    "Enköping – Munksjön",
+    "Vretas tipi – musikkvällarna"
+   ],
+   "evenemang": [
+    "tonder",
+    "falun-folk",
+    "lafolk"
+   ]
+  },
+  "elle-marja-nutti": {
+   "smultron": [
+    "Jokkmokk – vintermarknaden",
+    "Uppsala – Svartbäcken och ån",
+    "Vretas skog – i snön"
+   ],
+   "evenemang": [
+    "jokkmokks-marknad",
+    "riddu-riddu",
+    "way-out-west"
+   ]
+  },
+  "zhou-yuting": {
+   "smultron": [
+    "Chengdu – Folkets park och tehusen",
+    "Märsta – skogen vid Steningedalen",
+    "Vretas orangeri – för guzhengens klang"
+   ],
+   "evenemang": [
+    "storsjoyran",
+    "way-out-west",
+    "falun-folk"
+   ]
+  },
+  "nittaya-chaiyasit": {
+   "smultron": [
+    "Chiang Mai – gamla stan och templets trädgård",
+    "Uppsala – Botaniska trädgården",
+    "Vretas orangeri – örterna"
+   ],
+   "evenemang": [
+    "womad",
+    "oya",
+    "fordefestivalen"
+   ]
+  },
+  "thanakorn-saengthong": {
+   "smultron": [
+    "Khon Kaen – nattmarknaden",
+    "Bålsta – Mälarstranden",
+    "Vretas tipi – musikkvällarna"
+   ],
+   "evenemang": [
+    "lafolk",
+    "way-out-west",
+    "oya"
+   ]
+  },
+  "batbayar-dorj": {
+   "smultron": [
+    "Arkhangai – stäppen och floden Tamir",
+    "Uppsala – Hågadalen",
+    "Vretas skog – i ottan"
+   ],
+   "evenemang": [
+    "storsjoyran",
+    "musikhjalpen",
+    "way-out-west"
+   ]
+  },
+  "oyunchimeg-tserendorj": {
+   "smultron": [
+    "Khovd – bergen i Altai",
+    "Sala – Silvergruvan och Mellandammen",
+    "Vretas orangeri – akustiken för röster"
+   ],
+   "evenemang": [
+    "tonder",
+    "womad",
+    "musikhjalpen"
+   ]
+  }
+ }
+}
