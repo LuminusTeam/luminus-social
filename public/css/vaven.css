@@ -1,0 +1,53 @@
+/* Väven – designsystem 3.0 för Vreta Collective (Team Blomman 2026-12-04).
+   Laddas sist och lägger 3.0:s färger, typsnitt och former över sajtens tidigare stil.
+   Inga välvda porträtt: avatarer är runda med årsring, stora porträtt rektangler 4:5.
+   Direction, Ideas, text and design by MS, editing and generation by AI */
+:root{
+  --bg:#F4EEE3; --bg-alt:#E8DFCC; --paper:#FBF8F2; --ink:#1E1B2E; --ink-soft:#544E63;
+  --gold:#9A7832; --gold-text:#7A5C1E; --rule:#D3C8B4; --night:#12152A;
+  --warp:#2B3A7A; --on-warp:#FBF8F2;
+  --luft:#2F6E96; --luft-text:#2F6E96; --luft-ton:#D7E6F0;
+  --eld:#A8431F; --eld-text:#A8431F; --eld-ton:#F3DCCF;
+  --jord:#556325; --jord-text:#556325; --jord-ton:#E2E6CF;
+  --vatten:#2A6770; --vatten-text:#2A6770; --vatten-ton:#D3E7E8;
+  --f-display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-label:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --vc-shadow:0 1px 2px rgba(30,27,46,.10),0 4px 14px rgba(30,27,46,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12152A; --bg-alt:#0C0F20; --paper:#1B2040; --ink:#EDE6D8; --ink-soft:#B8B2C8;
+  --gold:#D9BC72; --gold-text:#E2C886; --rule:#343B63; --warp:#9DAEF2; --on-warp:#12152A;
+  --luft:#8CC6EA; --luft-text:#8CC6EA; --luft-ton:#1C2C40;
+  --eld:#F29A70; --eld-text:#F29A70; --eld-ton:#3A2320;
+  --jord:#B4C77A; --jord-text:#B4C77A; --jord-ton:#252E1E;
+  --vatten:#7FCBD2; --vatten-text:#7FCBD2; --vatten-ton:#16303A;
+  --lantern-bg:#0C0F20; --vc-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{
+  --bg:#12152A; --bg-alt:#0C0F20; --paper:#1B2040; --ink:#EDE6D8; --ink-soft:#B8B2C8;
+  --gold:#D9BC72; --gold-text:#E2C886; --rule:#343B63; --warp:#9DAEF2; --on-warp:#12152A;
+  --luft:#8CC6EA; --luft-text:#8CC6EA; --luft-ton:#1C2C40;
+  --eld:#F29A70; --eld-text:#F29A70; --eld-ton:#3A2320;
+  --jord:#B4C77A; --jord-text:#B4C77A; --jord-ton:#252E1E;
+  --vatten:#7FCBD2; --vatten-text:#7FCBD2; --vatten-ton:#16303A;
+  --lantern-bg:#0C0F20; --vc-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.25)}
+
+/* Typografi: Bodoni Moda kursiv för sidrubriker och ordmärket, Instrument Sans för text, DM Mono för etiketter */
+h1,.brand b{font-family:var(--f-display);font-style:italic;font-weight:500;letter-spacing:-.01em}
+h2,h3{font-family:var(--f-body);font-weight:600}
+.label,.kind,.meta,.hint time,.chip{font-family:var(--f-label)}
+.label{letter-spacing:.14em}
+
+/* Porträtt: inga bågar. Avatarer runda med årsring, stora porträtt 4:5 med mjuka hörn */
+.arch{border-radius:50%;border:1.5px solid var(--gold);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--rule)}
+.arch.sm{width:48px;height:48px}
+.arch.xs{width:32px;height:32px;border-width:1px;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--rule)}
+.arch.big,.prof .arch.big{border-radius:12px;border:1px solid var(--rule);box-shadow:none;aspect-ratio:4/5}
+.photo-ph::before{border-radius:50%;width:64px;height:64px}
+
+/* Ytor: kort med hårlinje och mjuka hörn, lyft vid hovring */
+.post,.panel,.composer{border-radius:12px}
+.post{transition:box-shadow .28s cubic-bezier(.2,.7,.2,1)}
+.post:hover{box-shadow:var(--vc-shadow)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.post{transition:none}}
