@@ -161,6 +161,7 @@ figcaption,.cap{font-family:var(--f-label);font-size:12px;color:var(--ink-soft);
 .insp-teaser h3{margin:0 0 8px;font-size:16px}
 .insp-teaser .it{margin:0 0 10px}
 .insp-teaser .it:last-of-type{margin-bottom:6px}
+.insp-teaser .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px}
 .vreta-chip{display:inline-block;margin:6px 0 0;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);font-size:12px;color:var(--ink-soft)}
 .insp-kalla{display:block;margin:6px 0 10px;font-size:14px}
 .insp-bidrag{border-left:2px solid var(--luft,var(--gold));padding:4px 0 4px 12px;margin:10px 0;font-size:14px}
@@ -524,7 +525,7 @@ function fillFeed(){
 function flodesFlikar(akt){const n=t=>state.posts.filter(x=>t==='flode'?x.typ!=='inspiration':t==='reportage'?(x.typ==='reportage'||x.author==='ines-navarro'||x.author==='tor-ekvall'):x.typ==='inspiration').filter(x=>typeof visible!=='function'||visible(x)).length;const f=[['flode','Flöde'],['reportage','Reportage'],['inspiration','Inspiration']];return `<nav class="flodesflikar" aria-label="Flödets flikar">${f.map(([k,l])=>`<a href="#${k}"${k===akt?' aria-current="page"':''}>${l}<small>${n(k)} inlägg</small></a>`).join('')}</nav>`}
 const VRETA_FAS={produktion:'Produktion',skapande:'Skapande',forberedelse:'Förberedelse',uppfoljning:'Uppföljning'};
 const VRETA_OMR={aktivitet:'Aktivitet',fastighet:'Fastigheten',odling:'Odling'};
-function vretaChip(x){const v=x.vreta;if(!v||typeof v!=='object')return '';const d=[VRETA_OMR[v.omrade],VRETA_FAS[v.fas]].filter(Boolean);return d.length?`<span class="vreta-chip">På Vreta · ${esc(d.join(' · '))}</span>`:''}
+function vretaChip(x){const v=x.vreta;if(!v||typeof v!=='object')return '';const d=[Object.hasOwn(VRETA_OMR,v.omrade)&&VRETA_OMR[v.omrade],Object.hasOwn(VRETA_FAS,v.fas)&&VRETA_FAS[v.fas]].filter(Boolean);return d.length?`<span class="vreta-chip">På Vreta · ${esc(d.join(' · '))}</span>`:''}
 function inspTeaser(){const l=sortPosts(state.posts).filter(x=>x.typ==='inspiration'&&(x.bidrag||[]).some(b=>b&&b.text)).slice(0,2);if(!l.length)return '';return `<aside class="insp-teaser" aria-label="Förslag från inspirationen"><h3>Förslag från inspirationen</h3>${l.map(x=>{const b=(x.bidrag||[]).find(y=>y&&y.text);return `<p class="it"><b>${esc(authorOf(x.author).name)}</b>${x.inspiration&&x.inspiration.namn?` om ${esc(x.inspiration.namn)}`:''}: ${esc(b.text)}</p>`}).join('')}<a class="chip" href="#inspiration">Alla förslag i Inspiration</a></aside>`}
 function viewInspiration(){
   const list=sortPosts(state.posts).filter(x=>x.typ==='inspiration');
