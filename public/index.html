@@ -647,15 +647,17 @@ function viewCatalog(){
   <div class="katalog-chips" role="group" aria-label="Visa ett team">${TEAMS.map(t=>`<button type="button" class="kchip" data-katalogteam="${esc(t.name)}" data-team="${teamNyckel({p:{teams:[t.name]}})}" aria-pressed="false">${esc(t.name)}</button>`).join('')}</div>
   <div class="cat" id="catgrid"></div>`;
 }
+/* Personkort i Vreta Sound Systems anda, för katalogen och teamsidorna (Mattias 2026-12-04) */
+function personKort(p){const tk=teamNyckel({p});const sig=window.VCSymboler&&!p.special?VCSymboler.sigil(p.name,p.role||'',p.element||'',''):'';
+    const foto=p.special?lanternSvg(64):p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}, AI-skapat porträtt" loading="lazy">`:`<span class="ini">${esc(initials(p.name))}</span>`;
+    return `<a class="person vc-kort"${tk?` data-team="${tk}"`:''} href="#p-${p.id}"><span class="kort-foto">${foto}</span><span class="kort-kropp">${sig?`<span class="kort-sigil" aria-hidden="true">${sig}</span>`:''}<b>${esc(p.name)}</b><small>${esc(p.role)}</small><small class="kort-team">${esc((p.teams||[]).join(' · '))}</small>${elPill(p)}</span></a>`}
 function fillCatalog(){
   const f={q:$('#fq').value.trim(),team:$('#ft').value,el:$('#fe').value,kar:$('#fk').value};store.set('katalogfilter',f);
   const q=f.q.toLowerCase();
   const list=TEAM.people.filter(p=>(!f.team||(p.teams||[]).includes(f.team))&&(!f.el||p.element===f.el)&&(!f.kar||p.character===f.kar)&&(!q||[p.name,p.role,field(p,'Bor i'),(p.teams||[]).join(' ')].join(' ').toLowerCase().includes(q)));
   /* Katalogkort i Vreta Sound Systems anda (Mattias 2026-12-04): porträtt i färg, sigillet som medaljong och teamets färg som ram */
   document.querySelectorAll('[data-katalogteam]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.katalogteam===f.team));b.onclick=()=>{$('#ft').value=b.dataset.katalogteam===f.team?'':b.dataset.katalogteam;fillCatalog()}});
-  $('#catgrid').innerHTML=list.length?list.map(p=>{const tk=teamNyckel({p});const sig=window.VCSymboler&&!p.special?VCSymboler.sigil(p.name,p.role||'',p.element||'',''):'';
-    const foto=p.special?lanternSvg(64):p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}, AI-skapat porträtt" loading="lazy">`:`<span class="ini">${esc(initials(p.name))}</span>`;
-    return `<a class="person vc-kort"${tk?` data-team="${tk}"`:''} href="#p-${p.id}"><span class="kort-foto">${foto}</span><span class="kort-kropp">${sig?`<span class="kort-sigil" aria-hidden="true">${sig}</span>`:''}<b>${esc(p.name)}</b><small>${esc(p.role)}</small><small class="kort-team">${esc((p.teams||[]).join(' · '))}</small>${elPill(p)}</span></a>`}).join(''):'<div class="empty">Ingen matchar filtret.</div>';
+  $('#catgrid').innerHTML=list.length?list.map(personKort).join(''):'<div class="empty">Ingen matchar filtret.</div>';
 }
 const SAJTER=[
   {namn:'Luminus 3.01',rad:'Plattformen för Luminusprofilen',text:'Här bygger sju team plattformen för Luminusprofilen: profilen, läsvyn och dagens lärvarv. Följ arbetet i flödet, möt människorna bakom varje del och se hur metoden växer fram vid Vreta.',taggar:['Sju team','Profil och lärande','Byggs öppet'],bild:'/img/sajter/luminus-301.webp',alt:'Förhandsvisning av teamsidan på Vreta Collective med sju teamkort',href:'#team',lank:'vretacollective.com',cta:'Möt teamet',farg:'etern',extern:false},
@@ -704,7 +706,7 @@ function viewTeam(id){
      ${lead?`<div class="row">${avatar(lead,'sm')}<div><span class="label">Teamlead och kontaktyta</span><br><a class="name" href="#p-${lead.id}" style="font-family:var(--f-display);font-size:20px;font-weight:600">${esc(lead.name)}</a></div></div>`:''}
      ${adm?`<div class="row">${avatar(adm,'sm')}<div><span class="label">Administratör och sekreterare</span><br><a href="#p-${adm.id}" style="font-family:var(--f-display);font-size:20px;font-weight:600">${esc(adm.name)}</a></div></div>`:''}
     </div></div></div>
-   <h2 style="font-size:32px;margin:28px 0 12px">Medlemmar</h2><div class="cat">${members.map(p=>`<a class="person" href="#p-${p.id}">${avatar(p,'')}<b>${esc(p.name)}</b><small>${esc(p.role)}</small>${elPill(p)}</a>`).join('')}</div>
+   <h2 style="font-size:32px;margin:28px 0 12px">Medlemmar</h2><div class="cat">${members.map(personKort).join('')}</div>
    <h2 style="font-size:32px;margin:28px 0 12px">Från teamet i flödet</h2><div class="feed">${posts.length?posts.map(postCard).join(''):'<div class="empty">Inga inlägg ännu.</div>'}</div>`;
 }
 /* profil */
