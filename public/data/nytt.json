@@ -1,8 +1,17 @@
 {
  "version": 1,
- "uppdaterad": "2026-12-03",
+ "uppdaterad": "2026-12-04",
  "ai_markning": "Allt innehåll på luminusloom.net är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
  "poster": [
+  {
+   "datum": "2026-12-04",
+   "titel": "Flöde, Reportage och Inspiration som tydliga flikar",
+   "text": "Flödet har tre stora flikar med antal inlägg: Flöde, Reportage och Inspiration. Överst i flödet syns de senaste förslagen från inspirationen, och inlägg om något som händer på Vreta får ett märke med område och fas, till exempel Odling · Förberedelse.",
+   "team": "Myceliet och Blomman",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/#flode"
+  },
   {
    "datum": "2026-12-02",
    "titel": "Vreta Sound System rör sig med dig",

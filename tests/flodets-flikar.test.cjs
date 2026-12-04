@@ -5,7 +5,7 @@ const fs = require('fs');
 const vm = require('vm');
 const s = fs.readFileSync('public/index.html', 'utf8');
 const k = {};
-k.tre_flikar = s.includes("[['flode','Flödet'],['inspiration','Inspiration'],['reportage','Reportage']]");
+k.tre_flikar = s.includes("[['flode','Flöde'],['reportage','Reportage'],['inspiration','Inspiration']]"); // ordning enligt Mattias 2026-12-04
 k.flikar_i_alla_tre_vyer = (s.match(/flodesFlikar\('(flode|inspiration|reportage)'\)/g) || []).length === 3;
 k.route_inspiration = s.includes("else if(h==='inspiration')html=viewInspiration();");
 k.reportage_inte_i_huvudmenyn = !s.includes('<a href="#reportage">Reportage från Vreta</a>');
