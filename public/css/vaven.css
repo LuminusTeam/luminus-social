@@ -212,3 +212,9 @@ footer{border-top:0;color:var(--ink-soft)}
 
 /* Inläggen blinkade vid varje omritning (den gamla inglidningen .post{animation:in} spelades om). Levande-lagret sköter inglidningen. */
 .post{animation:none}
+
+/* Stora porträtt utan storleksklass (teamhjältar m.m.) blir aldrig ovaler: rundade rektanglar 4:5 */
+.arch:not(.sm):not(.xs):not(.big){border-radius:var(--r-tile);outline:0;aspect-ratio:4/5}
+/* Två kort i bredd på mobilen */
+.cat{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+@media (max-width:520px){.cat{gap:12px}.kort-kropp{padding:40px 8px 14px}.kort-sigil{width:64px;height:64px;top:-34px;margin-left:-32px}.vc-kort b{font-size:16px}.vc-kort small{font-size:11px}.vc-kort .elpill,.vc-kort .pill{font-size:11px}}
