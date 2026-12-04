@@ -181,3 +181,34 @@ footer{border-top:0;color:var(--ink-soft)}
 .post.forslag .kind{opacity:1}
 .forslag-rad{font-family:var(--f-label);font-size:12.5px;color:var(--ink-soft);margin:0}
 .forslag-rad a{font-weight:500}
+
+/* Katalogen i Vreta Sound Systems anda: porträtt i färg (aldrig grått), sigillet som medaljong, teamets färg som ram */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--a-etern:#D97B98;--a-kallan:#5BAED3;--a-myceliet:#E4572E;--a-blomman:#F1C9C3;--a-lunden:#7DB592;--a-barken:#A9B79A;--a-pollen:#E8B54A}
+:root[data-theme="light"]{--a-etern:var(--t-etern);--a-kallan:var(--t-kallan);--a-myceliet:#B8401C;--a-blomman:#B8456A;--a-lunden:var(--t-lunden);--a-barken:#5E6B50;--a-pollen:#9A6A12}
+[data-team="etern"]{--acc:var(--a-etern)}[data-team="kallan"]{--acc:var(--a-kallan)}[data-team="myceliet"]{--acc:var(--a-myceliet)}[data-team="blomman"]{--acc:var(--a-blomman)}[data-team="lunden"]{--acc:var(--a-lunden)}[data-team="barken"]{--acc:var(--a-barken)}[data-team="pollen"]{--acc:var(--a-pollen)}
+.katalog-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.kchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);font:500 12px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.kchip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc,var(--gold))}
+.kchip[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.cat{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.vc-kort:not([data-team]){--acc:var(--gold)}
+.vc-kort{border:1.5px solid var(--rule);border-radius:var(--r-tile);background:var(--paper);overflow:hidden;gap:0;text-align:center;color:var(--ink);transition:border-color .5s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.vc-kort:hover,.vc-kort:focus-visible{border-color:var(--acc)}
+.kort-foto{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--bg-alt);border-bottom:4px solid var(--acc)}
+.kort-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:none;opacity:1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.kort-foto .ini{display:flex;align-items:center;justify-content:center;height:100%;font:400 64px/1 var(--f-display);color:var(--acc)}
+.kort-foto svg{margin:30% auto 0;display:block}
+.vc-kort:hover .kort-foto img{transform:scale(1.04)}
+.kort-kropp{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:54px 14px 18px}
+.kort-sigil{position:absolute;left:50%;top:-46px;width:88px;height:88px;margin-left:-44px;padding:4px;border-radius:50%;background:var(--paper);border:1.5px solid var(--acc);color:var(--acc)}
+.kort-sigil svg{width:100%;height:100%;display:block}
+.vc-kort b{font-family:var(--f-body);font-weight:700;font-size:19px;letter-spacing:-.02em;line-height:1.15}
+.vc-kort small{font-family:var(--f-label);font-size:12px;color:var(--ink-soft)}
+.vc-kort .kort-team{color:var(--acc);letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+@media (prefers-reduced-motion:no-preference){.kort-sigil .vc-spin{transform-origin:0 0;animation:vc-varv var(--sp,50s) linear infinite}.kort-sigil .vc-orb{transform-origin:0 0;animation:vc-varv var(--sp,9s) linear infinite}.vc-kort:hover{transform:translateY(-3px)}}
+
+/* Gråa porträtt bort: frånvaro visas bara med statusprickens frånvaro, inte genom att bleka personen */
+.arch.s-av img,.arch.s-av .ini,.arch.s-fri img,.arch.s-fri .ini,.arch.s-aktiv img,.arch.s-aktiv .ini{opacity:1!important;filter:none!important}
+
+/* Inläggen blinkade vid varje omritning (den gamla inglidningen .post{animation:in} spelades om). Levande-lagret sköter inglidningen. */
+.post{animation:none}
