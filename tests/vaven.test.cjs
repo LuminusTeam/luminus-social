@@ -18,6 +18,7 @@ function kontroll(html, css) {
   r.symboler = html.includes('<script src="/js/symboler.js"></script>') && html.includes('VCSymboler.sigil(') && html.includes('VCSymboler.helhet(');
   r.lugntLage = /@media \(prefers-reduced-motion:no-preference\)\{[^]*animation:vc-varv/.test(css);
   r.introEnGang = /h\.classList\.add\('vc-intro'\);setTimeout\(\(\)=>h\.classList\.remove\('vc-intro'\)/.test(html) && /\.vc-intro \.poster-h \.rad\{animation:vc-upp/.test(css) && !/\n  \.poster-h \.rad\{animation/.test(css);
+  r.affischenBehalls = html.includes('<div class="wrap" id="affisch" hidden></div>') && html.includes('if(arFlode&&!aff.firstChild)aff.innerHTML=posterHero()') && /\n\.post\{animation:none\}/.test(css);
   r.ingenExternResurs = !/https?:\/\//.test(css) && !/@import/.test(css);
   return r;
 }
@@ -33,8 +34,9 @@ const varianter = [
   [html, css.replace('border-radius:50%', 'border-radius:999px 999px 0 0')],
   [html, css + '\n@import url("https://fonts.example/x.css");'],
   [html.replace('aria-expanded="false" aria-controls="huvudmeny"', ''), css],
-  [html.replace("VCSymboler.sigil(", "VCSymboler.x("), css],
+  [html.replaceAll("VCSymboler.sigil(", "VCSymboler.x("), css],
   [html, css.replace('.vc-intro .poster-h .rad{animation:vc-upp', '.poster-h .rad{animation:vc-upp')],
+  [html.replace('if(arFlode&&!aff.firstChild)aff.innerHTML=posterHero()', 'aff.innerHTML=posterHero()'), css],
 ];
 ut.testetFangar = varianter.every(([h, c]) => !Object.values(kontroll(h, c)).every(Boolean));
 ut.ok = Object.values(ut).every(Boolean);
