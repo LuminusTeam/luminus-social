@@ -5,10 +5,19 @@
  "poster": [
   {
    "datum": "2026-12-07",
+   "titel": "Tretton nya sånger under personerna",
+   "text": "Tretton personer har fått sin sång under sin presentation: Ingrid och Linnea från skivan Etern, och de elva från skivan Blomman, från Amira till Vera. Sångerna ligger också i spellistan, som nu har 28 sånger. På Vreta Sound System står Leonid, Ek & Lin och Karavanen med sina egna namn på skivomslagen. All musik är AI-skapad.",
+   "team": "Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/#vreta-sound-system"
+  },
+  {
+   "datum": "2026-12-07",
    "titel": "Tjugo nya låtar och fyra nya skivor på Vreta Sound System",
    "text": "Blomman är nu en hel skiva med elva sånger, och Etern har fått två till. Teamsångerna är en ny skiva där varje team har sin egen sång. Leonid, Ek & Lin och Karavanen har fått var sin skiva, och deras första sånger spelas in. Skivorna ligger nu överst på sidan, före banden, och de nya låtarna finns också i mixerbordet. All musik är AI-skapad.",
    "team": "Myceliet",
-   "status": "forhandsgranskning",
+   "status": "live",
    "ai": true,
    "lank": "https://vretasound.com/"
   },
