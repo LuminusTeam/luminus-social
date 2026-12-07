@@ -3,6 +3,7 @@
 // Testet läser bara text. Det ser inte om längden stämmer med ljudfilen eller om en engelsk rad hör till rätt svensk rad; det prövas för hand.
 // Skivsektionen ligger ovanför banden, och menyn följer sidans ordning. Tillkom när 20 låtar och fyra skivor lades in 7 dec 2026.
 // Leonid, Ek & Lin och Karavanen står med sina egna namn på sina skivomslag; övriga skivor är Husbandets (Mattias 7 dec 2026 kl. 20.51).
+// Skivorna ligger under två flikar och fälls ut en i taget, och musikerna ligger under sitt band. Det som är stängt ritas inte (Mattias 7 dec 2026 kl. 20.57).
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
 const { spawnSync } = require('child_process');
@@ -24,6 +25,11 @@ function sida(src, sprak) {
   const lada = src.slice(src.indexOf('<nav class="drawer"'), src.indexOf('</nav>', src.indexOf('<nav class="drawer"')));
   d.lada = [...lada.matchAll(/data-go="([a-z]+)"><i>(\d+)<\/i>/g)].map((m) => [m[1], m[2]]).filter((x) => x[0] !== 'topp');
   d.ladaAntal = (lada.match(/data-go="latarna">.*?<span>(\d+) /) || [])[1];
+  d.ladaNr = [...lada.matchAll(/<button[^>]*><i>(\d+)<\/i>/g)].map((m) => m[1]);
+  d.flikar = (src.match(/^const GRUPPER = \[\["teamen", "([^"]+)", [^\]]*\], \["banden", "([^"]+)"/m) || []).slice(1);
+  d.band = [...src.matchAll(/^  (\w+):\{name:"[^"]+",n:(\d+),/gm)].map((m) => [m[1], +m[2]]);
+  const pm = src.match(/^const P = \[\n([\s\S]*?)\n\];/m);
+  d.musiker = pm ? JSON.parse('[' + pm[1] + ']') : [];
   d.ingress = (src.match(/<section id="latarna">[\s\S]*?<p class="lead">([\s\S]*?)<\/p>/) || [])[1] || '';
   d.rubrik = (src.match(/<section id="latarna">[\s\S]*?<h2>([\s\S]*?)<\/h2>/) || [])[1] || '';
   return d;
@@ -65,10 +71,32 @@ function kontroller(t) {
     && en.WIS.every((w, i) => w !== sv.WIS[i]) && en.SONGS.every((x, i) => x[0] !== sv.SONGS[i][0])
     && en.SONGS.every((x) => x[3] in en.VERSION_TXT) && sv.SONGS.every((x) => x[3] in sv.VERSION_TXT);
   // sidan: skivorna före banden, och menyerna i samma ordning som sidan
-  const utanVideo = (o) => o.filter((x) => ['latarna', 'banden', 'musikerna', 'ljudet'].includes(x));
-  k.skivornaForeBanden = bada((d) => JSON.stringify(utanVideo(d.ordning)) === '["latarna","banden","musikerna","ljudet"]');
+  const utanVideo = (o) => o.filter((x) => x !== 'video');
+  k.skivornaForeBanden = bada((d) => JSON.stringify(utanVideo(d.ordning)) === '["latarna","banden","ljudet"]');
+  // menyerna följer sidan, och lådans nummer går 00, 01, 02 … utan att något nummer står två gånger
   k.menynFoljerSidan = bada((d) => JSON.stringify(utanVideo(d.meny)) === JSON.stringify(utanVideo(d.ordning)) && JSON.stringify(d.lada.map((x) => x[0]).filter((x) => x !== 'video')) === JSON.stringify(utanVideo(d.ordning))
-    && d.lada.slice(0, 4).every((x, i) => +x[1] === i + 1));
+    && d.lada.slice(0, 3).every((x, i) => +x[1] === i + 1) && d.ladaNr.length >= 5 && d.ladaNr.every((x, i) => +x === i));
+  // flikar och fällning: skivorna ligger i två hyllor efter fältet band, och en skiva eller ett band ritas först när raden öppnas
+  k.tvaHyllor = bada((d) => d.flikar && d.flikar[0] && d.flikar[1] && d.ALBUMS.some((a) => a.band) && d.ALBUMS.some((a) => !a.band))
+    && sv.flikar[0] !== en.flikar[0] && sv.flikar[1] !== en.flikar[1]
+    && [t.sv, t.en].every((src) => src.includes('ALBUMS.filter(a => !a.band)') && src.includes('ALBUMS.filter(a => a.band)')
+      && /<div class="tabs rev" id="tabs" role="tablist" aria-label="[^"]+"><\/div>/.test(src) && src.includes('role="tab" id="flik-${g}" aria-selected="${n === 0}" aria-controls="hylla-${g}"')
+      && src.includes('role="tabpanel" id="hylla-${g}" aria-labelledby="flik-${g}"${n === 0 ? "" : " hidden"}'));
+  k.ritasNarDenOppnas = [t.sv, t.en].every((src) => !src.includes('ALBUMS.map(albumHTML)') && src.includes('if(oppna && !p.dataset.ritad){')
+    && src.includes('p.innerHTML = albumHTML(ALBUMS.find(a => a.k === k));') && src.includes('${P.map((x, i) => x[1] === k ? personHTML(x, i) : "").join("")}')
+    && !src.includes('$("#people")') && !src.includes('setFilter'));
+  // det som är stängt är helt dolt, och knappen säger om raden är öppen
+  k.stangtArDolt = [t.sv, t.en].every((src) => src.includes('.hylla[hidden],.fall[hidden]{display:none}')
+    && src.includes('<div class="fall" id="skiva-${a.k}" role="group" aria-labelledby="rygg-${a.k}" hidden></div>') && src.includes('<div class="fall" id="band-${k}" role="group" aria-labelledby="bandknapp-${k}" hidden></div>')
+    && src.includes('id="rygg-${a.k}" aria-expanded="false" aria-controls="skiva-${a.k}"') && src.includes('id="bandknapp-${k}" aria-expanded="false" aria-controls="band-${k}"')
+    && src.includes('function vikPanel(p, oppna){ p.hidden = !oppna; }'));
+  // från start: den första skivan i första hyllan, som har låtar att spela, och Husbandet
+  k.oppetFranStart = [t.sv, t.en].every((src) => src.split('visaSkiva(GRUPPER[0][2][0].k, true);').length === 2 && src.split('visaBand("husbandet", true);').length === 2)
+    && sv.ALBUMS.filter((a) => !a.band)[0].tracks.length > 0;
+  // musikerna ligger under sitt band: inget eget avsnitt, och bandets antal stämmer med korten
+  k.musikernaUnderBanden = bada((d) => !d.ordning.includes('musikerna') && d.band.length === 4 && d.musiker.length === 23
+    && d.band.every(([b, n]) => d.musiker.filter((m) => m[1] === b).length === n) && d.musiker.every((m) => d.band.some(([b]) => b === m[1])))
+    && [t.sv, t.en].every((src) => !src.includes('data-go="musikerna"') && !src.includes('id="musikerna"'));
   const ute = sv.ALBUMS.filter((a) => a.tracks.length).length, in_ = sv.ALBUMS.length - ute;
   k.antalenIRubrikerna = bada((d, s) => +d.ladaAntal === d.ALBUMS.length && d.rubrik.toLowerCase().includes(ORD[s][d.ALBUMS.length])
     && d.ingress.toLowerCase().includes(s === 'sv' ? `${ORD.sv[ute]} skivor är utgivna och ${ORD.sv[in_]} spelas in` : `${ORD.en[ute]} records are out and ${ORD.en[in_]} are being recorded`));
@@ -117,6 +145,13 @@ const mutationer = [
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { delete x[8].band; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { delete x[8].band; return x; }) }, // Leonids skiva har tappat bandets namn
   { ...t, en: t.en.replace('${esc((a.band || "Husbandet").toUpperCase())}</text>', 'HUSBANDET</text>') },  // omslaget säger Husbandet på alla skivor igen
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }) }, // en av Husbandets skivor har fått ett annat bandnamn
+  { ...t, sv: t.sv.replace('p.innerHTML = albumHTML(ALBUMS.find(a => a.k === k));', '$("#albums").innerHTML = ALBUMS.map(albumHTML).join("");') },   // alla skivor ritas på en gång igen
+  { ...t, en: t.en.replace('role="group" aria-labelledby="rygg-${a.k}" hidden></div>', 'role="group" aria-labelledby="rygg-${a.k}"></div>') },    // en stängd skiva är inte dold
+  { ...t, sv: t.sv.replace('  leonid:{name:"Leonid",n:3,', '  leonid:{name:"Leonid",n:4,') },                    // bandets antal stämmer inte med korten
+  { ...t, sv: t.sv.replace('<section id="ljudet">', '<section id="musikerna"></section><section id="ljudet">') },  // musikerna har fått ett eget avsnitt igen
+  { ...t, sv: t.sv.replace('<i>04</i><b>Mixerbordet</b>', '<i>05</i><b>Mixerbordet</b>') },                    // två rader i lådan har samma nummer
+  { ...t, en: t.en.replace('["teamen", "Team records",', '["teamen", "Teamens skivor",') },                    // fliken är inte översatt
+  { ...t, sv: t.sv.replace('visaBand("husbandet", true);', '') },                                              // inget band är utfällt från start
 ];
 krav.testetFangar = mutationer.every((m) => { try { return Object.values(kontroller(m)).some((v) => v === false); } catch (_) { return true; } });
 

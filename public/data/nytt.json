@@ -5,10 +5,19 @@
  "poster": [
   {
    "datum": "2026-12-07",
+   "titel": "Vreta Sound System: skivorna under flikar, och musikerna under sitt band",
+   "text": "Sidan har blivit kortare och lättare. Skivorna ligger under två flikar, Teamens skivor och Bandens skivor, och varje skiva fälls ut för sig. Banden är rader som fälls ut, med musikerna direkt under sitt band. Från start är den första skivan och Husbandet öppna. Det som är stängt ritas inte förrän du öppnar det. Allt innehåll är AI-skapat.",
+   "team": "Myceliet och Blomman",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "https://vretasound.com/"
+  },
+  {
+   "datum": "2026-12-07",
    "titel": "Tretton nya sånger under personerna",
    "text": "Tretton personer har fått sin sång under sin presentation: Ingrid och Linnea från skivan Etern, och de elva från skivan Blomman, från Amira till Vera. Sångerna ligger också i spellistan, som nu har 28 sånger. På Vreta Sound System står Leonid, Ek & Lin och Karavanen med sina egna namn på skivomslagen. All musik är AI-skapad.",
    "team": "Myceliet",
-   "status": "forhandsgranskning",
+   "status": "live",
    "ai": true,
    "lank": "/#vreta-sound-system"
   },

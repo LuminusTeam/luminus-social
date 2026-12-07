@@ -101,20 +101,10 @@ h1 i{display:block;background:var(--skimmer);background-size:220% 100%;-webkit-b
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* banden */
-.bands{display:grid;gap:var(--s4);grid-template-columns:1fr}
-@media(min-width:640px){.bands{grid-template-columns:1fr 1fr}}
-@media(min-width:1080px){.bands{grid-template-columns:repeat(4,1fr)}}
-.band{--c:var(--gold);position:relative;display:flex;flex-direction:column;text-align:left;border:1px solid var(--hairline);border-radius:2px;background:var(--ground-raised);padding:0;transition:border-color .8s,transform .8s cubic-bezier(.2,.7,.2,1);overflow:hidden}
-.band .body{display:flex;flex-direction:column;flex:1;padding:var(--s4)}
 .ph{position:relative;margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--ground-deep)}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 2.4s cubic-bezier(.2,.7,.2,1),filter 1.2s}
-.band .ph img{filter:saturate(.92) contrast(1.02)}
-.band:hover .ph img{transform:scale(1.05);filter:saturate(1.08)}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--ground-raised) 85%,transparent),transparent 45%);pointer-events:none}
-.band .badge{position:absolute;right:14px;top:-40px;width:76px;height:76px;margin:0;max-width:none;z-index:2;padding:6px;border-radius:50%;background:var(--ground-raised);border:1px solid var(--hairline)}
-.band .body{position:relative}
 .ai-tag{position:absolute;left:12px;top:12px;z-index:2;font:500 9.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#F4EDE0;background:rgba(18,14,28,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 9px;border-radius:999px}
-.band:hover,.band.rev.in:hover{border-color:var(--c);transform:translateY(-6px)}
 .band svg{display:block;aspect-ratio:1}
 .band .em *{fill:none;stroke:var(--c);stroke-width:1;vector-effect:non-scaling-stroke}
 .band .em .f{fill:var(--c);stroke:none}
@@ -123,17 +113,8 @@ h1 i{display:block;background:var(--skimmer);background-size:220% 100%;-webkit-b
 @keyframes spin{to{transform:rotate(360deg)}}
 .band .breathe{transform-origin:0 0;animation:breathe calc(var(--beat)*4) ease-in-out infinite alternate}
 @keyframes breathe{from{transform:scale(.94)}to{transform:scale(1.04)}}
-.band h3{font-size:38px;font-style:italic;line-height:1;color:var(--c);margin:var(--s2) 0 var(--s2)}
-.band .n{font:500 12px/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 var(--s3)}
-.band p{margin:0 0 var(--s3);color:var(--ink)}
-.band .tags{margin-top:auto;font:400 13px/1.5 var(--f-mono);color:var(--ink-muted)}
-.band .go{margin-top:var(--s3);font:500 13px/1 var(--f-sans);color:var(--ink);border-bottom:1px solid var(--c);align-self:flex-start;padding-bottom:4px}
 
 /* musiker */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:var(--s5)}
-.chip{--c:var(--gold);display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--hairline);border-radius:999px;font:500 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;transition:border-color .6s,background .6s}
-.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.chip[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .people{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .person{--c:var(--gold);border:1px solid var(--hairline);border-radius:2px;background:var(--ground-raised);padding:0;text-align:center;transition:border-color .8s;display:flex;flex-direction:column;overflow:hidden}
 .person .ph{aspect-ratio:4/5}
@@ -180,7 +161,6 @@ h1 i{display:block;background:var(--skimmer);background-size:220% 100%;-webkit-b
 .more dd{margin:4px 0 0}
 .person .tog{margin-top:auto;align-self:center;height:36px;padding:0 16px;border:1px solid var(--hairline);border-radius:999px;font:500 12px/1 var(--f-sans);transition:border-color .6s}
 .person .tog:hover{border-color:var(--c)}
-.count{font:400 13px/1 var(--f-mono);color:var(--ink-muted);margin:0 0 var(--s3)}
 
 /* flöden: myrstig och snigelspår mellan sektionerna */
 .flow{display:block;width:100%;height:110px;margin:calc(var(--s7)*-.5) 0 var(--s4);overflow:visible;transform-origin:50% 50%;animation:sway calc(var(--beat)*2) ease-in-out infinite alternate}
@@ -446,6 +426,47 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
 .tempo .rs{flex:none;height:32px;padding:0 14px;border:1px solid var(--hairline);border-radius:999px;font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .tempo .rs:hover{border-color:var(--gold)}
 @media(max-width:480px){.now .tm{display:none}.now{grid-template-columns:auto 1fr auto auto;gap:10px}.tempo{bottom:80px}}
+/* Flikar och fällning (7 dec 2026): skivorna ligger i två hyllor under flikar, och varje skiva och varje band är en rad som fälls ut.
+   Raden är en hårlinje, vredet en ring. Det som är stängt är helt dolt, och innehållet ritas först när raden öppnas. */
+.tabs{display:flex;gap:var(--s4);border-bottom:1px solid var(--hairline)}
+.tab{position:relative;display:inline-flex;align-items:baseline;gap:10px;min-height:48px;padding:14px 2px;font:500 12px/1.2 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap;transition:color .6s}
+.tab .n{font-size:11px;letter-spacing:.08em}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tab:hover,.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+@media(max-width:420px){.tabs{gap:var(--s3)}.tab{font-size:11px;letter-spacing:.1em;gap:7px}}
+.hylla{display:grid;min-width:0}
+.hylla[hidden],.fall[hidden]{display:none}
+.fall{display:flow-root;min-width:0}
+.skivrad,.bandrad{min-width:0;border-bottom:1px solid var(--hairline)}
+.sh,.bh{margin:0;font:inherit}
+.rygg,.band{position:relative;display:grid;column-gap:var(--s3);align-items:center;width:100%;text-align:left}
+.rygg{grid-template-columns:56px minmax(0,1fr) 28px;min-height:76px;padding:10px 4px}
+.rygg .mini{width:56px;height:56px;border-radius:2px;overflow:hidden}
+.rygg .mini svg{display:block;width:100%;height:100%}
+.rygg .mini .spin,.rygg .mini .breathe2{animation:none}
+.rygg .t,.band .t{display:grid;gap:7px;min-width:0}
+.rygg .nm{font:italic 500 clamp(26px,4.4vw,36px)/1 var(--f-display);color:var(--ac);overflow-wrap:anywhere}
+/* i gryningen är skivans färg för blek mot den ljusa grunden: namnet på raden står i bläck */
+:root[data-theme="gryning"] .rygg .nm{color:var(--ink)}
+.rygg .meta,.band .n{font:500 11px/1.45 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)}
+.skivrad.open .rygg{grid-template-columns:minmax(0,1fr) 28px;min-height:52px}
+.skivrad.open .rygg :is(.mini,.nm,.st){display:none}
+.skivrad .album{margin:var(--s3) 0 var(--s6)}
+.vred{position:relative;width:28px;height:28px;border:1px solid var(--hairline);border-radius:50%;justify-self:end;transition:border-color .6s}
+.vred::before,.vred::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.vred::after{transform:translate(-50%,-50%) rotate(90deg)}
+[aria-expanded="true"]>.vred::after{transform:translate(-50%,-50%)}
+.rygg:hover .vred,.rygg[aria-expanded="true"] .vred{border-color:var(--ac)}
+.band:hover .vred,.band[aria-expanded="true"] .vred{border-color:var(--c)}
+.bands{display:grid;border-top:1px solid var(--hairline)}
+.band{grid-template-columns:64px minmax(0,1fr) 28px;min-height:92px;padding:12px 4px}
+.band .badge{width:64px;height:64px;padding:5px;border-radius:50%;border:1px solid var(--hairline)}
+.band .nm{font:italic 500 clamp(32px,5.4vw,46px)/1 var(--f-display);color:var(--c);overflow-wrap:anywhere}
+.bandrad .fphoto{margin:var(--s2) 0 var(--s4)}
+.bdesc{font-size:clamp(17px,2.2vw,20px);line-height:1.5;max-width:56ch;margin:0 0 var(--s4)}
+.bandrad .people{margin-bottom:var(--s6)}
+@media(max-width:420px){.band{grid-template-columns:52px minmax(0,1fr) 28px}.band .badge{width:52px;height:52px}.rygg{grid-template-columns:48px minmax(0,1fr) 28px}.rygg .mini{width:48px;height:48px}.rygg .meta,.band .n{letter-spacing:.1em}}
 </style>
 <link rel="stylesheet" href="/vreta-sound-system/levande.css"><!-- Rörelselagret: sidan svarar när du rör dig. Stängs av vid minskad rörelse. -->
 <script src="/vreta-sound-system/levande.js" defer></script><!-- defer: körs efter sidans eget skript längst ner, men hämtas redan nu -->
@@ -465,7 +486,6 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
   <nav class="nav" aria-label="Sektioner">
     <button data-go="latarna">Albumen</button>
     <button data-go="banden">Banden</button>
-    <button data-go="musikerna">Musikerna</button>
     <button data-go="ljudet">Ljudet</button>
     <button onclick="location.href='/vreta-sound-system/mixer'">Mixer</button>
     <button data-go="video">Video</button>
@@ -480,9 +500,8 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
   <button data-go="topp"><i>00</i><b>Start</b><span>Vreta Sound System</span></button>
   <button data-go="latarna"><i>01</i><b>Albumen</b><span>11 skivor</span></button>
   <button data-go="banden"><i>02</i><b>Banden</b><span>Fyra band</span></button>
-  <button data-go="musikerna"><i>03</i><b>Musikerna</b><span>23 röster</span></button>
-  <button data-go="ljudet"><i>04</i><b>Ljudet</b><span>62 BPM</span></button>
-  <button onclick="location.href='/vreta-sound-system/mixer'"><i>05</i><b>Mixerbordet</b><span>Mixa själv</span></button>
+  <button data-go="ljudet"><i>03</i><b>Ljudet</b><span>62 BPM</span></button>
+  <button onclick="location.href='/vreta-sound-system/mixer'"><i>04</i><b>Mixerbordet</b><span>Mixa själv</span></button>
   <button data-go="video"><i>05</i><b>Video</b><span>Kommer</span></button>
 </nav>
 
@@ -509,8 +528,9 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
   <div class="sec-head rev">
     <p class="eyebrow"><b>01</b> · Albumen</p>
     <h2>Elva <i>skivor</i></h2>
-    <p class="lead">Virelai har skrivit en sång till var och en i Vreta Collective, utan att nämna någon vid namn. Sångerna samlas på en skiva per team, och teamen har fått var sin teamsång på en egen skiva. Leonid, Ek &amp; Lin och Karavanen får nu också var sin skiva. Fem skivor är utgivna och sex spelas in just nu. Tryck på ett omslag så vänds skivan, och du ser vem som gör vad och alla texter.</p>
+    <p class="lead">Virelai har skrivit en sång till var och en i Vreta Collective, utan att nämna någon vid namn. Sångerna samlas på en skiva per team, och teamen har fått var sin teamsång på en egen skiva. Leonid, Ek &amp; Lin och Karavanen får nu också var sin skiva. Fem skivor är utgivna och sex spelas in just nu. Välj en flik och fäll ut en skiva. Tryck sedan på omslaget så vänds skivan, och du ser vem som gör vad och alla texter.</p>
   </div>
+  <div class="tabs rev" id="tabs" role="tablist" aria-label="Skivor efter grupp"></div>
   <div class="albums" id="albums"></div>
   <svg class="flow inline" data-kind="ant" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true" style="--c:var(--eklin)"></svg>
   <p class="note">AI-skapad musik. Direction, Ideas, text and design by MS, editing and generation by AI. Fler sånger och versioner finns på <a href="https://vretacollective.com/">vretacollective.com</a>.</p>
@@ -521,28 +541,16 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
   <div class="sec-head rev">
     <p class="eyebrow"><b>02</b> · Banden</p>
     <h2>Fyra band, <i>en eld</i></h2>
-    <p class="lead">Vreta Sound System är samlingsnamnet. Under det spelar fyra band som lånar musiker, sånger och kvällar av varandra.</p>
+    <p class="lead">Vreta Sound System är samlingsnamnet. Under det spelar fyra band som lånar musiker, sånger och kvällar av varandra. Fäll ut ett band för att möta musikerna: tjugotre röster, från Rotorua till Jokkmokk, från Ségou till Hudiksvall.</p>
   </div>
   <div class="bands" id="bands"></div>
+  <p class="note">Varje musiker har ett eget sigill, ritat ur instrumentet och elementet, som rör sig i musikens takt. Tryck på ett kort för att läsa mer.</p>
   <svg class="flow inline" data-kind="honey" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true" style="--c:var(--husbandet)"></svg>
   <figure class="pano rev">
     <svg class="rings" viewBox="-120 -120 240 240" aria-hidden="true"><circle r="40"/><circle r="64"/><circle r="88"/><circle r="112"/></svg>
     <div class="ph"><img src="/vreta-sound-system/img/karavanen.webp" alt="AI-skapad bild: Husbandet och Karavanen, arton musiker med sina instrument på stentrappan vid tipin och orangeriet på Vreta en höstdag." loading="lazy"></div>
     <figcaption class="cap"><b>Hela konstellationen</b><span>Husbandet och Karavanen · Vreta Solglänta · november</span></figcaption>
   </figure>
-</div></section>
-
-<section id="musikerna"><div class="wrap">
-  <svg class="flow" data-kind="water" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--c:var(--karavanen)"></svg>
-  <div class="sec-head rev">
-    <p class="eyebrow"><b>03</b> · Musikerna</p>
-    <h2>Tjugotre <i>röster</i></h2>
-    <p class="lead">Från Rotorua till Jokkmokk, från Ségou till Hudiksvall. Varje musiker har ett eget sigill, ritat ur instrumentet och elementet, som rör sig i musikens takt. Tryck på ett kort för att läsa mer.</p>
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="Filtrera på band"></div>
-  <figure class="fphoto" id="fphoto" hidden><div class="ph"><img id="fimg" alt=""></div></figure>
-  <p class="count" id="count" aria-live="polite"></p>
-  <div class="people" id="people"></div>
 </div></section>
 
 <section id="ljudet"><div class="wrap">
@@ -552,7 +560,7 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
       <div class="core"><div><b id="bpm">62</b><small>BPM</small></div></div>
     </div>
     <div class="rev">
-      <p class="eyebrow"><b>04</b> · Ljudet</p>
+      <p class="eyebrow"><b>03</b> · Ljudet</p>
       <h2 style="margin-top:16px">Långsam puls, <i>långa ekon</i></h2>
       <p class="lead" style="margin-top:16px">Signatursoundet är dub reggae i långsam puls, sjungen av en kvinna och en man, med sparsamma rader, djup bas och långa ekon. Grundtempot är 62 BPM. Varje sång får sedan sitt eget tempo.</p>
       <dl class="spec">
@@ -664,7 +672,6 @@ document.addEventListener("click", e => {
   setMenu(false);
   const el = document.getElementById(b.dataset.go);
   if(el) el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
-  if(b.dataset.band) setFilter(b.dataset.band);
 });
 
 // genrer
@@ -681,18 +688,16 @@ const EMBLEM = {
   eklin: `<g class="breathe">${wave(100,4,9)}${wave(82,4,7)}${wave(64,3,5)}${wave(46,3,3)}</g><line x1="-112" x2="112"/><line y1="-112" y2="112"/><circle class="f" cx="-18" r="6"/><circle class="f" cx="18" r="6"/>`,
   leonid: `<g class="spin">${rays(48,58,112)}</g><g class="spin r">${rays(12,20,52)}</g>${ringsSvg([112,58,20])}<circle class="f" r="5"/><circle class="f" cx="80" cy="-80" r="3"/><circle class="f" cx="-64" cy="88" r="2"/>`
 };
+// banden: en rad per band som fälls ut. Bild, beskrivning och musiker ritas först när bandet öppnas (visaBand längre ned).
 $("#bands").innerHTML = Object.entries(BANDS).map(([k, b]) => `
-  <button class="band rev" style="--c:var(--${k})" data-go="musikerna" data-band="${k}" aria-label="${esc(b.name)}: visa musikerna">
-    <figure class="ph"><img src="${PHOTO[k][0]}" alt="${esc(PHOTO[k][1])}" loading="lazy" style="object-position:${PHOTO[k][2]}"></figure>
-    <div class="body">
-    <svg class="em badge" viewBox="-116 -116 232 232" aria-hidden="true">${EMBLEM[k]}</svg>
-    <h3>${esc(b.name)}</h3>
-    <p class="n">${b.n} musiker</p>
-    <p>${esc(b.desc)}</p>
-    <p class="tags">${b.tags}</p>
-    <span class="go">Möt musikerna</span>
-    </div>
-  </button>`).join("");
+  <div class="bandrad" style="--c:var(--${k})" data-band="${k}">
+    <h3 class="bh"><button class="band rev" id="bandknapp-${k}" aria-expanded="false" aria-controls="band-${k}">
+      <svg class="em badge" viewBox="-116 -116 232 232" aria-hidden="true">${EMBLEM[k]}</svg>
+      <span class="t"><span class="nm">${esc(b.name)}</span><span class="n">${b.n} musiker · ${b.tags}</span></span>
+      <span class="vred" aria-hidden="true"></span>
+    </button></h3>
+    <div class="fall" id="band-${k}" role="group" aria-labelledby="bandknapp-${k}" hidden></div>
+  </div>`).join("");
 
 // sigill: ritas ur namn, instrument och element
 const hash = s => { let h = 2166136261; for(const c of s){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -722,7 +727,7 @@ function sigil(name, inst, el){
   const orbR = (8 + n * step + 6).toFixed(1);
   return `<svg class="sigil" viewBox="-80 -80 160 160" aria-hidden="true">${s}<g class="sw"><g class="rot${dir}" style="--sp:${sp * 2}s"><g class="t">${t}</g></g></g><g class="orb" style="--osp:${osp}s"><circle class="f" cx="${orbR}" r="2"/></g><g class="core"><circle class="f" r="${3 + h % 4}"/></g></svg>`;
 }
-$("#people").innerHTML = P.map((p, i) => `
+const personHTML = (p, i) => `
   <article class="person" style="--c:var(--${p[1]})" data-band="${p[1]}">
     <figure class="ph"><img src="${portrait(p[0])}" alt="${esc(p[0])} med ${esc(p[2].toLowerCase())} på Vreta. AI-skapad bild." loading="lazy"></figure>
     <div class="pbody">
@@ -738,8 +743,27 @@ $("#people").innerHTML = P.map((p, i) => `
     </dl>
     <button class="tog" aria-expanded="false" aria-controls="m${i}">Läs mer</button>
     </div>
-  </article>`).join("");
-$("#people").addEventListener("click", e => {
+  </article>`;
+// Fäll ut och fäll ihop: en stängd panel är helt dold. levande.js lindar in vikPanel (window.vikPanel) så att panelen fälls mjukt,
+// och lyssnar på vss:ritat för att ta hand om det som ritas efter att sidan har laddat.
+function vikPanel(p, oppna){ p.hidden = !oppna; }
+function ritat(el){ document.dispatchEvent(new CustomEvent("vss:ritat", {detail: el})); }
+// Ett band fälls ut: första gången ritas bild, beskrivning och musiker. levande.js lindar in visaBand så att pollen tar bandets färg.
+function visaBand(k, oppna){
+  const rad = document.querySelector(`.bandrad[data-band="${k}"]`), p = rad.querySelector(".fall");
+  if(oppna && !p.dataset.ritad){
+    p.dataset.ritad = "1";
+    p.innerHTML = `<figure class="fphoto"><div class="ph"><img src="${PHOTO[k][0]}" alt="${esc(PHOTO[k][1])}" loading="lazy" style="object-position:${PHOTO[k][2]}"></div></figure>
+      <p class="bdesc">${esc(BANDS[k].desc)}</p>
+      <div class="people">${P.map((x, i) => x[1] === k ? personHTML(x, i) : "").join("")}</div>`;
+    ritat(p);
+  }
+  rad.classList.toggle("open", oppna); rad.querySelector(".band").setAttribute("aria-expanded", oppna);
+  vikPanel(p, oppna);
+}
+$("#bands").addEventListener("click", e => {
+  const kn = e.target.closest(".band");
+  if(kn){ visaBand(kn.closest(".bandrad").dataset.band, kn.getAttribute("aria-expanded") !== "true"); return; }
   const card = e.target.closest(".person"); if(!card) return;
   // symbolen blixtrar till och rörelsen vänder håll
   const sg = card.querySelector(".sigil");
@@ -749,21 +773,8 @@ $("#people").addEventListener("click", e => {
   const open = card.classList.toggle("open"), b = card.querySelector(".tog");
   b.setAttribute("aria-expanded", open); b.textContent = open ? "Stäng" : "Läs mer";
 });
-
-// filter
-const chips = [["alla","Alla",23], ...Object.entries(BANDS).map(([k, b]) => [k, b.name, b.n])];
-$("#chips").innerHTML = chips.map(([k, n]) => `<button class="chip" data-f="${k}" aria-pressed="${k === "alla"}" style="--c:var(--${k === "alla" ? "gold" : k})">${esc(n)}</button>`).join("");
-// levande.js lindar in setFilter (window.setFilter) så att korten glider till sina nya platser.
-function setFilter(f){
-  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === f));
-  let n = 0;
-  document.querySelectorAll(".person").forEach(p => { const show = f === "alla" || p.dataset.band === f; p.hidden = !show; if(show) n++; });
-  const fp = $("#fphoto"), fi = $("#fimg");
-  if(f === "alla"){ fp.hidden = true; } else { fi.src = PHOTO[f][0]; fi.alt = PHOTO[f][1]; fi.style.objectPosition = PHOTO[f][2]; fp.hidden = false; }
-  $("#count").textContent = f === "alla" ? "Visar alla 23 musiker" : `${BANDS[f].name}: ${n} musiker. ${BANDS[f].desc}`;
-}
-$("#chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if(c) setFilter(c.dataset.f); });
-setFilter("alla");
+// Husbandet är utfällt från start; de andra banden ritas när besökaren öppnar dem
+visaBand("husbandet", true);
 
 // flöden mellan sektionerna: bäck, myrstig, honung och gräs i vinden
 function rnd(seed){ let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
@@ -984,8 +995,48 @@ function albumHTML(a){
   </div>
 </article>`;
 }
-$("#albums").innerHTML = ALBUMS.map(albumHTML).join("");
+// Skivorna ligger under två flikar, och varje skiva är en rad som fälls ut. Skivans innehåll ritas först när raden öppnas,
+// så sidan bär bara det som är öppet. Fliken följer skivans data: en skiva med fältet band hör till bandens skivor.
+const GRUPPER = [["teamen", "Teamens skivor", ALBUMS.filter(a => !a.band)], ["banden", "Bandens skivor", ALBUMS.filter(a => a.band)]];
+const statusrad = a => { const released = a.tracks.length > 0; return `${a.status}${released ? ` · ${antal(a.tracks.length)}` : ` · ${antal(a.up.length)} på väg`}`; };
+let spelarenKlar = false;
+$("#tabs").innerHTML = GRUPPER.map(([g, namn, l], n) => `<button class="tab" role="tab" id="flik-${g}" aria-selected="${n === 0}" aria-controls="hylla-${g}" tabindex="${n === 0 ? 0 : -1}">${namn} <span class="n">${l.length}</span></button>`).join("");
+$("#albums").innerHTML = GRUPPER.map(([g, , l], n) => `<div class="hylla" role="tabpanel" id="hylla-${g}" aria-labelledby="flik-${g}"${n === 0 ? "" : " hidden"}>${l.map(a => `
+  <div class="skivrad rev" style="--ac:${a.ac}" data-album="${a.k}">
+    <h3 class="sh"><button class="rygg" id="rygg-${a.k}" aria-expanded="false" aria-controls="skiva-${a.k}">
+      <span class="mini">${coverArt(a, 1, true)}</span>
+      <span class="t"><span class="nm">${esc(a.name)}</span><span class="meta"><span class="cat">${a.cat}</span><span class="st"> · ${statusrad(a)}</span></span></span>
+      <span class="vred" aria-hidden="true"></span>
+    </button></h3>
+    <div class="fall" id="skiva-${a.k}" role="group" aria-labelledby="rygg-${a.k}" hidden></div>
+  </div>`).join("")}</div>`).join("");
+function visaFlik(g, fokus){
+  GRUPPER.forEach(([x]) => { const t = $("#flik-" + x), on = x === g; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $("#hylla-" + x).hidden = !on; if(on && fokus) t.focus(); });
+}
+function visaSkiva(k, oppna){
+  const rad = document.querySelector(`.skivrad[data-album="${k}"]`), p = rad.querySelector(".fall");
+  if(oppna && !p.dataset.ritad){
+    p.dataset.ritad = "1";
+    p.innerHTML = albumHTML(ALBUMS.find(a => a.k === k));
+    // en skiva som ritas efter att sidan har laddat: markera låten som spelas och låt spåren komma in
+    if(spelarenKlar){ const al = p.firstElementChild; mark(); requestAnimationFrame(() => requestAnimationFrame(() => al.classList.add("in"))); }
+    ritat(p);
+  }
+  rad.classList.toggle("open", oppna); rad.querySelector(".rygg").setAttribute("aria-expanded", oppna);
+  vikPanel(p, oppna);
+}
+$("#tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if(t) visaFlik(t.id.slice(5)); });
+// flikarna följer tangentbordet: pilar byter flik, Home och End går till första och sista
+$("#tabs").addEventListener("keydown", e => {
+  const i = GRUPPER.findIndex(([x]) => "flik-" + x === e.target.id), till = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: GRUPPER.length - 1}[e.key];
+  if(i < 0 || till === undefined) return;
+  e.preventDefault(); visaFlik(GRUPPER[(till + GRUPPER.length) % GRUPPER.length][0], true);
+});
+// den första skivan är utfälld från start; de andra ritas när besökaren öppnar dem
+visaSkiva(GRUPPER[0][2][0].k, true);
 $("#albums").addEventListener("click", e => {
+  const r = e.target.closest(".rygg");
+  if(r){ visaSkiva(r.closest(".skivrad").dataset.album, r.getAttribute("aria-expanded") !== "true"); return; }
   const f = e.target.closest("[data-flip]");
   if(f){
     const al = f.closest(".album"), on = al.classList.toggle("flipped");
@@ -1069,6 +1120,7 @@ const ORDER = ALBUMS.flatMap(a => a.tracks);
 const nasta = () => ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
 $("#nx").addEventListener("click", () => play(nasta()));
 audio.addEventListener("ended", () => play(nasta()));
+spelarenKlar = true;
 audio.addEventListener("play", mark); audio.addEventListener("pause", mark);
 audio.addEventListener("timeupdate", () => {
   const p = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
