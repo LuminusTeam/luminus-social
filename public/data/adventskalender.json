@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-04",
+ "uppdaterad": "2026-12-07",
  "luckor": [
   {
    "n": 1,
@@ -112,86 +112,110 @@
   {
    "n": 7,
    "d": "2026-12-05",
-   "titel": "",
+   "titel": "Rosen vid grinden",
    "efter": "Det är en ros utsprungen",
    "trio": [
     "Elsa Rydén",
     "Micke Strand"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Kransar och bivaxljus i shopen.",
+   "bildtext": "Trägärdesgården vid grinden med snötungt granris på stenstolpen i skymningen – första ljuset tänt i adventsljusstaken, två akustiska gitarrer lutade mot gärdesgården.",
    "fika": 7,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka07.jpg",
+   "ljud": "/audio/advent-lucka07.mp3",
+   "video": "/video/advent-lucka07.mp4",
+   "suno": "https://suno.com/song/eeda3493-ceac-45d1-9da8-1d1af1ae49e9"
   },
   {
    "n": 8,
    "d": "2026-12-06",
-   "titel": "",
+   "titel": "Kom till elden",
    "efter": "Adeste fideles",
    "trio": [
     "Micke Strand",
     "Elsa Rydén"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Halmstjärnor i ateljéns fönster.",
+   "bildtext": "Elden lyser i tipin bredvid det snöiga utelångbordet – två ljus tända i adventsljusstaken på bordet och två akustiska gitarrer vid bänken.",
    "fika": 8,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka08.jpg",
+   "ljud": "/audio/advent-lucka08.mp3",
+   "video": "/video/advent-lucka08.mp4",
+   "suno": "https://suno.com/song/adeb4ab9-9e84-4d29-8da9-f7a6b5cd6024"
   },
   {
    "n": 9,
    "d": "2026-12-07",
-   "titel": "",
+   "titel": "Spår i snön",
    "efter": "Good King Wenceslas",
    "trio": [
     "Elsa Rydén",
     "Micke Strand"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Bodhidagens stillhet: ett ljus i andliga salen.",
+   "bildtext": "Snötyngda granar vid gärdesgården i skymningen – två ljus tända i adventsljusstaken på stolpen, två akustiska gitarrer lutade mot gärdesgården.",
    "fika": 9,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka09.jpg",
+   "ljud": "/audio/advent-lucka09.mp3",
+   "video": "/video/advent-lucka09.mp4",
+   "suno": "https://suno.com/song/6b246fd9-20a8-4a40-a345-529d3e16190e"
   },
   {
    "n": 10,
    "d": "2026-12-08",
-   "titel": "",
+   "titel": "Jubel under stjärnorna",
    "efter": "In dulci jubilo",
    "trio": [
     "Micke Strand",
     "Elsa Rydén"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Chanukian i orangeriet.",
+   "bildtext": "Stjärnhimmel och vintergata över granskogen – två ljus tända i adventsljusstaken på verandaräcket, två akustiska gitarrer intill.",
    "fika": 10,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka10.jpg",
+   "ljud": "/audio/advent-lucka10.mp3",
+   "video": "/video/advent-lucka10.mp4",
+   "suno": "https://suno.com/song/0750f8de-e38c-4249-b57c-ed63530ff9f0"
   },
   {
    "n": 11,
    "d": "2026-12-09",
-   "titel": "",
+   "titel": "Pynta Vreta",
    "efter": "Deck the Halls",
    "trio": [
     "Elsa Rydén",
     "Micke Strand"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Granris och röda band på grinden.",
+   "bildtext": "Trästaketet med granris och röda rosetter framför den snöiga trädgården väster om dammen – två ljus tända i adventsljusstaken på stolpen, två akustiska gitarrer intill.",
    "fika": 11,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka11.jpg",
+   "ljud": "/audio/advent-lucka11.mp3",
+   "video": "/video/advent-lucka11.mp4",
+   "suno": "https://suno.com/song/d4d3492a-f904-4151-ae6a-6b54b1c5916f"
   },
   {
    "n": 12,
    "d": "2026-12-10",
-   "titel": "",
+   "titel": "Stalldrängens stjärna",
    "efter": "Staffan var en stalledräng",
    "trio": [
     "Micke Strand",
     "Elsa Rydén"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Stallykta i snön.",
+   "bildtext": "Frostiga björkar i gryningen under morgonstjärnan – två ljus tända i adventsljusstaken på stubben, två akustiska gitarrer intill.",
    "fika": 12,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka12.jpg",
+   "ljud": "/audio/advent-lucka12.mp3",
+   "video": "/video/advent-lucka12.mp4",
+   "suno": "https://suno.com/song/c161031a-3af9-4f76-933d-eec0269b4dd3"
   },
   {
    "n": 13,
