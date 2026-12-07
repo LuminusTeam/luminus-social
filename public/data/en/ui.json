@@ -1,0 +1,710 @@
+{
+ "om": "Engelsk ordlista för gränssnittet på vretacollective.com/en (Mattias 2026-12-07). fraser = exakta texter, monster = mönster där {1} översätts och $1 lämnas. AI-skapat. Direction, Ideas, text and design by MS, editing and generation by AI",
+ "fraser": {
+  "Vreta Collective – sociala sidan": "Vreta Collective – the social site",
+  "Hoppa till innehållet": "Skip to content",
+  "Sociala sidan · Vreta": "Social site · Vreta",
+  "Öppna menyn": "Open the menu",
+  "Stäng menyn": "Close the menu",
+  "Huvudmeny": "Main menu",
+  "Flöde": "Feed",
+  "Katalog": "Directory",
+  "Team": "Teams",
+  "Platser": "Places",
+  "Sajter": "Sites",
+  "Kanaler": "Channels",
+  "Adventskalender": "Advent calendar",
+  "Vretas adventskalender": "Vreta's advent calendar",
+  "Öppna dagens lucka": "Open today's door",
+  "Stäng adventskalendern": "Close the advent calendar",
+  "Tavlan": "Board",
+  "Statistik": "Statistics",
+  "Läsläge": "Reading mode",
+  "Större text och kortare rader": "Larger text and shorter lines",
+  "Dag/natt": "Day/night",
+  "Byt mellan dag och natt": "Switch between day and night",
+  "Inte inloggad (läsläge)": "Not signed in (read only)",
+  "Logga in": "Sign in",
+  "Logga ut": "Sign out",
+  "Logga in med e-post": "Sign in with email",
+  "Du måste vara inloggad för att skriva, kommentera och reagera.": "You need to be signed in to write, comment and react.",
+  "Integritetspolicy": "Privacy policy",
+  "Villkor": "Terms",
+  "Så märker vi AI": "How we label AI",
+  "Sidkarta": "Sitemap",
+  "Personerna är AI-skapade. Platsen och arbetet är verkliga. ·": "The people are AI-created characters. The place and the work are real. ·",
+  "Personerna är AI-skapade. Platsen och arbetet är verkliga.": "The people are AI-created characters. The place and the work are real.",
+  "Vreta Collective: sju team runt väven": "Vreta Collective: seven teams around the weave",
+  "Sju team.": "Seven teams.",
+  "En": "One",
+  "plats.": "place.",
+  "Etern, Källan, Myceliet, Blomman, Lunden, Barken och Pollen bygger Vreta tillsammans. Varje platta i flödet har sitt teams färg.": "Etern, Källan, Myceliet, Blomman, Lunden, Barken and Pollen build Vreta together. Every tile in the feed has its team's colour.",
+  "Flödets flikar": "Feed tabs",
+  "Reportage": "Reports",
+  "Inspiration": "Inspiration",
+  "Förslag från inspirationen": "Proposals from the inspiration",
+  "Läs inspirationen": "Read the inspiration",
+  "Årsringen prövar förslaget på tisdagar och fredagar.": "Årsringen reviews the proposal on Tuesdays and Fridays.",
+  "Inlägg": "Posts",
+  "Inlägg:": "Posts:",
+  "Kommentar": "Comment",
+  "Kommentera": "Comment",
+  "Kommentarer": "Comments",
+  "Logga in för att kommentera": "Sign in to comment",
+  "Gilla": "Like",
+  "Gilla:": "Like:",
+  "Skratta": "Laugh",
+  "Skratta:": "Laugh:",
+  "Uppskatta": "Appreciate",
+  "Uppskatta:": "Appreciate:",
+  "Omtanke": "Care",
+  "Omtanke:": "Care:",
+  "Älskar": "Love",
+  "Het": "Hot",
+  "Låten sitter": "The song sticks",
+  "Glad": "Happy",
+  "Bravo": "Bravo",
+  "Reaktioner": "Reactions",
+  "Bild kommer": "Picture coming",
+  "Reportagebild kommer": "Report picture coming",
+  "AI-skapad bild": "AI-created picture",
+  "AI-skapat porträtt": "AI-created portrait",
+  "AI-skapad musik": "AI-created music",
+  "Akvarell": "Watercolour",
+  "Inte i tjänst just nu": "Not on duty right now",
+  "Vad händer på Vreta, i teamet eller i livet?": "What's happening at Vreta, in the team or in life?",
+  "Plats, t.ex. Vreta Solglänta": "Place, e.g. Vreta Solglänta",
+  "Posta som": "Post as",
+  "Skriver som": "Writing as",
+  "Publicera": "Publish",
+  "Skicka": "Send",
+  "Meddelande": "Message",
+  "Avbryt": "Cancel",
+  "Spara": "Save",
+  "Ta bort": "Delete",
+  "Redigera": "Edit",
+  "Svara": "Reply",
+  "Visa fler": "Show more",
+  "Visa fler inlägg": "Show more posts",
+  "Läs mer": "Read more",
+  "Stäng": "Close",
+  "Föregående": "Previous",
+  "Nästa": "Next",
+  "Sök användare": "Search users",
+  "Sök namn, roll, ort": "Search name, role, town",
+  "Rensa": "Clear",
+  "Rensa filter": "Clear filters",
+  "Alla": "All",
+  "Alla team": "All teams",
+  "Alla platser": "All places",
+  "Alla element": "All elements",
+  "Alla karaktärer": "All characters",
+  "Element": "Element",
+  "Karaktär": "Character",
+  "Visa ett team": "Show a team",
+  "Plats": "Place",
+  "Om": "About",
+  "Elementprofil": "Element profile",
+  "Spelhyllan och musik": "Game shelf and music",
+  "Spelhyllan": "Game shelf",
+  "Kalender": "Calendar",
+  "Reflektioner": "Reflections",
+  "Just nu": "Right now",
+  "Smultronställen": "Favourite spots",
+  "Årliga favoriter": "Annual favourites",
+  "Följer och inspireras av": "Follows and is inspired by",
+  "Inspireras av": "Inspired by",
+  "Inspirationsinlägg": "Inspiration posts",
+  "Inga inspirationsinlägg ännu. Ett kommer varje vecka.": "No inspiration posts yet. One comes every week.",
+  "Ingen inspirationskälla är vald ännu.": "No source of inspiration chosen yet.",
+  "Favoritspel": "Favourite game",
+  "Andra lekar och spel": "Other games",
+  "Alla i teamet spelar Magic: The Gathering Commander och gillar sällskapsspel.": "Everyone in the team plays Magic: The Gathering Commander and enjoys board games.",
+  "Kommande": "Upcoming",
+  "Tidigare": "Earlier",
+  "Inget planerat.": "Nothing planned.",
+  "pågående": "ongoing",
+  "Ledig": "Off",
+  "På jobb": "At work",
+  "Tillgänglig": "Available",
+  "Upptagen": "Busy",
+  "Frånvarande": "Away",
+  "På Vreta": "At Vreta",
+  "Annan ort": "Elsewhere",
+  "På väg": "On the way",
+  "Hemma": "Home",
+  "hemma": "home",
+  "Hemma ikväll": "Home tonight",
+  "Distans": "Remote",
+  "Distansarbete (hemma)": "Remote work (home)",
+  "Arbetsdag på Vreta": "Workday at Vreta",
+  "Lämnar på skolan": "School drop-off",
+  "Hämtar på skolan/fritids": "School pick-up",
+  "Hämtar på dagis": "Preschool pick-up",
+  "Övernattning på Vreta": "Overnight at Vreta",
+  "Fredagsdemo (Vreta/digitalt)": "Friday demo (Vreta/online)",
+  "(inte verifierad)": "(not verified)",
+  "Uppgifterna om personen och exemplen är inte verifierade än.": "The details about the person and the examples have not been verified yet.",
+  "(öppnas i ny flik)": "(opens in a new tab)",
+  "Källa:": "Source:",
+  "Kompetens:": "Skills:",
+  "Kompetens": "Skills",
+  "Funktion på sajterna:": "Role on the sites:",
+  "Funktion på sajterna": "Role on the sites",
+  "Vreta och vri.earth:": "Vreta and vri.earth:",
+  "Verkstad och produktion:": "Workshop and production:",
+  "Verkstad och produktion": "Workshop and production",
+  "Verkstad:": "Workshop:",
+  "Vreta:": "Vreta:",
+  "Sajten:": "The site:",
+  "Kanaler:": "Channels:",
+  "Webbplats": "Website",
+  "Reportage från Vreta": "Reports from Vreta",
+  "Senaste reportagen": "Latest reports",
+  "Alla reportage": "All reports",
+  "Senaste inspirationen": "Latest inspiration",
+  "All inspiration": "All inspiration",
+  "Aktivitet på Vreta och vri.earth": "Activity at Vreta and vri.earth",
+  "Teamlead och kontaktyta": "Team lead and point of contact",
+  "Administratör och sekreterare": "Administrator and secretary",
+  "Medlemmar": "Members",
+  "Från teamet i flödet": "From the team in the feed",
+  "Teamleads": "Team leads",
+  "Frågor mellan teamen går via teamleaderna.": "Questions between teams go through the team leads.",
+  "Alla musiker": "All musicians",
+  "Alla musiker i teamet.": "All the musicians in the team.",
+  "Husbandets spellista": "The house band's playlist",
+  "En sång till varje person, skapad av Husbandet.": "A song for every person, made by the house band.",
+  "Spela alla": "Play all",
+  "Spelas av": "Played by",
+  "Spelas av Husbandet:": "Played by the house band:",
+  "Dub reggae i långsam puls. Signatursoundet som bär kvällarna på Vreta.": "Dub reggae at a slow pulse. The signature sound that carries the evenings at Vreta.",
+  "Melodisk techno och trans. Teo mixar och spelar in åt alla banden.": "Melodic techno and trance. Teo mixes and records for all the bands.",
+  "Starkaste karaktär": "Strongest character",
+  "Nästa karaktärer": "Next characters",
+  "Profil (påhittad för personan). Luft uppe till vänster, Eld uppe till höger, Jord nere till höger, Vatten nere till vänster.": "Profile (made up for the persona). Air top left, Fire top right, Earth bottom right, Water bottom left.",
+  "Statistik, milstolpar, lärdomar och reflektioner": "Statistics, milestones, lessons and reflections",
+  "Period": "Period",
+  "I går": "Yesterday",
+  "I dag": "Today",
+  "Totalt": "Total",
+  "Möten": "Meetings",
+  "enligt kalendern": "according to the calendar",
+  "Kort klara": "Cards done",
+  "Poäng": "Points",
+  "vävd aktivitet": "woven activity",
+  "Min tavla": "My board",
+  "Prioritet": "Priority",
+  "Plats okänd": "Place unknown",
+  "Var alla är just nu": "Where everyone is right now",
+  "Utifrån varje persons kalender. Saknas en händelse visas hemorten. Peka på ett porträtt för att se vad personen gör.": "Based on each person's calendar. If there is no event, their home town is shown. Point at a portrait to see what the person is doing.",
+  "I närområdet": "Nearby",
+  "Närområdet": "Nearby",
+  "Norden": "The Nordics",
+  "Världen": "The world",
+  "I världen": "In the world",
+  "Lyktan, Virelai": "The lantern, Virelai",
+  "Om Virelai": "About Virelai",
+  "Vretas ateljé": "The Vreta studio",
+  "Ateljén": "The studio",
+  "Ateljén, Vreta Solglänta": "The studio, Vreta Solglänta",
+  "Vreta (köket)": "Vreta (the kitchen)",
+  "Vreta (sängplats) · natt": "Vreta (bed) · night",
+  "Vreta · Mötesplatsen": "Vreta · The meeting place",
+  "Vreta · Andligheten": "Vreta · The spiritual space",
+  "Vreta · Verkstäderna": "Vreta · The workshops",
+  "Vreta · Orangeriet": "Vreta · The orangery",
+  "Vreta · Caféet": "Vreta · The café",
+  "Mötesplatsen": "The meeting place",
+  "Andligheten": "The spiritual space",
+  "Verkstäderna": "The workshops",
+  "Orangeriet": "The orangery",
+  "Caféet": "The café",
+  "Köket": "The kitchen",
+  "Dammen": "The pond",
+  "Boendet": "The lodging",
+  "Odlingen": "The garden",
+  "Odlingarna": "The gardens",
+  "Gemensamt": "Shared",
+  "gemensamt": "shared",
+  "jobb": "work",
+  "ledig": "off",
+  "hogtid": "holiday",
+  "festival": "festival",
+  "marknad": "market",
+  "mässa": "fair",
+  "insamling": "fundraiser",
+  "konstrunda": "art trail",
+  "Aktivitet": "Activity",
+  "Fastigheten": "Property",
+  "Odling": "Growing",
+  "Förberedelse": "Preparation",
+  "Produktion": "Production",
+  "Uppföljning": "Follow-up",
+  "Skapande": "Creating",
+  "januari": "January",
+  "februari": "February",
+  "mars": "March",
+  "april": "April",
+  "maj": "May",
+  "juni": "June",
+  "juli": "July",
+  "augusti": "August",
+  "september": "September",
+  "oktober": "October",
+  "november": "November",
+  "december": "December",
+  "juli–augusti": "July–August",
+  "påsk": "Easter",
+  "olika städer": "various cities",
+  "vinter": "winter",
+  "senhöst": "late autumn",
+  "Uppland": "Uppland",
+  "Rosendal": "Rosendal",
+  "Lagens lugna ljus": "The team's quiet light",
+  "Ny": "New",
+  "Nytt": "New",
+  "Sök": "Search",
+  "Filter": "Filter",
+  "Visa": "Show",
+  "Dölj": "Hide",
+  "Spara utkast": "Save draft",
+  "Laddar …": "Loading …",
+  "Laddar…": "Loading…",
+  "Laddar": "Loading",
+  "Något gick fel.": "Something went wrong.",
+  "Försök igen": "Try again",
+  "Inga inlägg ännu.": "No posts yet.",
+  "Inga träffar.": "No matches.",
+  "Okänd": "Unknown",
+  "Någon": "Someone",
+  "Vreta Sound System": "Vreta Sound System",
+  "Husbandet": "The House Band",
+  "Kvällsceremoni vid elden": "Evening ceremony by the fire",
+  "Vinterförberedelse – stamskydd, löv och förvaring": "Winter preparation – tree guards, leaves and storage",
+  "Musikkväll med Vreta Sound System: Husbandet, Karavanen, Ek & Lin och Leonid": "Music evening with Vreta Sound System: the House Band, Karavanen, Ek & Lin and Leonid",
+  "Affärsworkshop om intäktsmodeller som tål teknikskiften.": "Business workshop on revenue models that withstand technology shifts.",
+  "No dig-odlingen": "The no-dig garden",
+  "Låt jorden vara.": "Let the soil be.",
+  "No dig-bäddar.": "No-dig beds.",
+  "Spelmekanik för Lundens övningar som går att spela om och om igen.": "Game mechanics for Lunden's exercises that can be played again and again.",
+  "Öppna RSS-flöden för alla våra sajter.": "Open RSS feeds for all our sites.",
+  "Teamet · Etern": "The team · Etern",
+  "Den Vise och Magikern · ljuset": "The Sage and the Magician · the light",
+  "kora och sång": "kora and vocals",
+  "nyatiti och sång": "nyatiti and vocals",
+  "kamancheh och daf": "kamancheh and daf",
+  "bansuri och mridangam": "bansuri and mridangam",
+  "shakuhachi och taiko": "shakuhachi and taiko",
+  "taonga pūoro och sång": "taonga pūoro and vocals",
+  "quena, zampoña och cajón": "quena, zampoña and cajón",
+  "ukulele, pahu och sång": "ukulele, pahu and vocals",
+  "jojk och goavddis": "joik and goavddis",
+  "guzheng och erhu": "guzheng and erhu",
+  "ranat ek, khim och sång": "ranat ek, khim and vocals",
+  "khaen, phin och sång": "khaen, phin and vocals",
+  "khöömii, morin khuur och tovshuur": "khöömii, morin khuur and tovshuur",
+  "flerstämmig sång, urtyn duu och yatga": "polyphonic singing, urtyn duu and yatga",
+  "gitarr och sång (alt)": "guitar and vocals (alto)",
+  "gitarr och sång (baryton)": "guitar and vocals (baritone)",
+  "sång och syntar": "vocals and synths",
+  "sång (baryton) och samplers": "vocals (baritone) and samplers",
+  "DJ, producent och ljudtekniker för alla banden": "DJ, producer and sound engineer for all the bands",
+  "Fyra i en": "Connect Four",
+  "inlägg": "posts",
+  "poäng": "points",
+  "resa": "journey",
+  "natt": "night",
+  "om": "on"
+ },
+ "monster": [
+  [
+   "^Ledig vecka – Hos familjen i (.+)$",
+   "Week off – With family in $1"
+  ],
+  [
+   "^Ledig vecka – (.+)$",
+   "Week off – $1"
+  ],
+  [
+   "^Körkort: Ja\\. (\\d+)\\s?%\\sdistans eller resor, (\\d+)\\s?%\\spå Vreta\\.$",
+   "Driving licence: Yes. $1% remote or travelling, $2% at Vreta."
+  ],
+  [
+   "^Körkort: Nej\\. (\\d+)\\s?%\\sdistans eller resor, (\\d+)\\s?%\\spå Vreta\\.$",
+   "Driving licence: No. $1% remote or travelling, $2% at Vreta."
+  ],
+  [
+   "^Körkort: Ja\\. (\\d+)\\s?%\\sdistans \\(hemma i ([^)]+)\\), (\\d+)\\s?%\\spå Vreta\\.$",
+   "Driving licence: Yes. $1% remote (at home in $2), $3% at Vreta."
+  ],
+  [
+   "^Körkort: Nej\\. (\\d+)\\s?%\\sdistans \\(hemma i ([^)]+)\\), (\\d+)\\s?%\\spå Vreta\\.$",
+   "Driving licence: No. $1% remote (at home in $2), $3% at Vreta."
+  ],
+  [
+   "^Sverige · (.+)$",
+   "Sweden · $1"
+  ],
+  [
+   "^(Gilla|Skratta|Uppskatta|Omtanke|Älskar|Het|Låten sitter|Glad|Bravo): (.+)$",
+   "{1}: $2"
+  ],
+  [
+   "^Värde (\\d+)/(\\d+)$",
+   "Value $1/$2"
+  ],
+  [
+   "^Pågår sedan (\\d+) (nov|dec|okt|jan)\\.$",
+   "In progress since $1 {2}"
+  ],
+  [
+   "^nov$",
+   "Nov"
+  ],
+  [
+   "^dec$",
+   "Dec"
+  ],
+  [
+   "^okt$",
+   "Oct"
+  ],
+  [
+   "^jan$",
+   "Jan"
+  ],
+  [
+   "^Senast: (.+)$",
+   "Latest: $1"
+  ],
+  [
+   "^Ansvarig: (.+)$",
+   "Responsible: $1"
+  ],
+  [
+   "^(.+) → (.+) · resa$",
+   "$1 → $2 · journey"
+  ],
+  [
+   "^Tåg mot (.+)$",
+   "Train towards $1"
+  ],
+  [
+   "^1 reaktion – visa vilka$",
+   "1 reaction – show who"
+  ],
+  [
+   "^(\\d+) reaktioner – visa vilka$",
+   "$1 reactions – show who"
+  ],
+  [
+   "^(.+), AI-skapat porträtt$",
+   "$1, AI-created portrait"
+  ],
+  [
+   "^Fotoporträtt av (.+)$",
+   "Photo portrait of $1"
+  ],
+  [
+   "^Akvarellporträtt av (.+)$",
+   "Watercolour portrait of $1"
+  ],
+  [
+   "^(.+)s sigill$",
+   "$1's sigil"
+  ],
+  [
+   "^(.+) · (\\d+) medarbetare$",
+   "$1 · $2 people"
+  ],
+  [
+   "^Team (\\d) av 7 · (.+)$",
+   "Team $1 of 7 · {2}"
+  ],
+  [
+   "^Lucka (\\d+) är öppen\\. Ek & Lins unplugged-julmusik, bilder från Vreta och veckans adventsfika\\.$",
+   "Door $1 is open. Ek & Lin's unplugged Christmas music, pictures from Vreta and this week's advent fika."
+  ],
+  [
+   "^Lucka (\\d+)$",
+   "Door $1"
+  ],
+  [
+   "^Profilen senast ändrad (.+)$",
+   "Profile last changed $1"
+  ],
+  [
+   "^Ändrad: (.+)$",
+   "Changed: {1}"
+  ],
+  [
+   "^Varpen: avstämning kl (\\d+)$",
+   "Varpen: check-in at $1:00"
+  ],
+  [
+   "^Arbetar, tillgänglig: (.+)$",
+   "Working, available: {1}"
+  ],
+  [
+   "^Arbetar, inte tillgänglig: (.+)$",
+   "Working, not available: {1}"
+  ],
+  [
+   "^Ledig: (.+)$",
+   "Off: {1}"
+  ],
+  [
+   "^Resa till Vreta – (.+), (\\d+) min$",
+   "Travelling to Vreta – {1}, $2 min"
+  ],
+  [
+   "^Resa hem från Vreta – (.+), (\\d+) min$",
+   "Travelling home from Vreta – {1}, $2 min"
+  ],
+  [
+   "^bil$",
+   "car"
+  ],
+  [
+   "^buss och cykel$",
+   "bus and bike"
+  ],
+  [
+   "^pendeltåg och buss$",
+   "commuter train and bus"
+  ],
+  [
+   "^tåg och buss$",
+   "train and bus"
+  ],
+  [
+   "^cykel$",
+   "bike"
+  ],
+  [
+   "^Annan ort · (.+)$",
+   "Elsewhere · {1}"
+  ],
+  [
+   "^På väg · (.+)$",
+   "On the way · {1}"
+  ],
+  [
+   "^På Vreta · (.+)$",
+   "At Vreta · {1}"
+  ],
+  [
+   "^(Tillgänglig|Upptagen|Frånvarande) · (På jobb|Ledig)$",
+   "{1} · {2}"
+  ],
+  [
+   "^(.+) · (gemensamt|jobb|ledig|hogtid)$",
+   "{1} · {2}"
+  ],
+  [
+   "^(.+) · (.+) · (ledig|hogtid|jobb)$",
+   "{1} · {2} · {3}"
+  ],
+  [
+   "^(.+) · (Aktivitet|Fastigheten|Odling) · (Förberedelse|Produktion|Uppföljning|Skapande)$",
+   "{1} · {2} · {3}"
+  ],
+  [
+   "^(Aktivitet|Fastigheten|Odling) · (Förberedelse|Produktion|Uppföljning|Skapande)$",
+   "{1} · {2}"
+  ],
+  [
+   "^(.+) · (.+) · ca (\\d+) dagar · (.+)$",
+   "{1} · {2} · approx. $3 days · {4}"
+  ],
+  [
+   "^(.+) – (Distansarbete \\(hemma\\)|Arbetsdag på Vreta|hemma)$",
+   "$1 – {2}"
+  ],
+  [
+   "^(.+) – Resa till Vreta – (.+)$",
+   "$1 – Travelling to Vreta – {2}"
+  ],
+  [
+   "^Skriv till (.+)$",
+   "Write to $1"
+  ],
+  [
+   "^Skriv ett meddelande\\. (.+) svarar i sin egen ton, utifrån var hen är och vad som händer i dag\\.$",
+   "Write a message. $1 replies in their own voice, based on where they are and what is happening today."
+  ],
+  [
+   "^En sång till (.+)$",
+   "A song for $1"
+  ],
+  [
+   "^Reagera på (.+)$",
+   "React to {1}"
+  ],
+  [
+   "^Spela (.+)$",
+   "Play {1}"
+  ],
+  [
+   "^Pausa (.+)$",
+   "Pause {1}"
+  ],
+  [
+   "^Visa alla (\\d+) sånger$",
+   "Show all $1 songs"
+  ],
+  [
+   "^Hela statistiken för (.+)$",
+   "Full statistics for $1"
+  ],
+  [
+   "^Senaste (\\d+) dagarna$",
+   "Last $1 days"
+  ],
+  [
+   "^(\\d+) dagar$",
+   "$1 days"
+  ],
+  [
+   "^Aktivitet per dag de senaste (\\d+) dagarna$",
+   "Activity per day over the last $1 days"
+  ],
+  [
+   "^(\\d+) med bild$",
+   "$1 with picture"
+  ],
+  [
+   "^(\\d+) pågår$",
+   "$1 in progress"
+  ],
+  [
+   "^(\\d+) mottagna$",
+   "$1 received"
+  ],
+  [
+   "^(\\d+) personer$",
+   "$1 people"
+  ],
+  [
+   "^(\\d+) personer ·$",
+   "$1 people ·"
+  ],
+  [
+   "^(\\d+) inlägg$",
+   "$1 posts"
+  ],
+  [
+   "^(\\d+) kommentarer$",
+   "$1 comments"
+  ],
+  [
+   "^Vecka (\\d+)$",
+   "Week $1"
+  ],
+  [
+   "^Tidigare veckor \\((\\d+)\\)$",
+   "Earlier weeks ($1)"
+  ],
+  [
+   "^Elementfördelning: Luft (\\d+) procent, Eld (\\d+) procent, Vatten (\\d+) procent, Jord (\\d+) procent$",
+   "Element distribution: Air $1 per cent, Fire $2 per cent, Water $3 per cent, Earth $4 per cent"
+  ],
+  [
+   "^Fördelning: Inlägg (\\d+), Bilder (\\d+), Kommentarer (\\d+), Reaktioner (\\d+)\\. Poäng (\\d+)$",
+   "Distribution: Posts $1, Pictures $2, Comments $3, Reactions $4. Points $5"
+  ],
+  [
+   "^(\\d+) dec\\. kl (\\d+)$",
+   "$1 Dec at $2:00"
+  ],
+  [
+   "^Inspiration · (.+)$",
+   "Inspiration · $1"
+  ],
+  [
+   "^(.+) på (LinkedIn|Instagram|Facebook|Substack.*|Podd.*|Egen sajt.*|X.*)$",
+   "$1 on {2}"
+  ],
+  [
+   "^Podd(.*)$",
+   "Podcast$1"
+  ],
+  [
+   "^Egen sajt(.*)$",
+   "Own site$1"
+  ],
+  [
+   "^(.+): (.+), (Frånvarande|Tillgänglig|Upptagen)$",
+   "$1: {2}, {3}"
+  ],
+  [
+   "^Besöker (.+)$",
+   "Visiting $1"
+  ],
+  [
+   "^Fika med (.+)$",
+   "Fika with $1"
+  ],
+  [
+   "^Kunskapsdelning: delar ett knep med (.+)$",
+   "Knowledge sharing: shares a trick with $1"
+  ],
+  [
+   "^Arbetshjälp: läser en text tillsammans med (.+)$",
+   "Work help: reads a text together with $1"
+  ],
+  [
+   "^Feedback: ger varandra feedback, (.+)$",
+   "Feedback: gives each other feedback, $1"
+  ],
+  [
+   "^Testar något: provar idén som (.+) har tänkt ut$",
+   "Trying something: tests the idea $1 came up with"
+  ],
+  [
+   "^Testar något nytt: (.+) provar (.+) senaste utkast$",
+   "Trying something new: $1 tries $2 latest draft"
+  ],
+  [
+   "^Gåva: (.+) ger (.+) en handskriven julhälsning$",
+   "Gift: $1 gives $2 a handwritten Christmas greeting"
+  ],
+  [
+   "^Nästa: (.+)$",
+   "Next: $1"
+  ],
+  [
+   "^Väder: (.+)$",
+   "Weather: $1"
+  ],
+  [
+   "^· (\\d+) BPM · (.+)$",
+   "· $1 BPM · {2}"
+  ],
+  [
+   "^(.+) · (\\d+) BPM · (\\d+:\\d+)$",
+   "{1} · $2 BPM · $3"
+  ],
+  [
+   "^Uppsala \\((.+)\\)$",
+   "Uppsala ($1)"
+  ],
+  [
+   "^(.+) \\(centrum\\)$",
+   "$1 (centre)"
+  ],
+  [
+   "^(.+) \\(hemma\\)$",
+   "$1 (home)"
+  ],
+  [
+   "^ca (-?\\d+) °C$",
+   "approx. $1 °C"
+  ],
+  [
+   "^(.+?) · (.+)$",
+   "{1} · {2}"
+  ]
+ ]
+}
