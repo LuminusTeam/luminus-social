@@ -2,6 +2,7 @@
 // Varje låt har fil, titel, takt, visdomsrad, tillägnan och text, ligger på precis en skiva och finns i mixern med uppmätt takt.
 // Testet läser bara text. Det ser inte om längden stämmer med ljudfilen eller om en engelsk rad hör till rätt svensk rad; det prövas för hand.
 // Skivsektionen ligger ovanför banden, och menyn följer sidans ordning. Tillkom när 20 låtar och fyra skivor lades in 7 dec 2026.
+// Leonid, Ek & Lin och Karavanen står med sina egna namn på sina skivomslag; övriga skivor är Husbandets (Mattias 7 dec 2026 kl. 20.51).
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
 const { spawnSync } = require('child_process');
@@ -43,13 +44,18 @@ function kontroller(t) {
   k.ljudfilernaFinns = sv.FILES.every((f) => fs.existsSync('public/audio/' + f) || index.has('public/audio/' + f));
   k.sammaPaBadaSpraken = JSON.stringify(sv.FILES) === JSON.stringify(en.FILES) && sv.SONGS.every((s, i) => s[1] === en.SONGS[i][1] && s[2] === en.SONGS[i][2])
     && JSON.stringify(sv.DEDI) === JSON.stringify(en.DEDI) && en.SVT.every((x, i) => x === sv.SONGS[i][0])
-    && JSON.stringify(sv.ALBUMS.map((a) => [a.k, a.name, a.cat, a.tracks, a.ac, a.bg, a.bg2, a.motif, a.up.map((u) => u[1])])) === JSON.stringify(en.ALBUMS.map((a) => [a.k, a.name, a.cat, a.tracks, a.ac, a.bg, a.bg2, a.motif, a.up.map((u) => u[1])]));
+    && JSON.stringify(sv.ALBUMS.map((a) => [a.k, a.name, a.cat, a.tracks, a.ac, a.bg, a.bg2, a.motif, a.band || '', a.up.map((u) => u[1])])) === JSON.stringify(en.ALBUMS.map((a) => [a.k, a.name, a.cat, a.tracks, a.ac, a.bg, a.bg2, a.motif, a.band || '', a.up.map((u) => u[1])]));
   const spar = sv.ALBUMS.flatMap((a) => a.tracks);
   k.varjeLatPaEnSkiva = spar.length === n && new Set(spar).size === n && spar.every((i) => Number.isInteger(i) && i >= 0 && i < n);
   k.katalognummer = sv.ALBUMS.every((a, i) => a.cat === 'VSS-' + String(i + 1).padStart(3, '0')) && new Set(sv.ALBUMS.map((a) => a.k)).size === sv.ALBUMS.length;
   k.statusStammer = sv.ALBUMS.every((a) => (a.tracks.length > 0) === /^Utgiven /.test(a.status)) && en.ALBUMS.every((a) => (a.tracks.length > 0) === /^Released /.test(a.status));
   // omslaget har ett motiv för varje skiva (den sista grenen, utan namn, är Pollens)
   k.omslagFinns = [t.sv, t.en].every((src) => sv.ALBUMS.every((a) => a.motif === 'pollen' || src.includes('a.motif === "' + a.motif + '"')));
+  // bandens egna skivor bär bandets namn på omslaget och i raden bredvid; övriga skivor är Husbandets
+  const BAND = { leonid: 'Leonid', eklin: 'Ek & Lin', karavanen: 'Karavanen' };
+  k.bandetsNamnPaOmslaget = bada((d) => d.ALBUMS.every((a) => (a.band || '') === (BAND[a.k] || '') && (!a.band || a.band === a.name)))
+    && [t.sv, t.en].every((src) => src.includes('fill="${ac}">${esc((a.band || "Husbandet").toUpperCase())}</text>') && !src.includes('>HUSBANDET</text>')
+      && src.includes('· ${esc(a.band || "Husbandet")} · Vreta Sound System') && src.split('(al && al.band ? "" : "Husbandet · ")').length === 3 && !src.includes('"Husbandet · " +'));
   k.texternaHarSammaForm = sv.LYR.every((l, i) => l.length > 0 && l.length === en.LYR[i].length && l.every((a, j) => a.l.length === en.LYR[i][j].l.length && !!a.d === !!en.LYR[i][j].d)
     && l.some((a) => /Refräng/.test(a.h)) && en.LYR[i].some((a) => /Chorus/.test(a.h)));
   k.engelskaTexterOversatta = en.LYR.slice(15).every((l, i) => l.every((a, j) => a.l.every((x, m) => x && x !== sv.LYR[i + 15][j].l[m])));
@@ -108,6 +114,9 @@ const mutationer = [
   { ...t, sv: t.sv.replace('audio.addEventListener("ended", () => play(nasta()));', 'audio.addEventListener("ended", () => play(cur + 1));') }, // nästa låt efter nummer igen
   { ...t, grid: t.grid.replace(/\{"bpm":[^{]*$/, (m) => m.replace(/"b":\[([^\]]*)\]/, (_, b) => '"b":[' + b.split(',').map((v) => (+v + 30).toFixed(3)).join(',') + ']')) }, // sista låtens slag förskjutna 30 s
   { ...t, mixer: [t.mixer[0].replace('grid.js?v=2', 'grid.js'), t.mixer[1]] },                            // taktfilen hämtas utan versionsnummer
+  { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { delete x[8].band; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { delete x[8].band; return x; }) }, // Leonids skiva har tappat bandets namn
+  { ...t, en: t.en.replace('${esc((a.band || "Husbandet").toUpperCase())}</text>', 'HUSBANDET</text>') },  // omslaget säger Husbandet på alla skivor igen
+  { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }) }, // en av Husbandets skivor har fått ett annat bandnamn
 ];
 krav.testetFangar = mutationer.every((m) => { try { return Object.values(kontroller(m)).some((v) => v === false); } catch (_) { return true; } });
 
