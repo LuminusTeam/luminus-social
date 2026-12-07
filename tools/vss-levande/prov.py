@@ -8,6 +8,7 @@ Körs mot två lokala testservrar (se server.py och README.md i samma mapp):
 
 Skriver en rad per kontroll och en rad JSON sist, och avslutar med kod 1 om någon kontroll fallerar.
 Kräver Python-paketet playwright och en Chrome (miljövariabeln CHROME pekar ut den, annars Playwrights egen).
+Miljövariabeln VSS_MOTOR väljer motor: chromium (förval), webkit (Safaris motor) eller firefox.
 Skärmbilder hamnar i katalogen VSS_BILDER, annars i en tillfällig katalog. Ingår inte i tests/kor-alla.cjs.
 """
 import json
@@ -23,6 +24,19 @@ UT = os.environ.get("VSS_BILDER") or tempfile.mkdtemp(prefix="vss-levande-")
 os.makedirs(UT, exist_ok=True)
 resultat = []
 
+# Motor: chromium (förval), webkit (Safaris motor) eller firefox.
+# De två senare hämtas med: python3 -m playwright install webkit firefox
+MOTOR = os.environ.get("VSS_MOTOR", "chromium")
+# Provbyggena av WebKit och Firefox ritar långsamt utan grafikkort. LUGN sträcker alla väntetider.
+LUGN = float(os.environ.get("VSS_LUGN", "1" if MOTOR == "chromium" else "2.5"))
+# Provbyggena av WebKit och Firefox släpper igenom ljud utan tryck. Här spärras ljudet tills
+# besökaren har tryckt, som i Safari på en iPhone, så att ingången går att prova.
+SPARR = """(() => { let ok = false;
+  ['pointerdown','mousedown','keydown','touchend','click'].forEach(t => addEventListener(t, e => { if (e.isTrusted) ok = true; }, true));
+  const spela = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (!ok && !this.muted) return Promise.reject(new DOMException('ljud spärrat i provet', 'NotAllowedError')); return spela.call(this); };
+})();"""
+
 
 def koll(namn, ok, info=""):
     resultat.append((namn, bool(ok), info))
@@ -30,9 +44,16 @@ def koll(namn, ok, info=""):
 
 
 def ny_sida(b, bredd=1440, hojd=900, stilla=False, mobil=False, autoplay=False):
+    extra = {} if MOTOR == "firefox" else {"is_mobile": mobil}  # Firefox har inget mobilläge i Playwright
     ctx = b.new_context(viewport={"width": bredd, "height": hojd}, reduced_motion="reduce" if stilla else "no-preference",
-                        has_touch=mobil, is_mobile=mobil, device_scale_factor=2 if mobil else 1)
+                        has_touch=mobil, device_scale_factor=2 if mobil else 1, **extra)
+    if MOTOR != "chromium":
+        ctx.add_init_script(SPARR)
     s = ctx.new_page()
+    if LUGN != 1:
+        vanta = s.wait_for_timeout
+        s.wait_for_timeout = lambda ms: vanta(ms * LUGN)
+        s.vanta_exakt = vanta  # för mätningar som måste ske vid en bestämd tidpunkt
     s.fel = []
     s.on("pageerror", lambda e: s.fel.append("pageerror: " + str(e)))
     s.on("console", lambda m: s.fel.append("console." + m.type + ": " + m.text) if m.type in ("error", "warning") and "levande" in m.text or m.type == "error" and "favicon" not in m.text and "ERR_" not in m.text else None)
@@ -61,8 +82,11 @@ def skrolla_igenom(s, steg=420, paus=90):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, headless=True,
-                          args=["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+    if MOTOR == "chromium":
+        b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, headless=True,
+                              args=["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+    else:
+        b = getattr(p, MOTOR).launch(headless=True)
 
     # ---------- 1. Skrivbord, svenska ----------
     ctx, s = ny_sida(b)
@@ -161,7 +185,7 @@ with sync_playwright() as p:
     s.wait_for_timeout(300)
     h0 = s.evaluate("document.querySelector('.person .lv-mer').offsetHeight")
     # höjden läses varje bildruta i sidan, så att mellanlägena syns även när maskinen är belastad
-    s.evaluate("(() => { window.__hojder = []; const m = document.querySelector('.person .lv-mer'), t0 = performance.now(); (function f(){ window.__hojder.push(m.offsetHeight); if (performance.now() - t0 < 1400) requestAnimationFrame(f); })(); })()")
+    s.evaluate("(() => { window.__hojder = []; const m = document.querySelector('.person .lv-mer'), t0 = performance.now(); (function f(){ window.__hojder.push(m.offsetHeight); if (performance.now() - t0 < %d) requestAnimationFrame(f); })(); })()" % int(1400 * LUGN))
     kort.locator(".tog").click()
     s.wait_for_timeout(1500)
     hojder = s.evaluate("window.__hojder")
@@ -320,7 +344,7 @@ with sync_playwright() as p:
     ctx, s = ny_sida(b)
     s.goto(SEN + "/vreta-sound-system", wait_until="commit")
     s.wait_for_selector(".hero h1")
-    s.wait_for_timeout(350)
+    getattr(s, "vanta_exakt", s.wait_for_timeout)(350)  # måste läsas innan det sena skriptet hinner fram
     fore = s.evaluate("[document.documentElement.classList.contains('lv'), +getComputedStyle(document.querySelector('.hero h1')).opacity]")
     koll("före skriptet väntar toppen osynlig (inget blink)", fore[0] is False and fore[1] < .02, fore)
     s.wait_for_function("document.documentElement.classList.contains('lv')", timeout=8000)

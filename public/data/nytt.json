@@ -1,8 +1,17 @@
 {
  "version": 1,
- "uppdaterad": "2026-12-04",
+ "uppdaterad": "2026-12-07",
  "ai_markning": "Allt innehåll på vretacollective.com är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
  "poster": [
+  {
+   "datum": "2026-12-07",
+   "titel": "Vreta Sound System provad i Safaris motor",
+   "text": "Vi har provat sajten i WebKit, motorn bakom Safari, och i Firefox. I provbygget av WebKit kraschade sidan när man skrollade förbi banden: rubrikernas ord kom in med oskärpa och förflyttning på samma gång. Nu kommer orden utan oskärpa, och provet går att köra i alla tre motorerna. Allt innehåll är AI-skapat.",
+   "team": "Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "https://vretasound.com/"
+  },
   {
    "datum": "2026-12-04",
    "titel": "Sju färger: helt ny design",
@@ -53,7 +62,7 @@
    "titel": "Vreta Sound System rör sig med dig",
    "text": "Sajten för Vreta Sound System svarar nu när du rör dig: rubrikerna kommer ord för ord, korten glider på plats när du väljer band, ett tryck ger ljudringar och pollen följer med ner genom sidan. Menyknappen ryms också på smala mobiler. Med minska rörelse påslaget står allt stilla. Allt innehåll är AI-skapat.",
    "team": "Myceliet och Blomman",
-   "status": "forhandsgranskning",
+   "status": "live",
    "ai": true,
    "lank": "https://vretasound.com/"
   },
