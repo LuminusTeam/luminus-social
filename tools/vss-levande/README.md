@@ -2,7 +2,7 @@
 
 AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 
-`tests/vss-levande.test.cjs` läser bara filerna. Det här provet öppnar sajten i Chrome, WebKit eller Firefox och kontrollerar det som bara syns när den körs: att toppen vaknar utan att blinka till, att inget blir kvar osynligt efter skroll, att filtret, "Läs mer", skivorna, låttexterna och temabytet fungerar, att minskad rörelse ger dagens sida, att sidan ryms på 320 px och att sidan klarar sig utan skriptet.
+`tests/vss-levande.test.cjs` läser bara filerna. Det här provet öppnar sajten i Chrome, WebKit eller Firefox och kontrollerar det som bara syns när den körs: att toppen vaknar utan att blinka till, att inget blir kvar osynligt efter skroll, att flikarna, fällningen av skivor och band, "Läs mer", skivorna, låttexterna och temabytet fungerar, att minskad rörelse ger dagens sida, att sidan ryms på 320 px och att sidan klarar sig utan skriptet.
 
 ## Kör
 
@@ -26,3 +26,5 @@ python3 tools/vss-levande/prov.py http://127.0.0.1:8801 http://127.0.0.1:8803
 - Två temabyten i varandra kan fälla fliken. Provet trycker Enter två gånger med 300 ms mellanrum.
 - Oskärpa och förflyttning i samma rörelse på rubrikernas ord fällde sidan i WebKit vid skroll (7 dec). Lagret har ingen oskärpa, och det statiska testet bevakar det. Kör provet i WebKit före varje ändring av rörelsen.
 - Designsystemet gäller även rörelsen: långsamt och andat (600 till 1200 ms), inget studsar, ringen är det enda ornamentet och korten står raka.
+- Det som är stängt ritas inte (7 dec): en skiva och ett band ritas först när raden öppnas. Provet ser att en stängd skiva saknas i sidan, att den fälls ut mjukt med tangentbordet, att en stängd panel är helt dold, och att flikarna följer piltangenterna. Kort som ritas senare kommer in först när de når bild, så provet går till dem innan det läser om de syns.
+- Två omslag som delar id för sin övertoning delar den första i sidan, och ligger den i något dolt blir det andra omslaget utan färg i Chrome och Firefox (granskningen av #103). Provet letar efter övertoningar som ligger i något dolt, på båda språken. Det prövar också tre snabba tryck på en rad, Tab förbi ett stängt band, och flikar och rader på engelska sidan.

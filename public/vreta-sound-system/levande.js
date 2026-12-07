@@ -5,7 +5,7 @@
    ringen är det enda ornamentet, korten står raka, och det som pulserar följer låtens tempo.
    Inga kakor, ingen lagring, inga externa anrop.
    Följer prefers-reduced-motion: då sätts aldrig klassen .lv, och sidan ser ut och fungerar som förut.
-   Skriptet laddas efter sidans eget skript och läser dess globala setFilter, setTheme, audio, bpm och VSS_HERO.
+   Skriptet laddas efter sidans eget skript och läser dess globala vikPanel, visaBand, setTheme, audio, bpm och VSS_HERO.
    Saknas någon av dem hoppas den delen över. Varje del går i sin egen del(), så att ett fel inte stoppar resten. */
 (function () {
   'use strict';
@@ -129,13 +129,14 @@
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
     // bandkorten och videorutorna kommer en i taget i stället för alla på en gång
     $$('.band.rev, .vids.rev').forEach(function (el) { el.classList.remove('rev'); });
-    $$('.band, .person, .vid, .spec > div, .chip').forEach(function (el) { el.classList.add('lv-st'); ioSt.observe(el); });
+    $$('.band, .person, .vid, .spec > div').forEach(function (el) { el.classList.add('lv-st'); ioSt.observe(el); });
   });
 
   /* ---------- Det som inte syns vilar ---------- */
+  var ioSov = null;
   del(function () {
     if (!harIO) return;
-    var ioSov = new IntersectionObserver(function (poster) {
+    ioSov = new IntersectionObserver(function (poster) {
       poster.forEach(function (p) { p.target.classList.toggle('lv-sover', !p.isIntersecting); });
     }, { rootMargin: '240px 0px 240px 0px' });
     $$('.hero, .flow, .band, .person, .album, .dial, .vid, .genres, .pano').forEach(function (el) { ioSov.observe(el); });
@@ -260,47 +261,55 @@
   d.addEventListener('pointerdown', function (e) { beroring = e.pointerType === 'touch'; if (!beroring) tryck(e); }, { passive: true });
   d.addEventListener('click', function (e) { if (beroring) { beroring = false; tryck(e); } }, { passive: true });
 
-  /* ---------- Filtret: korten glider till sina nya platser, nya kort kommer in efter varandra ---------- */
+  /* ---------- Fällningen: band och skivor fälls ut och ihop mjukt, och pollen tar det öppnade bandets färg ---------- */
   del(function () {
-    var gammal = w.setFilter, lada = $('#people');
-    if (typeof gammal !== 'function' || !kanAnimera || !lada) return;
-    w.setFilter = function (f) {
-      var alla = $$('.person', lada), r0 = lada.getBoundingClientRect(), vh = w.innerHeight;
-      var iBild = r0.bottom > -200 && r0.top < vh + 200, forst = new Map();
-      var bild = $('#fphoto'), bildDold = !bild || bild.hidden, rakna = $('#count');
-      if (iBild) alla.forEach(function (k) { if (!k.hidden) forst.set(k, k.getBoundingClientRect()); });
-      gammal(f);
-      pollenBand(f);
-      var visas = alla.filter(function (k) { return !k.hidden; });
-      visas.forEach(synlig);
-      if (!iBild) return;
-      // läs alla nya lägen först, rör sedan: en enda layout
-      var sedan = visas.map(function (k) { return k.getBoundingClientRect(); }), nya = 0;
-      visas.forEach(function (k, i) {
-        var a = forst.get(k), b = sedan[i];
-        if (b.bottom < -300 || b.top > vh + 300) { if (!a || a.bottom < -300 || a.top > vh + 300) return; }
-        if (a) {
-          var dx = a.left - b.left, dy = a.top - b.top;
-          if (Math.abs(dx) > 1 || Math.abs(dy) > 1) k.animate([{ translate: dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px' }, { translate: '0px 0px' }], { duration: 700, easing: EASE });
-        } else {
-          k.animate([{ opacity: 0, scale: '.92', translate: '0px 22px' }, { opacity: 1, scale: '1', translate: '0px 0px' }], { duration: 700, delay: Math.min(nya++, 10) * 45, easing: EASE, fill: 'backwards' });
-        }
-      });
-      if (bild && !bild.hidden && bildDold) bild.animate([{ opacity: 0, translate: '0px -14px' }, { opacity: 1, translate: '0px 0px' }], { duration: 700, easing: EASE });
-      if (rakna) rakna.animate([{ opacity: 0, translate: '0px 6px' }, { opacity: 1, translate: '0px 0px' }], { duration: 600, easing: EASE });
+    var gammal = w.vikPanel;
+    if (typeof gammal !== 'function' || !kanAnimera) return;
+    w.vikPanel = function (p, oppna) {
+      // avbryts en pågående rörelse fortsätter den nya från höjden just nu
+      var mitt = p._lvA ? p.getBoundingClientRect().height : -1;
+      if (p._lvA) { p._lvA.cancel(); p._lvA = null; }
+      if (oppna) gammal(p, true);
+      p.inert = !oppna;   // det som fälls ihop går inte att nå medan det rör sig
+      var r = p.getBoundingClientRect(), h = r.height;
+      // långt utanför bild: bara läget, ingen rörelse
+      if (r.bottom < -400 || r.top > w.innerHeight + 400) { if (!oppna) gammal(p, false); return; }
+      var fran = mitt >= 0 ? mitt : (oppna ? 0 : h), tid = klamp(450 + h * .35, 600, 1200);
+      p.style.overflow = 'hidden';
+      var a = p._lvA = p.animate([{ height: fran + 'px', opacity: oppna ? (fran ? .6 : 0) : 1 }, { height: (oppna ? h : 0) + 'px', opacity: oppna ? 1 : 0 }], { duration: tid, easing: EASE });
+      a.onfinish = function () { p.style.overflow = ''; if (p._lvA === a) p._lvA = null; if (!oppna) gammal(p, false); };
+      a.oncancel = function () { if (!p._lvA) p.style.overflow = ''; };
     };
+    var band = w.visaBand;
+    if (typeof band === 'function') w.visaBand = function (k, oppna) { band(k, oppna); bandFarg(); };
   });
 
-  /* ---------- Musikerkorten: "Läs mer" fälls ut mjukt, och sigillet får fart utan hopp ---------- */
-  del(function () {
-    $$('#people .more').forEach(function (m) {
+  // En bandfärg i taget på ett bands yta: pollen tar bandets färg när precis ett band är utfällt, annars alla färger.
+  function bandFarg() { var o = $$('#bands .bandrad.open'); pollenBand(o.length === 1 ? o[0].getAttribute('data-band') : 'alla'); }
+
+  /* ---------- Det som ritas senare: ett band eller en skiva som fälls ut för första gången ---------- */
+  function linda(rot) {   // "Läs mer" får ett yttre och ett inre hölje, så att höjden kan fällas
+    $$('.person .more', rot).forEach(function (m) {
+      if (m.parentNode.parentNode && m.parentNode.parentNode.className === 'lv-mer') return;
       var yttre = d.createElement('div'), inre = d.createElement('div');
       yttre.className = 'lv-mer';
       m.parentNode.insertBefore(yttre, m); inre.appendChild(m); yttre.appendChild(inre);
     });
+  }
+  d.addEventListener('vss:ritat', function (e) {
+    del(function () {
+      var rot = e.detail;
+      if (!rot || !rot.querySelectorAll) return;
+      linda(rot);
+      if (ioSt) $$('.person', rot).forEach(function (el) { el.classList.add('lv-st'); ioSt.observe(el); });
+      if (ioSov) $$('.person, .album', rot).forEach(function (el) { ioSov.observe(el); });
+    });
   });
+
+  /* ---------- Musikerkorten: "Läs mer" fälls ut mjukt, och sigillet får fart utan hopp ---------- */
+  del(function () { linda(d); });
   del(function () {
-    var lada = $('#people');
+    var lada = $('#bands');
     if (!lada || !Element.prototype.getAnimations) return;
     function fart(k) {
       var v = (k.matches(':hover') || k.classList.contains('open')) ? 3 : 1, sg = k.querySelector('.sigil');
@@ -437,7 +446,7 @@
     function valj() { return lov[Math.floor(R() * lov.length)]; }
     function lovligt() {
       // på bandets yta (Musikerna med ett band valt) flyger bara det bandets färg och guld
-      lov = avsnitt === 'musikerna' && BAND[valtBand] != null ? [BAND[valtBand], BAND[valtBand], 5] : ALLA;
+      lov = avsnitt === 'banden' && BAND[valtBand] != null ? [BAND[valtBand], BAND[valtBand], 5] : ALLA;
     }
     function ny() {
       return { x: R() * W, y: R() * H, r: .6 + R() * 1.6, vx: 3 + R() * 9, vy: -(3 + R() * 10), fas: R() * 6.283, tw: .5 + R() * 1.3, a: .3 + R() * .5, s: valj(), liv: Infinity };
@@ -510,6 +519,7 @@
     };
     pollenBand = function (f) { valtBand = f; lovligt(); };
     pollenAvsnitt = function (a) { avsnitt = a; lovligt(); };
+    bandFarg();   // Husbandet är utfällt från start
     // första läget: om sidan öppnas en bit ner ska pollen redan synas
     var y0 = w.scrollY || 0, h0 = hero ? hero.offsetHeight : 0;
     mal = h0 ? klamp((y0 - h0 * .3) / (h0 * .45), 0, 1) : 1;

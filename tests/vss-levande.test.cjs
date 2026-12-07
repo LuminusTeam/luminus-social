@@ -63,6 +63,10 @@ function kontroll(js, css) {
       && js.includes("t.classList.add('lv-klar')") && js.includes("if (i.complete) i.classList.add('lv-klar')"),
     // Ett temabyte i taget (två övergångar i varandra fällde fliken i granskningen 2 dec).
     ettTemabyteITaget: js.includes('if (pagar) { gammalt(t); return; }') && js.includes('pagar = false;'),
+    // Fällningen av band och skivor: 600 till 1200 ms som texterna, det som fälls ihop går inte att nå under rörelsen
+    // och döljs helt efteråt, och det som ritas först när en rad öppnas tas om hand av lagret.
+    fallningenMjuk: js.includes('w.vikPanel = function (p, oppna) {') && js.includes('p.inert = !oppna;') && js.split('klamp(450 + h * .35, 600, 1200)').length === 3
+      && js.split('if (!oppna) gammal(p, false);').length === 3 && js.includes("d.addEventListener('vss:ritat', function (e) {") && !js.includes('setFilter'),
     // Utskrift: inget av lagret syns, och toppen står kvar även efter skroll.
     utskrift: /@media print[^}]*lv-pollen/.test(css) && /@media print \{[^\n]*html\.lv \.hero \.wrap > \*, html\.lv #rings \{ opacity: 1 !important; translate: none !important;/.test(css),
     // Ingen oskärpa: oskärpa och förflyttning i samma rörelse på rubrikernas ord fällde sidan i WebKit (Safaris motor) vid skroll (funnet 7 dec).
@@ -125,6 +129,9 @@ const varianter = [
   [js, css.replace('lv-vanta 2.5s step-end backwards', 'lv-vanta 2.5s step-end both')],
   [js, css.replace('@media (prefers-reduced-motion: no-preference) {', '@media all {')],
   [js, css + '\nhtml.lv .lv-ord .w { filter: blur(6px); }'],
+  [js.replace('p.inert = !oppna;', ''), css],
+  [js.replace("d.addEventListener('vss:ritat'", "d.addEventListener('vss:annat'"), css],
+  [js.replace('a.onfinish = function () { p.style.overflow = \'\'; if (p._lvA === a) p._lvA = null; if (!oppna) gammal(p, false); };', 'a.onfinish = function () { p.style.overflow = \'\'; };'), css],
 ];
 const fangar = varianter.map(([j, c]) => !Object.values(kontroll(j, c)).every(Boolean));
 const sidvarianter = [

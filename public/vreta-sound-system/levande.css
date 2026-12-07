@@ -71,13 +71,9 @@ html.lv .tracks li:nth-child(2) { --lv-n: 1; } html.lv .tracks li:nth-child(3) {
 html.lv .tracks li:nth-child(5) { --lv-n: 4; } html.lv .tracks li:nth-child(6) { --lv-n: 5; } html.lv .tracks li:nth-child(n+7) { --lv-n: 6; }
 
 /* ---------- 4. Knappar: ett mjukt tryck. Inget studsar, och skimret hör aldrig hemma i knappar ---------- */
-html.lv :is(.btn, .chip, .theme, .tog, .turn, .rs, .tb, .menu-btn, .now .pp, .now .nx, .entre button) {
+html.lv :is(.btn, .tab, .theme, .tog, .turn, .rs, .tb, .menu-btn, .now .pp, .now .nx, .entre button) {
   transition: transform .6s var(--lv-ease), border-color .6s, background .6s, color .6s; -webkit-tap-highlight-color: transparent; }
-html.lv .chip.lv-st { transition: transform .6s var(--lv-ease), border-color .6s, background .6s,
-  opacity .7s ease var(--lv-sd, 0ms), translate .9s var(--lv-ease) var(--lv-sd, 0ms), scale .9s var(--lv-ease) var(--lv-sd, 0ms); }
-html.lv :is(.btn, .chip, .theme, .tog, .turn, .rs, .tb, .menu-btn, .now .pp, .now .nx, .entre button):active { transform: scale(.97); }
-html.lv .chip::before { transition: scale .6s var(--lv-ease); }
-html.lv .chip[aria-pressed="true"]::before { scale: 1.35; }
+html.lv :is(.btn, .tab, .theme, .tog, .turn, .rs, .tb, .menu-btn, .now .pp, .now .nx, .entre button):active { transform: scale(.97); }
 
 /* Ljudringen där man trycker: en hårlinje som breder ut sig, i bandets eller skivans färg */
 .lv-ring { position: fixed; z-index: 210; left: 0; top: 0; width: var(--lv-r, 120px); height: var(--lv-r, 120px);

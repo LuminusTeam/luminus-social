@@ -41,7 +41,8 @@ const t = { musik: las('public/data/musik.json'), sida: las('public/index.html')
 const krav = kontroller(t);
 
 // Testet ska fånga felen det är till för: varje ändring nedan ska göra minst en kontroll röd.
-const bytMusik = (f) => ({ ...t, musik: JSON.stringify(f(JSON.parse(t.musik))) });
+// Varje felväg byggs först när den prövas: är listan för kort för att bygga den är felet redan fångat av kontrollerna ovan.
+const bytMusik = (f) => () => ({ ...t, musik: JSON.stringify(f(JSON.parse(t.musik))) });
 const mutationer = [
   bytMusik((x) => x.slice(0, -1)),                                                  // en person har tappat sin sång
   bytMusik((x) => { x[20].person = x[21].person; return x; }),                      // sången ligger under fel person
@@ -54,7 +55,7 @@ const mutationer = [
   bytMusik((x) => { x[19].utgivning = 'snart'; return x; }),                        // utgivningstiden går inte att läsa
   bytMusik((x) => { x[15].utgivning = '2026-11-01T12:00:00+01:00'; return x; }),    // ny sång daterad före de gamla
 ];
-krav.testetFangar = mutationer.every((m) => { try { return Object.values(kontroller(m)).some((v) => v === false); } catch (_) { return true; } });
+krav.testetFangar = mutationer.every((m) => { try { return Object.values(kontroller(m())).some((v) => v === false); } catch (_) { return true; } });
 
 const ok = Object.values(krav).every(Boolean);
 console.log(JSON.stringify({ ...krav, ok }));

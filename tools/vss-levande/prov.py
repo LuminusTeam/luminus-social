@@ -81,6 +81,13 @@ def skrolla_igenom(s, steg=420, paus=90):
     s.wait_for_timeout(600)
 
 
+# En övertoning som ligger i något dolt ger ett omslag utan färg: webbläsaren tar den första i sidan med det id:t (7 dec).
+DOLT = """() => { const dolt = e => { for (; e && e !== document.documentElement; e = e.parentElement) if (getComputedStyle(e).display === 'none') return true; return false; };
+  const fel = []; document.querySelectorAll('svg [fill^="url(#"], svg [stroke^="url(#"]').forEach(n => { if (dolt(n)) return;
+    for (const a of ['fill', 'stroke']) { const m = (n.getAttribute(a) || '').match(/^url\\(#(.+)\\)$/); if (m) { const g = document.getElementById(m[1]); if (!g || dolt(g)) fel.push(m[1]); } } });
+  return fel; }"""
+
+
 with sync_playwright() as p:
     if MOTOR == "chromium":
         b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, headless=True,
@@ -148,23 +155,52 @@ with sync_playwright() as p:
     s.screenshot(path=UT + "/06-botten.png")
 
     # avsnittet i menyn
-    s.evaluate("document.querySelector('#musikerna').scrollIntoView({block: 'start', behavior: 'instant'})")
+    s.evaluate("document.querySelector('#banden').scrollIntoView({block: 'start', behavior: 'instant'})")
     s.wait_for_timeout(700)
-    koll("menyn visar var man är", s.evaluate("document.querySelector('.nav button.lv-nu')?.dataset.go") == "musikerna", s.evaluate("[document.querySelector('.nav button.lv-nu')?.dataset.go, Math.round(document.querySelector('#musikerna').getBoundingClientRect().top)]"))
-    s.screenshot(path=UT + "/07-musikerna.png")
+    koll("menyn visar var man är", s.evaluate("document.querySelector('.nav button.lv-nu')?.dataset.go") == "banden", s.evaluate("[document.querySelector('.nav button.lv-nu')?.dataset.go, Math.round(document.querySelector('#banden').getBoundingClientRect().top)]"))
+    s.screenshot(path=UT + "/07-banden.png")
 
-    # filtret
-    s.evaluate("(() => { window.__anim = 0; const _a = Element.prototype.animate; Element.prototype.animate = function(){ if (this.classList && this.classList.contains('person')) window.__anim++; return _a.apply(this, arguments); }; })()")
-    s.click(".chip[data-f='leonid']")
+    # banden fälls ut: musikerna ligger direkt under sitt band och ritas först när bandet öppnas
+    BAND = "[...document.querySelectorAll('.bandrad')].map(r => [r.dataset.band, r.classList.contains('open'), r.querySelectorAll('.person').length, r.querySelector('.fall').hidden])"
+    koll("från start är Husbandet utfällt med fyra musiker, och de andra banden är inte ritade",
+         s.evaluate(BAND) == [["husbandet", True, 4, False], ["karavanen", False, 0, True], ["eklin", False, 0, True], ["leonid", False, 0, True]], s.evaluate(BAND))
+    s.evaluate("(() => { window.__anim = 0; const _a = Element.prototype.animate; Element.prototype.animate = function(){ if (this.classList && this.classList.contains('fall')) window.__anim++; return _a.apply(this, arguments); }; })()")
+    s.evaluate("document.querySelector('#bandknapp-leonid').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(400)
+    s.evaluate("(() => { window.__hojder = []; const m = document.querySelector('#band-leonid'), t0 = performance.now(); (function f(){ window.__hojder.push(m.hidden ? 0 : Math.round(m.getBoundingClientRect().height)); if (performance.now() - t0 < %d) requestAnimationFrame(f); })(); })()" % int(1500 * LUGN))
+    s.click("#bandknapp-leonid")
     s.wait_for_timeout(150)
-    s.screenshot(path=UT + "/08-filter-mitt.png")
-    s.wait_for_timeout(1100)
-    koll("filtret visar tre musiker i Leonid", s.evaluate("[...document.querySelectorAll('.person')].filter(p => !p.hidden).length") == 3)
-    koll("korten glider till sina platser (rörelse startad)", s.evaluate("window.__anim") >= 1, s.evaluate("window.__anim"))
-    koll("filtrerade kort syns helt", s.evaluate("[...document.querySelectorAll('.person')].filter(p => !p.hidden).every(p => +getComputedStyle(p).opacity > .98)"))
-    s.click(".chip[data-f='alla']")
-    s.wait_for_timeout(1300)
-    koll("alla 23 är tillbaka och syns", s.evaluate("[...document.querySelectorAll('.person')].filter(p => !p.hidden && +getComputedStyle(p).opacity > .98).length") == 23)
+    s.screenshot(path=UT + "/08-band-mitt.png")
+    s.wait_for_timeout(1900)
+    hojder = s.evaluate("window.__hojder")
+    full = s.evaluate("Math.round(document.querySelector('#band-leonid').getBoundingClientRect().height)")
+    mellan = len(set(h for h in hojder if 0 < h < full))
+    koll("Leonid fälls ut med tre musiker och knappen säger att det är öppet", s.evaluate("document.querySelectorAll('#band-leonid .person').length") == 3 and s.evaluate("document.querySelector('#bandknapp-leonid').getAttribute('aria-expanded')") == "true")
+    koll("bandet fälls ut mjukt (flera mellanlägen, full höjd)", s.evaluate("window.__anim") >= 1 and mellan >= 3 and full > 300, f"{s.evaluate('window.__anim')} rörelser · {mellan} mellanlägen · {full}")
+    # korten kommer in när de når bild: gå till dem och se att de syns helt
+    s.evaluate("document.querySelector('#band-leonid .person').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(1500)
+    koll("utfällda kort syns helt när de är i bild", s.evaluate("(() => { const k = [...document.querySelectorAll('#band-leonid .person')].filter(p => { const r = p.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > 80; }); return k.length >= 1 && k.every(p => +getComputedStyle(p).opacity > .98); })()"))
+    s.evaluate("document.querySelector('#bandknapp-leonid').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(300)
+    koll("panelen har ingen stil kvar efter rörelsen", s.evaluate("(() => { const m = document.querySelector('#band-leonid'); return !m.style.overflow && !m.inert && m.getAnimations().length === 0; })()"))
+    s.click("#bandknapp-leonid")
+    s.wait_for_timeout(1700)
+    koll("bandet fälls ihop och är helt dolt", s.evaluate("(() => { const m = document.querySelector('#band-leonid'); return m.hidden && m.offsetParent === null && document.querySelector('#bandknapp-leonid').getAttribute('aria-expanded') === 'false'; })()"))
+    for k in ("karavanen", "eklin", "leonid"):
+        s.evaluate("q => document.querySelector(q).scrollIntoView({block: 'center', behavior: 'instant'})", "#bandknapp-" + k)
+        s.wait_for_timeout(250)
+        s.click("#bandknapp-" + k)
+        s.wait_for_timeout(1700)
+    koll("alla fyra banden utfällda visar 23 musiker", s.evaluate("[...document.querySelectorAll('.bandrad.open .person')].length") == 23 and s.evaluate("document.querySelectorAll('.person').length") == 23)
+    for k in ("leonid", "eklin", "karavanen"):
+        s.evaluate("q => document.querySelector(q).scrollIntoView({block: 'center', behavior: 'instant'})", "#bandknapp-" + k)
+        s.wait_for_timeout(250)
+        s.click("#bandknapp-" + k)
+        s.wait_for_timeout(1500)
+    s.focus("#bandknapp-karavanen")
+    s.keyboard.press("Tab")
+    koll("stängda band går inte att nå med tangentbordet (Tab från Karavanen går till nästa band)", s.evaluate("document.activeElement.id") == "bandknapp-eklin" and s.evaluate("[...document.querySelectorAll('.bandrad:not(.open) .fall')].every(m => m.hidden && m.offsetParent === null) && document.querySelectorAll('#band-karavanen .person').length === 14"), s.evaluate("document.activeElement.id || document.activeElement.className"))
 
     # lutade kort ska ta emot tryck över hela ytan
     for sel in (".person", ".band"):
@@ -197,6 +233,52 @@ with sync_playwright() as p:
     kort.locator(".tog").click()
     s.wait_for_timeout(900)
     koll("Läs mer fälls ihop igen och göms för skärmläsare", s.evaluate("(() => { const m = document.querySelector('.person .lv-mer'); return m.offsetHeight === 0 && getComputedStyle(m.firstElementChild).visibility === 'hidden'; })()"))
+
+    # flikarna: två hyllor, en i taget. Skivorna är rader som fälls ut, och en skiva ritas först när den öppnas.
+    s.evaluate("document.querySelector('#tabs').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(500)
+    START = "[[...document.querySelectorAll('.hylla')].map(h => [h.id, h.hidden, h.querySelectorAll('.skivrad').length]), [...document.querySelectorAll('.album')].map(a => a.id), [...document.querySelectorAll('.skivrad.open')].map(r => r.dataset.album)]"
+    koll("från start: teamens hylla visas, bara första skivan är utfälld och ritad", s.evaluate(START) == [[["hylla-teamen", False, 8], ["hylla-banden", True, 3]], ["album-etern"], ["etern"]], s.evaluate(START))
+    s.click("#flik-banden")
+    s.wait_for_timeout(1300)
+    koll("fliken Bandens skivor visar tre rader och döljer teamens", s.evaluate("(() => { const a = document.querySelector('#hylla-banden'), b = document.querySelector('#hylla-teamen'); return !a.hidden && b.hidden && b.offsetParent === null && document.querySelector('#flik-banden').getAttribute('aria-selected') === 'true' && [...a.querySelectorAll('.skivrad')].every(r => +getComputedStyle(r).opacity > .98); })()"))
+    s.focus("#flik-banden")
+    s.keyboard.press("ArrowLeft")
+    s.wait_for_timeout(900)
+    koll("pil vänster byter flik, flyttar fokus och bara den valda fliken går att nå med Tab", s.evaluate("(() => { const t = document.querySelector('#flik-teamen'), o = document.querySelector('#flik-banden'); return document.activeElement === t && t.getAttribute('aria-selected') === 'true' && t.tabIndex === 0 && o.tabIndex === -1 && !document.querySelector('#hylla-teamen').hidden && document.querySelector('#hylla-banden').hidden; })()"))
+    s.keyboard.press("End")
+    s.wait_for_timeout(300)
+    s.keyboard.press("Home")
+    s.wait_for_timeout(900)
+    koll("End och Home går till sista och första fliken", s.evaluate("document.activeElement === document.querySelector('#flik-teamen') && !document.querySelector('#hylla-teamen').hidden"))
+    koll("en stängd skiva är inte ritad", s.evaluate("!document.querySelector('#album-kallan') && document.querySelector('#skiva-kallan').hidden && document.querySelector('#skiva-kallan').children.length === 0"))
+    s.evaluate("document.querySelector('#rygg-kallan').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(400)
+    s.evaluate("(() => { window.__hojder = []; const m = document.querySelector('#skiva-kallan'), t0 = performance.now(); (function f(){ window.__hojder.push(m.hidden ? 0 : Math.round(m.getBoundingClientRect().height)); if (performance.now() - t0 < %d) requestAnimationFrame(f); })(); })()" % int(1500 * LUGN))
+    s.focus("#rygg-kallan")
+    s.keyboard.press("Enter")
+    s.wait_for_timeout(2300)
+    hojder = s.evaluate("window.__hojder")
+    full = s.evaluate("Math.round(document.querySelector('#skiva-kallan').getBoundingClientRect().height)")
+    mellan = len(set(h for h in hojder if 0 < h < full))
+    koll("skivan fälls ut med tangentbordet, mjukt, och ritas då", s.evaluate("!!document.querySelector('#album-kallan') && document.querySelector('#rygg-kallan').getAttribute('aria-expanded') === 'true'") and mellan >= 3 and full > 300, f"{mellan} mellanlägen · {full}")
+    koll("den utfällda skivans spår syns", s.evaluate("[...document.querySelectorAll('#album-kallan .tracks li')].length === 6 && [...document.querySelectorAll('#album-kallan .tracks li')].filter(e => e.getBoundingClientRect().top < innerHeight).every(e => +getComputedStyle(e).opacity > .98)"))
+    s.screenshot(path=UT + "/10-skiva-utfalld.png")
+    koll("utfällda omslag har sin egen färg (ingen övertoning ligger i något dolt)", s.evaluate(DOLT) == [], s.evaluate(DOLT))
+    koll("en öppen skivrad heter fortfarande som skivan för skärmläsare", s.evaluate("(() => { const n = document.querySelector('#rygg-kallan .nm'); return getComputedStyle(n).display !== 'none' && n.textContent === 'Källan' && n.getBoundingClientRect().width <= 2; })()"))
+    # tre snabba tryck mitt i rörelsen: raden ska sluta öppen och synlig, utan kvarbliven stil
+    s.evaluate("document.querySelector('#rygg-myceliet').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(300)
+    for _ in range(3):
+        s.click("#rygg-myceliet")
+        s.wait_for_timeout(int(220 * LUGN))
+    s.wait_for_timeout(2200)
+    koll("tre snabba tryck lämnar raden öppen, synlig och utan kvarbliven stil", s.evaluate("(() => { const m = document.querySelector('#skiva-myceliet'); return !m.hidden && !m.inert && !m.style.cssText && m.getAnimations().length === 0 && document.querySelector('#rygg-myceliet').getAttribute('aria-expanded') === 'true' && m.getBoundingClientRect().height > 300 && +getComputedStyle(m).opacity > .98; })()"),
+         s.evaluate("(() => { const m = document.querySelector('#skiva-myceliet'); return [m.hidden, m.inert, m.style.cssText, m.getAnimations().length, Math.round(m.getBoundingClientRect().height)]; })()"))
+    s.click("#rygg-myceliet")
+    s.wait_for_timeout(1700)
+    koll("skivan fälls ihop och är helt dold", s.evaluate("(() => { const m = document.querySelector('#skiva-myceliet'); return m.hidden && m.offsetParent === null && document.querySelector('#rygg-myceliet').getAttribute('aria-expanded') === 'false'; })()"))
+
 
     # skivan och texterna
     s.evaluate("document.querySelector('#album-etern').scrollIntoView({block: 'start', behavior: 'instant'})")
@@ -284,6 +366,25 @@ with sync_playwright() as p:
     kvar = s.evaluate("""() => [...document.querySelectorAll('.lv-st, .rev, .lv-ord .w, .album .tracks li, .ph img')].filter(e => e.offsetParent !== null && +getComputedStyle(e).opacity < .98).length""")
     koll("engelska sidan: lagret laddat, inget kvar genomskinligt, inga fel", s.evaluate("document.documentElement.classList.contains('lv')") and kvar == 0 and len(s.fel) == 0, s.fel[:3] or kvar)
     koll("engelska rubriken har hela meningen för skärmläsare", s.evaluate("document.querySelector('#banden h2').getAttribute('aria-label')") == "Four bands, one fire" or s.evaluate("!!document.querySelector('#banden h2').getAttribute('aria-label')"), s.evaluate("document.querySelector('#banden h2').getAttribute('aria-label')"))
+    s.evaluate("document.querySelector('#tabs').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(500)
+    EN = "[[...document.querySelectorAll('#tabs .tab')].map(t => [t.id, t.textContent.replace(/\\s+/g, ' ').trim(), t.getAttribute('aria-selected')]), [...document.querySelectorAll('.hylla')].map(h => [h.id, h.hidden, h.querySelectorAll('.skivrad').length]), [...document.querySelectorAll('.album')].map(a => a.id), [...document.querySelectorAll('.bandrad')].map(r => [r.dataset.band, r.classList.contains('open'), r.querySelectorAll('.person').length])]"
+    koll("engelska: flikarna Team records och Band records, teamens hylla visas, bara första skivan och Husbandet är ritade",
+         s.evaluate(EN) == [[["flik-teamen", "Team records 8", "true"], ["flik-banden", "Band records 3", "false"]], [["hylla-teamen", False, 8], ["hylla-banden", True, 3]], ["album-etern"], [["husbandet", True, 4], ["karavanen", False, 0], ["eklin", False, 0], ["leonid", False, 0]]], s.evaluate(EN))
+    s.focus("#flik-teamen")
+    s.keyboard.press("ArrowRight")
+    s.wait_for_timeout(1200)
+    koll("engelska: pil höger byter till Band records med tre rader", s.evaluate("document.activeElement.id === 'flik-banden' && !document.querySelector('#hylla-banden').hidden && document.querySelector('#hylla-teamen').hidden && [...document.querySelectorAll('#hylla-banden .skivrad .nm')].map(e => e.textContent).join('|') === 'Leonid|Ek & Lin|Karavanen'"))
+    s.focus("#rygg-leonid")
+    s.keyboard.press("Enter")
+    s.wait_for_timeout(2300)
+    koll("engelska: en skiva fälls ut med tangentbordet och omslaget har sin färg", s.evaluate("!!document.querySelector('#album-leonid') && !document.querySelector('#skiva-leonid').hidden && document.querySelector('#album-leonid .status').textContent.startsWith('Recording')") and s.evaluate(DOLT) == [], s.evaluate(DOLT))
+    s.evaluate("document.querySelector('#bandknapp-eklin').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(400)
+    s.click("#bandknapp-eklin")
+    s.wait_for_timeout(2000)
+    koll("engelska: bandet fälls ut med två musiker under en rubrik per nivå", s.evaluate("!document.querySelector('#band-eklin').hidden && document.querySelectorAll('#band-eklin .person h4').length === 2 && document.querySelector('#bandknapp-eklin').parentElement.tagName === 'H3' && document.querySelector('#bandknapp-eklin').textContent.includes('2 musicians')"))
+    koll("engelska: inga skriptfel efter flikar och fällning", len(s.fel) == 0, s.fel[:3])
     ctx.close()
 
     # ---------- 3. Minskad rörelse ----------
@@ -302,6 +403,16 @@ with sync_playwright() as p:
     s.click(".person .tog")
     s.wait_for_timeout(100)
     koll("minskad rörelse: Läs mer öppnas direkt som förut", s.evaluate("getComputedStyle(document.querySelector('.person .more')).display") == "block" and not s.evaluate("!!document.querySelector('.lv-mer')"))
+    s.evaluate("document.querySelector('#rygg-kallan').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.click("#rygg-kallan")
+    s.wait_for_timeout(100)
+    s.evaluate("document.querySelector('#bandknapp-eklin').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.click("#bandknapp-eklin")
+    s.wait_for_timeout(100)
+    koll("minskad rörelse: skiva och band fälls ut direkt", s.evaluate("!document.querySelector('#skiva-kallan').hidden && document.querySelectorAll('#album-kallan .track.song').length === 6 && !document.querySelector('#band-eklin').hidden && document.querySelectorAll('#band-eklin .person').length === 2 && document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.classList.contains('fall')).length === 0"))
+    s.click("#bandknapp-eklin")
+    s.wait_for_timeout(100)
+    koll("minskad rörelse: bandet fälls ihop direkt och är dolt", s.evaluate("document.querySelector('#band-eklin').hidden"))
     koll("minskad rörelse: inga skriptfel", len(s.fel) == 0, s.fel[:3])
     ctx.close()
 
@@ -320,12 +431,26 @@ with sync_playwright() as p:
         sidled = s.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         kvar = s.evaluate("""() => [...document.querySelectorAll('.lv-st, .rev, .lv-ord .w, .album .tracks li, .ph img')].filter(e => e.offsetParent !== null && +getComputedStyle(e).opacity < .98).length""")
         koll(f"mobil {bredd}: ingen sidledsskroll, inget kvar genomskinligt, inga fel", sidled <= 0 and kvar == 0 and len(s.fel) == 0, f"sidled {sidled}, kvar {kvar}, fel {s.fel[:2]}")
-        s.evaluate("document.querySelector('#musikerna .chips').scrollIntoView({block: 'start', behavior: 'instant'})")
+        s.evaluate("document.querySelector('#bandknapp-eklin').scrollIntoView({block: 'center', behavior: 'instant'})")
         s.wait_for_timeout(500)
-        s.tap(".chip[data-f='eklin']")
-        s.wait_for_timeout(1100)
-        koll(f"mobil {bredd}: filtret fungerar med tryck", s.evaluate("[...document.querySelectorAll('.person')].filter(p => !p.hidden && +getComputedStyle(p).opacity > .98).length") == 2)
-        s.screenshot(path=UT + f"/21-mobil-{bredd}-filter.png")
+        s.tap("#bandknapp-eklin")
+        s.wait_for_timeout(2000)
+        oppet = s.evaluate("!document.querySelector('#band-eklin').hidden && document.querySelectorAll('#band-eklin .person').length === 2")
+        syns = []
+        for n in (0, 1):   # korten kommer in när de når bild
+            s.evaluate("n => document.querySelectorAll('#band-eklin .person')[n].scrollIntoView({block: 'center', behavior: 'instant'})", n)
+            s.wait_for_timeout(1300)
+            syns.append(s.evaluate("n => +getComputedStyle(document.querySelectorAll('#band-eklin .person')[n]).opacity", n))
+        koll(f"mobil {bredd}: bandet fälls ut med tryck och visar två musiker", oppet and all(o > .98 for o in syns), f"öppet {oppet}, synlighet {syns}")
+        s.screenshot(path=UT + f"/21-mobil-{bredd}-band.png")
+        s.evaluate("document.querySelector('#tabs').scrollIntoView({block: 'center', behavior: 'instant'})")
+        s.wait_for_timeout(400)
+        s.tap("#flik-banden")
+        s.wait_for_timeout(1300)
+        s.tap("#rygg-leonid")
+        s.wait_for_timeout(2000)
+        koll(f"mobil {bredd}: fliken byts och en skiva fälls ut med tryck, utan sidledsskroll", s.evaluate("!document.querySelector('#hylla-banden').hidden && !!document.querySelector('#album-leonid') && document.documentElement.scrollWidth - window.innerWidth <= 0 && document.querySelector('#tabs').scrollWidth <= document.querySelector('#tabs').clientWidth"), s.evaluate("[document.documentElement.scrollWidth - window.innerWidth, document.querySelector('#tabs').scrollWidth, document.querySelector('#tabs').clientWidth]"))
+        s.screenshot(path=UT + f"/21-mobil-{bredd}-flik.png")
         s.tap("#menuBtn")
         s.wait_for_timeout(1200)
         koll(f"mobil {bredd}: menyn öppnas och raderna syns", s.evaluate("[...document.querySelectorAll('#drawer button')].every(e => +getComputedStyle(e).opacity > .98)"))
@@ -388,6 +513,16 @@ with sync_playwright() as p:
     s.wait_for_timeout(1300)
     koll("utan skriptet: allt innehåll syns ändå", s.evaluate("[...document.querySelectorAll('.rev, .person, .band, .hero .wrap > *')].filter(e => e.offsetParent !== null).every(e => +getComputedStyle(e).opacity > .98)"))
     koll("utan skriptet: toppens ringar ritas fortfarande", s.evaluate("VSS_HERO.raf !== undefined && typeof VSS_HERO.wake === 'function'"))
+    s.evaluate("document.querySelector('#rygg-kallan').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.click("#rygg-kallan")
+    s.wait_for_timeout(1600)
+    s.evaluate("document.querySelector('#bandknapp-leonid').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.click("#bandknapp-leonid")
+    s.wait_for_timeout(300)
+    koll("utan skriptet: skiva och band fälls ut och syns", s.evaluate("!document.querySelector('#skiva-kallan').hidden && [...document.querySelectorAll('#album-kallan .tracks li')].length === 6 && +getComputedStyle(document.querySelector('#album-kallan')).opacity > .98 && !document.querySelector('#band-leonid').hidden && [...document.querySelectorAll('#band-leonid .person')].length === 3 && [...document.querySelectorAll('#band-leonid .person')].every(p => +getComputedStyle(p).opacity > .98)"))
+    s.click("#bandknapp-leonid")
+    s.wait_for_timeout(200)
+    koll("utan skriptet: bandet fälls ihop och är dolt", s.evaluate("document.querySelector('#band-leonid').hidden"))
     ctx.close()
 
     b.close()
