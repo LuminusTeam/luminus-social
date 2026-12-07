@@ -281,8 +281,11 @@
       a.oncancel = function () { if (!p._lvA) p.style.overflow = ''; };
     };
     var band = w.visaBand;
-    if (typeof band === 'function') w.visaBand = function (k, oppna) { band(k, oppna); pollenBand(oppna ? k : 'alla'); };
+    if (typeof band === 'function') w.visaBand = function (k, oppna) { band(k, oppna); bandFarg(); };
   });
+
+  // En bandfärg i taget på ett bands yta: pollen tar bandets färg när precis ett band är utfällt, annars alla färger.
+  function bandFarg() { var o = $$('#bands .bandrad.open'); pollenBand(o.length === 1 ? o[0].getAttribute('data-band') : 'alla'); }
 
   /* ---------- Det som ritas senare: ett band eller en skiva som fälls ut för första gången ---------- */
   function linda(rot) {   // "Läs mer" får ett yttre och ett inre hölje, så att höjden kan fällas
@@ -516,6 +519,7 @@
     };
     pollenBand = function (f) { valtBand = f; lovligt(); };
     pollenAvsnitt = function (a) { avsnitt = a; lovligt(); };
+    bandFarg();   // Husbandet är utfällt från start
     // första läget: om sidan öppnas en bit ner ska pollen redan synas
     var y0 = w.scrollY || 0, h0 = hero ? hero.offsetHeight : 0;
     mal = h0 ? klamp((y0 - h0 * .3) / (h0 * .45), 0, 1) : 1;

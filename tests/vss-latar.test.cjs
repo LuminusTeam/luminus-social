@@ -90,6 +90,13 @@ function kontroller(t) {
     && src.includes('<div class="fall" id="skiva-${a.k}" role="group" aria-labelledby="rygg-${a.k}" hidden></div>') && src.includes('<div class="fall" id="band-${k}" role="group" aria-labelledby="bandknapp-${k}" hidden></div>')
     && src.includes('id="rygg-${a.k}" aria-expanded="false" aria-controls="skiva-${a.k}"') && src.includes('id="bandknapp-${k}" aria-expanded="false" aria-controls="band-${k}"')
     && src.includes('function vikPanel(p, oppna){ p.hidden = !oppna; }'));
+  // varje ritat omslag har ett eget id för sin övertoning: radens lilla omslag delade id med skivans stora, och när raden
+  // öppnades och det lilla doldes tappade det stora sin färg i Chrome och Firefox (granskningen av #103)
+  k.omslagensFargEgen = [t.sv, t.en].every((src) => src.includes('let omslagNr = 0;') && src.includes('const gid = "g" + a.k + seed + "n" + omslagNr++;')
+    && src.split('id="${gid}"').length === 2 && src.split('id="${gid}b"').length === 2);
+  // en öppen skivrad behåller sitt namn för skärmläsare, och rubrikerna går i ordning: bandets rad är h3 och musikernas namn h4
+  k.namnOchRubriker = [t.sv, t.en].every((src) => src.includes('.skivrad.open .rygg :is(.mini,.st){display:none}') && !/\.skivrad\.open \.rygg[^{]*\.nm[^{]*\{display:none/.test(src)
+    && src.includes('<h3 class="bh"><button class="band rev"') && src.includes('<h4>${esc(p[0])}</h4>') && src.includes('<div class="sh"><button class="rygg"'));
   // från start: den första skivan i första hyllan, som har låtar att spela, och Husbandet
   k.oppetFranStart = [t.sv, t.en].every((src) => src.split('visaSkiva(GRUPPER[0][2][0].k, true);').length === 2 && src.split('visaBand("husbandet", true);').length === 2)
     && sv.ALBUMS.filter((a) => !a.band)[0].tracks.length > 0;
@@ -152,6 +159,9 @@ const mutationer = [
   { ...t, sv: t.sv.replace('<i>04</i><b>Mixerbordet</b>', '<i>05</i><b>Mixerbordet</b>') },                    // två rader i lådan har samma nummer
   { ...t, en: t.en.replace('["teamen", "Team records",', '["teamen", "Teamens skivor",') },                    // fliken är inte översatt
   { ...t, sv: t.sv.replace('visaBand("husbandet", true);', '') },                                              // inget band är utfällt från start
+  { ...t, en: t.en.replace('const gid = "g" + a.k + seed + "n" + omslagNr++;', 'const gid = "g" + a.k + seed;') },   // två omslag delar övertoning igen
+  { ...t, sv: t.sv.replace('.skivrad.open .rygg :is(.mini,.st){display:none}', '.skivrad.open .rygg :is(.mini,.nm,.st){display:none}') }, // den öppna radens namn är borta för skärmläsare
+  { ...t, sv: t.sv.replace('<h4>${esc(p[0])}</h4>', '<h3>${esc(p[0])}</h3>') },                                // musikernas namn på samma rubriknivå som bandet
 ];
 krav.testetFangar = mutationer.every((m) => { try { return Object.values(kontroller(m)).some((v) => v === false); } catch (_) { return true; } });
 

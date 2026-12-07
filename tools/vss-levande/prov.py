@@ -81,6 +81,13 @@ def skrolla_igenom(s, steg=420, paus=90):
     s.wait_for_timeout(600)
 
 
+# En övertoning som ligger i något dolt ger ett omslag utan färg: webbläsaren tar den första i sidan med det id:t (7 dec).
+DOLT = """() => { const dolt = e => { for (; e && e !== document.documentElement; e = e.parentElement) if (getComputedStyle(e).display === 'none') return true; return false; };
+  const fel = []; document.querySelectorAll('svg [fill^="url(#"], svg [stroke^="url(#"]').forEach(n => { if (dolt(n)) return;
+    for (const a of ['fill', 'stroke']) { const m = (n.getAttribute(a) || '').match(/^url\\(#(.+)\\)$/); if (m) { const g = document.getElementById(m[1]); if (!g || dolt(g)) fel.push(m[1]); } } });
+  return fel; }"""
+
+
 with sync_playwright() as p:
     if MOTOR == "chromium":
         b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, headless=True,
@@ -191,7 +198,9 @@ with sync_playwright() as p:
         s.wait_for_timeout(250)
         s.click("#bandknapp-" + k)
         s.wait_for_timeout(1500)
-    koll("stängda band går inte att nå med tangentbordet", s.evaluate("[...document.querySelectorAll('.bandrad:not(.open) .fall')].every(m => m.hidden && m.offsetParent === null)"))
+    s.focus("#bandknapp-karavanen")
+    s.keyboard.press("Tab")
+    koll("stängda band går inte att nå med tangentbordet (Tab från Karavanen går till nästa band)", s.evaluate("document.activeElement.id") == "bandknapp-eklin" and s.evaluate("[...document.querySelectorAll('.bandrad:not(.open) .fall')].every(m => m.hidden && m.offsetParent === null) && document.querySelectorAll('#band-karavanen .person').length === 14"), s.evaluate("document.activeElement.id || document.activeElement.className"))
 
     # lutade kort ska ta emot tryck över hela ytan
     for sel in (".person", ".band"):
@@ -255,6 +264,20 @@ with sync_playwright() as p:
     koll("skivan fälls ut med tangentbordet, mjukt, och ritas då", s.evaluate("!!document.querySelector('#album-kallan') && document.querySelector('#rygg-kallan').getAttribute('aria-expanded') === 'true'") and mellan >= 3 and full > 300, f"{mellan} mellanlägen · {full}")
     koll("den utfällda skivans spår syns", s.evaluate("[...document.querySelectorAll('#album-kallan .tracks li')].length === 6 && [...document.querySelectorAll('#album-kallan .tracks li')].filter(e => e.getBoundingClientRect().top < innerHeight).every(e => +getComputedStyle(e).opacity > .98)"))
     s.screenshot(path=UT + "/10-skiva-utfalld.png")
+    koll("utfällda omslag har sin egen färg (ingen övertoning ligger i något dolt)", s.evaluate(DOLT) == [], s.evaluate(DOLT))
+    koll("en öppen skivrad heter fortfarande som skivan för skärmläsare", s.evaluate("(() => { const n = document.querySelector('#rygg-kallan .nm'); return getComputedStyle(n).display !== 'none' && n.textContent === 'Källan' && n.getBoundingClientRect().width <= 2; })()"))
+    # tre snabba tryck mitt i rörelsen: raden ska sluta öppen och synlig, utan kvarbliven stil
+    s.evaluate("document.querySelector('#rygg-myceliet').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(300)
+    for _ in range(3):
+        s.click("#rygg-myceliet")
+        s.wait_for_timeout(int(220 * LUGN))
+    s.wait_for_timeout(2200)
+    koll("tre snabba tryck lämnar raden öppen, synlig och utan kvarbliven stil", s.evaluate("(() => { const m = document.querySelector('#skiva-myceliet'); return !m.hidden && !m.inert && !m.style.cssText && m.getAnimations().length === 0 && document.querySelector('#rygg-myceliet').getAttribute('aria-expanded') === 'true' && m.getBoundingClientRect().height > 300 && +getComputedStyle(m).opacity > .98; })()"),
+         s.evaluate("(() => { const m = document.querySelector('#skiva-myceliet'); return [m.hidden, m.inert, m.style.cssText, m.getAnimations().length, Math.round(m.getBoundingClientRect().height)]; })()"))
+    s.click("#rygg-myceliet")
+    s.wait_for_timeout(1700)
+    koll("skivan fälls ihop och är helt dold", s.evaluate("(() => { const m = document.querySelector('#skiva-myceliet'); return m.hidden && m.offsetParent === null && document.querySelector('#rygg-myceliet').getAttribute('aria-expanded') === 'false'; })()"))
 
 
     # skivan och texterna
@@ -343,6 +366,25 @@ with sync_playwright() as p:
     kvar = s.evaluate("""() => [...document.querySelectorAll('.lv-st, .rev, .lv-ord .w, .album .tracks li, .ph img')].filter(e => e.offsetParent !== null && +getComputedStyle(e).opacity < .98).length""")
     koll("engelska sidan: lagret laddat, inget kvar genomskinligt, inga fel", s.evaluate("document.documentElement.classList.contains('lv')") and kvar == 0 and len(s.fel) == 0, s.fel[:3] or kvar)
     koll("engelska rubriken har hela meningen för skärmläsare", s.evaluate("document.querySelector('#banden h2').getAttribute('aria-label')") == "Four bands, one fire" or s.evaluate("!!document.querySelector('#banden h2').getAttribute('aria-label')"), s.evaluate("document.querySelector('#banden h2').getAttribute('aria-label')"))
+    s.evaluate("document.querySelector('#tabs').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(500)
+    EN = "[[...document.querySelectorAll('#tabs .tab')].map(t => [t.id, t.textContent.replace(/\\s+/g, ' ').trim(), t.getAttribute('aria-selected')]), [...document.querySelectorAll('.hylla')].map(h => [h.id, h.hidden, h.querySelectorAll('.skivrad').length]), [...document.querySelectorAll('.album')].map(a => a.id), [...document.querySelectorAll('.bandrad')].map(r => [r.dataset.band, r.classList.contains('open'), r.querySelectorAll('.person').length])]"
+    koll("engelska: flikarna Team records och Band records, teamens hylla visas, bara första skivan och Husbandet är ritade",
+         s.evaluate(EN) == [[["flik-teamen", "Team records 8", "true"], ["flik-banden", "Band records 3", "false"]], [["hylla-teamen", False, 8], ["hylla-banden", True, 3]], ["album-etern"], [["husbandet", True, 4], ["karavanen", False, 0], ["eklin", False, 0], ["leonid", False, 0]]], s.evaluate(EN))
+    s.focus("#flik-teamen")
+    s.keyboard.press("ArrowRight")
+    s.wait_for_timeout(1200)
+    koll("engelska: pil höger byter till Band records med tre rader", s.evaluate("document.activeElement.id === 'flik-banden' && !document.querySelector('#hylla-banden').hidden && document.querySelector('#hylla-teamen').hidden && [...document.querySelectorAll('#hylla-banden .skivrad .nm')].map(e => e.textContent).join('|') === 'Leonid|Ek & Lin|Karavanen'"))
+    s.focus("#rygg-leonid")
+    s.keyboard.press("Enter")
+    s.wait_for_timeout(2300)
+    koll("engelska: en skiva fälls ut med tangentbordet och omslaget har sin färg", s.evaluate("!!document.querySelector('#album-leonid') && !document.querySelector('#skiva-leonid').hidden && document.querySelector('#album-leonid .status').textContent.startsWith('Recording')") and s.evaluate(DOLT) == [], s.evaluate(DOLT))
+    s.evaluate("document.querySelector('#bandknapp-eklin').scrollIntoView({block: 'center', behavior: 'instant'})")
+    s.wait_for_timeout(400)
+    s.click("#bandknapp-eklin")
+    s.wait_for_timeout(2000)
+    koll("engelska: bandet fälls ut med två musiker under en rubrik per nivå", s.evaluate("!document.querySelector('#band-eklin').hidden && document.querySelectorAll('#band-eklin .person h4').length === 2 && document.querySelector('#bandknapp-eklin').parentElement.tagName === 'H3' && document.querySelector('#bandknapp-eklin').textContent.includes('2 musicians')"))
+    koll("engelska: inga skriptfel efter flikar och fällning", len(s.fel) == 0, s.fel[:3])
     ctx.close()
 
     # ---------- 3. Minskad rörelse ----------
