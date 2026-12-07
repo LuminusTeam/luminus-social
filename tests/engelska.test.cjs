@@ -28,7 +28,7 @@ function kontroll(html, js, ui, data, vercel) {
   r.innehallLamnas = html.includes('<div class="ptext" data-innehall>') && html.includes('<span data-innehall>${esc(c.text)}</span>');
   r.datumPaEngelska = html.includes("toLocaleString(window.LOC||'sv-SE'") && html.includes("toLocaleDateString(window.LOC||'sv-SE'");
   const v = JSON.parse(vercel);
-  r.enRoute = (v.rewrites || []).some(x => x.source === '/en' && x.destination === '/index.html');
+  r.enRoute = (v.rewrites || []).some(x => x.source === '/en' && (x.destination === '/' || x.destination === '/index.html'));
   let U, D;
   try { U = JSON.parse(ui); D = JSON.parse(data); r.ordlistorGiltiga = Object.keys(U.fraser).length > 250 && Object.keys(D).length > 2000 && U.monster.every(m => { new RegExp(m[0]); return true; }); } catch (e) { r.ordlistorGiltiga = false; return r; }
   const en = korSprak(js, '/en', ui, data).win;
@@ -60,7 +60,7 @@ const varianter = [
   [html.replace('oversattData(TEAM);', ''), js, ui, data, vercel],
   [html, js.replace("var en = vag === '/en' || vag.indexOf('/en/') === 0;", 'var en = true;'), ui, data, vercel],
   [html, js, ui.replace('"Flöde": "Feed"', '"Flöde": "Flow"'), data, vercel],
-  [html, js, ui, data, vercel.replaceAll('"destination": "/index.html"', '"destination": "/404.html"')],
+  [html, js, ui, data, vercel.replaceAll('"source": "/en"', '"source": "/eng"')],
   [html.replace('<div class="ptext" data-innehall>', '<div class="ptext">'), js, ui, data, vercel],
 ];
 ut.testetFangar = varianter.every(v => !Object.values(kontroll(...v)).every(Boolean));
