@@ -102,5 +102,15 @@
    "destination": "https://vretacollective.com/$1",
    "permanent": false
   }
+ ],
+ "rewrites": [
+  {
+   "source": "/en",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/en/",
+   "destination": "/index.html"
+  }
  ]
 }
