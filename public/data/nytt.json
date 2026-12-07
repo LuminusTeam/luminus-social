@@ -5,10 +5,19 @@
  "poster": [
   {
    "datum": "2026-12-07",
+   "titel": "Tjugo nya låtar och fyra nya skivor på Vreta Sound System",
+   "text": "Blomman är nu en hel skiva med elva sånger, och Etern har fått två till. Teamsångerna är en ny skiva där varje team har sin egen sång. Leonid, Ek & Lin och Karavanen har fått var sin skiva, och deras första sånger spelas in. Skivorna ligger nu överst på sidan, före banden, och de nya låtarna finns också i mixerbordet. All musik är AI-skapad.",
+   "team": "Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "https://vretasound.com/"
+  },
+  {
+   "datum": "2026-12-07",
    "titel": "Vreta Sound System provad i Safaris motor",
    "text": "Vi har provat sajten i WebKit, motorn bakom Safari, och i Firefox. I provbygget av WebKit kraschade sidan när man skrollade förbi banden: rubrikernas ord kom in med oskärpa och förflyttning på samma gång. Nu kommer orden utan oskärpa, och provet går att köra i alla tre motorerna. Allt innehåll är AI-skapat.",
    "team": "Myceliet",
-   "status": "forhandsgranskning",
+   "status": "live",
    "ai": true,
    "lank": "https://vretasound.com/"
   },
