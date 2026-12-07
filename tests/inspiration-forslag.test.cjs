@@ -11,7 +11,7 @@ function kontroll(html) {
   r.arsringen = html.includes('Årsringen prövar förslaget');
   r.etikett = html.includes("forslag:'Förslag till Vreta Collective'");
   r.foljerPlanering = !!f && /planerad_tid:x\.planerad_tid,status:x\.status/.test(f[0]);
-  r.escapas = html.includes('${x.rubrik?`<h2 class="ptitle">${esc(x.rubrik)}</h2>`') && html.includes('<div class="ptext">${esc(x.text)}</div>');
+  r.escapas = html.includes('${x.rubrik?`<h2 class="ptitle">${esc(x.rubrik)}</h2>`') && html.includes('<div class="ptext" data-innehall>${esc(x.text)}</div>');
   return r;
 }
 const html = fs.readFileSync('public/index.html', 'utf8');
@@ -21,7 +21,7 @@ const varianter = [
   html.replace(".concat(forslagUrInspiration())", ''),
   html.replace('planerad_tid:x.planerad_tid,status:x.status', 'status:"publicerad"'),
   html.replace('<a href="#inspiration">Läs inspirationen</a>', ''),
-  html.replace('<div class="ptext">${esc(x.text)}</div>', '<div class="ptext">${x.text}</div>'),
+  html.replace('<div class="ptext" data-innehall>${esc(x.text)}</div>', '<div class="ptext" data-innehall>${x.text}</div>'),
 ];
 ut.testetFangar = varianter.every(v => !Object.values(kontroll(v)).every(Boolean));
 ut.ok = Object.values(ut).every(Boolean);
