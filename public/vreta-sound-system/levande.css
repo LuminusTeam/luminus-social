@@ -28,7 +28,8 @@ html.lv-tema, html.lv-tema *, html.lv-tema *::before, html.lv-tema *::after { tr
 
 /* ---------- 2. Sidan vaknar: raderna i toppen kommer en i taget ---------- */
 @keyframes lv-upp { from { opacity: 0; translate: 0 22px; } }
-@keyframes lv-rad { from { opacity: 0; translate: 0 .32em; filter: blur(10px); } }
+/* Ingen oskärpa i lagret: oskärpa och förflyttning i samma rörelse på text fäller WebKit (Safaris motor). */
+@keyframes lv-rad { from { opacity: 0; translate: 0 .32em; } }
 @keyframes lv-rad-ren { from { opacity: 0; translate: 0 .32em; } }
 @keyframes lv-ton { from { opacity: 0; } }
 /* Före skriptet: toppens rader väntar osynliga från första målningen, så att de inte syns, försvinner och kommer igen.
@@ -51,9 +52,9 @@ html.lv.lv-vaken .hero .cta > .btn.primary { animation: lv-upp .8s var(--lv-ease
 @keyframes lv-andas { 0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 0%, transparent); } 50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent); } }
 
 /* ---------- 3. In i bild: rubriker ord för ord, raderna under i tur och ordning ---------- */
-html.lv .lv-ord .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(6px);
-  transition: opacity .7s ease, transform .9s var(--lv-ease), filter .7s ease; transition-delay: calc(var(--lv-i, 0) * 60ms + 80ms); }
-html.lv .in .lv-ord .w, html.lv .lv-ord.lv-syns .w { opacity: 1; transform: none; filter: none; }
+html.lv .lv-ord .w { display: inline-block; opacity: 0; transform: translateY(.45em);
+  transition: opacity .7s ease, transform .9s var(--lv-ease); transition-delay: calc(var(--lv-i, 0) * 60ms + 80ms); }
+html.lv .in .lv-ord .w, html.lv .lv-ord.lv-syns .w { opacity: 1; transform: none; }
 html.lv .sec-head .eyebrow, html.lv .sec-head .lead { opacity: 0; translate: 0 14px; transition: opacity .8s ease, translate .9s var(--lv-ease); }
 html.lv .sec-head .lead { transition-delay: .4s; }
 html.lv .sec-head.in .eyebrow, html.lv .sec-head.in .lead { opacity: 1; translate: none; }

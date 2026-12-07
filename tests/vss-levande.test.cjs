@@ -65,6 +65,8 @@ function kontroll(js, css) {
     ettTemabyteITaget: js.includes('if (pagar) { gammalt(t); return; }') && js.includes('pagar = false;'),
     // Utskrift: inget av lagret syns, och toppen står kvar även efter skroll.
     utskrift: /@media print[^}]*lv-pollen/.test(css) && /@media print \{[^\n]*html\.lv \.hero \.wrap > \*, html\.lv #rings \{ opacity: 1 !important; translate: none !important;/.test(css),
+    // Ingen oskärpa: oskärpa och förflyttning i samma rörelse på rubrikernas ord fällde sidan i WebKit (Safaris motor) vid skroll (funnet 7 dec).
+    ingenOskarpa: !/blur\(\s*[\d.]/.test(utanKommentarer) && !/blur\(\s*[\d.]/.test(js),
     aiMarkt: js.includes(MARKNING) && css.includes(MARKNING),
   };
 }
@@ -122,6 +124,7 @@ const varianter = [
   [js, css.replace('html.lv .lv-st.lv-syns { opacity: 1;', 'html.lv .lv-st.lv-borta { opacity: 1;')],
   [js, css.replace('lv-vanta 2.5s step-end backwards', 'lv-vanta 2.5s step-end both')],
   [js, css.replace('@media (prefers-reduced-motion: no-preference) {', '@media all {')],
+  [js, css + '\nhtml.lv .lv-ord .w { filter: blur(6px); }'],
 ];
 const fangar = varianter.map(([j, c]) => !Object.values(kontroll(j, c)).every(Boolean));
 const sidvarianter = [
