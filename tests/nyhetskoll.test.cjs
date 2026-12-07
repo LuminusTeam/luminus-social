@@ -44,6 +44,10 @@ try {
     skriv('data/nytt.json', JSON.stringify({ poster: [...poster, { datum: '2026-11-08', titel: 'Bruten', status: 'live', lank: '/finns-inte' }] }));
     const b = kor('--rot', rot);
     krav.brutenLankRod = b.kod === 1 && b.j && b.j.ok === false && JSON.stringify(titlar(b.j.brutna)) === '["Bruten"]';
+    fs.writeFileSync(path.join(rot, 'vercel.json'), JSON.stringify({ rewrites: [{ source: '/en', destination: '/' }, { source: '/vs', has: [{ type: 'host', value: 'x.invalid' }], destination: '/a' }] }));
+    skriv('data/nytt.json', JSON.stringify({ poster: [...poster, { datum: '2026-11-09', titel: 'Omskriven', status: 'live', lank: '/en' }, { datum: '2026-11-10', titel: 'Villkorad', status: 'live', lank: '/vs' }] }));
+    const o = kor('--rot', rot);
+    krav.omskrivningFoljs = o.kod === 1 && !!o.j && JSON.stringify(titlar(o.j.brutna)) === '["Villkorad"]';
     krav.felAnrop = kor('--okand').kod === 2 && kor('--rot').kod === 2 && kor('--rot', path.join(rot, 'saknas')).kod === 2;
     const riktig = kor('--rot', process.cwd());
     krav.riktigaRepot = (riktig.kod === 0 || riktig.kod === 1) && !!riktig.j && typeof riktig.j.poster === 'number';
@@ -52,7 +56,7 @@ try {
   fs.rmSync(rot, { recursive: true, force: true });
 }
 
-for (const k of ['kandidaterRatt', 'utanLankRatt', 'sidorUtanPostRatt', 'ingenBrutenNuOk', 'brutenLankRod', 'felAnrop', 'inteAndrat', 'riktigaRepot']) if (!(k in krav)) krav[k] = false;
+for (const k of ['kandidaterRatt', 'utanLankRatt', 'sidorUtanPostRatt', 'ingenBrutenNuOk', 'brutenLankRod', 'omskrivningFoljs', 'felAnrop', 'inteAndrat', 'riktigaRepot']) if (!(k in krav)) krav[k] = false;
 const ok = Object.values(krav).every(Boolean);
 if (!ok) console.error('Röda: ' + Object.keys(krav).filter((k) => !krav[k]).join(', '));
 console.log(JSON.stringify({ ...krav, ok }));
