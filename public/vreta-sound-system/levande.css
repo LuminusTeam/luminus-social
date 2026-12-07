@@ -60,7 +60,7 @@ html.lv .sec-head .lead { transition-delay: .4s; }
 html.lv .sec-head.in .eyebrow, html.lv .sec-head.in .lead { opacity: 1; translate: none; }
 
 /* Led i en följd (.lv-st): levande.js sätter .lv-syns och fördröjningen --lv-sd när de kommer in i bild */
-html.lv .lv-st { opacity: 0; translate: 0 26px; scale: .98;
+html.lv .lv-st { opacity: 0; translate: 0 26px; scale: .98; overflow-anchor: none;
   transition: opacity .7s ease var(--lv-sd, 0ms), translate .9s var(--lv-ease) var(--lv-sd, 0ms), scale .9s var(--lv-ease) var(--lv-sd, 0ms); }
 html.lv .lv-st.lv-syns { opacity: 1; translate: none; scale: none; }
 
