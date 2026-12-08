@@ -7,17 +7,27 @@
 //   - poster (alla statusar) vars interna länk leder till en sida som saknas (brutna),
 //   - fristående sidor som ingen post länkar till (utom index, 404 och nyhetsbrev).
 // Länkar tolkas som Vercel med cleanUrls: /x → x.html eller x/index.html, / och /#vy → index.html.
+// Omskrivningar i <rot>/vercel.json utan villkor (has) följs först, så /en → / räknas som en sida som finns (k-259).
 // Skriptet läser bara: det skriver ingen fil, kör inget git och hämtar inget från nätet.
 // Utgångskod: 0 inga brutna länkar, 1 minst en bruten länk, 2 fel i anropet eller oläsbar nytt.json.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
 const path = require('path');
 
-function sidaFor(publicDir, lank) {
+function lasOmskrivningar(rot) {
+  try {
+    const v = JSON.parse(fs.readFileSync(path.join(rot, 'vercel.json'), 'utf8'));
+    return (Array.isArray(v.rewrites) ? v.rewrites : []).filter((r) => r && !r.has && !r.missing && typeof r.source === 'string' && typeof r.destination === 'string' && !/[:(*]/.test(r.source));
+  } catch (e) { return []; }
+}
+
+function sidaFor(publicDir, lank, omskrivningar) {
   if (!lank) return { typ: 'ingen' };
   if (/^(https?:)?\/\//i.test(lank)) return { typ: 'extern' };
   if (!lank.startsWith('/')) return { typ: 'okand' };
   let v = lank.replace(/[#?].*$/, '');
+  const omskriven = (omskrivningar || []).find((r) => r.source === v);
+  if (omskriven && omskriven.destination.startsWith('/')) v = omskriven.destination.replace(/[#?].*$/, '');
   if (v === '' || v === '/') return { typ: 'intern', fil: 'index.html', finns: fs.existsSync(path.join(publicDir, 'index.html')) };
   v = v.replace(/^\//, '').replace(/\/$/, '');
   const kandidater = v.endsWith('.html') ? [v] : [v + '.html', path.join(v, 'index.html')];
@@ -29,13 +39,14 @@ function granska(rot) {
   const publicDir = path.join(rot, 'public');
   const data = JSON.parse(fs.readFileSync(path.join(publicDir, 'data', 'nytt.json'), 'utf8'));
   const poster = Array.isArray(data.poster) ? data.poster : [];
+  const omskrivningar = lasOmskrivningar(rot);
   const kort = (p) => ({ datum: p.datum, titel: p.titel, status: p.status, lank: p.lank || null });
   const kandidaterLive = [];
   const utanLank = [];
   const brutna = [];
   const traffade = new Set();
   for (const p of poster) {
-    const s = sidaFor(publicDir, p.lank);
+    const s = sidaFor(publicDir, p.lank, omskrivningar);
     if (s.typ === 'intern' && s.finns) traffade.add(s.fil.split(path.sep).join('/'));
     if (s.typ === 'intern' && !s.finns) brutna.push(kort(p));
     if (p.status !== 'forhandsgranskning') continue;
