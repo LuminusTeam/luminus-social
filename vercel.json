@@ -48,6 +48,17 @@
    "permanent": false
   },
   {
+   "source": "/en/",
+   "has": [
+    {
+     "type": "host",
+     "value": "vretasound.com"
+    }
+   ],
+   "destination": "/vreta-sound-system/en",
+   "permanent": false
+  },
+  {
    "source": "/mixer",
    "has": [
     {
@@ -59,7 +70,29 @@
    "permanent": false
   },
   {
+   "source": "/mixer/",
+   "has": [
+    {
+     "type": "host",
+     "value": "vretasound.com"
+    }
+   ],
+   "destination": "/vreta-sound-system/mixer",
+   "permanent": false
+  },
+  {
    "source": "/en/mixer",
+   "has": [
+    {
+     "type": "host",
+     "value": "vretasound.com"
+    }
+   ],
+   "destination": "/vreta-sound-system/en/mixer",
+   "permanent": false
+  },
+  {
+   "source": "/en/mixer/",
    "has": [
     {
      "type": "host",
