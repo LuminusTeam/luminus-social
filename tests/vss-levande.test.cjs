@@ -63,6 +63,9 @@ function kontroll(js, css) {
       && js.includes("t.classList.add('lv-klar')") && js.includes("if (i.complete) i.classList.add('lv-klar')"),
     // Ett temabyte i taget (två övergångar i varandra fällde fliken i granskningen 2 dec).
     ettTemabyteITaget: js.includes('if (pagar) { gammalt(t); return; }') && js.includes('pagar = false;'),
+    // Det som glider in i bild är aldrig rullankare. Firefox följde annars glidningen med små skrollsteg, stängde av ankringen
+    // och skrev en varning i konsolen, på smal skärm sedan #78 och på bred skärm sedan raderna kom i #103.
+    ingaGlidandeAnkare: /html\.lv \.lv-st \{[^}]*overflow-anchor: none;/.test(css),
     // Fällningen av band och skivor: 600 till 1200 ms som texterna, det som fälls ihop går inte att nå under rörelsen
     // och döljs helt efteråt, och det som ritas först när en rad öppnas tas om hand av lagret.
     fallningenMjuk: js.includes('w.vikPanel = function (p, oppna) {') && js.includes('p.inert = !oppna;') && js.split('klamp(450 + h * .35, 600, 1200)').length === 3
@@ -93,6 +96,7 @@ function sidkontroll(h) {
       && h.includes('.albums,.album,.flipper,.face,.front,.ainfo,.liner,.credits,.tdetail{min-width:0}')
       && /@media\(max-width:380px\)\{\.track>span,\.credits dd,\.tdetail summary b\{overflow-wrap:anywhere;/.test(h),
     // Skivans dolda sida går inte att nå med tangentbordet (sju omslag hade fokusbara knappar bakom aria-hidden till 2 dec).
+    glidandeArInteAnkare: /\.rev\{opacity:0;transform:translateY\(22px\);[^}]*overflow-anchor:none\}/.test(h),
     doldSidaInert: h.includes('<div class="face back" aria-hidden="true" inert>')
       && h.includes('al.querySelector(".back").inert = !on; al.querySelector(".front").inert = on;'),
   };
@@ -130,6 +134,7 @@ const varianter = [
   [js, css.replace('@media (prefers-reduced-motion: no-preference) {', '@media all {')],
   [js, css + '\nhtml.lv .lv-ord .w { filter: blur(6px); }'],
   [js.replace('p.inert = !oppna;', ''), css],
+  [js, css.replace(' overflow-anchor: none;', '')],
   [js.replace("d.addEventListener('vss:ritat'", "d.addEventListener('vss:annat'"), css],
   [js.replace('a.onfinish = function () { p.style.overflow = \'\'; if (p._lvA === a) p._lvA = null; if (!oppna) gammal(p, false); };', 'a.onfinish = function () { p.style.overflow = \'\'; };'), css],
 ];
@@ -138,6 +143,7 @@ const sidvarianter = [
   sidor[0].replace('function frame(t){\n  HERO.raf = 0;', 'function frame(t){'),
   sidor[0].replace('if(!size()) return;', 'size();'),
   sidor[0].replace(' inert>', '>'),
+  sidor[0].replace(';overflow-anchor:none}', '}'),
   sidor[0].replace('<script src="/vreta-sound-system/levande.js" defer></script>', '<script src="/vreta-sound-system/levande.js"></script>'),
   sidor[0].replace('.albums,.album,.flipper,.face,.front,.ainfo,.liner,.credits,.tdetail{min-width:0}', ''),
 ];

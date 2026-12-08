@@ -17,6 +17,7 @@ python3 tools/vss-levande/prov.py http://127.0.0.1:8801 http://127.0.0.1:8803
 - `VSS_MOTOR=webkit` kör provet i WebKit, Safaris motor, och `VSS_MOTOR=firefox` i Firefox. Hämta dem med `python3 -m playwright install webkit firefox`. Utan variabeln körs Chrome som förut.
 - I WebKit och Firefox spärrar provet ljudet tills besökaren har tryckt, som i Safari på en iPhone, och alla väntetider sträcks 2,5 gånger eftersom provbyggena ritar långsamt (`VSS_LUGN` ändrar talet).
 - Firefox i en maskin utan ljudkort ger ljudfel så fort musiken blir hörbar. Det är maskinen, inte sajten.
+- Firefox skrev länge en varning om rullankring under skroll, först på smal skärm och sedan #103 också på bred. Orsaken var att det som glider in i bild kunde väljas till rullankare. Sedan 7 dec är `.rev` och `.lv-st` undantagna (`overflow-anchor: none`), och provet ska vara helt grönt också i Firefox.
 - Sista raden är JSON med antal kontroller och vilka som fallerade. Utgångskod 1 betyder att något är rött.
 - Talen för bildtakt i en pull request kommer från mjukvaruritad Chrome och går bara att jämföra med varandra.
 
