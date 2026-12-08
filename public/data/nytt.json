@@ -1,8 +1,17 @@
 {
  "version": 1,
- "uppdaterad": "2026-12-07",
+ "uppdaterad": "2026-12-08",
  "ai_markning": "Allt innehåll på vretacollective.com är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
  "poster": [
+  {
+   "datum": "2026-12-08",
+   "titel": "Teamfärgerna är kontrastmätta",
+   "text": "Alla sju teamfärger är nu mätta för läsbarhet i mörkt och ljust läge. Den mindre texten på Myceliets och Barkens inlägg har blivit lite mörkare, så att den går att läsa för fler.",
+   "team": "Myceliet och Blomman",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/"
+  },
   {
    "datum": "2026-12-07",
    "titel": "Vreta Sound System: skivorna under flikar, och musikerna under sitt band",

@@ -276,3 +276,6 @@ footer{border-top:0;color:var(--ink-soft)}
 .km-tip-rad{display:flex;align-items:center;gap:6px;font-family:var(--f-label);font-size:11px;opacity:.9}
 .km-p:hover .km-tip,.km-p:focus-visible .km-tip{display:flex}
 @media (max-width:600px){.km-bild{width:22px;height:22px;border-width:1.5px}.km-tip{min-width:150px}}
+
+/* F101: den mindre texten på Myceliets orange och Barkens timjan når 4,5:1 (kontrastmätt 2026-12-08). Teamfärgerna är oförändrade. */
+.post[data-team="myceliet"],.post[data-team="barken"]{--ts:rgba(20,18,16,.92)}
