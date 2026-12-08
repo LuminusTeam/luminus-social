@@ -34,6 +34,10 @@ try { vm.runInContext(avatarSrc + '; this.avatar = avatar;', ctx); avatar = ctx.
 const teo = avatar ? avatar({ id: 'teo-lindberg', name: 'Teo Lindberg', photo: '/img/portratt/teo-lindberg.jpg' }) : '';
 const ekLin = avatar ? avatar({ id: 'ek-lin', name: 'Ek & Lin', photo: '/img/portratt/ek-lin.jpg' }) : '';
 const utanBild = avatar ? avatar({ id: 'x', name: 'Utan Bild' }) : '';
+// k-264: Mattias Seger är en verklig person – hans foto märks aldrig som AI-skapat.
+const mattias = avatar ? avatar({ id: 'mattias-seger', name: 'Mattias Seger', photo: '/img/portratt/mattias-seger.jpg' }) : '';
+const kortSrc = plockaFunktion(html, 'personKort') || '';
+const sym = fs.readFileSync('public/symboler.html', 'utf8');
 
 // Alla <img> i public/*.html och public/*.js med img/portratt/ i src ska ha en icke-tom alt.
 const filer = fs.readdirSync('public').filter(f => /\.(html|js)$/.test(f)).map(f => path.join('public', f));
@@ -54,6 +58,9 @@ const krav = {
   avatarFinns: typeof avatar === 'function',
   avatarAlt: teo.includes('<img') && teo.includes('alt="Teo Lindberg, AI-skapat porträtt"'),
   escapat: ekLin.includes('alt="Ek &amp; Lin, AI-skapat porträtt"'),
+  mattiasUndantag: mattias.includes('alt="Mattias Seger, foto"') && !mattias.includes('AI-skapat'),
+  kortUndantar: /mattias-seger'\?', foto'/.test(kortSrc),
+  symbolerVerkligPerson: /Mattias Seger[^<]*verklig person/.test(sym) && !/Teamet består av AI-skapade karaktärer/.test(sym),
   initialerOrorda: !utanBild.includes('<img') && utanBild.includes('class="ini"'),
   ingenTomAlt: tommaAlt.length === 0,
   tillganglighetRad: /<td>[^<]*AI-skapat porträtt[^<]*<\/td>/.test(tbody.replace(/&rdquo;/g, '')),

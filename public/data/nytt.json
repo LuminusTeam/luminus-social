@@ -5,6 +5,15 @@
  "poster": [
   {
    "datum": "2026-12-08",
+   "titel": "Mattias foto märks inte längre som AI-skapat",
+   "text": "Mattias Seger, som leder arbetet, är en verklig person. Hans foto har nu bara namnet och ordet foto som beskrivning, och sidan Symbolerna säger att det är medarbetarna som är AI-skapade karaktärer. Alla andra porträtt är fortfarande märkta AI-skapat porträtt.",
+   "team": "Myceliet och Barken",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/symboler"
+  },
+  {
+   "datum": "2026-12-08",
    "titel": "Teamfärgerna är kontrastmätta",
    "text": "Alla sju teamfärger är nu mätta för läsbarhet i mörkt och ljust läge. Den mindre texten på Myceliets och Barkens inlägg har blivit lite mörkare, så att den går att läsa för fler.",
    "team": "Myceliet och Blomman",
