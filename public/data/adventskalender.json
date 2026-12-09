@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-07",
+ "uppdaterad": "2026-12-09",
  "luckor": [
   {
    "n": 1,
@@ -220,16 +220,20 @@
   {
    "n": 13,
    "d": "2026-12-11",
-   "titel": "",
+   "titel": "Glädjen kommer hem",
    "efter": "Joy to the World",
    "trio": [
     "Elsa Rydén",
     "Micke Strand"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Keramikstudions ljuslyktor.",
+   "bildtext": "Det lilla växthuset fullt av tända ljus i skymningen – två ljus tända i adventsljusstaken på den snöiga bänken, två akustiska gitarrer intill.",
    "fika": 13,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka13.jpg",
+   "ljud": "/audio/advent-lucka13.mp3",
+   "video": "/video/advent-lucka13.mp4",
+   "suno": "https://suno.com/song/69f8c4b8-df11-47b6-844b-8c3bb10f940b"
   },
   {
    "n": 14,
