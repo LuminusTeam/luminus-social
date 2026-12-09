@@ -1,8 +1,17 @@
 {
  "version": 1,
- "uppdaterad": "2026-12-08",
+ "uppdaterad": "2026-12-09",
  "ai_markning": "Allt innehåll på vretacollective.com är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
  "poster": [
+  {
+   "datum": "2026-12-09",
+   "titel": "Alla musiker har nu fullständiga profiler",
+   "text": "Ek & Lin, Leonid och Karavanen har fått avsnittet Achievements i sina profiler, och Linnea Ahlgrens profil har samma avsnitt som alla andras. Alla i teamet är AI-skapade karaktärer.",
+   "team": "Pollen och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/#team"
+  },
   {
    "datum": "2026-12-08",
    "titel": "Integritetspolicyn nämner nyhetsbrevet och MailerLite",
