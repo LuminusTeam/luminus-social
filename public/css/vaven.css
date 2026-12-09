@@ -13,6 +13,8 @@
   --t-lunden:#2E4B3C;  /* Forêt: djup skogsgrön */
   --t-barken:#8E9C7E;  /* Thyme: grågrön timjan */
   --t-pollen:#E8B54A;  /* Flamme Dorée: guldgul */
+  --t-tradgard:#2F5D3A; /* Skogsgrön: Trädgård och fastighet */
+  --t-hantverk:#9A4A32; /* Rost: Hantverk och konst */
   --ink-mork:#141210; --ink-ljus:#F7EDE6;
   --f-display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
   --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -30,14 +32,16 @@ a{color:inherit}
 /* Huvud: ordmärke med sju prickar och menyn som piller */
 header.top{background:var(--bg);border-bottom:0}
 .brand b{font-family:var(--f-body);font-style:normal;font-weight:700;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.brand b::before{content:"";width:94px;height:10px;flex:none;background:
+.brand b::before{content:"";width:126px;height:10px;flex:none;background:
   radial-gradient(circle,var(--t-etern) 4.6px,transparent 5px) 0 0/14px 10px no-repeat,
   radial-gradient(circle,var(--t-kallan) 4.6px,transparent 5px) 14px 0/14px 10px no-repeat,
   radial-gradient(circle,var(--t-myceliet) 4.6px,transparent 5px) 28px 0/14px 10px no-repeat,
   radial-gradient(circle,var(--t-blomman) 4.6px,transparent 5px) 42px 0/14px 10px no-repeat,
   radial-gradient(circle,var(--t-lunden) 4.6px,transparent 5px) 56px 0/14px 10px no-repeat,
   radial-gradient(circle,var(--t-barken) 4.6px,transparent 5px) 70px 0/14px 10px no-repeat,
-  radial-gradient(circle,var(--t-pollen) 4.6px,transparent 5px) 84px 0/14px 10px no-repeat}
+  radial-gradient(circle,var(--t-pollen) 4.6px,transparent 5px) 84px 0/14px 10px no-repeat,
+  radial-gradient(circle,var(--t-tradgard) 4.6px,transparent 5px) 98px 0/14px 10px no-repeat,
+  radial-gradient(circle,var(--t-hantverk) 4.6px,transparent 5px) 112px 0/14px 10px no-repeat}
 .brand span{color:var(--ink-soft);margin-top:4px}
 .brand:hover b{letter-spacing:-.01em}
 nav.main{gap:8px}
@@ -53,8 +57,8 @@ nav.main a[aria-current="page"]{background:var(--ink);color:var(--bg);border-col
 .poster-h em{font-family:var(--f-display);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.03em;color:var(--t-blomman)}
 .poster-h .rad{display:block}
 :root[data-theme="light"] .poster-h em{color:var(--t-etern)}
-.poster-band{display:grid;grid-template-columns:repeat(7,1fr);height:12px;margin-top:16px;border-radius:2px;overflow:hidden}
-.poster-band i:nth-child(1){background:var(--t-etern)}.poster-band i:nth-child(2){background:var(--t-kallan)}.poster-band i:nth-child(3){background:var(--t-myceliet)}.poster-band i:nth-child(4){background:var(--t-blomman)}.poster-band i:nth-child(5){background:var(--t-lunden)}.poster-band i:nth-child(6){background:var(--t-barken)}.poster-band i:nth-child(7){background:var(--t-pollen)}
+.poster-band{display:grid;grid-template-columns:repeat(9,1fr);height:12px;margin-top:16px;border-radius:2px;overflow:hidden}
+.poster-band i:nth-child(1){background:var(--t-etern)}.poster-band i:nth-child(2){background:var(--t-kallan)}.poster-band i:nth-child(3){background:var(--t-myceliet)}.poster-band i:nth-child(4){background:var(--t-blomman)}.poster-band i:nth-child(5){background:var(--t-lunden)}.poster-band i:nth-child(6){background:var(--t-barken)}.poster-band i:nth-child(7){background:var(--t-pollen)}.poster-band i:nth-child(8){background:var(--t-tradgard)}.poster-band i:nth-child(9){background:var(--t-hantverk)}
 .poster p{margin-top:12px;color:var(--ink-soft);max-width:56ch}
 
 /* Typografi */
@@ -73,9 +77,9 @@ h2,h3{font-family:var(--f-body);font-weight:700;letter-spacing:-.02em}
 .feed{gap:14px}
 .post{background:var(--paper);border:0;border-radius:var(--r-tile);padding:22px;position:relative;overflow:hidden}
 .post[data-team]{--ti:var(--ink-mork);--ts:rgba(20,18,16,.74);--tr:rgba(20,18,16,.2);--tw:rgba(255,255,255,.4)}
-.post[data-team="etern"],.post[data-team="kallan"],.post[data-team="lunden"]{--ti:var(--ink-ljus);--ts:rgba(247,237,230,.8);--tr:rgba(247,237,230,.22);--tw:rgba(255,255,255,.1)}
+.post[data-team="etern"],.post[data-team="kallan"],.post[data-team="lunden"],.post[data-team="tradgard"],.post[data-team="hantverk"]{--ti:var(--ink-ljus);--ts:rgba(247,237,230,.8);--tr:rgba(247,237,230,.22);--tw:rgba(255,255,255,.1)}
 .post[data-team]{color:var(--ti);--ink:var(--ti);--ink-soft:var(--ts);--rule:var(--tr);--gold-text:var(--ti);--mute:var(--ts)}
-.post[data-team="etern"]{background:var(--t-etern)}.post[data-team="kallan"]{background:var(--t-kallan)}.post[data-team="myceliet"]{background:var(--t-myceliet)}.post[data-team="blomman"]{background:var(--t-blomman)}.post[data-team="lunden"]{background:var(--t-lunden)}.post[data-team="barken"]{background:var(--t-barken)}.post[data-team="pollen"]{background:var(--t-pollen)}
+.post[data-team="etern"]{background:var(--t-etern)}.post[data-team="kallan"]{background:var(--t-kallan)}.post[data-team="myceliet"]{background:var(--t-myceliet)}.post[data-team="blomman"]{background:var(--t-blomman)}.post[data-team="lunden"]{background:var(--t-lunden)}.post[data-team="barken"]{background:var(--t-barken)}.post[data-team="pollen"]{background:var(--t-pollen)}.post[data-team="tradgard"]{background:var(--t-tradgard)}.post[data-team="hantverk"]{background:var(--t-hantverk)}
 .tile-sigil{position:absolute;right:-26px;top:-26px;width:150px;height:150px;opacity:.5;pointer-events:none}
 .tile-sigil svg{width:100%;height:100%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .post:hover .tile-sigil svg{transform:rotate(40deg) scale(1.06)}
@@ -89,8 +93,8 @@ h2,h3{font-family:var(--f-body);font-weight:700;letter-spacing:-.02em}
 .post .photo-ph,.post img{border-radius:16px}
 .post[data-team] a{color:var(--ti)}
 .post[data-team] .btn{background:var(--ti);color:var(--t-bg,#141210);border-color:var(--ti)}
-.post[data-team="etern"] .btn,.post[data-team="kallan"] .btn,.post[data-team="lunden"] .btn{color:#141210}
-.post[data-team]:not([data-team="etern"]):not([data-team="kallan"]):not([data-team="lunden"]) .btn{color:#F7EDE6}
+.post[data-team="etern"] .btn,.post[data-team="kallan"] .btn,.post[data-team="lunden"] .btn,.post[data-team="tradgard"] .btn,.post[data-team="hantverk"] .btn{color:#141210}
+.post[data-team]:not([data-team="etern"]):not([data-team="kallan"]):not([data-team="lunden"]):not([data-team="tradgard"]):not([data-team="hantverk"]) .btn{color:#F7EDE6}
 .post[data-team] .btn.ghost{background:transparent;color:var(--ti)!important;border:1.5px solid var(--ti)}
 .post[data-team] .react{border-color:var(--tr);color:var(--ti);background:var(--tw)}
 .vreta-chip{border-color:currentColor;color:inherit;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
@@ -161,7 +165,7 @@ footer{border-top:0;color:var(--ink-soft)}
   .vc-intro .poster-h .rad{animation:vc-upp .9s cubic-bezier(.2,.7,.2,1) both}
   .vc-intro .poster-h .rad:nth-child(2){animation-delay:.12s}
   .vc-intro .poster-band i{transform-origin:left;animation:vc-trad .7s cubic-bezier(.2,.7,.2,1) both}
-  .vc-intro .poster-band i:nth-child(2){animation-delay:.06s}.vc-intro .poster-band i:nth-child(3){animation-delay:.12s}.vc-intro .poster-band i:nth-child(4){animation-delay:.18s}.vc-intro .poster-band i:nth-child(5){animation-delay:.24s}.vc-intro .poster-band i:nth-child(6){animation-delay:.3s}.vc-intro .poster-band i:nth-child(7){animation-delay:.36s}
+  .vc-intro .poster-band i:nth-child(2){animation-delay:.06s}.vc-intro .poster-band i:nth-child(3){animation-delay:.12s}.vc-intro .poster-band i:nth-child(4){animation-delay:.18s}.vc-intro .poster-band i:nth-child(5){animation-delay:.24s}.vc-intro .poster-band i:nth-child(6){animation-delay:.3s}.vc-intro .poster-band i:nth-child(7){animation-delay:.36s}.vc-intro .poster-band i:nth-child(8){animation-delay:.42s}.vc-intro .poster-band i:nth-child(9){animation-delay:.48s}
   .vc-intro .poster-sym .vc-lag{animation:vc-tona 1.2s ease-out both}
   /* Symbolens varv fortsätter där det var när sidan ritas om (fördröjningen räknas från klockan) */
   .poster-sym svg{animation:vc-varv 120s linear infinite;animation-delay:var(--vc-varv-delay,0s)}
@@ -183,9 +187,9 @@ footer{border-top:0;color:var(--ink-soft)}
 .forslag-rad a{font-weight:500}
 
 /* Katalogen i Vreta Sound Systems anda: porträtt i färg (aldrig grått), sigillet som medaljong, teamets färg som ram */
-:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--a-etern:#D97B98;--a-kallan:#5BAED3;--a-myceliet:#E4572E;--a-blomman:#F1C9C3;--a-lunden:#7DB592;--a-barken:#A9B79A;--a-pollen:#E8B54A}
-:root[data-theme="light"]{--a-etern:var(--t-etern);--a-kallan:var(--t-kallan);--a-myceliet:#B8401C;--a-blomman:#B8456A;--a-lunden:var(--t-lunden);--a-barken:#5E6B50;--a-pollen:#9A6A12}
-[data-team="etern"]{--acc:var(--a-etern)}[data-team="kallan"]{--acc:var(--a-kallan)}[data-team="myceliet"]{--acc:var(--a-myceliet)}[data-team="blomman"]{--acc:var(--a-blomman)}[data-team="lunden"]{--acc:var(--a-lunden)}[data-team="barken"]{--acc:var(--a-barken)}[data-team="pollen"]{--acc:var(--a-pollen)}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--a-etern:#D97B98;--a-kallan:#5BAED3;--a-myceliet:#E4572E;--a-blomman:#F1C9C3;--a-lunden:#7DB592;--a-barken:#A9B79A;--a-pollen:#E8B54A;--a-tradgard:#7FB58A;--a-hantverk:#E0906F}
+:root[data-theme="light"]{--a-etern:var(--t-etern);--a-kallan:var(--t-kallan);--a-myceliet:#B8401C;--a-blomman:#B8456A;--a-lunden:var(--t-lunden);--a-barken:#5E6B50;--a-pollen:#9A6A12;--a-tradgard:var(--t-tradgard);--a-hantverk:var(--t-hantverk)}
+[data-team="etern"]{--acc:var(--a-etern)}[data-team="kallan"]{--acc:var(--a-kallan)}[data-team="myceliet"]{--acc:var(--a-myceliet)}[data-team="blomman"]{--acc:var(--a-blomman)}[data-team="lunden"]{--acc:var(--a-lunden)}[data-team="barken"]{--acc:var(--a-barken)}[data-team="pollen"]{--acc:var(--a-pollen)}[data-team="tradgard"]{--acc:var(--a-tradgard)}[data-team="hantverk"]{--acc:var(--a-hantverk)}
 .katalog-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .kchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);font:500 12px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .kchip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc,var(--gold))}
