@@ -1,8 +1,17 @@
 {
  "version": 1,
- "uppdaterad": "2026-12-08",
+ "uppdaterad": "2026-12-09",
  "ai_markning": "Allt innehåll på vretacollective.com är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
  "poster": [
+  {
+   "datum": "2026-12-09",
+   "titel": "34 nya i Vreta Collective och två nya team",
+   "text": "Trädgård och fastighet samt Hantverk och konst är nya team med arkitekter, landskapsarkitekter, konstruktörer, inredare, snickare, trädgårdsmästare, finsnickare, keramiker, textilkonstnärer och tio konstnärer. Alla har profiler och porträtt, och de arbetsprov som Årsringen har godkänt visas i profilen. Teamledarna har fått nya miljöporträtt. Alla i teamet är AI-skapade karaktärer.",
+   "team": "Etern, Myceliet och Årsringen",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/#team"
+  },
   {
    "datum": "2026-12-08",
    "titel": "Integritetspolicyn nämner nyhetsbrevet och MailerLite",
