@@ -20,9 +20,11 @@
     "Blomman":  {farg: "#F29CB4", motiv: "blomman",  ord: "Det som syns"},
     "Lunden":   {farg: "#A6D17F", motiv: "lunden",   ord: "Att öva tillsammans"},
     "Barken":   {farg: "#D49A6A", motiv: "barken",   ord: "Att skydda"},
-    "Pollen":   {farg: "#EBC765", motiv: "pollen",   ord: "Att sprida"}
+    "Pollen":   {farg: "#EBC765", motiv: "pollen",   ord: "Att sprida"},
+    "Trädgård och fastighet": {farg: "#9DBF7A", motiv: "tradgard", ord: "Det som växer fram"},
+    "Hantverk och konst":     {farg: "#E3A86B", motiv: "hantverk", ord: "Det som görs för hand"}
   };
-  var ORDNING = ["Etern", "Källan", "Myceliet", "Blomman", "Lunden", "Barken", "Pollen"];
+  var ORDNING = ["Etern", "Källan", "Myceliet", "Blomman", "Lunden", "Barken", "Pollen", "Trädgård och fastighet", "Hantverk och konst"];
 
   /* Sigill för en medarbetare: samma uppbyggnad som Vreta Sound Systems musikersigill. */
   function sigil(namn, roll, element, farg){
@@ -70,6 +72,13 @@
       g += '<path d="M-38 34 H38"/>';
     } else if(m === "barken"){
       for(i = 1; i <= 5; i++){ var dd = ""; for(var q = 0; q <= 60; q++){ var w = q / 60 * TAU, ra = i * 8.5 * (1 + Math.sin(w * 3 + i) * .04); dd += (q ? "L" : "M") + f(i * .8 + Math.cos(w) * ra) + " " + f(Math.sin(w) * ra); } g += '<path d="' + dd + 'Z"' + (i % 2 ? '' : ' stroke-width="2"') + '/>'; }
+    } else if(m === "tradgard"){
+      for(i = 1; i <= 3; i++) g += '<rect x="' + (-i * 13) + '" y="' + (-i * 13) + '" width="' + (i * 26) + '" height="' + (i * 26) + '" rx="' + (i * 4) + '"' + (i === 2 ? ' stroke-dasharray="2 5"' : '') + '/>';
+      g += '<path d="M-40 30 C-20 14 0 40 40 18" stroke-width="2"/><circle cx="18" cy="-18" r="7" fill="' + c + '"/>';
+    } else if(m === "hantverk"){
+      for(i = -3; i <= 3; i++) g += '<line x1="' + (i * 11) + '" y1="-36" x2="' + (i * 11) + '" y2="36" opacity=".55"/>';
+      for(i = 0; i < 5; i++){ var yy2 = -28 + i * 14; g += '<path d="M-36 ' + yy2 + ' Q0 ' + (yy2 + 8) + ' 36 ' + yy2 + '" stroke-width="1.8"/>'; }
+      g += '<circle r="5" fill="' + c + '"/>';
     } else {
       for(i = 0; i < 70; i++){ var an = i * 2.39996, rad = 5.2 * Math.sqrt(i); if(rad > 44) break; g += '<circle cx="' + f(Math.cos(an) * rad) + '" cy="' + f(Math.sin(an) * rad) + '" r="' + f(1 + i / 45) + '" fill="' + c + '" stroke="none"/>'; }
     }
@@ -90,14 +99,14 @@
       '<g class="vc-motiv" fill="none" stroke="' + c + '" stroke-width="1.4">' + motiv(T.motiv, c, opt.motivR || 40) + '</g>' + nod + '</svg>';
   }
 
-  /* Helheten: sju team i en krets runt väven, alla sammanbundna av guldtråden. */
+  /* Helheten: nio team i en krets runt väven, alla sammanbundna av guldtråden. */
   function helhet(lag){
     var n = ORDNING.length, R = 150, g = "", tr = "", i;
     var pos = ORDNING.map(function(t, i){ var a = i / n * TAU - Math.PI / 2; return [Math.cos(a) * R, Math.sin(a) * R]; });
     for(i = 0; i < n; i++){ var a = pos[i]; for(var j = i + 1; j < n; j++){ var b = pos[j]; tr += '<path d="M' + f(a[0]) + ' ' + f(a[1]) + ' Q0 0 ' + f(b[0]) + ' ' + f(b[1]) + '" stroke="' + TEAMS[ORDNING[i]].farg + '" opacity=".22"/>'; } }
     var vav = ""; for(i = -3; i <= 3; i++){ vav += '<line x1="' + (i * 9) + '" y1="-34" x2="' + (i * 9) + '" y2="34" stroke="#3B4268"/><line x1="-34" y1="' + (i * 9) + '" x2="34" y2="' + (i * 9) + '" stroke="#3B4268"/>'; }
     ORDNING.forEach(function(t, i){ var p = pos[i], T = TEAMS[t]; g += '<g class="vc-lag" transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><title>' + esc(t) + ' · ' + ((lag[t] || []).length) + ' medarbetare</title><circle r="40" fill="#12152A" stroke="' + T.farg + '" stroke-width="1.2"/><g fill="none" stroke="' + T.farg + '" stroke-width="1.6">' + motiv(T.motiv, T.farg, 26) + '</g></g>'; });
-    return '<svg class="vc-helhet" viewBox="-200 -200 400 400" role="img" aria-label="Vreta Collective: sju team runt väven">' +
+    return '<svg class="vc-helhet" viewBox="-200 -200 400 400" role="img" aria-label="Vreta Collective: nio team runt väven">' +
       '<circle r="192" fill="none" stroke="#D9BC72" stroke-width=".8" opacity=".5"/><circle r="186" fill="none" stroke="#D9BC72" stroke-width=".6" stroke-dasharray="1 5" opacity=".6"/>' +
       '<g fill="none" stroke-width="1">' + tr + '</g><g class="vc-vav" stroke-width="1">' + vav + '</g>' +
       '<path class="vc-trad" d="M-46 6 C-26 -12 -10 18 8 2 S36 -10 46 4" fill="none" stroke="#D9BC72" stroke-width="2.2"/>' + g + '</svg>';

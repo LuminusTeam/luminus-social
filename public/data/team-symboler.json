@@ -705,6 +705,312 @@
     "Pollen"
    ],
    "element": "Luft"
+  },
+  {
+   "id": "hugo-lindvall",
+   "name": "Hugo Lindvall",
+   "role": "Arkitekt, nybyggnad · gästhus och komplementbyggnader",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "camille-durand-ek",
+   "name": "Camille Durand-Ek",
+   "role": "Arkitekt, nybyggnad · orangerier och gästhus",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "tariq-benali",
+   "name": "Tariq Benali",
+   "role": "Arkitekt, ombyggnad · ateljé, torp och förråd",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "sanna-rautio",
+   "name": "Sanna Rautio",
+   "role": "Arkitekt, ombyggnad · utekök och materialflöden",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "aurora-velez",
+   "name": "Aurora Vélez",
+   "role": "Landskapsarkitekt · vatten, stigar och planskisser",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "jens-holmgaard",
+   "name": "Jens Holmgaard",
+   "role": "Landskapsarkitekt · skogsträdgård och kartor",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "ruth-okonjo",
+   "name": "Ruth Okonjo",
+   "role": "Konstruktör · stommar i trä och sten",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "mikael-strand-vu",
+   "name": "Mikael Strand-Vu",
+   "role": "Konstruktör · stål, återbruk och förråd",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "beatrice-hallstrom",
+   "name": "Beatrice Hallström",
+   "role": "Inredningsarkitekt · torpet och mönster",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "omar-haddadi",
+   "name": "Omar Haddadi",
+   "role": "Inredningsarkitekt · orangeriet och ljuset",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "gustav-odman",
+   "name": "Gustav Ödman",
+   "role": "Snickare · stommar och provmoduler",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "ayasha-lind",
+   "name": "Ayasha Lind",
+   "role": "Snickare · fönster och återbruk",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "elias-brandt-nyqvist",
+   "name": "Elias Brandt-Nyqvist",
+   "role": "Finsnickare · möbler och inredning i ek",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "keiko-arnesen",
+   "name": "Keiko Arnesen",
+   "role": "Finsnickare · svarvning och skulpturala föremål",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "fatou-ceesay",
+   "name": "Fatou Ceesay",
+   "role": "Trädgårdsmästare · orangeriet och medelhavsodlingen",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "per-olof-danielsson",
+   "name": "Per-Olof Danielsson",
+   "role": "Trädgårdsmästare · skogsträdgård, äng och planskisser",
+   "teams": [
+    "Trädgård och fastighet"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "lin-qiao",
+   "name": "Lin Qiao",
+   "role": "Keramiker · servis och glasyrer",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "arvo-kallas",
+   "name": "Arvo Kallas",
+   "role": "Keramiker · vedbränning och lokal lera",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "hedda-jonsson",
+   "name": "Hedda Jonsson",
+   "role": "Textilkonstnär · vävning i ull och lin",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "rosa-mbeki-larsson",
+   "name": "Rosa Mbeki-Larsson",
+   "role": "Textilkonstnär · lagning, virkning och broderi",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "signe-arvidsson",
+   "name": "Signe Arvidsson",
+   "role": "Konstnär · oljemåleri",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "mateo-rinaldi",
+   "name": "Mateo Rinaldi",
+   "role": "Konstnär · kalkfresker och dekormåleri",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "nkechi-adeyemi",
+   "name": "Nkechi Adeyemi",
+   "role": "Konstnär · skulptur i sten och smide",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "tove-lindqvist",
+   "name": "Tove Lindqvist",
+   "role": "Konstnär · levande skulptur i pil och trä",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "dex-okafor-lund",
+   "name": "Dex Okafor-Lund",
+   "role": "Konstnär · popart och screentryck",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "yuna-park",
+   "name": "Yuna Park",
+   "role": "Konstnär · risograf och kollage",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "ingrid-mwangi-berg",
+   "name": "Ingrid Mwangi-Berg",
+   "role": "Konstnär · visual facilitation",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Vatten"
+  },
+  {
+   "id": "jakob-fernandez",
+   "name": "Jakob Fernández",
+   "role": "Konstnär · linjeteckning och infografik",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "aiko-tanabe",
+   "name": "Aiko Tanabe",
+   "role": "Konstnär · manga och serieberättelser",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Luft"
+  },
+  {
+   "id": "marcus-vale",
+   "name": "Marcus Vale",
+   "role": "Konstnär · airbrush och seriealbum",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Eld"
+  },
+  {
+   "id": "wilhelmina-sjostedt",
+   "name": "Wilhelmina Sjöstedt",
+   "role": "Konstnär · naturvetenskaplig illustration",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "anselm-borg",
+   "name": "Anselm Borg",
+   "role": "Konstnär · ornamentala kartor och planscher",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "theodora-kask",
+   "name": "Theodora Kask",
+   "role": "Konstnär · arkitektoniska akvareller",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "rafael-mendoza-ek",
+   "name": "Rafael Mendoza-Ek",
+   "role": "Konstnär · tekniska akvareller och sektioner",
+   "teams": [
+    "Hantverk och konst"
+   ],
+   "element": "Eld"
   }
  ]
 }
