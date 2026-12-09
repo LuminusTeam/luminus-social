@@ -411,7 +411,7 @@ function photoBlock(x){
   if(vids.length) return vids.filter(v=>v&&v.url).map(v=>`<figure><video controls playsinline preload="metadata" src="${esc(v.url)}" aria-label="${esc(v.alt||'')}" style="width:100%;display:block;border-radius:10px"></video><figcaption>${esc(v.text||'')}<span class="ai">AI-skapat klipp</span></figcaption></figure>`).join('');
   const vid=x.video;
   if(vid&&vid.url) return `<figure><video controls playsinline preload="metadata" src="${esc(vid.url)}" aria-label="${esc(vid.alt||'')}" style="width:100%;display:block;border-radius:10px"></video><figcaption>${esc(vid.text||'')}<span class="ai">AI-skapat klipp</span></figcaption></figure>`;
-  if(Array.isArray(x.bilder)&&x.bilder.length) return x.bilder.filter(b=>b&&b.url).slice(0,2).map(b=>`<figure><img src="${esc(b.url)}" alt="${esc(b.alt||b.text||'')}" loading="lazy"><figcaption>${esc(b.text||'')}${b.foto?` · <span>Foto: ${esc(b.foto)}</span>`:''}${b.ai!==false?'<span class="ai">AI-skapad bild</span>':''}</figcaption></figure>`).join('');
+  if(Array.isArray(x.bilder)&&x.bilder.length) return x.bilder.filter(b=>b&&b.url).slice(0,2).map(b=>`<figure><img src="${esc(b.url)}" alt="${esc(b.alt||b.text||'')}" loading="lazy"><figcaption>${esc(b.text||'')}${b.foto?` · <span>Foto: ${esc(b.foto)}</span>`:''}<span class="ai">AI-skapad bild</span></figcaption></figure>`).join('');
   const img=x.bild;
   if(img&&img.url) return `<figure><img src="${esc(img.url)}" alt="${esc(img.alt||img.text||'')}" loading="lazy"><figcaption>${esc(img.text||'')}${img.ai!==false?'<span class="ai">AI-skapad bild</span>':''}</figcaption></figure>`;
   const req=x.bildbestallning&&state.photos[x.bildbestallning];
@@ -453,7 +453,7 @@ function postCard(x){
    ${ctxLine(x)}
    ${x.rubrik?`<h2 class="ptitle">${esc(x.rubrik)}</h2>`:''}
    ${x.typ==='reportage'&&x.ingress?`<p class="pingress" data-innehall>${esc(x.ingress)}</p>`:''}
-   ${x.typ==='reportage'&&(x.text||'').length>1200?(()=>{const t=x.text;const cut=t.indexOf('\n\n',600);const a=cut>0?t.slice(0,cut):t.slice(0,900);const rest=cut>0?t.slice(cut):t.slice(900);const min=Math.max(1,Math.round(t.split(/\s+/).length/200));return `<div class="ptext lasdel" data-innehall>${esc(a)}</div><details class="lasmer"><summary>Läs hela reportaget · ${min} min</summary><div class="ptext lasdel" data-innehall>${esc(rest.replace(/^\n+/,''))}</div></details>`})():`<div class="ptext" data-innehall>${esc(x.text)}</div>`}
+   ${x.typ==='reportage'&&(x.text||'').length>1200?(()=>{const t=x.text;let cut=t.indexOf('\n\n',600);if(cut>1400)cut=t.lastIndexOf(' ',900);const a=cut>0?t.slice(0,cut):t.slice(0,900);const rest=cut>0?t.slice(cut):t.slice(900);const min=Math.max(1,Math.round(t.split(/\s+/).length/200));return `<div class="ptext lasdel" data-innehall>${esc(a)}</div><details class="lasmer"><summary>Läs hela reportaget · ${min} min</summary><div class="ptext lasdel" data-innehall>${esc(rest.replace(/^\n+/,''))}</div></details>`})():`<div class="ptext" data-innehall>${esc(x.text)}</div>`}
    ${vretaChip(x)}
    ${x._forslag?`<p class="forslag-rad">${x.saknas?'Förslaget skrivs fram ur inspirationen och prövas sedan av Årsringen.':'Årsringen prövar förslaget på tisdagar och fredagar.'} <a href="#inspiration">Läs inspirationen</a></p>`:''}
    ${inspExtra(x)}
