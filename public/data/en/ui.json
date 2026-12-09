@@ -315,7 +315,8 @@
   "poäng": "points",
   "resa": "journey",
   "natt": "night",
-  "om": "on"
+  "om": "on",
+  "Arbetsprov för Vreta, AI-skapat": "Work sample for Vreta, AI-created"
  },
  "monster": [
   [
@@ -705,6 +706,10 @@
   [
    "^(.+?) · (.+)$",
    "{1} · {2}"
+  ],
+  [
+   "^Arbetsprov av (.+?): (.*)$",
+   "Work sample by $1: $2"
   ]
  ]
 }
