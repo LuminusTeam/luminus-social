@@ -13,6 +13,15 @@
    "lank": "/#team"
   },
   {
+   "datum": "2026-12-09",
+   "titel": "Alla musiker har nu fullständiga profiler",
+   "text": "Ek & Lin, Leonid och Karavanen har fått avsnittet Achievements i sina profiler, och Linnea Ahlgrens profil har samma avsnitt som alla andras. Alla i teamet är AI-skapade karaktärer.",
+   "team": "Pollen och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/#team"
+  },
+  {
    "datum": "2026-12-08",
    "titel": "Integritetspolicyn nämner nyhetsbrevet och MailerLite",
    "text": "Integritetspolicyn säger nu att din e-postadress lagras hos MailerLite om du anmäler dig till nyhetsbrevet, att du bekräftar anmälan i ett mejl och att vi inte mäter vad enskilda läsare öppnar.",
