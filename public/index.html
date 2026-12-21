@@ -104,7 +104,7 @@ select,input[type=text],input[type=search]{border:1px solid var(--rule);backgrou
 .phead .name{font-family:var(--f-display);font-size:21px;font-weight:600;text-decoration:none;line-height:1.1}
 .meta{font-family:var(--f-label);font-size:12.5px;color:var(--ink-soft);display:flex;gap:6px;flex-wrap:wrap}
 .kind{font-family:var(--f-label);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text)}
-.ptext{white-space:pre-wrap;overflow-wrap:anywhere}
+.ptext{white-space:pre-wrap;overflow-wrap:anywhere}.pingress{font-size:1.08em;font-style:italic;margin:0}.lasmer summary{cursor:pointer;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin:6px 0}.lasmer[open] summary{margin-bottom:10px}.post.reportage figure+figure{margin-top:4px}
 .ctx{font-family:var(--f-label);font-size:12px;color:var(--ink-soft);border-left:2px solid var(--rule);padding-left:8px}
 .ptitle{font-family:var(--f-display);font-size:26px;font-weight:600}
 figure{margin:0}
@@ -411,6 +411,7 @@ function photoBlock(x){
   if(vids.length) return vids.filter(v=>v&&v.url).map(v=>`<figure><video controls playsinline preload="metadata" src="${esc(v.url)}" aria-label="${esc(v.alt||'')}" style="width:100%;display:block;border-radius:10px"></video><figcaption>${esc(v.text||'')}<span class="ai">AI-skapat klipp</span></figcaption></figure>`).join('');
   const vid=x.video;
   if(vid&&vid.url) return `<figure><video controls playsinline preload="metadata" src="${esc(vid.url)}" aria-label="${esc(vid.alt||'')}" style="width:100%;display:block;border-radius:10px"></video><figcaption>${esc(vid.text||'')}<span class="ai">AI-skapat klipp</span></figcaption></figure>`;
+  if(Array.isArray(x.bilder)&&x.bilder.length) return x.bilder.filter(b=>b&&b.url).slice(0,2).map(b=>`<figure><img src="${esc(b.url)}" alt="${esc(b.alt||b.text||'')}" loading="lazy"><figcaption>${esc(b.text||'')}${b.foto?` · <span>Foto: ${esc(b.foto)}</span>`:''}<span class="ai">AI-skapad bild</span></figcaption></figure>`).join('');
   const img=x.bild;
   if(img&&img.url) return `<figure><img src="${esc(img.url)}" alt="${esc(img.alt||img.text||'')}" loading="lazy"><figcaption>${esc(img.text||'')}${img.ai!==false?'<span class="ai">AI-skapad bild</span>':''}</figcaption></figure>`;
   const req=x.bildbestallning&&state.photos[x.bildbestallning];
@@ -451,7 +452,8 @@ function postCard(x){
     </div></div>
    ${ctxLine(x)}
    ${x.rubrik?`<h2 class="ptitle">${esc(x.rubrik)}</h2>`:''}
-   <div class="ptext" data-innehall>${esc(x.text)}</div>
+   ${x.typ==='reportage'&&x.ingress?`<p class="pingress" data-innehall>${esc(x.ingress)}</p>`:''}
+   ${x.typ==='reportage'&&(x.text||'').length>1200?(()=>{const t=x.text;let cut=t.indexOf('\n\n',600);if(cut>1400)cut=t.lastIndexOf(' ',900);const a=cut>0?t.slice(0,cut):t.slice(0,900);const rest=cut>0?t.slice(cut):t.slice(900);const min=Math.max(1,Math.round(t.split(/\s+/).length/200));return `<div class="ptext lasdel" data-innehall>${esc(a)}</div><details class="lasmer"><summary>Läs hela reportaget · ${min} min</summary><div class="ptext lasdel" data-innehall>${esc(rest.replace(/^\n+/,''))}</div></details>`})():`<div class="ptext" data-innehall>${esc(x.text)}</div>`}
    ${vretaChip(x)}
    ${x._forslag?`<p class="forslag-rad">${x.saknas?'Förslaget skrivs fram ur inspirationen och prövas sedan av Årsringen.':'Årsringen prövar förslaget på tisdagar och fredagar.'} <a href="#inspiration">Läs inspirationen</a></p>`:''}
    ${inspExtra(x)}
@@ -556,7 +558,7 @@ function fillFeed(){
   const box=$('#feedbox');if(!box)return;const r=feedBoxHtml();box.innerHTML=r.html;const c=$('#fcount');if(c)c.textContent=r.count;
   const fr=$('#frensa');if(fr)fr.hidden=!(feedUi.taggar.length||feedUi.team||feedUi.band||feedUi.gaster);
 }
-function flodesFlikar(akt){const n=t=>state.posts.filter(x=>t==='flode'?x.typ!=='inspiration':t==='reportage'?(x.typ==='reportage'||x.author==='ines-navarro'||x.author==='tor-ekvall'):x.typ==='inspiration').filter(x=>typeof visible!=='function'||visible(x)).length;const f=[['flode','Flöde'],['reportage','Reportage'],['inspiration','Inspiration']];return `<nav class="flodesflikar" aria-label="Flödets flikar">${f.map(([k,l])=>`<a href="#${k}"${k===akt?' aria-current="page"':''}>${l}<small>${n(k)} inlägg</small></a>`).join('')}</nav>`}
+function flodesFlikar(akt){const n=t=>state.posts.filter(x=>t==='flode'?x.typ!=='inspiration':t==='reportage'?x.typ==='reportage':x.typ==='inspiration').filter(x=>typeof visible!=='function'||visible(x)).length;const f=[['flode','Flöde'],['reportage','Reportage'],['inspiration','Inspiration']];return `<nav class="flodesflikar" aria-label="Flödets flikar">${f.map(([k,l])=>`<a href="#${k}"${k===akt?' aria-current="page"':''}>${l}<small>${n(k)} inlägg</small></a>`).join('')}</nav>`}
 const VRETA_FAS={produktion:'Produktion',skapande:'Skapande',forberedelse:'Förberedelse',uppfoljning:'Uppföljning'};
 const VRETA_OMR={aktivitet:'Aktivitet',fastighet:'Fastigheten',odling:'Odling'};
 function vretaChip(x){const v=x.vreta;if(!v||typeof v!=='object')return '';const d=[Object.hasOwn(VRETA_OMR,v.omrade)&&VRETA_OMR[v.omrade],Object.hasOwn(VRETA_FAS,v.fas)&&VRETA_FAS[v.fas]].filter(Boolean);return d.length?`<span class="vreta-chip">På Vreta · ${esc(d.join(' · '))}</span>`:''}
@@ -597,7 +599,7 @@ function sidebar(){
   const rep=sortPosts(state.posts).filter(x=>x.typ==='reportage').slice(0,3);
   return `<aside class="side">
    <div class="panel"><h3>Teamleads</h3><div class="faces">${leads.map(id=>`<a href="#p-${id}" title="${esc(P[id]?.name)}">${avatar(P[id],'sm')}</a>`).join('')}</div><p class="hint">Frågor mellan teamen går via teamleaderna.</p></div>
-   <div class="panel"><h3>Senaste reportagen</h3>${rep.length?rep.map(r=>`<p style="margin:0 0 8px"><a href="#post-${esc(r._id)}" data-jump="${esc(r._id)}">${esc(r.rubrik||r.text.slice(0,60))}</a><br><span class="hint">${esc(fmt(postTime(r)))}</span></p>`).join(''):'<p class="hint">Tor Ekvall publicerar tre reportage om dagen.</p>'}<a class="chip" href="#reportage">Alla reportage</a></div>
+   <div class="panel"><h3>Senaste reportagen</h3>${rep.length?rep.map(r=>`<p style="margin:0 0 8px"><a href="#post-${esc(r._id)}" data-jump="${esc(r._id)}">${esc(r.rubrik||r.text.slice(0,60))}</a><br><span class="hint">${esc(fmt(postTime(r)))}</span></p>`).join(''):'<p class="hint">Tor Ekvall skriver reportagen och Ines Navarro fotograferar.</p>'}<a class="chip" href="#reportage">Alla reportage</a></div>
    <div class="panel"><h3>Senaste inspirationen</h3>${(()=>{const l=sortPosts(state.posts).filter(x=>x.typ==='inspiration').slice(0,3);return l.length?l.map(r=>`<p style="margin:0 0 8px"><a href="#inspiration">${esc(r.rubrik||r.text.slice(0,60))}</a><br><span class="hint">${esc(authorOf(r.author).name)} · ${esc(fmt(postTime(r)))}</span></p>`).join(''):'<p class="hint">Varje vecka delar alla något de inspirerats av.</p>'})()}<a class="chip" href="#inspiration">All inspiration</a></div>
    <div class="panel"><h3>Just nu</h3>${placeSummary(6)}<a class="chip" href="#platser">Alla platser</a></div>
   </aside>`;
@@ -679,7 +681,7 @@ function viewPlaces(){
   <h2 style="font-size:30px;margin:28px 0 10px">Inlägg per plats</h2><div class="faces">${Object.entries(counts).sort((a,b)=>a[0]===VS?-1:b[0]===VS?1:b[1]-a[1]).map(([k,n])=>`<button class="btn ghost" data-place="${esc(k)}" type="button">${esc(k)} · ${n}</button>`).join('')}</div>`;
 }
 function viewReportage(){
-  const list=sortPosts(state.posts).filter(x=>x.typ==='reportage'||x.author==='ines-navarro'||x.author==='tor-ekvall');
+  const list=sortPosts(state.posts).filter(x=>x.typ==='reportage');
   return `<div class="grid2"><section>${flodesFlikar('reportage')}${loginNote()}<span class="label">Tor Ekvall skriver · Ines Navarro fotograferar</span><h1 style="font-size:46px;margin:6px 0 18px">Reportage från Vreta</h1><div class="feed">${list.length?list.map(postCard).join(''):'<div class="empty">Reportagen hämtas …</div>'}</div></section>${sidebar()}</div>`;
 }
 function viewCatalog(){

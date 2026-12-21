@@ -320,9 +320,18 @@
   "Vreta Collective: nio team runt väven": "Vreta Collective: nine teams around the weave",
   "Nio team.": "Nine teams.",
   "Etern, Källan, Myceliet, Blomman, Lunden, Barken, Pollen, Trädgård och fastighet samt Hantverk och konst bygger Vreta tillsammans. Varje platta i flödet har sitt teams färg.": "Etern, Källan, Myceliet, Blomman, Lunden, Barken, Pollen, Garden and Estate and Crafts and Art build Vreta together. Every tile in the feed has its team's colour.",
-  "Nio team, en helhet": "Nine teams, one whole"
+  "Nio team, en helhet": "Nine teams, one whole",
+  "Tor Ekvall skriver reportagen och Ines Navarro fotograferar.": "Tor Ekvall writes the stories and Ines Navarro takes the photographs."
  },
  "monster": [
+  [
+   "^Foto: (.+)$",
+   "Photo: $1"
+  ],
+  [
+   "^Läs hela reportaget · (\\d+) min$",
+   "Read the full story · $1 min"
+  ],
   [
    "^Ledig vecka – Hos familjen i (.+)$",
    "Week off – With family in $1"
