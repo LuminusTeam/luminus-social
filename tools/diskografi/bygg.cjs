@@ -76,14 +76,16 @@ skivor.forEach(a => fs.writeFileSync(path.join(PUB, a.bild), rit(SV.ALBUMS.find(
 /* ---------- relationsklotet ---------- */
 const nytt = {};
 function klot(f, L) {
-  const D = JSON.parse(las(f)), egna = n => n.g === 'skiva' || /^lat-.*-team-/.test(n.id), slag = ['skiva', 'spar', 'kor', 'teamlat'];
-  D.n = D.n.filter(n => !egna(n)); D.e = D.e.filter(e => !slag.includes(e[3])); D.grp = D.grp.filter(g => g[0] !== 'skiva');
+  const D = JSON.parse(las(f)), egna = n => n.g === 'skiva' || n.ny || /^lat-.*-team-/.test(n.id), slag = ['skiva', 'spar', 'kor', 'teamlat'];
+  /* egna punkter ligger alltid sist, så de andras nummer ändras inte när de tas bort */
+  const kvar = D.n.findIndex(egna) < 0 ? D.n.length : D.n.findIndex(egna); if (D.n.slice(kvar).some(n => !egna(n))) throw new Error('egna punkter ligger inte sist');
+  D.n = D.n.slice(0, kvar); D.e = D.e.filter(e => !slag.includes(e[3]) && e[0] < kvar && e[1] < kvar); D.grp = D.grp.filter(g => g[0] !== 'skiva');
   const N = D.n, ix = {}; N.forEach((n, i) => { ix[n.id] = i; }); const bas = N.length;
   const lagg = n => { ix[n.id] = N.push(n) - 1; };
   skivor.forEach(a => lagg({ id: a.id, g: 'skiva', name: a.namn[L], p: null, kat: a.kat, st: a.status[L], band: a.band, img: a.bild, farg: a.farg, rol: roller.map(r => [r.r[L], r.vem.map(p => ix[p]), r.n]) }));
   for (const [id, l] of Object.entries(latar)) {
     if (l.till.startsWith('team-')) lagg({ id, g: 'musik', name: l.t, p: null, ljud: l.fil, v: l.v });
-    if (ix[id] == null) throw new Error('låten saknas i klotet: ' + id);
+    else if (ix[id] == null) { lagg({ id, g: 'musik', ny: 1, name: l.t, p: null, ljud: l.fil, v: l.v }); D.e.push([ix[l.till], ix[id], 1, 'lat', []]); } // utgiven efter att klotet byggdes
     N[ix[id]].nr = l.nr; if (L) N[ix[id]].te = l.te;
   }
   skivor.forEach(a => {
@@ -94,7 +96,7 @@ function klot(f, L) {
   /* läge: det som redan ligger på klotet flyttas inte. Nya punkter dras mot sina låtar och sitt team och hålls isär från allt annat. */
   if (!nytt.klar) {
     const nya = N.slice(bas), P = N.map(n => n.p && n.p.slice()), dra = nya.map(n => {
-      if (n.g === 'musik') { const l = latar[n.id]; return [[ix[l.till], 1]].concat(l.kor.filter(p => N[ix[p]].h === l.till).map(p => [ix[p], .1])); }
+      if (n.g === 'musik') { const l = latar[n.id]; return [[ix[l.till], 1]].concat((l.kor || []).filter(p => N[ix[p]].h === l.till).map(p => [ix[p], .1])); }
       const a = skivor.find(x => x.id === n.id); return a.spar.map(s => [ix[s], 1]).concat(ix['team-' + a.k] != null ? [[ix['team-' + a.k], 2]] : []);
     });
     const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };

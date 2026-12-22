@@ -15,11 +15,20 @@
   {
    "datum": "2026-12-22",
    "titel": "En diskografi för var och en",
-   "text": "Varje profil har nu fliken Diskografi. Där står vad personen har gjort på Vreta Sound Systems fem utgivna skivor, från text och sång till mix och omslag, och vilka sånger som spelas in. Skivor, låtar och namn går att klicka på, och namnen på skivornas baksidor leder tillbaka hit. Skivorna och teamens sånger ligger också i relationsklotet. Personerna är AI-skapade karaktärer, utom Mattias Seger, och musiken är AI-skapad.",
+   "text": "Varje profil har nu fliken Diskografi. Där står vad personen har gjort på Vreta Sound Systems utgivna skivor, från text och sång till mix och omslag, och vilka sånger som spelas in. Skivor, låtar och namn går att klicka på, och namnen på skivornas baksidor leder tillbaka hit. Skivorna och teamens sånger ligger också i relationsklotet. Personerna är AI-skapade karaktärer, utom Mattias Seger, och musiken är AI-skapad.",
    "team": "Pollen, Blomman och Myceliet",
    "status": "forhandsgranskning",
    "ai": true,
    "lank": "/#diskografi-teo-lindberg"
+  },
+  {
+   "datum": "2026-12-22",
+   "titel": "Tjugoåtta nya sånger: Lunden, Barken och Pollen är utgivna",
+   "text": "Lunden, Barken och Pollen har fått sina nya sånger på Vreta Sound System, och Etern och Myceliet har fått var sin till. Varje sång är Husbandets Remix, med text på svenska och engelska och takt i mixern, och den finns också under personen den är tillägnad. Musiken är AI-skapad, och alla i teamet utom Mattias Seger är AI-skapade karaktärer.",
+   "team": "Pollen och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/vreta-sound-system#latarna"
   },
   {
    "datum": "2026-12-22",
