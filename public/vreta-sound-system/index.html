@@ -272,6 +272,7 @@ footer .flow.inline{margin:calc(var(--s5)*-1) 0 var(--s4)}
 .credits dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--hairline);font-size:14.5px}
 .credits dt{font:500 10.5px/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
 .credits dd{margin:0}
+.skivrad{scroll-margin-top:76px}
 .back a.pl{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--gold)}.back a.pl:hover{color:var(--gold)}
 .credits .fine{font-size:13px;color:var(--ink-muted);margin-top:var(--s4);line-height:1.6}
 .tdetail{border-top:1px solid var(--hairline)}
@@ -954,10 +955,10 @@ function lyricsHTML(i){
   return (LYR[i] || []).map(b => `<div class="${/Refräng/.test(b.h) ? "chorus" : ""}">${b.h ? `<h5>${esc(b.h)}</h5>` : ""}${b.d ? `<p class="dir">(${esc(b.d)})</p>` : ""}${b.l.map(l => `<p>${esc(l)}</p>`).join("")}</div>`).join("");
 }
 // Namnen på baksidan leder till personens diskografi på Vreta Collective, och teamen till teamets sida.
-const UTAN_PROFIL = ["Ingrid Solheim"];
+const UTAN_PROFIL = ["Ingrid Solheim"], TEAM_ID = {"Team Myllan": "team-tradgard-fastighet", "Team Frukten": "team-hantverk-konst"};
 const lankaNamn = s => esc(s).replace(/Team \p{Lu}\p{L}+|\p{Lu}[\p{L}-]+ \p{Lu}[\p{L}-]+|^\p{Lu}\p{L}+$/gu, n => {
   if(UTAN_PROFIL.includes(n)) return n;
-  const id = n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, "-");
+  const id = TEAM_ID[n] || n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, "-");
   return `<a class="pl" href="https://vretacollective.com/#${n.startsWith("Team ") ? "" : "diskografi-"}${id}">${n}</a>`;
 });
 const PERFORMERS = [

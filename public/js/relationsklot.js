@@ -9,7 +9,7 @@
   var T = {
     sv: {
       loc: 'sv-SE', src: '/data/relationer.json', k: 'Relationer', h: 'Kollektivets väv',
-      p: 'Varje ansikte är någon i kollektivet. En båge betyder att minst en av dem har kommenterat den andras inlägg. Ju fler kommentarer, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram, och med dem platser, låtar och arbetsprov. De runda skivorna är Vreta Sound Systems utgivna skivor.',
+      p: 'Varje ansikte är någon i kollektivet. En båge betyder att minst en av dem har kommenterat den andras inlägg. Ju fler kommentarer, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram, och med dem platser, låtar och arbetsprov. De runda skivorna är Vreta Sound Systems utgivna skivor, och bågarna dit visar vem som har varit med.',
       ai: function (d) { return 'Alla utom Mattias Seger är AI-skapade, och kommentarerna likaså. Räknat till och med ' + d + '.'; },
       s1: 'punkter', s2: 'bågar', s3: 'kommentarer',
       hint: function (t) { return 'Dra för att snurra, zooma ' + (t ? 'med två fingrar' : 'med plus och minus') + '. Tryck på ett ansikte för att se relationerna, två gånger för att läsa om personen.'; },
@@ -21,13 +21,13 @@
       till: function (a, b) { return a + ' till ' + b; }, samtal: 'Flest kommentarer med', fler: function (n) { return 'Visa ' + n + ' till'; },
       inga: 'Inga kommentarer i flödet ännu.', ms: 'Mattias är en verklig person. Hans kommentarer visas inte här.', capp: function (n) { return n ? 'kommentarer med ' + pl(n, 'en person', 'personer') : 'inga kommentarer i flödet ännu'; }, capt: function (n) { return pl(n, 'en medlem', 'medlemmar'); }, capo: function (n) { return pl(n, 'en person', 'personer'); },
       las: 'Läs mer', omk: 'Läs om ', prof: 'Till profilen', tprof: 'Till teamet', team: 'Team', med: 'Medlemmar', plats: 'Favoritplatser', musik: 'Band och låtar', prov: 'Arbetsprov',
-      delas: 'Favoritplats för', spelar: 'Spelar här', lat: 'Låten hör till', paskiva: 'På skivan', skapad: 'Har skapat låten', kor: 'Sjunger i kören', medv: 'Medverkande', latar: 'Låtar', disk: 'Diskografi', tdisk: 'Hela diskografin', tskiva: 'Till skivan', tsang: 'Teamets sång', vss: '/vreta-sound-system', caps: function (l, p) { return pl(l, 'en låt', 'låtar') + ', ' + p + ' medverkande'; }, provav: 'Arbetsprov av', provalt: 'AI-skapat arbetsprov: ', langd: 'Längd ',
+      delas: 'Favoritplats för', spelar: 'Spelar här', lat: 'Låten hör till', aim: 'AI-skapad musik', paskiva: 'På skivan', skapad: 'Har skapat låten', kor: 'Sjunger i kören', medv: 'Medverkande', latar: 'Låtar', disk: 'Diskografi', tdisk: 'Hela diskografin', tskiva: 'Till skivan', tsang: 'Teamets sång', vss: '/vreta-sound-system', caps: function (l, p) { return pl(l, 'en låt', 'låtar') + ', ' + p + ' medverkande'; }, provav: 'Arbetsprov av', provalt: 'AI-skapat arbetsprov: ', langd: 'Längd ',
       r: { plats: function (a, b) { return b + ' är en av favoritplatserna för ' + a + '.'; }, band: function (a, b) { return a + ' spelar i ' + b + '.'; }, lat: function (a, b) { return 'Låten ”' + b + '” hör till ' + a + '.'; }, prov: function (a, b) { return a + ' har gjort arbetsprovet.'; }, skiva: function (a, b, r) { return a + ' på skivan ' + b + ': ' + r + '.'; }, spar: function (a, b) { return 'Låten ”' + a + '” finns på skivan ' + b + '.'; }, kor: function (a, b) { return a + ' sjunger i kören på ”' + b + '”.'; }, teamlat: function (a, b) { return '”' + b + '” är teamets egen sång.'; } },
       tips: 'Tryck på ett annat ansikte för att läsa kommentarerna mellan dem.', q1: '”', q2: '”', intern: 'Kommentaren handlar om internt arbete och citeras inte här.', svnot: '', fel: 'Klotet kunde inte laddas. Prova att ladda om sidan.', laddar: 'Klotet laddas …', ljus: 'Ljuset i kollektivet. Avbildas aldrig som människa.'
     },
     en: {
       loc: 'en-GB', src: '/data/en/relationer.json', k: 'Relations', h: 'The weave of the collective',
-      p: 'Each face is someone in the collective. An arc means at least one of them has commented on the other’s posts. The more comments, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear, and with them places, songs and work samples. The round discs are the albums released by Vreta Sound System.',
+      p: 'Each face is someone in the collective. An arc means at least one of them has commented on the other’s posts. The more comments, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear, and with them places, songs and work samples. The round discs are the albums released by Vreta Sound System, and their arcs show who took part.',
       ai: function (d) { return 'Everyone except Mattias Seger is AI-created, and so are the comments. Counted up to ' + d + '.'; },
       s1: 'points', s2: 'arcs', s3: 'comments',
       hint: function (t) { return 'Drag to spin, zoom ' + (t ? 'with two fingers' : 'with plus and minus') + '. Press a face to see its relations, twice to read about the person.'; },
@@ -39,7 +39,7 @@
       till: function (a, b) { return a + ' to ' + b; }, samtal: 'Most comments with', fler: function (n) { return 'Show ' + n + ' more'; },
       inga: 'No comments in the feed yet.', ms: 'Mattias is a real person. His comments are not shown here.', capp: function (n) { return n ? 'comments with ' + pl(n, 'one person', 'people') : 'no comments in the feed yet'; }, capt: function (n) { return pl(n, 'one member', 'members'); }, capo: function (n) { return pl(n, 'one person', 'people'); },
       las: 'Read more', omk: 'Read about ', prof: 'Go to the profile', tprof: 'Go to the team', team: 'Team', med: 'Members', plats: 'Favourite places', musik: 'Bands and songs', prov: 'Work sample',
-      delas: 'A favourite place of', spelar: 'Play here', lat: 'The song belongs to', paskiva: 'On the album', skapad: 'Made the song', kor: 'Sing in the choir', medv: 'Credits', latar: 'Songs', disk: 'Discography', tdisk: 'The full discography', tskiva: 'Go to the album', tsang: 'The team’s song', vss: '/vreta-sound-system/en', caps: function (l, p) { return pl(l, 'one song', 'songs') + ', ' + p + ' credited'; }, provav: 'Work sample by', provalt: 'AI-created work sample: ', langd: 'Length ',
+      delas: 'A favourite place of', spelar: 'Play here', lat: 'The song belongs to', aim: 'AI-created music', paskiva: 'On the album', skapad: 'Made the song', kor: 'Sing in the choir', medv: 'Credits', latar: 'Songs', disk: 'Discography', tdisk: 'The full discography', tskiva: 'Go to the album', tsang: 'The team’s song', vss: '/vreta-sound-system/en', caps: function (l, p) { return pl(l, 'one song', 'songs') + ', ' + p + ' credited'; }, provav: 'Work sample by', provalt: 'AI-created work sample: ', langd: 'Length ',
       r: { plats: function (a, b) { return b + ' is one of the favourite places of ' + a + '.'; }, band: function (a, b) { return a + ' plays in ' + b + '.'; }, lat: function (a, b) { return 'The song “' + b + '” belongs to ' + a + '.'; }, prov: function (a, b) { return a + ' made the work sample.'; }, skiva: function (a, b, r) { return a + ' on the album ' + b + ': ' + r + '.'; }, spar: function (a, b) { return 'The song “' + a + '” is on the album ' + b + '.'; }, kor: function (a, b) { return a + ' sings in the choir on “' + b + '”.'; }, teamlat: function (a, b) { return '“' + b + '” is the team’s own song.'; } },
       tips: 'Press another face to read the comments between them.', q1: '“', q2: '”', intern: 'The comment is about internal work and is not quoted here.', svnot: 'Comments that have not been translated are shown in Swedish.', fel: 'The globe could not be loaded. Try reloading the page.', laddar: 'Loading the globe …', ljus: 'The light of the collective. Never depicted as a human.'
     }
@@ -244,7 +244,7 @@
         return h;
       }
       if (n.g === 'prov') h += bild(n);
-      if (n.ljud) h += '<audio controls preload="none" src="' + esc(n.ljud) + '" aria-label="' + esc(n.name) + '"></audio><p class="rk-meta">' + L.langd + esc(n.v) + '</p>';
+      if (n.ljud) h += '<audio controls preload="none" src="' + esc(n.ljud) + '" aria-label="' + esc(n.name) + '"></audio><p class="rk-meta">' + L.langd + esc(n.v) + ' · ' + L.aim + '</p>';
       if (n.g === 'skiva') return h + skivpanel(n);
       if (n.ljud) return h + (n.te ? '<p class="rk-meta">' + esc(n.te) + '</p>' : '') + latpanel(n);
       return h + sub(n.g === 'plats' ? L.delas : n.b ? L.spelar : n.g === 'musik' ? L.lat : L.provav) + '<div class="rk-nb">' + n.nb.map(function (x) { return chip(x[0]); }).join('') + '</div>';
@@ -255,7 +255,7 @@
     function spar(n) { return grannar(n, 'spar').sort(function (a, b) { return N[a[0]].nr - N[b[0]].nr; }); }
     function medv(n) { var u = {}; n.rol.forEach(function (r) { r[1].forEach(function (x) { u[x] = 1; }); }); return Object.keys(u).length; }
     function skivpanel(n) {
-      return '<p class="rk-meta">' + esc(n.kat + ' · ' + n.st + ' · ' + n.band) + '</p><figure class="rk-fig rk-oms"><img src="' + esc(n.img) + '" alt="" width="600" height="600" decoding="async"></figure><p class="rk-go"><a href="' + skivlank(n) + '">' + L.tskiva + ' →</a></p>' + sub(L.latar) + chips(spar(n)) + sub(L.medv) + rader(n.rol);
+      return '<p class="rk-meta">' + esc(n.kat + ' · ' + n.st + ' · ' + n.band + ' · ' + L.aim) + '</p><figure class="rk-fig rk-oms"><img src="' + esc(n.img) + '" alt="" width="600" height="600" decoding="async"></figure><p class="rk-go"><a href="' + skivlank(n) + '">' + L.tskiva + ' →</a></p>' + sub(L.latar) + chips(spar(n)) + sub(L.medv) + rader(n.rol);
     }
     function latpanel(n) {
       var a = grannar(n, 'spar').map(function (x) { return x[0]; }), s = N[a[0]], agare = n.nb.filter(function (x) { return /^(lat|teamlat)$/.test(E[x[1]][3]); }), kor = grannar(n, 'kor');
@@ -277,7 +277,7 @@
       var e = E[ei], A = N[e[0]], B = N[e[1]], x = N[a], y = N[b], h; sel = a; sel2 = b; pulses.length = 0; lastTouch = performance.now(); hideDesc(); setAkt(); vrid([x.p[0] + y.p[0], x.p[1] + y.p[1], x.p[2] + y.p[2]]);
       h = '<div class="rk-top">' + (A.pr && B.pr ? '<span class="rk-tva">' + face(A, 72) + face(B, 72) + '</span>' : A.pr && !A.s ? face(A, 72) : '') + '<div><h2 tabindex="-1">' + esc(A.name) + ' ' + L.och + ' ' + esc(B.name) + '</h2></div></div>';
       if (e[3] === 'samtal') { var en1 = !e[5][0] ? [B, A] : !e[5][1] ? [A, B] : []; h += '<p>' + L.rel(e[2], en1[0] && esc(en1[0].name), en1[1] && esc(en1[1].name)) + (e[4].length && e[2] > e[4].length ? L.visas(e[4].length) : '') + '</p>' + (!en1.length ? '<p class="rk-meta">' + esc(A.name) + ': ' + e[5][0] + ' · ' + esc(B.name) + ': ' + e[5][1] + '</p>' : '') + (e[4].length ? '' : '<p class="rk-meta">' + L.intern + '</p>') + '<div class="rk-cit">' + e[4].map(function (c) { return citat(e, c); }).join('') + '</div>' + (L.svnot && e[4].some(function (c) { return c[3]; }) ? '<p class="rk-meta">' + L.svnot + '</p>' : ''); }
-      else h += '<p>' + esc(L.r[e[3]](A.name, B.name, e[5])) + '</p>' + (B.g === 'prov' ? bild(B) : '') + (B.ljud ? '<audio controls preload="none" src="' + esc(B.ljud) + '" aria-label="' + esc(B.name) + '"></audio>' : '');
+      else h += '<p>' + esc(L.r[e[3]](A.name, B.name, e[5])) + '</p>' + (B.g === 'prov' ? bild(B) : '') + (B.ljud ? '<audio controls preload="none" src="' + esc(B.ljud) + '" aria-label="' + esc(B.name) + '"></audio><p class="rk-meta">' + L.aim + '</p>' : '');
       pane.innerHTML = h + '<div class="rk-nb">' + chip(a) + chip(b) + '</div>';
       capt('<b>' + esc(A.name) + ' ' + L.och + ' ' + esc(B.name) + '</b> <span>' + (e[3] === 'samtal' ? L.ggr(e[2]) : '') + '</span>'); ctl();
       if (fokus) visa(pane.querySelector('h2')); kick();

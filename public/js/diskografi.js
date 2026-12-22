@@ -9,14 +9,14 @@
   var VSS = '/vreta-sound-system' + (en ? '/en' : '');
   var L = en ? {
     skivor: 'Albums', kor: 'In the choir', till: ' in song', till1: 'Songs written for ', vag: 'Being recorded', skiva: ['album', 'albums'], lat: ['song', 'songs'],
-    visa: 'Songs on the album', bak: 'Back cover with all credits', ing: 'What {n} has done on the records of Vreta Sound System, from the back covers.', klot: 'See the music in the weave of relations',
+    visa: 'Songs on the album', bak: 'Back cover with all credits', ing: 'What {n} has done on the records of Vreta Sound System, according to the records.', klot: 'See the music in the weave of relations',
     inga: 'No released songs or albums yet.', vagt: 'for the album', tillagnad: 'for', pa: 'on', spela: 'Play ', pausa: 'Pause ', laddar: 'Loading the discography …', fel: 'The discography could not be loaded. Try reloading the page.', ai: 'AI-created music',
-    korp: 'The whole team sings on its team song.', gang: 'sings in the choir'
+    korp: 'The team sings together on its own song.', gang: 'sings in the choir'
   } : {
     skivor: 'Skivor', kor: 'I kören', till1: 'Sånger till ', vag: 'Spelas in', skiva: ['skiva', 'skivor'], lat: ['låt', 'låtar'],
-    visa: 'Låtarna på skivan', bak: 'Baksidan med alla medverkande', ing: 'Det {n} har gjort på Vreta Sound Systems skivor, enligt skivornas baksidor.', klot: 'Se musiken i relationsklotet',
+    visa: 'Låtarna på skivan', bak: 'Baksidan med alla medverkande', ing: 'Det {n} har gjort på Vreta Sound Systems skivor, enligt skivorna.', klot: 'Se musiken i relationsklotet',
     inga: 'Inga utgivna låtar eller skivor ännu.', vagt: 'till skivan', tillagnad: 'till', pa: 'på', spela: 'Spela ', pausa: 'Pausa ', laddar: 'Diskografin hämtas …', fel: 'Diskografin kunde inte hämtas. Prova att ladda om sidan.', ai: 'AI-skapad musik',
-    korp: 'Hela teamet sjunger med på sitt teams sång.', gang: 'sjunger i kören'
+    korp: 'Teamet sjunger tillsammans på sin egen sång.', gang: 'sjunger i kören'
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   function antal(n, o) { return n + ' ' + o[n === 1 ? 0 : 1]; }
@@ -38,7 +38,7 @@
     me.kor.forEach(function (s) { las[s] = 1; }); n = Object.keys(las).length;
     var ks = {}; me.sk.forEach(function (x) { ks[x[0]] = 1; }); me.kor.forEach(function (s) { ks[D.latar[s].s] = 1; });
     var na = Object.keys(ks).length;
-    h += na ? '<p class="dg-sum"><b>' + antal(na, L.skiva) + '</b>' + (n ? ' · <b>' + antal(n, L.lat) + '</b>' : '') + '</p><p class="hint">' + esc(L.ing.replace('{n}', f)) + ' <span class="ai">' + L.ai + '</span></p>' : '<p>' + L.inga + '</p>';
+    h += na ? '<p class="dg-sum"><b>' + antal(na, L.skiva) + '</b>' + (n ? ' · <b>' + antal(n, L.lat) + '</b>' : '') + '</p><p class="hint">' + esc(L.ing.replace('{n}', f)) + ' <span class="ai">' + L.ai + '</span></p>' : '<p>' + L.inga + '</p>' + (me.vag.length ? '<p class="hint"><span class="ai">' + L.ai + '</span></p>' : '');
     if (me.sk.length) h += '<h3>' + L.skivor + '</h3><ul class="dg-skivor">' + me.sk.map(function (x) {
       var a = sk(x[0]), nyckel = id + a.k, med = x[1].some(function (r) { return D.roller[r][1] > 0; });
       return '<li class="dg-skiva"><a class="dg-oms" href="' + VSS + '#skiva-' + a.k + '" tabindex="-1" aria-hidden="true"><img src="' + esc(a.bild) + '" alt="" width="120" height="120" loading="lazy"></a><div class="dg-info">' +
