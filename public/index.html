@@ -241,14 +241,14 @@ footer{border-top:1px solid var(--rule);padding-block:18px 28px;font-family:var(
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;font-family:var(--f-label);font-size:14px;z-index:20}
 @media (prefers-reduced-motion:no-preference){.post{animation:in .25s ease-out both}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
 </style>
-<link rel="stylesheet" href="/css/vaven.css"><!-- Väven, designsystem 3.0 (Vreta Collective, Team Blomman 2026-12-04): laddas sist. -->
+<link rel="stylesheet" href="/css/relationsklot.css"><link rel="stylesheet" href="/css/vaven.css"><!-- Väven, designsystem 3.0 (Vreta Collective, Team Blomman 2026-12-04): laddas sist. -->
 
 <a class="hoppa" href="#app">Hoppa till innehållet</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#flode"><b>Vreta Collective</b><span>Sociala sidan · Vreta</span></a>
   <button class="hamburger" id="menyBtn" type="button" aria-expanded="false" aria-controls="huvudmeny" aria-label="Öppna menyn"><span></span><span></span><span></span></button>
   <nav class="main" id="huvudmeny" aria-label="Huvudmeny">
-    <a href="#flode">Flöde</a><a href="#katalog">Katalog</a><a href="#team">Team</a><a href="#platser">Platser</a><a href="#sajter">Sajter</a><a href="/grenar">Kanaler</a><a href="/adventskalender" data-advent>Adventskalender</a>
+    <a href="#flode">Flöde</a><a href="#katalog">Katalog</a><a href="#team">Team</a><a href="#relationer">Relationer</a><a href="#platser">Platser</a><a href="#sajter">Sajter</a><a href="/grenar">Kanaler</a><a href="/adventskalender" data-advent>Adventskalender</a>
   </nav>
   <a class="iconbtn sprakval" id="sprakBtn" href="/en" hreflang="en" lang="en" translate="no">English</a>
   <button class="iconbtn" id="lasBtn" type="button" aria-pressed="false" title="Större text och kortare rader">Läsläge</button>
@@ -256,10 +256,12 @@ footer{border-top:1px solid var(--rule);padding-block:18px 28px;font-family:var(
 </div></header>
 <div class="wrap" id="affisch" hidden></div>
 <main class="wrap" id="app" tabindex="-1" aria-live="polite"></main>
+<div id="relvy" role="region" aria-label="Relationer" hidden></div><!-- Relationsklotet ligger utanför #app, så att flödets omritningar inte startar om det. -->
 <footer><div class="wrap">Personerna är AI-skapade. Platsen och arbetet är verkliga. · <a href="#integritet">Integritetspolicy</a> · <a href="#villkor">Villkor</a> · <a href="/sa-marker-vi-ai">Så märker vi AI</a> · <a href="/sidkarta">Sidkarta</a></div></footer>
 
 <script src="/js/symboler.js"></script>
 <script src="/js/kartor.js"></script>
+<script src="/js/relationsklot.js"></script>
 <script src="/js/supabase.js"></script>
 <script>
 /* Adapter: gör att sidans db/user/sample-anrop går mot Supabase (tabellen docs) i stället för claude.ai */
@@ -754,7 +756,7 @@ function viewStab(){
  <h2>Vi som ingår i staben</h2><div class="cat">${members.map(p=>'<div>'+personKort(p)+'<p class="hint">'+esc(VC_STAB[p.id])+'</p></div>').join('')}</div>
  <p><a href="#team">Alla team</a> · <a href="#katalog">Katalogen</a></p>`;
 }
-function viewTeams(){return `<h1 style="font-size:44px;margin-bottom:14px">Nio team, en helhet</h1><p><a href="#sakerhetsstaben">Säkerhetsstaben</a> · gemensam funktion under Etern</p><div class="teams">${TEAMS.map(t=>`<a class="tcard" href="#team-${t.id}">${t.image?`<img src="${esc(t.image)}" alt="${esc(t.image_alt)}" loading="lazy">`:''}<div><span class="label">${esc(t.eyebrow)}</span><h3>${esc(t.name)}</h3><span class="muted">${esc(t.mission)}</span></div></a>`).join('')}</div>`}
+function viewTeams(){return `<h1 style="font-size:44px;margin-bottom:14px">Nio team, en helhet</h1><p><a href="#sakerhetsstaben">Säkerhetsstaben</a> · gemensam funktion under Etern</p><p><a href="#relationer">Se relationerna i kollektivet</a></p><div class="teams">${TEAMS.map(t=>`<a class="tcard" href="#team-${t.id}">${t.image?`<img src="${esc(t.image)}" alt="${esc(t.image_alt)}" loading="lazy">`:''}<div><span class="label">${esc(t.eyebrow)}</span><h3>${esc(t.name)}</h3><span class="muted">${esc(t.mission)}</span></div></a>`).join('')}</div>`}
 function memberRef(name){const p=TEAM.people.find(x=>x.name===name);return p}
 function viewTeam(id){
   const t=TEAMS.find(x=>x.id===id);if(!t)return '<div class="empty">Teamet finns inte.</div>';
@@ -786,6 +788,7 @@ function viewProfile(id,tab){
    </div><div style="min-width:0">
     <span class="label">${teamLinks(p)}</span>
     <h1 style="margin:6px 0">${esc(p.name)}</h1>
+    <p style="margin:0 0 10px"><a href="#relationer-${esc(p.id)}">Se relationerna</a></p>
     ${state.profilAndrad&&state.profilAndrad[p.id]?`<p class="hint profil-andrad" style="margin:0 0 8px">Profilen senast ändrad ${esc(new Date(state.profilAndrad[p.id]).toLocaleDateString(window.LOC||'sv-SE',{day:'numeric',month:'long',year:'numeric'}))}</p>`:''}
     <p style="font-size:21px;margin:0 0 10px" class="muted">${esc(p.role)}</p>
     ${VC_STAB[p.id]?`<p><a class="chip" href="#sakerhetsstaben">Säkerhetsstaben</a> ${esc(VC_STAB[p.id])}</p>`:""}
@@ -896,6 +899,7 @@ function render(){
   else if(h==='inspiration')html=viewInspiration();
   else if(h==='katalog')html=viewCatalog();
   else if(h==='team')html=viewTeams();
+  else if(h==='relationer'||h.startsWith('relationer-'))html='';
   else if(h==='sakerhetsstaben')html=viewStab();
   else if(h.startsWith('team-'))html=viewTeam(h.slice(5));
   else if(h==='platser')html=viewPlaces();
@@ -907,6 +911,7 @@ function render(){
   app.innerHTML=html;
   /* Affischen ligger utanför #app och skrivs bara en gång, så att omritningar inte startar om introt (Mattias 2026-12-04: den blinkade). */
   const aff=document.getElementById('affisch');if(aff){if(arFlode&&!aff.firstChild)aff.innerHTML=posterHero();aff.hidden=!arFlode}
+  const rel=document.getElementById('relvy');if(rel){const arRel=h==='relationer'||h.startsWith('relationer-');if(arRel&&!rel.firstChild)rel.innerHTML=Relationsklot.html(window.SPRAK);rel.hidden=!arRel;app.hidden=arRel;if(arRel){Relationsklot.start(rel);if(h!==lastHash&&h.length>11)Relationsklot.oppna(h.slice(11))}}
   for(const id in drafts){const el=document.getElementById(id);if(el)el.value=drafts[id]}
   if(keep){const el=document.getElementById(keep.id);if(el){el.value=keep.v;el.focus();try{el.setSelectionRange(keep.s,keep.s)}catch(e){}}}
   if(h==='katalog')fillCatalog();
@@ -914,7 +919,7 @@ function render(){
   if(h!==lastHash){window.scrollTo(0,0);lastHash=h}else window.scrollTo(0,sy);
 }
 window.addEventListener('hashchange',render);
-document.querySelector('.hoppa').addEventListener('click',e=>{e.preventDefault();document.getElementById('app').focus()});/* F3: flytta fokus utan att byta vy */
+document.querySelector('.hoppa').addEventListener('click',e=>{e.preventDefault();const a=document.getElementById('app');(a.hidden?document.getElementById('rk-h'):a).focus()});/* F3: flytta fokus utan att byta vy */
 
 /* händelser */
 document.addEventListener('click',e=>{
