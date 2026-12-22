@@ -30,8 +30,11 @@
 .rk-tva{display:inline-flex;flex:none}.rk-tva .rk-face+.rk-face{margin-left:-14px}
 .rk p.rk-go{margin:0 0 14px;font-weight:600}.rk-go a{display:inline-block;padding:6px 0}
 @media (min-width:1101px){.rk-stage{position:sticky;top:calc(var(--rk-hdr,84px) + 8px)}}
-.rk-cw{position:relative;max-width:min(720px,calc(100vh - var(--rk-hdr,84px) - 150px));min-width:min(100%,420px);margin-inline:auto}
-.rk-cv{display:block;width:100%;aspect-ratio:1/1;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background-repeat:no-repeat;background-position:center;background-size:100% 100%;background-image:radial-gradient(circle closest-side at 50% 50%,rgba(244,238,230,0) 76.6%,rgba(244,238,230,.2) 77.1%,rgba(244,238,230,.2) 77.5%,rgba(244,238,230,0) 78%),radial-gradient(circle closest-side at 50% 50%,rgba(33,29,25,.85) 0,rgba(27,24,21,.85) 77.3%,rgba(232,181,74,.09) 77.6%,rgba(20,18,16,0) 96%)}
+.rk-duk{position:relative;max-width:max(300px,min(720px,calc(100vh - var(--rk-hdr,84px) - 150px)));margin-inline:auto}
+.rk-cw{position:relative}
+.rk-zoom{position:absolute;right:0;bottom:0;display:grid;gap:8px}
+.rk-zoom .rk-chip{background:var(--rk-bg)}
+.rk-cv{display:block;width:100%;aspect-ratio:1/1;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background-repeat:no-repeat;background-position:center;background-size:93% 93%;background-image:radial-gradient(circle closest-side at 50% 50%,rgba(244,238,230,0) 76.6%,rgba(244,238,230,.2) 77.1%,rgba(244,238,230,.2) 77.5%,rgba(244,238,230,0) 78%),radial-gradient(circle closest-side at 50% 50%,rgba(33,29,25,.85) 0,rgba(27,24,21,.85) 77.3%,rgba(232,181,74,.09) 77.6%,rgba(20,18,16,0) 96%)}
 .rk-cw.lins{-webkit-mask-image:radial-gradient(circle closest-side,#000 90%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 90%,transparent 100%)}
 .rk-cv:active{cursor:grabbing}
 .rk-lab{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -70,7 +73,16 @@
 .rk-ul button:hover{color:var(--rk-guld)}
 @media (max-width:1100px){
   .rk{padding-top:24px}
-  .rk-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "stage" "desc" "pane" "filt";grid-template-rows:none;gap:18px}
-  .rk-stage{margin-inline:-12px}.rk-cw{max-width:min(100%,680px);min-width:0}
+  .rk-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "stage" "desc" "filt" "pane";grid-template-rows:none;gap:18px}
+  .rk-stage{margin-inline:-12px}.rk-duk{max-width:min(100%,680px)}.rk-zoom{right:12px}
+  .rk-filt{min-width:0;margin-inline:-20px}.rk-chips{flex-wrap:nowrap;overflow-x:auto;padding:4px 20px;scrollbar-width:none}.rk-chips::-webkit-scrollbar{display:none}.rk-chips .rk-chip{flex:none}
 }
+/* menyn får plats på en rad med Relationer, så att sidhuvudet inte växer */
+@media (min-width:1101px){header.top nav.main{gap:5px}header.top nav.main a{padding-inline:10px}}
 @media print{.rk-stage,.rk-filt{display:none}}
+/* Läsläge: samma grundtext som i resten av sajten (css/laslage.css) */
+:root[data-laslage="pa"] .rk p,:root[data-laslage="pa"] .rk-desc dd{font-size:20px;line-height:1.7}
+:root[data-laslage="pa"] .rk-cit blockquote{font-size:22px;line-height:1.55}
+:root[data-laslage="pa"] .rk p.rk-meta,:root[data-laslage="pa"] .rk p.rk-hint,:root[data-laslage="pa"] .rk p.rk-cap,:root[data-laslage="pa"] .rk-cit cite,:root[data-laslage="pa"] .rk-fig figcaption,:root[data-laslage="pa"] .rk-chip,:root[data-laslage="pa"] .rk-ggr,:root[data-laslage="pa"] .rk-topp small,:root[data-laslage="pa"] .rk-k,:root[data-laslage="pa"] .rk-desc dt,:root[data-laslage="pa"] .rk h3.rk-sub,:root[data-laslage="pa"] .rk h2.rk-sub{font-size:16px;line-height:1.5}
+:root[data-laslage="pa"] .rk-topp b,:root[data-laslage="pa"] .rk-ul button{font-size:18px}
+:root[data-laslage="pa"] .rk .rk-z{font-size:20px;line-height:1}

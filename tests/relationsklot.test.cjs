@@ -15,7 +15,8 @@ function data(d) {
     // Mattias är en verklig person: ingen plats, inga citat, ingen beskrivning.
     mattiasSkyddad: ms >= 0 && !E.some(e => e[0] === ms || e[1] === ms) && !N[ms].om,
     baraTeamet: samtal.every(e => N[e[0]].g === 'person' && N[e[1]].g === 'person' && !/^u:/.test(N[e[0]].id + N[e[1]].id)),
-    talenStammer: samtal.every(e => e[2] === e[5][0] + e[5][1] && e[4].length === Math.min(3, e[2])),
+    talenStammer: samtal.every(e => e[2] === e[5][0] + e[5][1] && e[4].length <= Math.min(3, e[2])),
+    ingaUppgifter: samtal.every(e => e[4].every(c => !/@|https?:|[0-9a-f]{8}-[0-9a-f]{4}-|\bk-\d/i.test(c[0]) && !/(^|\s)PR[\s:]/.test(c[0]))),
     paKlotet: N.every(n => Math.abs(Math.hypot(...n.p) - 1) < 0.001),
     ingenDubblett: new Set(E.map(e => [e[0], e[1]].sort().join())).size === E.length,
   };

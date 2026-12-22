@@ -5,10 +5,15 @@ Direction, Ideas, text and design by MS, editing and generation by AI.
   python3 tools/relationer/bygg.py kommentarer.json
 
 kommentarer.json: {"inlagg": {inläggs-id: författar-id}, "kommentarer": [{a, p, t, en, d, k}]} ur tabellen docs i
-Supabase (luminus-social), bara status 'publicerad', utan privata inlägg och utan gäster.
+Supabase (luminus-social), bara status 'publicerad', utan privata inlägg och utan gäster. Exportfrågorna:
+
+  select id, data->>'author' a from docs where collection='posts' and data->>'status'='publicerad'
+    and not (data ? 'gast') and not (data ? 'privat') and (data->>'tid')::timestamptz<=now();
+  select data->>'author' a, data->>'post' p, data->>'text' t, data->'en' en, data->>'tid' d, data->>'kalla' k
+    from docs where collection='comments' and data->>'status'='publicerad' and not (data ? 'gast');
 
 En båge är något som går att belägga på sajten:
-  person – person   de har kommenterat varandras inlägg, vikten är antalet kommentarer
+  person – person   minst en av dem har kommenterat den andras inlägg, vikten är antalet kommentarer
   person – plats    platsen står bland personens favoritplatser i profilen
   person – band     personen spelar i bandet
   person – låt      låten är personens egen
@@ -51,12 +56,12 @@ for c in K['kommentarer']:
     if not b or a==b or a not in ids or b not in ids or MS in (a,b) or c['k']=='tittare' or not c['t']: continue
     par[tuple(sorted((a,b)))].append((c['d'][:10],a,b,c['t'].strip(),(c.get('en') or {}).get('text') if isinstance(c.get('en'),dict) else c.get('en')))
     sist=max(sist,c['d'][:10])
-OLAMPLIG=re.compile(r'https?:|@|#\d|k-\d{3}|PR \d',re.I)
+OLAMPLIG=re.compile(r'https?:|@|#\d|\bk-\d|\bPR\b|\bPR:|\bmerg|\bcommit|\bB-\d|\bL\d{3}',re.I)
 def citat(l):
     """Tre kommentarer som går att läsa ensamma, från båda håll om det går, spridda i tiden."""
     def poang(c):
-        n=len(c[3]); return (0 if OLAMPLIG.search(c[3]) else 2)+(2 if 45<=n<=170 else 0)+(1.5 if c[4] else 0)+(0.8 if ids[c[2]]['name'].split()[0] in c[3] else 0)+(0.4 if c[3][:1].isupper() else -1)
-    kvar=sorted(l,key=lambda c:(-poang(c),c[0])); ut=[]
+        n=len(c[3]); return (2 if 45<=n<=170 else 0)+(1.5 if c[4] else 0)+(0.8 if ids[c[2]]['name'].split()[0] in c[3] else 0)+(0.4 if c[3][:1].isupper() else -1)
+    kvar=sorted([c for c in l if not OLAMPLIG.search(c[3])],key=lambda c:(-poang(c),c[0])); ut=[]
     while kvar and len(ut)<3:
         senast=ut[-1][1] if ut else None; val=next((c for c in kvar if c[1]!=senast),kvar[0]); ut.append(val); kvar.remove(val)
     return ut
@@ -87,23 +92,24 @@ for p in PERS:
         w,h=Image.open(PUB+p['prov']).size; tx=p['provtext'] or ''
         N.append({'id':'prov-'+p['id'],'g':'prov','t':(tx.split(':')[0],en(tx).split(':')[0]),'l':(tx,en(tx)),'img':p['prov'],'wh':[w,h]}); E.append((p['id'],'prov-'+p['id'],1,[],'prov',None))
 ix={n['id']:i for i,n in enumerate(N)}; assert len(ix)==len(N)
-# --- läge på klotet: kraftlayout på sfären
+# --- läge på klotet: kraftlayout på sfären. Ansiktena behöver plats, de små formerna mindre
+M=np.array([1.0 if o['g'] in('person','team') else .3 for o in N]); M=M[:,None]*M[None]
 rnd=np.random.default_rng(7); n=len(N); g=np.arange(n)+.5; z=1-2*g/n; r=np.sqrt(1-z*z); v=g*math.pi*(3-math.sqrt(5)); P=np.c_[r*np.cos(v),z,r*np.sin(v)]; rnd.shuffle(P)
 bast=collections.Counter(); F=[]
 for e in sorted(E,key=lambda e:-e[2]):
     a,b=e[0],e[1]
     if e[4]=='samtal':
         if bast[a]>=5 and bast[b]>=5: continue
-        bast[a]+=1; bast[b]+=1; F.append((ix[a],ix[b],.075*min(e[2],30)**.5,.32))
+        bast[a]+=1; bast[b]+=1; F.append((ix[a],ix[b],.035*min(e[2],30)**.5,.34))
     else: F.append((ix[a],ix[b],.35 if e[4] in('lat','prov') else .10,.20))
 for o in N:
-    for x in o.get('lag',[])[:1]: F.append((ix[o['id']],ix[x],.30,.42))
+    for x in o.get('lag',[])[:1]: F.append((ix[o['id']],ix[x],.16,.5))
 A=np.array([f[0] for f in F]); B=np.array([f[1] for f in F]); W=np.array([f[2] for f in F]); L0=np.array([f[3] for f in F])
-for it in range(1400):
-    t=.05*(1-it/1400)+.0015; D=P[:,None]-P[None]; d=np.sqrt((D**2).sum(-1))+1e-6; np.fill_diagonal(d,9); G=(D/d[...,None]*(.0105/d**2)[...,None]).sum(1)
+for it in range(2600):
+    t=.05*(1-it/2600)+.0015; D=P[:,None]-P[None]; d=np.sqrt((D**2).sum(-1))+1e-6; np.fill_diagonal(d,9); G=(D/d[...,None]*(.03*M/d**2.6)[...,None]).sum(1)
     q=P[B]-P[A]; l=np.sqrt((q**2).sum(-1))+1e-6; f=(q/l[:,None])*(W*np.maximum(0,l-L0))[:,None]; np.add.at(G,A,f); np.add.at(G,B,-f)
     P+=np.clip(G,-t,t); P/=np.linalg.norm(P,axis=1,keepdims=True)
-D=np.sqrt(((P[:,None]-P[None])**2).sum(-1)); np.fill_diagonal(D,9)
+pe=[i for i,o in enumerate(N) if o['g'] in('person','team')]; D=np.sqrt(((P[pe][:,None]-P[pe][None])**2).sum(-1)); np.fill_diagonal(D,9)
 # --- porträttark: ett kvadratiskt utsnitt per person, rundat
 S=104; KOL=11; ark=Image.new('RGBA',(KOL*S,math.ceil(len(PERS)/KOL)*S),(0,0,0,0)); mask=Image.new('L',(S*4,S*4),0); ImageDraw.Draw(mask).ellipse((2,2,S*4-3,S*4-3),fill=255); mask=mask.resize((S,S),Image.LANCZOS)
 for i,p in enumerate(PERS):
@@ -127,6 +133,6 @@ for li,ut in((0,'data/relationer.json'),(1,'data/en/relationer.json')):
         ee.append([ix[a],ix[b],w,s,c]+([list(rikt)] if rikt else []))
     json.dump({'till':sist,'ark':{'src':'/img/relationer/portratt-v1.webp','s':S,'k':KOL},'grp':[[x[0],x[1+li]] for x in GRP],'n':nn,'e':ee},open(os.path.join(PUB,ut),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     print(ut,len(nn),'punkter',len(ee),'bågar',os.path.getsize(os.path.join(PUB,ut)),'byte')
-print(collections.Counter(o['g'] for o in N),collections.Counter(e[4] for e in E),'till och med',sist,'minsta avstånd',round(D.min(),3))
+print(collections.Counter(o['g'] for o in N),collections.Counter(e[4] for e in E),'till och med',sist,'minsta avstånd mellan ansikten',round(D.min(),3))
 print('utan båge:',[o['id'] for o in N if o['g']=='person' and not any(o['id'] in e[:2] for e in E)])
 print('saknar engelska:',len(saknas),sorted(saknas,key=len)[:60])

@@ -9,39 +9,39 @@
   var T = {
     sv: {
       loc: 'sv-SE', src: '/data/relationer.json', k: 'Relationer', h: 'Kollektivets väv',
-      p: 'Varje ansikte är någon i kollektivet. En båge betyder att två personer har kommenterat varandras inlägg. Ju fler kommentarer, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram, och med dem platser, låtar och arbetsprov.',
+      p: 'Varje ansikte är någon i kollektivet. En båge betyder att minst en av dem har kommenterat den andras inlägg. Ju fler kommentarer, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram, och med dem platser, låtar och arbetsprov.',
       ai: function (d) { return 'Alla utom Mattias Seger är AI-skapade, och kommentarerna likaså. Räknat till och med ' + d + '.'; },
       s1: 'punkter', s2: 'bågar', s3: 'kommentarer',
-      hint: 'Dra för att snurra, nyp för att zooma. Tryck på ett ansikte för att se relationerna, två gånger för att läsa om personen.',
+      hint: function (t) { return 'Dra för att snurra, zooma ' + (t ? 'med två fingrar' : 'med plus och minus') + '. Tryck på ett ansikte för att se relationerna, två gånger för att läsa om personen.'; },
       zin: 'Zooma in', zut: 'Zooma ut', pause: 'Stanna klotet', play: 'Låt klotet snurra', reset: 'Visa hela klotet',
       canvas: 'Ett klot med kollektivets medarbetare, team, favoritplatser, låtar och arbetsprov som punkter, sammanbundna med bågar. Samma innehåll finns som lista längre ned.',
       filt: 'Visa ett team eller ett slag', alla: 'Alla', list: 'Alla punkter som lista', och: 'och', stang: 'Stäng',
-      topp: 'Pratar mest med varandra', ggr: function (n) { return pl(n, 'en kommentar', 'kommentarer'); },
-      rel: function (n) { return n === 1 ? 'En kommentar mellan dem.' : 'De har kommenterat varandras inlägg ' + n + ' gånger.'; }, visas: function (k) { return ' Här är ' + (k === 1 ? 'en' : k === 2 ? 'två' : 'tre') + '.'; },
-      till: function (a, b) { return a + ' till ' + b; }, samtal: 'Samtalar mest med', fler: function (n) { return 'Visa ' + n + ' till'; },
-      inga: 'Inga samtal i flödet ännu.', ms: 'Mattias är en verklig person. Hans samtal visas inte här.', capp: function (n) { return n ? 'har samtalat med ' + pl(n, 'en person', 'personer') : 'inga samtal i flödet ännu'; }, capt: function (n) { return pl(n, 'en medlem', 'medlemmar'); }, capo: function (n) { return pl(n, 'en person', 'personer'); },
+      topp: 'Flest kommentarer mellan', ggr: function (n) { return pl(n, 'en kommentar', 'kommentarer'); },
+      rel: function (n, a, b) { return !a ? 'De har kommenterat varandras inlägg ' + n + ' gånger.' : a + ' har kommenterat inlägg av ' + b + (n === 1 ? ' en gång.' : ' ' + n + ' gånger.'); }, visas: function (k) { return ' Här är ' + (k === 1 ? 'en' : k === 2 ? 'två' : 'tre') + '.'; },
+      till: function (a, b) { return a + ' till ' + b; }, samtal: 'Flest kommentarer med', fler: function (n) { return 'Visa ' + n + ' till'; },
+      inga: 'Inga kommentarer i flödet ännu.', ms: 'Mattias är en verklig person. Hans kommentarer visas inte här.', capp: function (n) { return n ? 'kommentarer med ' + pl(n, 'en person', 'personer') : 'inga kommentarer i flödet ännu'; }, capt: function (n) { return pl(n, 'en medlem', 'medlemmar'); }, capo: function (n) { return pl(n, 'en person', 'personer'); },
       las: 'Läs mer', omk: 'Läs om ', prof: 'Till profilen', tprof: 'Till teamet', team: 'Team', med: 'Medlemmar', plats: 'Favoritplatser', musik: 'Band och låtar', prov: 'Arbetsprov',
       delas: 'Favoritplats för', spelar: 'Spelar här', lat: 'Låten hör till', provav: 'Arbetsprov av', provalt: 'AI-skapat arbetsprov: ', langd: 'Längd ',
       r: { plats: function (a, b) { return b + ' är en av favoritplatserna för ' + a + '.'; }, band: function (a, b) { return a + ' spelar i ' + b + '.'; }, lat: function (a, b) { return 'Låten ”' + b + '” hör till ' + a + '.'; }, prov: function (a, b) { return a + ' har gjort arbetsprovet.'; } },
-      tips: 'Tryck på ett annat ansikte för att se vad de har sagt till varandra.', q1: '”', q2: '”', svnot: '', fel: 'Klotet kunde inte laddas. Prova att ladda om sidan.', laddar: 'Klotet laddas …', ljus: 'Ljuset i kollektivet. Avbildas aldrig som människa.'
+      tips: 'Tryck på ett annat ansikte för att läsa kommentarerna mellan dem.', q1: '”', q2: '”', svnot: '', fel: 'Klotet kunde inte laddas. Prova att ladda om sidan.', laddar: 'Klotet laddas …', ljus: 'Ljuset i kollektivet. Avbildas aldrig som människa.'
     },
     en: {
       loc: 'en-GB', src: '/data/en/relationer.json', k: 'Relations', h: 'The weave of the collective',
-      p: 'Each face is someone in the collective. An arc means two people have commented on each other’s posts. The more comments, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear, and with them places, songs and work samples.',
+      p: 'Each face is someone in the collective. An arc means at least one of them has commented on the other’s posts. The more comments, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear, and with them places, songs and work samples.',
       ai: function (d) { return 'Everyone except Mattias Seger is AI-created, and so are the comments. Counted up to ' + d + '.'; },
       s1: 'points', s2: 'arcs', s3: 'comments',
-      hint: 'Drag to spin, pinch to zoom. Press a face to see its relations, twice to read about the person.',
+      hint: function (t) { return 'Drag to spin, zoom ' + (t ? 'with two fingers' : 'with plus and minus') + '. Press a face to see its relations, twice to read about the person.'; },
       zin: 'Zoom in', zut: 'Zoom out', pause: 'Stop the globe', play: 'Let the globe spin', reset: 'Show the whole globe',
       canvas: 'A globe with the members, teams, favourite places, songs and work samples of the collective as points, joined by arcs. The same content is available as a list further down.',
       filt: 'Show one team or one kind', alla: 'All', list: 'All points as a list', och: 'and', stang: 'Close',
-      topp: 'Talk the most with each other', ggr: function (n) { return pl(n, 'one comment', 'comments'); },
-      rel: function (n) { return n === 1 ? 'One comment between them.' : 'They have commented on each other’s posts ' + n + ' times.'; }, visas: function (k) { return ' Here ' + (k === 1 ? 'is one' : k === 2 ? 'are two' : 'are three') + '.'; },
-      till: function (a, b) { return a + ' to ' + b; }, samtal: 'Talks the most with', fler: function (n) { return 'Show ' + n + ' more'; },
-      inga: 'No conversations in the feed yet.', ms: 'Mattias is a real person. His conversations are not shown here.', capp: function (n) { return n ? 'has talked with ' + pl(n, 'one person', 'people') : 'no conversations in the feed yet'; }, capt: function (n) { return pl(n, 'one member', 'members'); }, capo: function (n) { return pl(n, 'one person', 'people'); },
+      topp: 'Most comments between', ggr: function (n) { return pl(n, 'one comment', 'comments'); },
+      rel: function (n, a, b) { return !a ? 'They have commented on each other’s posts ' + n + ' times.' : a + ' has commented on posts by ' + b + (n === 1 ? ' once.' : ' ' + n + ' times.'); }, visas: function (k) { return ' Here ' + (k === 1 ? 'is one' : k === 2 ? 'are two' : 'are three') + '.'; },
+      till: function (a, b) { return a + ' to ' + b; }, samtal: 'Most comments with', fler: function (n) { return 'Show ' + n + ' more'; },
+      inga: 'No comments in the feed yet.', ms: 'Mattias is a real person. His comments are not shown here.', capp: function (n) { return n ? 'comments with ' + pl(n, 'one person', 'people') : 'no comments in the feed yet'; }, capt: function (n) { return pl(n, 'one member', 'members'); }, capo: function (n) { return pl(n, 'one person', 'people'); },
       las: 'Read more', omk: 'Read about ', prof: 'Go to the profile', tprof: 'Go to the team', team: 'Team', med: 'Members', plats: 'Favourite places', musik: 'Bands and songs', prov: 'Work sample',
       delas: 'A favourite place of', spelar: 'Play here', lat: 'The song belongs to', provav: 'Work sample by', provalt: 'AI-created work sample: ', langd: 'Length ',
       r: { plats: function (a, b) { return b + ' is one of the favourite places of ' + a + '.'; }, band: function (a, b) { return a + ' plays in ' + b + '.'; }, lat: function (a, b) { return 'The song “' + b + '” belongs to ' + a + '.'; }, prov: function (a, b) { return a + ' made the work sample.'; } },
-      tips: 'Press another face to see what they have said to each other.', q1: '“', q2: '”', svnot: 'Comments that have not been translated are shown in Swedish.', fel: 'The globe could not be loaded. Try reloading the page.', laddar: 'Loading the globe …', ljus: 'The light of the collective. Never depicted as a human.'
+      tips: 'Press another face to read the comments between them.', q1: '“', q2: '”', svnot: 'Comments that have not been translated are shown in Swedish.', fel: 'The globe could not be loaded. Try reloading the page.', laddar: 'Loading the globe …', ljus: 'The light of the collective. Never depicted as a human.'
     }
   };
   /* teamfärgerna ur Väven 3.1 (public/css/vaven.css) */
@@ -53,12 +53,12 @@
   function html(lang) {
     var L = T[lang === 'en' ? 'en' : 'sv'];
     return '<section class="rk" aria-labelledby="rk-h" data-lang="' + (lang === 'en' ? 'en' : 'sv') + '" translate="no" data-innehall><div class="wrap rk-g">' +
-      '<div class="rk-txt"><span class="rk-k">' + L.k + '</span><h1 id="rk-h" tabindex="-1">' + L.h + '</h1><p>' + L.p + '</p><p class="rk-meta rk-ai"></p></div>' +
-      '<div class="rk-filt"><ul class="rk-stat" aria-hidden="true"></ul><div class="rk-chips" role="group" aria-label="' + L.filt + '"></div></div>' +
+      '<div class="rk-txt"><span class="rk-k">' + L.k + '</span><h1 id="rk-h" tabindex="-1">' + L.h + '</h1><p>' + L.p + '</p><p class="rk-meta rk-ai"></p><ul class="rk-stat" aria-hidden="true"></ul></div>' +
+      '<div class="rk-filt"><div class="rk-chips" role="group" aria-label="' + L.filt + '"></div></div>' +
       '<div class="rk-desc" hidden></div>' +
-      '<div class="rk-stage"><div class="rk-cw"><canvas class="rk-cv" role="img" aria-label="' + esc(L.canvas) + '"></canvas><div class="rk-lab" aria-hidden="true"></div></div>' +
+      '<div class="rk-stage"><div class="rk-duk"><div class="rk-cw"><canvas class="rk-cv" role="img" aria-label="' + esc(L.canvas) + '"></canvas><div class="rk-lab" aria-hidden="true"></div></div><div class="rk-zoom"><button type="button" class="rk-chip rk-z" data-z="-1" aria-label="' + L.zut + '">−</button><button type="button" class="rk-chip rk-z" data-z="1" aria-label="' + L.zin + '">+</button></div></div>' +
       '<p class="rk-hint">' + L.laddar + '</p><p class="rk-cap" hidden></p>' +
-      '<div class="rk-ctl"><button type="button" class="rk-chip rk-z" data-z="-1" aria-label="' + L.zut + '">−</button><button type="button" class="rk-chip rk-z" data-z="1" aria-label="' + L.zin + '">+</button><button type="button" class="rk-chip rk-spin" aria-pressed="false">' + L.pause + '</button><button type="button" class="rk-chip rk-reset" hidden>' + L.reset + '</button></div></div>' +
+      '<div class="rk-ctl"><button type="button" class="rk-chip rk-spin" aria-pressed="false">' + L.pause + '</button><button type="button" class="rk-chip rk-reset" hidden>' + L.reset + '</button></div></div>' +
       '<div class="rk-pane" tabindex="-1"></div>' +
       '</div><div class="wrap"><details class="rk-list"><summary>' + L.list + '</summary><div class="rk-list-in"></div></details></div></section>';
   }
@@ -78,7 +78,7 @@
     N.forEach(function (n) { n.r = n.g === 'team' ? 9 : n.pr ? 9.5 + 7 * Math.sqrt(n.c / maxc) : 5; });
     var totalt = E.reduce(function (s, e) { return s + (e[3] === 'samtal' ? e[2] : 0); }, 0);
 
-    var W = 0, H = 0, dpr = 1, k0 = 1, zoom = 1, zt = 1, ZMIN = 0.75, ZMAX = 2.6, yaw = 0, pitch = 0.2, vy = 0, vp = 0, sel = -1, sel2 = -1, hov = -1, filt = null;
+    var RAD = 0.335, W = 0, H = 0, dpr = 1, k0 = 1, zoom = 1, zt = 1, ZMIN = 0.75, ZMAX = 2.6, yaw = 0, pitch = 0.2, vy = 0, vp = 0, sel = -1, sel2 = -1, hov = -1, filt = null;
     var tgt = null, intro = 0, t0 = 0, last = 0, lastTouch = 0, spin = true, vis = false, dirty = true, raf = 0, hold = 0, slapp = 0;
     var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false }, calm = mq.matches;
     var pulses = [], lastDraw = 0, draws = 0;
@@ -91,7 +91,7 @@
       W = Math.max(260, Math.round(b.width)); H = W; k0 = Math.max(0.68, Math.min(1.05, W / 620)); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); wcache = {}; lab.classList.toggle('sm', W < 440); dirty = true;
     }
     function rot(p, k) { var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy, y = p[1] * cp - z * sp; z = p[1] * sp + z * cp; return [x * k, y * k, z * k]; }
-    function proj(v) { var R = W * 0.36 * zoom, s = 3.4 / (3.4 - v[2]); return [W / 2 + v[0] * R * s, H / 2 - v[1] * R * s, s, v[2]]; }
+    function proj(v) { var R = W * RAD * zoom, s = 3.4 / (3.4 - v[2]); return [W / 2 + v[0] * R * s, H / 2 - v[1] * R * s, s, v[2]]; }
     function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3); }
     function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
     function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')'; }
@@ -107,7 +107,7 @@
     N.forEach(function (n) { var e = document.createElement('span'); e.className = 'rk-l'; e.textContent = n.name; lab.appendChild(e); els.push(e); shown.push(0); });
     function lw(t, fs) { var w = wcache[fs + t]; if (w) return w; ctx.font = '600 ' + fs + 'px "Instrument Sans", system-ui, sans-serif'; return (wcache[fs + t] = Math.ceil(ctx.measureText(t).width)); }
     function pts(a, b, lift, k, steps) {
-      var om = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))), so = Math.sin(om) || 1e-6, h = lift * (0.08 + 0.30 * om / Math.PI), out = [], n; steps = Math.round(steps * (0.7 + 0.45 * om)); n = Math.max(2, Math.round(steps * k));
+      var om = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))), so = Math.sin(om) || 1e-6, h = lift * (0.07 + 0.24 * om / Math.PI), out = [], n; steps = Math.round(steps * (0.7 + 0.45 * om)); n = Math.max(2, Math.round(steps * k));
       for (var j = 0; j <= n; j++) { var t = j / steps, s1 = Math.sin((1 - t) * om) / so, s2 = Math.sin(t * om) / so, r = 1 + h * Math.sin(Math.PI * t); out.push(proj(rot([a[0] * s1 + b[0] * s2, a[1] * s1 + b[1] * s2, a[2] * s1 + b[2] * s2], r))); }
       return out;
     }
@@ -129,7 +129,7 @@
     function rad(n, q, j) { return n.r * k0 * q[2] * (zoom > 1 ? Math.pow(zoom, n.pr ? 0.55 : 0.2) : zoom) * (j === sel || j === sel2 ? 1.3 : 1) * (j === hov ? 1.12 : 1); }
 
     function draw(now) {
-      var k = intro, j, n, q, s, e, B = {}, R = W * 0.36 * zoom;
+      var k = intro, j, n, q, s, e, B = {}, R = W * RAD * zoom;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       var m, pv, pt, a1;
       for (m = -2; m <= 2; m++) { var la = m * 0.5236, cr = Math.cos(la), sr = Math.sin(la); pv = null; for (s = 0; s <= 28; s++) { a1 = s / 28 * 6.2832; pt = proj(rot([Math.cos(a1) * cr, sr, Math.sin(a1) * cr], 1)); if (pv && pt[3] > 0) put(B, 'g', rgba(INK, 0.07 * k), 1, pv, pt); pv = pt; } }
@@ -194,7 +194,7 @@
       if (tgt && now >= hold) { var dy = Math.atan2(Math.sin(tgt[0] - yaw), Math.cos(tgt[0] - yaw)), dp = tgt[1] - pitch, sp = calm ? 1 : Math.min(1, dt / 260); yaw += dy * sp; pitch += dp * sp; dirty = true; if (Math.abs(dy) < 0.002 && Math.abs(dp) < 0.002) tgt = null; }
       else if (Math.abs(vy) > 0.00002 || Math.abs(vp) > 0.00002) { yaw += vy * dt; pitch += vp * dt; var fr = Math.pow(0.9965, dt); vy *= fr; vp *= fr; dirty = true; }
       else if (spin && !calm && sel < 0 && now - lastTouch > 2400 && intro >= 1) { yaw += dt * 0.0001; dirty = true; }
-      if (Math.abs(zt - zoom) > 0.0015) { zoom += (zt - zoom) * (calm ? 1 : Math.min(1, dt / 160)); dirty = true; sec.querySelector('.rk-cw').classList.toggle('lins', zoom > 1.12); cv.style.backgroundSize = (zoom * 100) + '% ' + (zoom * 100) + '%'; var zb = sec.querySelectorAll('.rk-z'); zb[0].setAttribute('aria-disabled', String(zt <= ZMIN + 0.001)); zb[1].setAttribute('aria-disabled', String(zt >= ZMAX - 0.001)); }
+      if (Math.abs(zt - zoom) > 0.0015) { zoom += (zt - zoom) * (calm ? 1 : Math.min(1, dt / 160)); dirty = true; sec.querySelector('.rk-cw').classList.toggle('lins', zoom > 1.12); cv.style.backgroundSize = (zoom * 93) + '% ' + (zoom * 93) + '%'; var zb = sec.querySelectorAll('.rk-z'); zb[0].setAttribute('aria-disabled', String(zt <= ZMIN + 0.001)); zb[1].setAttribute('aria-disabled', String(zt >= ZMAX - 0.001)); }
       pitch = Math.max(-1.15, Math.min(1.15, pitch));
       var busy = drag || (tgt && now >= hold) || intro < 1 || Math.abs(zt - zoom) > 0.0015 || Math.abs(vy) > 0.00002;
       if (!calm) dirty = true;
@@ -257,7 +257,7 @@
       var ei = edgeOf(a, b); if (ei < 0) { select(b, fokus); return; }
       var e = E[ei], A = N[e[0]], B = N[e[1]], x = N[a], y = N[b], h; sel = a; sel2 = b; pulses.length = 0; lastTouch = performance.now(); hideDesc(); setAkt(); vrid([x.p[0] + y.p[0], x.p[1] + y.p[1], x.p[2] + y.p[2]]);
       h = '<div class="rk-top">' + (A.pr && B.pr ? '<span class="rk-tva">' + face(A, 72) + face(B, 72) + '</span>' : A.pr && !A.s ? face(A, 72) : '') + '<div><h2 tabindex="-1">' + esc(A.name) + ' ' + L.och + ' ' + esc(B.name) + '</h2></div></div>';
-      if (e[3] === 'samtal') { h += '<p>' + L.rel(e[2]) + (e[2] > e[4].length ? L.visas(e[4].length) : '') + '</p>' + (e[2] > 1 ? '<p class="rk-meta">' + esc(A.name) + ': ' + e[5][0] + ' · ' + esc(B.name) + ': ' + e[5][1] + '</p>' : '') + '<div class="rk-cit">' + e[4].map(function (c) { return citat(e, c); }).join('') + '</div>' + (L.svnot && e[4].some(function (c) { return c[3]; }) ? '<p class="rk-meta">' + L.svnot + '</p>' : ''); }
+      if (e[3] === 'samtal') { var en1 = !e[5][0] ? [B, A] : !e[5][1] ? [A, B] : []; h += '<p>' + L.rel(e[2], en1[0] && esc(en1[0].name), en1[1] && esc(en1[1].name)) + (e[4].length && e[2] > e[4].length ? L.visas(e[4].length) : '') + '</p>' + (!en1.length ? '<p class="rk-meta">' + esc(A.name) + ': ' + e[5][0] + ' · ' + esc(B.name) + ': ' + e[5][1] + '</p>' : '') + '<div class="rk-cit">' + e[4].map(function (c) { return citat(e, c); }).join('') + '</div>' + (L.svnot && e[4].some(function (c) { return c[3]; }) ? '<p class="rk-meta">' + L.svnot + '</p>' : ''); }
       else h += '<p>' + esc(L.r[e[3]](A.name, B.name)) + '</p>' + (B.img ? bild(B) : '') + (B.ljud ? '<audio controls preload="none" src="' + esc(B.ljud) + '" aria-label="' + esc(B.name) + '"></audio>' : '');
       pane.innerHTML = h + '<div class="rk-nb">' + chip(a) + chip(b) + '</div>';
       capt('<b>' + esc(A.name) + ' ' + L.och + ' ' + esc(B.name) + '</b> <span>' + (e[3] === 'samtal' ? L.ggr(e[2]) : '') + '</span>'); ctl();
@@ -275,7 +275,7 @@
     $('.rk-stat').innerHTML = [[N.length, L.s1], [E.length, L.s2], [totalt, L.s3]].map(function (x) { return '<li><b>' + x[0].toLocaleString(L.loc) + '</b> ' + x[1] + '</li>'; }).join('');
     $('.rk-chips').innerHTML = '<button type="button" class="rk-chip" data-f="" aria-pressed="true">' + L.alla + '</button>' + N.filter(function (n) { return n.g === 'team'; }).map(function (n) { return '<button type="button" class="rk-chip" data-f="t:' + n.id + '" aria-pressed="false">' + prick(n) + esc(n.name) + '</button>'; }).join('') + D.grp.filter(function (g) { return g[0] !== 'team' && g[0] !== 'person'; }).map(function (g) { return '<button type="button" class="rk-chip" data-f="g:' + g[0] + '" aria-pressed="false"><i class="rk-dot rk-' + g[0] + '"></i>' + esc(g[1]) + '</button>'; }).join('');
     $('.rk-list-in').innerHTML = D.grp.map(function (g) { return '<h2 class="rk-sub">' + esc(g[1]) + '</h2><ul class="rk-ul">' + N.map(function (n, j) { return [n, j]; }).filter(function (x) { return x[0].g === g[0]; }).sort(function (a, b) { return a[0].name.localeCompare(b[0].name, L.loc); }).map(function (x) { return '<li><button type="button" data-n="' + x[1] + '" data-lista="1">' + esc(x[0].name) + '</button></li>'; }).join('') + '</ul>'; }).join('');
-    hint.textContent = L.hint; pane.innerHTML = start();
+    hint.textContent = L.hint(!!window.matchMedia && matchMedia('(pointer: coarse)').matches); pane.innerHTML = start();
 
     /* ---------- händelser ---------- */
     function pick(x, y) { var P = cv._P, best = -1, bd = 1e9; if (!P) return -1; for (var j = 0; j < N.length; j++) { var q = P[j]; if (q[3] < -0.02 || (nf[j] < 0.4 && !(akt[j] && (sel >= 0 || filt))) || (sel >= 0 && !akt[j] && nf[j] < 0.4)) continue; var d = Math.hypot(q[0] - x, q[1] - y), r = rad(N[j], q, j), v = d - r * 0.6 - (akt[j] ? 3 : 0); if (d < Math.max(r + 5, 20) && v < bd) { bd = v; best = j; } } return best; }

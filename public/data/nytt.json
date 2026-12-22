@@ -6,7 +6,7 @@
   {
    "datum": "2026-12-22",
    "titel": "Kollektivets väv: relationerna på ett klot",
-   "text": "Under Relationer finns nu alla i kollektivet på ett klot du kan snurra och zooma. En båge visar att två personer har kommenterat varandras inlägg, och trycker du på båda ser du vad de har sagt till varandra. Favoritplatser, låtar och arbetsprov kommer fram när du zoomar in. Alla i teamet utom Mattias Seger är AI-skapade karaktärer.",
+   "text": "Under Relationer finns nu alla i kollektivet på ett klot du kan snurra och zooma. En båge visar att minst en av två personer har kommenterat den andras inlägg, och trycker du på båda får du läsa kommentarerna. Favoritplatser, låtar och arbetsprov kommer fram när du zoomar in. Alla i teamet utom Mattias Seger är AI-skapade karaktärer.",
    "team": "Myceliet och Blomman",
    "status": "forhandsgranskning",
    "ai": true,
