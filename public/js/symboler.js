@@ -28,7 +28,8 @@
 
   /* Sigill för en medarbetare: samma uppbyggnad som Vreta Sound Systems musikersigill. */
   function sigil(namn, roll, element, farg){
-    var h = hash(namn + (roll || "")), n = 3 + h % 4, k = 5 + (h >> 3) % 9, step = 62 / n;
+    // Sigillet är personens eget och ska inte ändras när bandet byter namn (Husbandet heter Solvarv sedan 2026-12-22).
+    var h = hash(namn + String(roll || "").replace("Solvarv", "Husbandet")), n = 3 + h % 4, k = 5 + (h >> 3) % 9, step = 62 / n;
     var c = farg || EL[element] || "#E2C886", s = "";
     for(var i = 1; i <= n; i++){
       var r = 8 + i * step, shape;

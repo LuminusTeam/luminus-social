@@ -34,7 +34,7 @@
       return origSide().replace('<aside class="side">', '<aside class="side">' + groupsPanel());
     };
   }
-  function viewSolvarv() {
+  function viewHusbandet() {
     var all = (typeof TEAM !== 'undefined' && TEAM.people ? TEAM.people : []);
     function bandOf(p) { return p.band || (p.role === 'Solvarv' ? 'Solvarv' : ''); }
     function instr(p) { var r = p.role || ''; var i = r.indexOf(' · '); return i >= 0 ? r.slice(i + 3) : ''; }
@@ -79,7 +79,7 @@
   function fix() {
     if (location.hash !== '#husbandet' && location.hash !== '#vreta-sound-system') return;
     var app = document.getElementById('app');
-    if (app) app.innerHTML = viewSolvarv();
+    if (app) app.innerHTML = viewHusbandet();
     document.querySelectorAll('nav.main a').forEach(function (a) { a.removeAttribute('aria-current'); if (a.getAttribute('href') === '#vreta-sound-system') a.setAttribute('aria-current', 'page'); });
   }
   function addNav() {
