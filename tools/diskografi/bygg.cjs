@@ -31,6 +31,9 @@ const pid = {}; TEAM.people.forEach(p => { pid[p.name] = p.id; });
 const tid = {}; TEAM.teams.forEach(t => { tid['Team ' + t.name] = 'team-' + t.id; });
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const vem = n => { const x = pid[n] || tid[n]; if (!x) throw new Error('okänt namn på skivan: ' + n); return x; };
+/* en sång kan vara tillägnad någon utan profil (UTAN_PROFIL på skivsidan: ett band, eller en person som inte är införd än). Då har sången inget mål. */
+const UTAN = new Set(JSON.parse(/const UTAN_PROFIL = (\[.*?\]);/.exec(SV.src)[1]));
+const mal = n => { const x = pid[n] || tid[n]; if (!x && !UTAN.has(n)) throw new Error('okänt namn på skivan: ' + n); return x || null; };
 
 /* roller på baksidan. lat: står också på varje låt. tek: gäller låtarna, men står bara på skivan. */
 const LAT = ['Text', 'Sång', 'Gästsång, baryton', 'Didgeridoo', 'Sitar', 'Bas och tabla', 'Harmonium', 'Producent'], TEK = ['Inspelning och mix', 'Redigering', 'Mastering'];
@@ -41,17 +44,18 @@ const roller = SV.PERFORMERS.map(([r, v], n) => {
 const KOR = ['Kör', 'Choir'];
 
 const latar = {}, skivor = [], latId = [];
-SV.SONGS.forEach((s, i) => { const v = vem(SV.DEDI[i][0]); latId[i] = 'lat-' + slug(s[0]) + '-' + v; });
+SV.SONGS.forEach((s, i) => { const v = mal(SV.DEDI[i][0]) || 'utan-' + slug(SV.DEDI[i][0]); latId[i] = 'lat-' + slug(s[0]) + '-' + v; });
 SV.ALBUMS.forEach((a, n) => {
   if (!a.tracks.length) return;
   const b = EN.ALBUMS[n]; if (b.k !== a.k) throw new Error('skivorna har olika ordning');
   skivor.push({ k: a.k, id: 'skiva-' + a.k, namn: [a.name, b.name], kat: a.cat, status: [a.status, b.status], band: a.band || 'Solvarv', farg: a.ac, bild: '/img/skivor/' + a.k + '-v1.svg', spar: a.tracks.map(i => latId[i]) });
-  a.tracks.forEach((i, m) => { const s = SV.SONGS[i], e = EN.SONGS[i]; latar[latId[i]] = { t: s[0], te: e[0], v: s[2], bpm: s[1], ver: [s[3], e[3]], fil: '/audio/' + SV.FILES[i], s: a.k, nr: m + 1, till: vem(SV.DEDI[i][0]) }; });
+  a.tracks.forEach((i, m) => { const s = SV.SONGS[i], e = EN.SONGS[i]; latar[latId[i]] = { t: s[0], te: e[0], v: s[2], bpm: s[1], ver: [s[3], e[3]], fil: '/audio/' + SV.FILES[i], s: a.k, nr: m + 1, till: mal(SV.DEDI[i][0]) }; if (!latar[latId[i]].till) latar[latId[i]].tilln = SV.DEDI[i][0]; });
 });
 
 const pers = {}; TEAM.people.forEach(p => { pers[p.id] = { sk: [], kor: [], till: [], vag: [] }; });
 skivor.forEach(a => { roller.forEach((r, n) => r.vem.forEach(p => { const l = pers[p].sk; let x = l.find(y => y[0] === a.k); if (!x) l.push(x = [a.k, []]); x[1].push(n); })); });
 for (const [id, l] of Object.entries(latar)) {
+  if (!l.till) continue;
   if (!l.till.startsWith('team-')) { pers[l.till].till.push(id); continue; }
   const namn = TEAM.teams.find(t => 'team-' + t.id === l.till).name;
   l.kor = TEAM.people.filter(p => p.teams.includes(namn) && p.id !== MS && !p.special && !EFTER_TEAMSANGERNA.includes(p.id)).map(p => p.id);
@@ -84,7 +88,7 @@ function klot(f, L) {
   const lagg = n => { ix[n.id] = N.push(n) - 1; };
   skivor.forEach(a => lagg({ id: a.id, g: 'skiva', name: a.namn[L], p: null, kat: a.kat, st: a.status[L], band: a.band, img: a.bild, farg: a.farg, rol: roller.map(r => [r.r[L], r.vem.map(p => ix[p]), r.n]) }));
   for (const [id, l] of Object.entries(latar)) {
-    if (l.till.startsWith('team-')) lagg({ id, g: 'musik', name: l.t, p: null, ljud: l.fil, v: l.v });
+    if (!l.till || l.till.startsWith('team-')) lagg({ id, g: 'musik', name: l.t, p: null, ljud: l.fil, v: l.v });
     else if (ix[id] == null) { lagg({ id, g: 'musik', ny: 1, name: l.t, p: null, ljud: l.fil, v: l.v }); D.e.push([ix[l.till], ix[id], 1, 'lat', []]); } // utgiven efter att klotet byggdes
     N[ix[id]].nr = l.nr; if (L) N[ix[id]].te = l.te;
   }
@@ -96,7 +100,7 @@ function klot(f, L) {
   /* läge: det som redan ligger på klotet flyttas inte. Nya punkter dras mot sina låtar och sitt team och hålls isär från allt annat. */
   if (!nytt.klar) {
     const nya = N.slice(bas), P = N.map(n => n.p && n.p.slice()), dra = nya.map(n => {
-      if (n.g === 'musik') { const l = latar[n.id]; return [[ix[l.till], 1]].concat((l.kor || []).filter(p => N[ix[p]].h === l.till).map(p => [ix[p], .1])); }
+      if (n.g === 'musik') { const l = latar[n.id]; return [[ix[l.till || 'skiva-' + l.s], 1]].concat((l.kor || []).filter(p => N[ix[p]].h === l.till).map(p => [ix[p], .1])); }
       const a = skivor.find(x => x.id === n.id); return a.spar.map(s => [ix[s], 1]).concat(ix['team-' + a.k] != null ? [[ix['team-' + a.k], 2]] : []);
     });
     const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };

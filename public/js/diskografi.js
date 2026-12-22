@@ -26,10 +26,10 @@
     return [P[id] ? P[id].name : id, '#diskografi-' + id];
   }
   function lat(id, visaSkiva) {
-    var l = D.latar[id], a = sk(l.s), t = namn(l.till), pa = spelar === id && !ljud.paused;
+    var l = D.latar[id], a = sk(l.s), t = l.till ? namn(l.till) : [l.tilln || '', ''], pa = spelar === id && !ljud.paused;
     return '<li class="dg-lat"><button type="button" class="dg-spela" data-dgspela="' + esc(id) + '" aria-label="' + esc((pa ? L.pausa : L.spela) + l.t) + '">' + (pa ? '❚❚' : '▶') + '</button><div>' +
       '<a class="dg-t" lang="sv" href="' + VSS + '#skiva-' + l.s + '-lat-' + l.nr + '">' + esc(l.t) + '</a>' + (l.te ? ' <span class="hint">' + esc(l.te) + '</span>' : '') +
-      '<small>' + esc(l.v) + ' · ' + esc(l.ver) + ' · ' + (visaSkiva ? L.pa + ' <a href="' + VSS + '#skiva-' + l.s + '">' + esc(a.namn) + '</a>' : L.tillagnad + ' <a href="' + t[1] + '">' + esc(t[0]) + '</a>') + '</small></div></li>';
+      '<small>' + esc(l.v) + ' · ' + esc(l.ver) + ' · ' + (visaSkiva ? L.pa + ' <a href="' + VSS + '#skiva-' + l.s + '">' + esc(a.namn) + '</a>' : L.tillagnad + ' ' + (t[1] ? '<a href="' + t[1] + '">' + esc(t[0]) + '</a>' : esc(t[0]))) + '</small></div></li>';
   }
   function inre(id) {
     var me = D.personer[id], f = P[id].name.split(' ')[0], h = ''; if (!me) return '<p>' + L.inga + '</p>';

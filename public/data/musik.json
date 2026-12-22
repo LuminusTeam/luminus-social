@@ -502,5 +502,50 @@
   "langd": "4:29",
   "version": "Remix",
   "utgivning": "2026-12-22T14:00:00+01:00"
+ },
+ {
+  "person": "teo-lindberg",
+  "titel": "Hör skillnaden",
+  "fil": "/audio/teo-lindberg-hor-skillnaden-original-v1.mp3",
+  "bpm": 69,
+  "langd": "4:27",
+  "version": "Original",
+  "utgivning": "2026-12-22T15:30:00+01:00"
+ },
+ {
+  "person": "marco-bautista",
+  "titel": "Rörelse som bär",
+  "fil": "/audio/marco-bautista-rorelse-som-bar-original-v1.mp3",
+  "bpm": 74,
+  "langd": "4:42",
+  "version": "Original",
+  "utgivning": "2026-12-22T15:30:00+01:00"
+ },
+ {
+  "person": "selma-ahmadi",
+  "titel": "Vem får plats",
+  "fil": "/audio/selma-ahmadi-vem-far-plats-original-v1.mp3",
+  "bpm": 72,
+  "langd": "4:36",
+  "version": "Original",
+  "utgivning": "2026-12-22T15:30:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Stämd efter gehör",
+  "fil": "/audio/elsa-ryden-stamd-efter-gehor-original-v1.mp3",
+  "bpm": 62,
+  "langd": "5:18",
+  "version": "Original",
+  "utgivning": "2026-12-22T15:30:00+01:00"
+ },
+ {
+  "person": "oyunchimeg-tserendorj",
+  "titel": "En enda klang",
+  "fil": "/audio/oyunchimeg-tserendorj-en-enda-klang-original-v1.mp3",
+  "bpm": 69,
+  "langd": "3:24",
+  "version": "Original",
+  "utgivning": "2026-12-22T15:30:00+01:00"
  }
 ]
