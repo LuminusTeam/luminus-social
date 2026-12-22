@@ -502,5 +502,131 @@
   "langd": "4:29",
   "version": "Remix",
   "utgivning": "2026-12-22T14:00:00+01:00"
+ },
+ {
+  "person": "lucia-ferreira",
+  "titel": "Gnistan på hjul",
+  "fil": "/audio/lucia-ferreira-gnistan-pa-hjul-unplugged-v1.mp3",
+  "bpm": 81,
+  "langd": "4:20",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "sofia-marklund",
+  "titel": "Språng i luften",
+  "fil": "/audio/sofia-marklund-sprang-i-luften-unplugged-v1.mp3",
+  "bpm": 82,
+  "langd": "3:39",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "lina-morales",
+  "titel": "Strömmen och slaget",
+  "fil": "/audio/lina-morales-strommen-och-slaget-unplugged-v1.mp3",
+  "bpm": 84,
+  "langd": "3:34",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "kwame-mensah",
+  "titel": "Vaktens eld",
+  "fil": "/audio/kwame-mensah-vaktens-eld-unplugged-v1.mp3",
+  "bpm": 78,
+  "langd": "4:22",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "johanna-rehn",
+  "titel": "Eld på stigen",
+  "fil": "/audio/johanna-rehn-eld-pa-stigen-unplugged-v1.mp3",
+  "bpm": 78,
+  "langd": "3:46",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "felix-brandt",
+  "titel": "Luft som leker",
+  "fil": "/audio/felix-brandt-luft-som-leker-unplugged-v1.mp3",
+  "bpm": 80,
+  "langd": "3:49",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "david-ahl",
+  "titel": "Vind över vatten",
+  "fil": "/audio/david-ahl-vind-over-vatten-unplugged-v1.mp3",
+  "bpm": 80,
+  "langd": "3:31",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "rafael-costa",
+  "titel": "Rytmen håller",
+  "fil": "/audio/rafael-costa-rytmen-haller-unplugged-v1.mp3",
+  "bpm": 74,
+  "langd": "4:28",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "samuel-okafor",
+  "titel": "Laget spelar",
+  "fil": "/audio/samuel-okafor-laget-spelar-unplugged-v1.mp3",
+  "bpm": 76,
+  "langd": "3:19",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "emil-sjogren",
+  "titel": "Ord i händerna",
+  "fil": "/audio/emil-sjogren-ord-i-handerna-unplugged-v1.mp3",
+  "bpm": 74,
+  "langd": "4:09",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "fatima-nasser",
+  "titel": "Vinden före alla",
+  "fil": "/audio/fatima-nasser-vinden-fore-alla-unplugged-v1.mp3",
+  "bpm": 78,
+  "langd": "3:58",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "mykel",
+  "titel": "Eld i veden",
+  "fil": "/audio/mykel-eld-i-veden-unplugged-v1.mp3",
+  "bpm": 72,
+  "langd": "4:20",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "tor-ekvall",
+  "titel": "Eld och fjäll",
+  "fil": "/audio/tor-ekvall-eld-och-fjall-unplugged-v1.mp3",
+  "bpm": 72,
+  "langd": "3:58",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "maja-eklof",
+  "titel": "Inget går förlorat",
+  "fil": "/audio/maja-eklof-inget-gar-forlorat-unplugged-v1.mp3",
+  "bpm": 68,
+  "langd": "4:26",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
  }
 ]
