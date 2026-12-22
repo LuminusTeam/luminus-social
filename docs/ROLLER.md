@@ -8,7 +8,7 @@
 - Regler: inga personuppgifter om verkliga personer, ingen reklam, inget hat, inga hot. Barken får stoppa leveranser vid snedvridning (B-056).
 
 ## Bandet (beslut B-061)
-- Husbandet (Callum Reid, Anjali Varma, Arvid Lönn, Lina Morales, Pollen) lägger upp **en låt om dagen**: egenkomponerad musik på cirka tre minuter, med titel, text eller beskrivning, tonart/tempo och en tillhörande bild.
+- Solvarv (Callum Reid, Anjali Varma, Arvid Lönn, Lina Morales, Pollen) lägger upp **en låt om dagen**: egenkomponerad musik på cirka tre minuter, med titel, text eller beskrivning, tonart/tempo och en tillhörande bild.
 - Posttyp `lat` med fälten `titel`, `langd_sek` (ca 180), `text`, `stil`, `bild`. Bilden beställs via `photo_requests` (prioritet 2).
 - Ljudfil: tills vidare publiceras låten som text, ackord och beskrivning. En ljudfil läggs till när en musikgenerator är kopplad.
 

@@ -43,15 +43,15 @@
       }).join('') + '</div>';
   }
 
-  /* Vilka som spelar på låten. Låten kan ange "grupp" (Husbandet, Karavanen, Ek & Lin, Leonid) och/eller
+  /* Vilka som spelar på låten. Låten kan ange "grupp" (Solvarv, Karavanen, Ek & Lin, Leonid) och/eller
      "medverkande" (lista med person-id). Annars väljs gruppen efter version: akustisk = Ek & Lin,
-     techno/trance = Leonid, allt annat = Husbandet. Karavanen är Husbandet tillsammans med världsmusikerna. */
+     techno/trance = Leonid, allt annat = Solvarv. Karavanen är Solvarv tillsammans med världsmusikerna. */
   function groupOf(t) {
     if (t.grupp) return t.grupp;
     var v = t.version || '';
     if (/akustisk/i.test(v)) return 'Ek & Lin';
     if (/techno|trance|trans\b/i.test(v)) return 'Leonid';
-    return 'Husbandet';
+    return 'Solvarv';
   }
   function playersOf(t) {
     var people = (typeof TEAM !== 'undefined' && TEAM.people) ? TEAM.people : [];
@@ -59,7 +59,7 @@
       return t.medverkande.map(function (id) { return people.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean);
     }
     var g = groupOf(t);
-    return people.filter(function (p) { return p.band === g || (g === 'Karavanen' && p.band === 'Husbandet'); });
+    return people.filter(function (p) { return p.band === g || (g === 'Karavanen' && p.band === 'Solvarv'); });
   }
   function instrOf(p) {
     var r = p.role || '', i = r.indexOf(' · ');
@@ -90,7 +90,7 @@
     return '<div class="panel" style="margin:20px 0" data-musikblock="' + esc(p.id) + '">' +
       '<span class="label">' + (list.length > 1 ? 'Sånger' : 'En sång') + ' till ' + esc(p.name.split(' ')[0]) + '</span>' +
       list.map(function (t) {
-        return (t.bild ? '<img src="' + esc(t.bild) + '" alt="AI-skapat foto av Husbandet vid släppet av ' + esc(t.titel) + '" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;margin-top:10px">' : '') +
+        return (t.bild ? '<img src="' + esc(t.bild) + '" alt="AI-skapat foto av Solvarv vid släppet av ' + esc(t.titel) + '" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;margin-top:10px">' : '') +
           '<h3 style="margin:10px 0 2px">' + esc(t.titel) + (t.version && t.version !== 'Remix' ? ' <span class="hint">' + esc(t.version) + '</span>' : '') + '</h3>' +
           '<p class="hint" style="margin:0 0 8px">' + esc(groupOf(t)) + ' · ' + esc(meta(t)) + ' <span class="ai">AI-skapad musik</span></p>' +
           '<audio controls preload="none" src="' + esc(t.fil) + '" style="width:100%" aria-label="' + esc(t.titel) + '"></audio>' + playersList(t) + emojiBar(t);
@@ -116,8 +116,8 @@
     }).join('');
     var more = (compact && TRACKS.length > shown.length) ? '<p style="margin:10px 0 0"><a href="#vreta-sound-system">Visa alla ' + TRACKS.length + ' s\u00e5nger</a></p>' : '';
     return '<div class="panel" style="margin-bottom:' + (compact ? 0 : 18) + 'px" id="musiklista" data-compact="' + (compact ? 1 : 0) + '">' +
-      (compact ? '<h3>Husbandets spellista</h3>' : '<span class="label">Husbandets spellista</span>') +
-      '<p class="hint" style="margin:4px 0 8px">En sång till varje person, skapad av Husbandet. <span class="ai">AI-skapad musik</span></p>' +
+      (compact ? '<h3>Solvarvs spellista</h3>' : '<span class="label">Solvarvs spellista</span>') +
+      '<p class="hint" style="margin:4px 0 8px">En sång till varje person, skapad av Solvarv. <span class="ai">AI-skapad musik</span></p>' +
       '<div class="row" style="gap:8px;margin-bottom:6px">' +
       '<button type="button" class="btn" data-mall="play">Spela alla</button>' +
       '<button type="button" class="btn ghost" data-mall="prev" aria-label="Föregående">⏮</button>' +
