@@ -21,10 +21,10 @@
     "Lunden":   {farg: "#A6D17F", motiv: "lunden",   ord: "Att öva tillsammans"},
     "Barken":   {farg: "#D49A6A", motiv: "barken",   ord: "Att skydda"},
     "Pollen":   {farg: "#EBC765", motiv: "pollen",   ord: "Att sprida"},
-    "Trädgård och fastighet": {farg: "#9DBF7A", motiv: "tradgard", ord: "Det som växer fram"},
-    "Hantverk och konst":     {farg: "#E3A86B", motiv: "hantverk", ord: "Det som görs för hand"}
+    "Myllan":   {farg: "#9DBF7A", motiv: "tradgard", ord: "Det som växer fram"},
+    "Frukten":  {farg: "#E3A86B", motiv: "hantverk", ord: "Det som görs för hand"}
   };
-  var ORDNING = ["Etern", "Källan", "Myceliet", "Blomman", "Lunden", "Barken", "Pollen", "Trädgård och fastighet", "Hantverk och konst"];
+  var ORDNING = ["Etern", "Källan", "Myceliet", "Blomman", "Lunden", "Barken", "Pollen", "Myllan", "Frukten"];
 
   /* Sigill för en medarbetare: samma uppbyggnad som Vreta Sound Systems musikersigill. */
   function sigil(namn, roll, element, farg){

@@ -20,6 +20,7 @@ En båge är något som går att belägga på sajten:
   person – band     personen spelar i bandet
   person – låt      låten är personens egen
   person – prov     arbetsprovet är personens
+Skivor, teamsånger och vem som har gjort vad på dem läggs till av tools/diskografi/bygg.cjs, som körs sist.
 Bara teamets AI-skapade karaktärer räknas. Besökares kommentarer tas aldrig med. Mattias är en verklig person:
 hans plats visas aldrig och han citeras inte.
 """
@@ -139,3 +140,6 @@ for li,ut in((0,'data/relationer.json'),(1,'data/en/relationer.json')):
 print(collections.Counter(o['g'] for o in N),collections.Counter(e[4] for e in E),'till och med',sist,'minsta avstånd mellan ansikten',round(D.min(),3))
 print('utan båge:',[o['id'] for o in N if o['g']=='person' and not any(o['id'] in e[:2] for e in E)])
 print('saknar engelska:',len(saknas),sorted(saknas,key=len)[:60])
+# --- skivor, teamsånger och bidrag läggs ovanpå, ur skivornas baksidor
+import subprocess
+subprocess.run(['node',os.path.join(ROT,'tools/diskografi/bygg.cjs')],check=True)

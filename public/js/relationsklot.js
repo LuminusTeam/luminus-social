@@ -9,38 +9,38 @@
   var T = {
     sv: {
       loc: 'sv-SE', src: '/data/relationer.json', k: 'Relationer', h: 'Kollektivets väv',
-      p: 'Varje ansikte är någon i kollektivet. En båge betyder att minst en av dem har kommenterat den andras inlägg. Ju fler kommentarer, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram, och med dem platser, låtar och arbetsprov.',
+      p: 'Varje ansikte är någon i kollektivet. En båge betyder att minst en av dem har kommenterat den andras inlägg. Ju fler kommentarer, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram, och med dem platser, låtar och arbetsprov. De runda skivorna är Vreta Sound Systems utgivna skivor.',
       ai: function (d) { return 'Alla utom Mattias Seger är AI-skapade, och kommentarerna likaså. Räknat till och med ' + d + '.'; },
       s1: 'punkter', s2: 'bågar', s3: 'kommentarer',
       hint: function (t) { return 'Dra för att snurra, zooma ' + (t ? 'med två fingrar' : 'med plus och minus') + '. Tryck på ett ansikte för att se relationerna, två gånger för att läsa om personen.'; },
       zin: 'Zooma in', zut: 'Zooma ut', pause: 'Stanna klotet', play: 'Låt klotet snurra', reset: 'Visa hela klotet',
-      canvas: 'Ett klot med kollektivets medarbetare, team, favoritplatser, låtar och arbetsprov som punkter, sammanbundna med bågar. Samma innehåll finns som lista längre ned.',
+      canvas: 'Ett klot med kollektivets medarbetare, team, favoritplatser, skivor, låtar och arbetsprov som punkter, sammanbundna med bågar. Samma innehåll finns som lista längre ned.',
       filt: 'Visa ett team eller ett slag', alla: 'Alla', list: 'Alla punkter som lista', och: 'och', stang: 'Stäng',
       topp: 'Flest kommentarer mellan', ggr: function (n) { return pl(n, 'en kommentar', 'kommentarer'); },
       rel: function (n, a, b) { return !a ? 'De har kommenterat varandras inlägg ' + n + ' gånger.' : a + ' har kommenterat inlägg av ' + b + (n === 1 ? ' en gång.' : ' ' + n + ' gånger.'); }, visas: function (k) { return ' Här är ' + (k === 1 ? 'en' : k === 2 ? 'två' : 'tre') + '.'; },
       till: function (a, b) { return a + ' till ' + b; }, samtal: 'Flest kommentarer med', fler: function (n) { return 'Visa ' + n + ' till'; },
       inga: 'Inga kommentarer i flödet ännu.', ms: 'Mattias är en verklig person. Hans kommentarer visas inte här.', capp: function (n) { return n ? 'kommentarer med ' + pl(n, 'en person', 'personer') : 'inga kommentarer i flödet ännu'; }, capt: function (n) { return pl(n, 'en medlem', 'medlemmar'); }, capo: function (n) { return pl(n, 'en person', 'personer'); },
       las: 'Läs mer', omk: 'Läs om ', prof: 'Till profilen', tprof: 'Till teamet', team: 'Team', med: 'Medlemmar', plats: 'Favoritplatser', musik: 'Band och låtar', prov: 'Arbetsprov',
-      delas: 'Favoritplats för', spelar: 'Spelar här', lat: 'Låten hör till', provav: 'Arbetsprov av', provalt: 'AI-skapat arbetsprov: ', langd: 'Längd ',
-      r: { plats: function (a, b) { return b + ' är en av favoritplatserna för ' + a + '.'; }, band: function (a, b) { return a + ' spelar i ' + b + '.'; }, lat: function (a, b) { return 'Låten ”' + b + '” hör till ' + a + '.'; }, prov: function (a, b) { return a + ' har gjort arbetsprovet.'; } },
+      delas: 'Favoritplats för', spelar: 'Spelar här', lat: 'Låten hör till', paskiva: 'På skivan', skapad: 'Har skapat låten', kor: 'Sjunger i kören', medv: 'Medverkande', latar: 'Låtar', disk: 'Diskografi', tdisk: 'Hela diskografin', tskiva: 'Till skivan', tsang: 'Teamets sång', vss: '/vreta-sound-system', caps: function (l, p) { return pl(l, 'en låt', 'låtar') + ', ' + p + ' medverkande'; }, provav: 'Arbetsprov av', provalt: 'AI-skapat arbetsprov: ', langd: 'Längd ',
+      r: { plats: function (a, b) { return b + ' är en av favoritplatserna för ' + a + '.'; }, band: function (a, b) { return a + ' spelar i ' + b + '.'; }, lat: function (a, b) { return 'Låten ”' + b + '” hör till ' + a + '.'; }, prov: function (a, b) { return a + ' har gjort arbetsprovet.'; }, skiva: function (a, b, r) { return a + ' på skivan ' + b + ': ' + r + '.'; }, spar: function (a, b) { return 'Låten ”' + a + '” finns på skivan ' + b + '.'; }, kor: function (a, b) { return a + ' sjunger i kören på ”' + b + '”.'; }, teamlat: function (a, b) { return '”' + b + '” är teamets egen sång.'; } },
       tips: 'Tryck på ett annat ansikte för att läsa kommentarerna mellan dem.', q1: '”', q2: '”', intern: 'Kommentaren handlar om internt arbete och citeras inte här.', svnot: '', fel: 'Klotet kunde inte laddas. Prova att ladda om sidan.', laddar: 'Klotet laddas …', ljus: 'Ljuset i kollektivet. Avbildas aldrig som människa.'
     },
     en: {
       loc: 'en-GB', src: '/data/en/relationer.json', k: 'Relations', h: 'The weave of the collective',
-      p: 'Each face is someone in the collective. An arc means at least one of them has commented on the other’s posts. The more comments, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear, and with them places, songs and work samples.',
+      p: 'Each face is someone in the collective. An arc means at least one of them has commented on the other’s posts. The more comments, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear, and with them places, songs and work samples. The round discs are the albums released by Vreta Sound System.',
       ai: function (d) { return 'Everyone except Mattias Seger is AI-created, and so are the comments. Counted up to ' + d + '.'; },
       s1: 'points', s2: 'arcs', s3: 'comments',
       hint: function (t) { return 'Drag to spin, zoom ' + (t ? 'with two fingers' : 'with plus and minus') + '. Press a face to see its relations, twice to read about the person.'; },
       zin: 'Zoom in', zut: 'Zoom out', pause: 'Stop the globe', play: 'Let the globe spin', reset: 'Show the whole globe',
-      canvas: 'A globe with the members, teams, favourite places, songs and work samples of the collective as points, joined by arcs. The same content is available as a list further down.',
+      canvas: 'A globe with the members, teams, favourite places, albums, songs and work samples of the collective as points, joined by arcs. The same content is available as a list further down.',
       filt: 'Show one team or one kind', alla: 'All', list: 'All points as a list', och: 'and', stang: 'Close',
       topp: 'Most comments between', ggr: function (n) { return pl(n, 'one comment', 'comments'); },
       rel: function (n, a, b) { return !a ? 'They have commented on each other’s posts ' + n + ' times.' : a + ' has commented on posts by ' + b + (n === 1 ? ' once.' : ' ' + n + ' times.'); }, visas: function (k) { return ' Here ' + (k === 1 ? 'is one' : k === 2 ? 'are two' : 'are three') + '.'; },
       till: function (a, b) { return a + ' to ' + b; }, samtal: 'Most comments with', fler: function (n) { return 'Show ' + n + ' more'; },
       inga: 'No comments in the feed yet.', ms: 'Mattias is a real person. His comments are not shown here.', capp: function (n) { return n ? 'comments with ' + pl(n, 'one person', 'people') : 'no comments in the feed yet'; }, capt: function (n) { return pl(n, 'one member', 'members'); }, capo: function (n) { return pl(n, 'one person', 'people'); },
       las: 'Read more', omk: 'Read about ', prof: 'Go to the profile', tprof: 'Go to the team', team: 'Team', med: 'Members', plats: 'Favourite places', musik: 'Bands and songs', prov: 'Work sample',
-      delas: 'A favourite place of', spelar: 'Play here', lat: 'The song belongs to', provav: 'Work sample by', provalt: 'AI-created work sample: ', langd: 'Length ',
-      r: { plats: function (a, b) { return b + ' is one of the favourite places of ' + a + '.'; }, band: function (a, b) { return a + ' plays in ' + b + '.'; }, lat: function (a, b) { return 'The song “' + b + '” belongs to ' + a + '.'; }, prov: function (a, b) { return a + ' made the work sample.'; } },
+      delas: 'A favourite place of', spelar: 'Play here', lat: 'The song belongs to', paskiva: 'On the album', skapad: 'Made the song', kor: 'Sing in the choir', medv: 'Credits', latar: 'Songs', disk: 'Discography', tdisk: 'The full discography', tskiva: 'Go to the album', tsang: 'The team’s song', vss: '/vreta-sound-system/en', caps: function (l, p) { return pl(l, 'one song', 'songs') + ', ' + p + ' credited'; }, provav: 'Work sample by', provalt: 'AI-created work sample: ', langd: 'Length ',
+      r: { plats: function (a, b) { return b + ' is one of the favourite places of ' + a + '.'; }, band: function (a, b) { return a + ' plays in ' + b + '.'; }, lat: function (a, b) { return 'The song “' + b + '” belongs to ' + a + '.'; }, prov: function (a, b) { return a + ' made the work sample.'; }, skiva: function (a, b, r) { return a + ' on the album ' + b + ': ' + r + '.'; }, spar: function (a, b) { return 'The song “' + a + '” is on the album ' + b + '.'; }, kor: function (a, b) { return a + ' sings in the choir on “' + b + '”.'; }, teamlat: function (a, b) { return '“' + b + '” is the team’s own song.'; } },
       tips: 'Press another face to read the comments between them.', q1: '“', q2: '”', intern: 'The comment is about internal work and is not quoted here.', svnot: 'Comments that have not been translated are shown in Swedish.', fel: 'The globe could not be loaded. Try reloading the page.', laddar: 'Loading the globe …', ljus: 'The light of the collective. Never depicted as a human.'
     }
   };
@@ -75,7 +75,7 @@
     var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(4711);
     N.forEach(function (n) { var a = rnd() * 6.283, b = Math.acos(2 * rnd() - 1), r = 1.7 + rnd() * 1.3; n.s0 = [r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)]; n.dl = rnd() * 0.35; });
     var maxc = Math.max.apply(null, N.map(function (n) { return n.c; }).concat([1]));
-    N.forEach(function (n) { n.r = n.g === 'team' ? 9 : n.pr ? 9.5 + 7 * Math.sqrt(n.c / maxc) : 5; });
+    N.forEach(function (n) { n.r = n.g === 'team' ? 9 : n.g === 'skiva' ? 8.5 : n.pr ? 9.5 + 7 * Math.sqrt(n.c / maxc) : 5; });
     var totalt = E.reduce(function (s, e) { return s + (e[3] === 'samtal' ? e[2] : 0); }, 0);
 
     var RAD = 0.335, W = 0, H = 0, dpr = 1, k0 = 1, zoom = 1, zt = 1, ZMIN = 0.75, ZMAX = 2.6, yaw = 0, pitch = 0.2, vy = 0, vp = 0, sel = -1, sel2 = -1, hov = -1, filt = null;
@@ -136,7 +136,7 @@
       stroke(B);
       var P = N.map(function (o) { return proj(rot(pos(o, k), 1)); });
       var ak = ease((k - 0.55) / 0.45);
-      for (j = 0; j < N.length; j++) nf[j] = N[j].pr || N[j].g === 'team' ? 1 : clamp((zoom - 1.2) / 0.3);
+      for (j = 0; j < N.length; j++) nf[j] = N[j].pr || N[j].g === 'team' || N[j].g === 'skiva' ? 1 : clamp((zoom - 1.2) / 0.3);
       if (ak > 0) {
         B = {}; ctx.lineJoin = 'round';
         for (j = 0; j < E.length; j++) {
@@ -165,6 +165,7 @@
           if (arkOk) { ctx.globalAlpha = a; ctx.fillStyle = BG; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill(); ctx.drawImage(ark, (n.a % D.ark.k) * D.ark.s, ((n.a / D.ark.k) | 0) * D.ark.s, D.ark.s, D.ark.s, q[0] - r, q[1] - r, r * 2, r * 2); ctx.globalAlpha = 1; }
         } else if (n.pr) { ctx.fillStyle = rgba('#E8B54A', 0.25 * a); ctx.beginPath(); ctx.arc(q[0], q[1], r * 1.7, 0, 6.2832); ctx.fill(); ctx.fillStyle = rgba(INK, a); ctx.beginPath(); ctx.arc(q[0], q[1], r * 0.6, 0, 6.2832); ctx.fill(); }
         else if (n.g === 'team') { ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill(); ctx.strokeStyle = rgba(INK, a); ctx.lineWidth = 2; ctx.stroke(); ctx.beginPath(); ctx.arc(q[0], q[1], r + 5, 0, 6.2832); ctx.lineWidth = 1; ctx.stroke(); }
+        else if (n.g === 'skiva') { ctx.fillStyle = rgba(BG, a); ctx.strokeStyle = rgba(n.farg, a); ctx.lineWidth = 1.5; [1, 0.72].forEach(function (f) { ctx.beginPath(); ctx.arc(q[0], q[1], r * f, 0, 6.2832); if (f === 1) ctx.fill(); ctx.stroke(); }); ctx.fillStyle = rgba(n.farg, a); ctx.beginPath(); ctx.arc(q[0], q[1], r * 0.42, 0, 6.2832); ctx.fill(); ctx.fillStyle = rgba(BG, a); ctx.beginPath(); ctx.arc(q[0], q[1], r * 0.1, 0, 6.2832); ctx.fill(); }
         else form(n, q[0], q[1], r, a);
         if (j === sel || j === sel2) { ctx.strokeStyle = rgba(INK, 0.95); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], r + 6, 0, 6.2832); ctx.stroke(); }
       }
@@ -174,7 +175,7 @@
         var la2 = ease((k - 0.75) / 0.25), cand = [], fs = W < 440 ? 12 : 13, boxes = [], max = (W < 440 ? 11 : 17) + (sel >= 0 ? 10 : 0) + (zoom > 1.4 ? 8 : 0);
         for (j = 0; j < N.length; j++) { q = P[j]; if (q[3] < 0.15 || !akt[j] || q[0] < 0 || q[0] > W || q[1] < 0 || q[1] > H || (sel < 0 && !filt && nf[j] < 0.6) || (zoom > 1.12 && Math.hypot(q[0] - W / 2, q[1] - H / 2) > W * 0.42)) continue; n = N[j]; cand.push([j, (j === sel || j === sel2 ? 1000 : 0) + (j === hov ? 500 : 0) + (n.g === 'team' ? 22 : n.r) + q[3] * 9 + (sel >= 0 && n.pr && sel2 < 0 && edgeOf(sel, j) >= 0 ? E[edgeOf(sel, j)][2] : 0)]); }
         cand.sort(function (a, b) { return b[1] - a[1]; }); [sel, sel2].forEach(function (x) { if (x >= 0) { var g = P[x], gr = rad(N[x], g, x) + 2; boxes.push([g[0] - gr, g[1] - gr, g[0] + gr, g[1] + gr]); max++; } });
-        boxes.push([W - 62, H - 106, W, H]); max++; /* zoomknapparna */ var ans = []; for (j = 0; j < N.length; j++) if (akt[j] && P[j][3] > 0.05 && nf[j] > 0.5 && (N[j].pr || N[j].g === 'team')) ans.push([P[j][0], P[j][1], rad(N[j], P[j], j) * 0.86, j]);
+        boxes.push([W - 62, H - 106, W, H]); max++; /* zoomknapparna */ var ans = []; for (j = 0; j < N.length; j++) if (akt[j] && P[j][3] > 0.05 && nf[j] > 0.5 && (N[j].pr || N[j].g === 'team' || N[j].g === 'skiva')) ans.push([P[j][0], P[j][1], rad(N[j], P[j], j) * 0.86, j]);
         for (o = 0; o < cand.length && boxes.length < max; o++) {
           j = cand[o][0]; n = N[j]; q = P[j]; var tw = lw(n.name, fs), rr = rad(n, q, j) + 7, hh = fs * 0.8, must = j === sel || j === sel2, bx = null, lx = 0, ly = 0;
           var op = [[q[0] - tw / 2, q[1] + rr + hh], [q[0] + rr, q[1]], [q[0] - rr - tw, q[1]], [q[0] - tw / 2, q[1] - rr - hh]];
@@ -212,7 +213,7 @@
     var pane = $('.rk-pane'), desc = $('.rk-desc'), cap = $('.rk-cap'), hint = $('.rk-hint'), resetBtn = $('.rk-reset'), spinBtn = $('.rk-spin');
     function edgeOf(a, b) { var nb = N[a].nb; for (var j = 0; j < nb.length; j++) if (nb[j][0] === b) return nb[j][1]; return -1; }
     function ctl() { spinBtn.hidden = calm || sel >= 0; }
-    function prick(n) { return n.pr && !n.s ? face(n, 28) : '<i class="rk-dot rk-' + n.g + '"' + (n.k ? ' style="background:' + farg(n) + '"' : '') + '></i>'; }
+    function prick(n) { return n.pr && !n.s ? face(n, 28) : '<i class="rk-dot rk-' + n.g + '"' + (n.k || n.farg ? ' style="' + (n.farg ? 'color:' + n.farg : 'background:' + farg(n)) + '"' : '') + '></i>'; }
     function face(n, s) { var f = s / D.ark.s; return '<i class="rk-face" style="width:' + s + 'px;height:' + s + 'px;background-image:url(' + D.ark.src + ');background-size:' + (D.ark.k * D.ark.s * f) + 'px auto;background-position:' + (-(n.a % D.ark.k) * s) + 'px ' + (-((n.a / D.ark.k) | 0) * s) + 'px;border-color:' + farg(n) + '"></i>'; }
     function chip(j, extra) { return '<button type="button" class="rk-chip" data-n="' + j + '"' + (extra || '') + '>' + prick(N[j]) + esc(N[j].name) + '</button>'; }
     function dag(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString(L.loc, { day: 'numeric', month: 'long', year: 'numeric' }); }
@@ -229,7 +230,7 @@
     function rad2(sj, x) { var e = E[x[1]], n = N[sj], m = N[x[0]]; return '<li><div class="rk-lr">' + chip(x[0]) + '<button type="button" class="rk-ggr" data-rel="' + x[0] + '" aria-label="' + esc(L.ggr(e[2]) + ': ' + n.name + ' ' + L.och + ' ' + m.name) + '">' + L.ggr(e[2]) + ' <span aria-hidden="true">→</span></button></div></li>'; }
     function panel(j) {
       var n = N[j], h = topp(n);
-      if (n.g === 'team') return h + (n.om ? '<p>' + esc(n.om[0][1]) + '</p>' : '') + '<p class="rk-go"><a href="#' + esc(n.id) + '">' + L.tprof + ' →</a></p>' + sub(L.med) + '<div class="rk-nb">' + n.kids.map(function (x) { return chip(x); }).join('') + '</div>';
+      if (n.g === 'team') return h + (n.om ? '<p>' + esc(n.om[0][1]) + '</p>' : '') + '<p class="rk-go"><a href="#' + esc(n.id) + '">' + L.tprof + ' →</a></p>' + (grannar(n, 'teamlat').length ? sub(L.tsang) + chips(grannar(n, 'teamlat')) : '') + sub(L.med) + '<div class="rk-nb">' + n.kids.map(function (x) { return chip(x); }).join('') + '</div>';
       if (n.pr) {
         h += '<p class="rk-go"><a href="#p-' + esc(n.id) + '">' + L.prof + ' →</a></p>' + (n.s ? '<p>' + L.ljus + '</p>' : '');
         h += '<div class="rk-nb">' + (n.lag || [n.h]).map(function (x) { return chip(idx[x]); }).join('') + (n.om && n.om.length ? '<button type="button" class="rk-chip rk-om">' + L.omk + esc(n.name.split(' ')[0]) + '</button>' : '') + '</div>';
@@ -237,12 +238,28 @@
         if (s.length) { h += '<p class="rk-meta rk-tips">' + L.tips + '</p>' + sub(L.samtal) + '<ul class="rk-rel">' + s.slice(0, f).map(function (x) { return rad2(j, x); }).join('') + '</ul>'; if (s.length > f) h += '<details class="rk-fler"><summary>' + L.fler(s.length - f) + '</summary><ul class="rk-rel">' + s.slice(f).map(function (x) { return rad2(j, x); }).join('') + '</ul></details>'; }
         else if (!n.s) h += '<p class="rk-meta">' + (n.id === 'mattias-seger' ? L.ms : L.inga) + '</p>';
         [['plats', ['plats']], ['musik', ['band', 'lat']]].forEach(function (z) { var l = n.nb.filter(function (x) { return z[1].indexOf(E[x[1]][3]) >= 0; }); if (l.length) h += sub(L[z[0]]) + '<div class="rk-nb">' + l.map(function (x) { return chip(x[0]); }).join('') + '</div>'; });
+        var ds = grannar(n, 'skiva'), dk = grannar(n, 'kor');
+        if (ds.length || dk.length) h += sub(L.disk) + (ds.length ? '<ul class="rk-rel">' + ds.map(function (x) { return '<li><div class="rk-lr">' + chip(x[0]) + '<span class="rk-meta">' + esc(E[x[1]][5]) + '</span></div></li>'; }).join('') + '</ul>' : '') + (dk.length ? sub(L.kor) + chips(dk) : '') + '<p class="rk-go"><a href="#diskografi-' + esc(n.id) + '">' + L.tdisk + ' →</a></p>';
         grannar(n, 'prov').forEach(function (x) { h += sub(L.prov) + bild(N[x[0]]); });
         return h;
       }
       if (n.g === 'prov') h += bild(n);
       if (n.ljud) h += '<audio controls preload="none" src="' + esc(n.ljud) + '" aria-label="' + esc(n.name) + '"></audio><p class="rk-meta">' + L.langd + esc(n.v) + '</p>';
+      if (n.g === 'skiva') return h + skivpanel(n);
+      if (n.ljud) return h + (n.te ? '<p class="rk-meta">' + esc(n.te) + '</p>' : '') + latpanel(n);
       return h + sub(n.g === 'plats' ? L.delas : n.b ? L.spelar : n.g === 'musik' ? L.lat : L.provav) + '<div class="rk-nb">' + n.nb.map(function (x) { return chip(x[0]); }).join('') + '</div>';
+    }
+    function rader(l) { return '<dl class="rk-roll">' + l.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd class="rk-nb">' + r[1].map(function (x) { return chip(x); }).join('') + '</dd></div>'; }).join('') + '</dl>'; }
+    function chips(l) { return '<div class="rk-nb">' + l.map(function (x) { return chip(x[0]); }).join('') + '</div>'; }
+    function skivlank(n, m) { return L.vss + '#' + n.id + (m ? '-lat-' + m : ''); }
+    function spar(n) { return grannar(n, 'spar').sort(function (a, b) { return N[a[0]].nr - N[b[0]].nr; }); }
+    function medv(n) { var u = {}; n.rol.forEach(function (r) { r[1].forEach(function (x) { u[x] = 1; }); }); return Object.keys(u).length; }
+    function skivpanel(n) {
+      return '<p class="rk-meta">' + esc(n.kat + ' · ' + n.st + ' · ' + n.band) + '</p><figure class="rk-fig rk-oms"><img src="' + esc(n.img) + '" alt="" width="600" height="600" decoding="async"></figure><p class="rk-go"><a href="' + skivlank(n) + '">' + L.tskiva + ' →</a></p>' + sub(L.latar) + chips(spar(n)) + sub(L.medv) + rader(n.rol);
+    }
+    function latpanel(n) {
+      var a = grannar(n, 'spar').map(function (x) { return x[0]; }), s = N[a[0]], agare = n.nb.filter(function (x) { return /^(lat|teamlat)$/.test(E[x[1]][3]); }), kor = grannar(n, 'kor');
+      return sub(L.lat) + chips(agare) + (s ? sub(L.paskiva) + '<div class="rk-nb">' + chip(a[0]) + '</div><p class="rk-go"><a href="' + skivlank(s, n.nr) + '">' + L.tskiva + ' →</a></p>' + sub(L.skapad) + rader(s.rol.filter(function (r) { return r[2] > 0; })) : '') + (kor.length ? sub(L.kor) + chips(kor) : '');
     }
     function hideDesc() { desc.hidden = true; desc.innerHTML = ''; }
     function harFokus() { var a = document.activeElement; return !!a && (pane.contains(a) || cap.contains(a) || desc.contains(a) || a === resetBtn); }
@@ -252,7 +269,7 @@
       var had = harFokus(); sel = j; sel2 = -1; pulses.length = 0; lastTouch = performance.now(); hideDesc(); setAkt();
       if (j < 0) { pane.innerHTML = start(); cap.hidden = true; cap.innerHTML = ''; hint.hidden = false; tgt = null; ctl(); if (had) { if (!spinBtn.hidden) spinBtn.focus(); else pane.focus({ preventScroll: true }); } resetBtn.hidden = true; kick(); return; }
       var n = N[j]; vrid(n.p); pane.innerHTML = panel(j);
-      capt('<b>' + esc(n.name) + '</b> <span>' + (n.g === 'team' ? L.capt(n.kids.length) : n.pr ? (n.s || n.id === 'mattias-seger' ? '' : L.capp(grannar(n, 'samtal').length)) : L.capo(n.nb.length)) + '</span>'); ctl();
+      capt('<b>' + esc(n.name) + '</b> <span>' + (n.g === 'team' ? L.capt(n.kids.length) : n.pr ? (n.s || n.id === 'mattias-seger' ? '' : L.capp(grannar(n, 'samtal').length)) : n.g === 'skiva' ? L.caps(spar(n).length, medv(n)) : L.capo(n.nb.length)) + '</span>'); ctl();
       if (fokus) visa(pane.querySelector('h2')); kick();
     }
     function relate(a, b, fokus) {
@@ -260,7 +277,7 @@
       var e = E[ei], A = N[e[0]], B = N[e[1]], x = N[a], y = N[b], h; sel = a; sel2 = b; pulses.length = 0; lastTouch = performance.now(); hideDesc(); setAkt(); vrid([x.p[0] + y.p[0], x.p[1] + y.p[1], x.p[2] + y.p[2]]);
       h = '<div class="rk-top">' + (A.pr && B.pr ? '<span class="rk-tva">' + face(A, 72) + face(B, 72) + '</span>' : A.pr && !A.s ? face(A, 72) : '') + '<div><h2 tabindex="-1">' + esc(A.name) + ' ' + L.och + ' ' + esc(B.name) + '</h2></div></div>';
       if (e[3] === 'samtal') { var en1 = !e[5][0] ? [B, A] : !e[5][1] ? [A, B] : []; h += '<p>' + L.rel(e[2], en1[0] && esc(en1[0].name), en1[1] && esc(en1[1].name)) + (e[4].length && e[2] > e[4].length ? L.visas(e[4].length) : '') + '</p>' + (!en1.length ? '<p class="rk-meta">' + esc(A.name) + ': ' + e[5][0] + ' · ' + esc(B.name) + ': ' + e[5][1] + '</p>' : '') + (e[4].length ? '' : '<p class="rk-meta">' + L.intern + '</p>') + '<div class="rk-cit">' + e[4].map(function (c) { return citat(e, c); }).join('') + '</div>' + (L.svnot && e[4].some(function (c) { return c[3]; }) ? '<p class="rk-meta">' + L.svnot + '</p>' : ''); }
-      else h += '<p>' + esc(L.r[e[3]](A.name, B.name)) + '</p>' + (B.img ? bild(B) : '') + (B.ljud ? '<audio controls preload="none" src="' + esc(B.ljud) + '" aria-label="' + esc(B.name) + '"></audio>' : '');
+      else h += '<p>' + esc(L.r[e[3]](A.name, B.name, e[5])) + '</p>' + (B.g === 'prov' ? bild(B) : '') + (B.ljud ? '<audio controls preload="none" src="' + esc(B.ljud) + '" aria-label="' + esc(B.name) + '"></audio>' : '');
       pane.innerHTML = h + '<div class="rk-nb">' + chip(a) + chip(b) + '</div>';
       capt('<b>' + esc(A.name) + ' ' + L.och + ' ' + esc(B.name) + '</b> <span>' + (e[3] === 'samtal' ? L.ggr(e[2]) : '') + '</span>'); ctl();
       if (fokus) visa(pane.querySelector('h2')); kick();

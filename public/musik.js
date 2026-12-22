@@ -125,6 +125,7 @@
       '</div>' + rows + more + '</div>';
   }
   window.musikPlaylistPanel = playlistPanel;
+  window.musikPausa = function () { audio.pause(); };
   function refreshList() {
     var el = document.getElementById('musiklista');
     if (el) el.outerHTML = playlistPanel(el.getAttribute('data-compact') === '1');
@@ -133,10 +134,11 @@
   function play(i) {
     if (i < 0 || i >= TRACKS.length) return;
     if (i === cur && audio.src) {
-      if (audio.paused) audio.play(); else audio.pause();
+      if (audio.paused) { if (window.Diskografi) window.Diskografi.pausa(); audio.play(); } else audio.pause();
       return;
     }
     cur = i;
+    if (window.Diskografi) window.Diskografi.pausa();
     audio.src = TRACKS[i].fil;
     audio.play().catch(function () {});
     refreshList();
@@ -163,7 +165,7 @@
     var origTab = profileTab;
     profileTab = function (p, tab) {
       var html = origTab(p, tab);
-      if (['profil', 'hylla', 'kalender', 'inlagg', 'skriv'].indexOf(tab) >= 0) return html;
+      if (['profil', 'diskografi', 'hylla', 'kalender', 'inlagg', 'skriv'].indexOf(tab) >= 0) return html;
       return html + personBlock(p);
     };
   }
