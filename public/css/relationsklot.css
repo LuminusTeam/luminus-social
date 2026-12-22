@@ -2,8 +2,8 @@
    Ytan är mörk både dag och natt, så att ansiktena och bågarna syns lika bra.
    Direction, Ideas, text and design by MS, editing and generation by AI */
 .rk{--rk-bg:#141210;--rk-yta:#211D19;--rk-ink:#F4EEE6;--rk-dov:#BDB5AA;--rk-linje:#3A342D;--rk-guld:#E8B54A;background:var(--rk-bg);color:var(--rk-ink);padding-block:40px 56px;overflow-x:clip;font-family:var(--f-body)}
-.rk-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"txt stage" "filt stage" "desc stage" "pane stage";grid-template-rows:auto auto auto 1fr;gap:20px 48px;align-items:start}
-.rk-txt{grid-area:txt}.rk-filt{grid-area:filt}.rk-desc{grid-area:desc}.rk-stage{grid-area:stage;min-width:0}.rk-pane{grid-area:pane;min-width:0}
+.rk-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"txt stage" "stat stage" "filt stage" "desc stage" "pane stage";grid-template-rows:auto auto auto auto 1fr;gap:20px 48px;align-items:start}
+.rk-txt{grid-area:txt}.rk-stat{grid-area:stat}.rk-filt{grid-area:filt}.rk-desc{grid-area:desc}.rk-stage{grid-area:stage;min-width:0}.rk-pane{grid-area:pane;min-width:0}
 .rk h1{font-size:clamp(38px,5vw,64px);line-height:.98;margin:8px 0 16px;color:var(--rk-ink)}
 .rk h2{font:700 26px/1.12 var(--f-body);letter-spacing:-.02em;margin:0;color:var(--rk-ink);overflow-wrap:anywhere}
 .rk h1:focus,.rk h2:focus,.rk-pane:focus{outline:none}
@@ -12,7 +12,7 @@
 .rk-k{display:block;font:500 12px/1.4 var(--f-label);letter-spacing:.04em;color:var(--rk-guld)}
 .rk p.rk-meta,.rk-fig figcaption{font-size:14px;line-height:1.5;color:var(--rk-dov)}
 .rk h3.rk-sub,.rk h2.rk-sub{font:500 13px/1.4 var(--f-label);letter-spacing:0;color:var(--rk-dov);margin:26px 0 10px}
-.rk-stat{list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 16px;padding:0;font-size:14px;color:var(--rk-dov)}
+.rk-stat{list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;padding:0;font-size:14px;color:var(--rk-dov)}
 .rk-stat b{font:700 28px/1 var(--f-body);letter-spacing:-.03em;color:var(--rk-ink);margin-right:3px;font-variant-numeric:tabular-nums}
 .rk-chips,.rk-nb{display:flex;flex-wrap:wrap;gap:8px}
 .rk-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 14px;border:1.5px solid var(--rk-linje);border-radius:999px;background:transparent;color:var(--rk-ink);font:500 14px/1.25 var(--f-body);text-align:left;cursor:pointer}
@@ -73,9 +73,12 @@
 .rk-ul button:hover{color:var(--rk-guld)}
 @media (max-width:1100px){
   .rk{padding-top:24px}
-  .rk-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "stage" "desc" "filt" "pane";grid-template-rows:none;gap:18px}
+  .rk-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "stage" "desc" "filt" "stat" "pane";grid-template-rows:none;gap:18px}
   .rk-stage{margin-inline:-12px}.rk-duk{max-width:min(100%,680px)}.rk-zoom{right:12px}
+}
+@media (max-width:700px){
   .rk-filt{min-width:0;margin-inline:-20px}.rk-chips{flex-wrap:nowrap;overflow-x:auto;padding:4px 20px;scrollbar-width:none}.rk-chips::-webkit-scrollbar{display:none}.rk-chips .rk-chip{flex:none}
+  .rk-chips.mer{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent 100%);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent 100%)}
 }
 /* menyn får plats på en rad med Relationer, så att sidhuvudet inte växer */
 @media (min-width:1101px){header.top nav.main{gap:5px}header.top nav.main a{padding-inline:10px}}

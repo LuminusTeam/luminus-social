@@ -23,7 +23,7 @@
       las: 'Läs mer', omk: 'Läs om ', prof: 'Till profilen', tprof: 'Till teamet', team: 'Team', med: 'Medlemmar', plats: 'Favoritplatser', musik: 'Band och låtar', prov: 'Arbetsprov',
       delas: 'Favoritplats för', spelar: 'Spelar här', lat: 'Låten hör till', provav: 'Arbetsprov av', provalt: 'AI-skapat arbetsprov: ', langd: 'Längd ',
       r: { plats: function (a, b) { return b + ' är en av favoritplatserna för ' + a + '.'; }, band: function (a, b) { return a + ' spelar i ' + b + '.'; }, lat: function (a, b) { return 'Låten ”' + b + '” hör till ' + a + '.'; }, prov: function (a, b) { return a + ' har gjort arbetsprovet.'; } },
-      tips: 'Tryck på ett annat ansikte för att läsa kommentarerna mellan dem.', q1: '”', q2: '”', svnot: '', fel: 'Klotet kunde inte laddas. Prova att ladda om sidan.', laddar: 'Klotet laddas …', ljus: 'Ljuset i kollektivet. Avbildas aldrig som människa.'
+      tips: 'Tryck på ett annat ansikte för att läsa kommentarerna mellan dem.', q1: '”', q2: '”', intern: 'Kommentaren handlar om internt arbete och citeras inte här.', svnot: '', fel: 'Klotet kunde inte laddas. Prova att ladda om sidan.', laddar: 'Klotet laddas …', ljus: 'Ljuset i kollektivet. Avbildas aldrig som människa.'
     },
     en: {
       loc: 'en-GB', src: '/data/en/relationer.json', k: 'Relations', h: 'The weave of the collective',
@@ -41,7 +41,7 @@
       las: 'Read more', omk: 'Read about ', prof: 'Go to the profile', tprof: 'Go to the team', team: 'Team', med: 'Members', plats: 'Favourite places', musik: 'Bands and songs', prov: 'Work sample',
       delas: 'A favourite place of', spelar: 'Play here', lat: 'The song belongs to', provav: 'Work sample by', provalt: 'AI-created work sample: ', langd: 'Length ',
       r: { plats: function (a, b) { return b + ' is one of the favourite places of ' + a + '.'; }, band: function (a, b) { return a + ' plays in ' + b + '.'; }, lat: function (a, b) { return 'The song “' + b + '” belongs to ' + a + '.'; }, prov: function (a, b) { return a + ' made the work sample.'; } },
-      tips: 'Press another face to read the comments between them.', q1: '“', q2: '”', svnot: 'Comments that have not been translated are shown in Swedish.', fel: 'The globe could not be loaded. Try reloading the page.', laddar: 'Loading the globe …', ljus: 'The light of the collective. Never depicted as a human.'
+      tips: 'Press another face to read the comments between them.', q1: '“', q2: '”', intern: 'The comment is about internal work and is not quoted here.', svnot: 'Comments that have not been translated are shown in Swedish.', fel: 'The globe could not be loaded. Try reloading the page.', laddar: 'Loading the globe …', ljus: 'The light of the collective. Never depicted as a human.'
     }
   };
   /* teamfärgerna ur Väven 3.1 (public/css/vaven.css) */
@@ -53,7 +53,7 @@
   function html(lang) {
     var L = T[lang === 'en' ? 'en' : 'sv'];
     return '<section class="rk" aria-labelledby="rk-h" data-lang="' + (lang === 'en' ? 'en' : 'sv') + '" translate="no" data-innehall><div class="wrap rk-g">' +
-      '<div class="rk-txt"><span class="rk-k">' + L.k + '</span><h1 id="rk-h" tabindex="-1">' + L.h + '</h1><p>' + L.p + '</p><p class="rk-meta rk-ai"></p><ul class="rk-stat" aria-hidden="true"></ul></div>' +
+      '<div class="rk-txt"><span class="rk-k">' + L.k + '</span><h1 id="rk-h" tabindex="-1">' + L.h + '</h1><p>' + L.p + '</p><p class="rk-meta rk-ai"></p></div><ul class="rk-stat" aria-hidden="true"></ul>' +
       '<div class="rk-filt"><div class="rk-chips" role="group" aria-label="' + L.filt + '"></div></div>' +
       '<div class="rk-desc" hidden></div>' +
       '<div class="rk-stage"><div class="rk-duk"><div class="rk-cw"><canvas class="rk-cv" role="img" aria-label="' + esc(L.canvas) + '"></canvas><div class="rk-lab" aria-hidden="true"></div></div><div class="rk-zoom"><button type="button" class="rk-chip rk-z" data-z="-1" aria-label="' + L.zut + '">−</button><button type="button" class="rk-chip rk-z" data-z="1" aria-label="' + L.zin + '">+</button></div></div>' +
@@ -87,7 +87,7 @@
     var ark = new Image(), arkOk = false; ark.onload = function () { arkOk = true; kick(); }; ark.src = D.ark.src;
 
     function size() {
-      sec.style.setProperty('--rk-hdr', hdr() + 'px'); var b = cv.getBoundingClientRect(); if (!b.width) return; dpr = Math.min(window.devicePixelRatio || 1, b.width < 500 ? 1.5 : 2);
+      sec.style.setProperty('--rk-hdr', hdr() + 'px'); tona(); var b = cv.getBoundingClientRect(); if (!b.width) return; dpr = Math.min(window.devicePixelRatio || 1, b.width < 500 ? 1.5 : 2);
       W = Math.max(260, Math.round(b.width)); H = W; k0 = Math.max(0.68, Math.min(1.05, W / 620)); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); wcache = {}; lab.classList.toggle('sm', W < 440); dirty = true;
     }
     function rot(p, k) { var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy, y = p[1] * cp - z * sp; z = p[1] * sp + z * cp; return [x * k, y * k, z * k]; }
@@ -174,10 +174,11 @@
         var la2 = ease((k - 0.75) / 0.25), cand = [], fs = W < 440 ? 12 : 13, boxes = [], max = (W < 440 ? 11 : 17) + (sel >= 0 ? 10 : 0) + (zoom > 1.4 ? 8 : 0);
         for (j = 0; j < N.length; j++) { q = P[j]; if (q[3] < 0.15 || !akt[j] || q[0] < 0 || q[0] > W || q[1] < 0 || q[1] > H || (sel < 0 && !filt && nf[j] < 0.6) || (zoom > 1.12 && Math.hypot(q[0] - W / 2, q[1] - H / 2) > W * 0.42)) continue; n = N[j]; cand.push([j, (j === sel || j === sel2 ? 1000 : 0) + (j === hov ? 500 : 0) + (n.g === 'team' ? 22 : n.r) + q[3] * 9 + (sel >= 0 && n.pr && sel2 < 0 && edgeOf(sel, j) >= 0 ? E[edgeOf(sel, j)][2] : 0)]); }
         cand.sort(function (a, b) { return b[1] - a[1]; }); [sel, sel2].forEach(function (x) { if (x >= 0) { var g = P[x], gr = rad(N[x], g, x) + 2; boxes.push([g[0] - gr, g[1] - gr, g[0] + gr, g[1] + gr]); max++; } });
+        boxes.push([W - 62, H - 106, W, H]); max++; /* zoomknapparna */ var ans = []; for (j = 0; j < N.length; j++) if (akt[j] && P[j][3] > 0.05 && nf[j] > 0.5 && (N[j].pr || N[j].g === 'team')) ans.push([P[j][0], P[j][1], rad(N[j], P[j], j) * 0.86, j]);
         for (o = 0; o < cand.length && boxes.length < max; o++) {
           j = cand[o][0]; n = N[j]; q = P[j]; var tw = lw(n.name, fs), rr = rad(n, q, j) + 7, hh = fs * 0.8, must = j === sel || j === sel2, bx = null, lx = 0, ly = 0;
           var op = [[q[0] - tw / 2, q[1] + rr + hh], [q[0] + rr, q[1]], [q[0] - rr - tw, q[1]], [q[0] - tw / 2, q[1] - rr - hh]];
-          for (var oi = 0; oi < 4 && !bx; oi++) { var cx = Math.max(4, Math.min(W - tw - 4, op[oi][0])), cy = op[oi][1]; if ((Math.abs(cx - op[oi][0]) > 0.5 && oi % 3) || cy < hh || cy > H - hh) continue; var tb = [cx - 4, cy - hh, cx + tw + 4, cy + hh], cl = boxes.some(function (b) { return tb[0] < b[2] && tb[2] > b[0] && tb[1] < b[3] && tb[3] > b[1]; }); if (!cl && zoom > 1.12) cl = [[tb[0], tb[1]], [tb[2], tb[1]], [tb[0], tb[3]], [tb[2], tb[3]]].some(function (z) { return Math.hypot(z[0] - W / 2, z[1] - H / 2) > W * 0.465; }); if (!cl) { bx = tb; lx = cx; ly = cy; } }
+          for (var oi = 0; oi < 4 && !bx; oi++) { var cx = Math.max(4, Math.min(W - tw - 4, op[oi][0])), cy = op[oi][1]; if ((Math.abs(cx - op[oi][0]) > 0.5 && oi % 3) || cy < hh || cy > H - hh) continue; var tb = [cx - 4, cy - hh, cx + tw + 4, cy + hh], cl = boxes.some(function (b) { return tb[0] < b[2] && tb[2] > b[0] && tb[1] < b[3] && tb[3] > b[1]; }); if (!cl) cl = ans.some(function (g) { if (g[3] === j) return false; var dx = Math.max(tb[0] + 4 - g[0], 0, g[0] - tb[2] + 4), dy = Math.max(tb[1] + 3 - g[1], 0, g[1] - tb[3] + 3); return dx * dx + dy * dy < g[2] * g[2]; }); if (!cl && zoom > 1.12) cl = [[tb[0], tb[1]], [tb[2], tb[1]], [tb[0], tb[3]], [tb[2], tb[3]]].some(function (z) { return Math.hypot(z[0] - W / 2, z[1] - H / 2) > W * 0.465; }); if (!cl) { bx = tb; lx = cx; ly = cy; } }
           if (!bx && !must) continue; if (!bx) { lx = Math.max(4, Math.min(W - tw - 4, op[0][0])); ly = Math.min(H - hh, op[0][1]); bx = [lx - 4, ly - hh, lx + tw + 4, ly + hh]; }
           boxes.push(bx); var el = els[j]; el.style.transform = 'translate(' + Math.round(lx) + 'px,' + Math.round(ly - 10) + 'px)'; el.style.opacity = ((0.8 + 0.2 * clamp(q[3] * 2)) * la2).toFixed(2); nu2[j] = 1;
         }
@@ -206,6 +207,7 @@
     function rulla(y) { if (y) window.scrollBy({ top: y, behavior: calm ? 'auto' : 'smooth' }); }
     function hdr() { var h = document.querySelector('header.top'), p = h && getComputedStyle(h).position; return (p === 'sticky' || p === 'fixed') && h.offsetHeight < window.innerHeight * 0.5 ? h.offsetHeight : 0; }
 
+    function visa(h) { h.focus({ preventScroll: true }); var r = h.getBoundingClientRect(), t = hdr() + 16; if (r.top < t) rulla(r.top - t); else if (r.bottom > window.innerHeight - 60) rulla(Math.min(r.bottom - window.innerHeight + 200, r.top - t)); }
     /* ---------- panel ---------- */
     var pane = $('.rk-pane'), desc = $('.rk-desc'), cap = $('.rk-cap'), hint = $('.rk-hint'), resetBtn = $('.rk-reset'), spinBtn = $('.rk-spin');
     function edgeOf(a, b) { var nb = N[a].nb; for (var j = 0; j < nb.length; j++) if (nb[j][0] === b) return nb[j][1]; return -1; }
@@ -251,17 +253,17 @@
       if (j < 0) { pane.innerHTML = start(); cap.hidden = true; cap.innerHTML = ''; hint.hidden = false; tgt = null; ctl(); if (had) { if (!spinBtn.hidden) spinBtn.focus(); else pane.focus({ preventScroll: true }); } resetBtn.hidden = true; kick(); return; }
       var n = N[j]; vrid(n.p); pane.innerHTML = panel(j);
       capt('<b>' + esc(n.name) + '</b> <span>' + (n.g === 'team' ? L.capt(n.kids.length) : n.pr ? (n.s || n.id === 'mattias-seger' ? '' : L.capp(grannar(n, 'samtal').length)) : L.capo(n.nb.length)) + '</span>'); ctl();
-      if (fokus) { var hd = pane.querySelector('h2'); hd.focus({ preventScroll: fokus !== 1 }); } kick();
+      if (fokus) visa(pane.querySelector('h2')); kick();
     }
     function relate(a, b, fokus) {
       var ei = edgeOf(a, b); if (ei < 0) { select(b, fokus); return; }
       var e = E[ei], A = N[e[0]], B = N[e[1]], x = N[a], y = N[b], h; sel = a; sel2 = b; pulses.length = 0; lastTouch = performance.now(); hideDesc(); setAkt(); vrid([x.p[0] + y.p[0], x.p[1] + y.p[1], x.p[2] + y.p[2]]);
       h = '<div class="rk-top">' + (A.pr && B.pr ? '<span class="rk-tva">' + face(A, 72) + face(B, 72) + '</span>' : A.pr && !A.s ? face(A, 72) : '') + '<div><h2 tabindex="-1">' + esc(A.name) + ' ' + L.och + ' ' + esc(B.name) + '</h2></div></div>';
-      if (e[3] === 'samtal') { var en1 = !e[5][0] ? [B, A] : !e[5][1] ? [A, B] : []; h += '<p>' + L.rel(e[2], en1[0] && esc(en1[0].name), en1[1] && esc(en1[1].name)) + (e[4].length && e[2] > e[4].length ? L.visas(e[4].length) : '') + '</p>' + (!en1.length ? '<p class="rk-meta">' + esc(A.name) + ': ' + e[5][0] + ' · ' + esc(B.name) + ': ' + e[5][1] + '</p>' : '') + '<div class="rk-cit">' + e[4].map(function (c) { return citat(e, c); }).join('') + '</div>' + (L.svnot && e[4].some(function (c) { return c[3]; }) ? '<p class="rk-meta">' + L.svnot + '</p>' : ''); }
+      if (e[3] === 'samtal') { var en1 = !e[5][0] ? [B, A] : !e[5][1] ? [A, B] : []; h += '<p>' + L.rel(e[2], en1[0] && esc(en1[0].name), en1[1] && esc(en1[1].name)) + (e[4].length && e[2] > e[4].length ? L.visas(e[4].length) : '') + '</p>' + (!en1.length ? '<p class="rk-meta">' + esc(A.name) + ': ' + e[5][0] + ' · ' + esc(B.name) + ': ' + e[5][1] + '</p>' : '') + (e[4].length ? '' : '<p class="rk-meta">' + L.intern + '</p>') + '<div class="rk-cit">' + e[4].map(function (c) { return citat(e, c); }).join('') + '</div>' + (L.svnot && e[4].some(function (c) { return c[3]; }) ? '<p class="rk-meta">' + L.svnot + '</p>' : ''); }
       else h += '<p>' + esc(L.r[e[3]](A.name, B.name)) + '</p>' + (B.img ? bild(B) : '') + (B.ljud ? '<audio controls preload="none" src="' + esc(B.ljud) + '" aria-label="' + esc(B.name) + '"></audio>' : '');
       pane.innerHTML = h + '<div class="rk-nb">' + chip(a) + chip(b) + '</div>';
       capt('<b>' + esc(A.name) + ' ' + L.och + ' ' + esc(B.name) + '</b> <span>' + (e[3] === 'samtal' ? L.ggr(e[2]) : '') + '</span>'); ctl();
-      if (fokus) pane.querySelector('h2').focus({ preventScroll: fokus !== 1 }); kick();
+      if (fokus) visa(pane.querySelector('h2')); kick();
     }
     function showDesc(j, fokus) {
       var n = N[j]; if (sel !== j || sel2 >= 0) select(j); if (!n.om || !n.om.length) return;
@@ -275,6 +277,8 @@
     $('.rk-stat').innerHTML = [[N.length, L.s1], [E.length, L.s2], [totalt, L.s3]].map(function (x) { return '<li><b>' + x[0].toLocaleString(L.loc) + '</b> ' + x[1] + '</li>'; }).join('');
     $('.rk-chips').innerHTML = '<button type="button" class="rk-chip" data-f="" aria-pressed="true">' + L.alla + '</button>' + N.filter(function (n) { return n.g === 'team'; }).map(function (n) { return '<button type="button" class="rk-chip" data-f="t:' + n.id + '" aria-pressed="false">' + prick(n) + esc(n.name) + '</button>'; }).join('') + D.grp.filter(function (g) { return g[0] !== 'team' && g[0] !== 'person'; }).map(function (g) { return '<button type="button" class="rk-chip" data-f="g:' + g[0] + '" aria-pressed="false"><i class="rk-dot rk-' + g[0] + '"></i>' + esc(g[1]) + '</button>'; }).join('');
     $('.rk-list-in').innerHTML = D.grp.map(function (g) { return '<h2 class="rk-sub">' + esc(g[1]) + '</h2><ul class="rk-ul">' + N.map(function (n, j) { return [n, j]; }).filter(function (x) { return x[0].g === g[0]; }).sort(function (a, b) { return a[0].name.localeCompare(b[0].name, L.loc); }).map(function (x) { return '<li><button type="button" data-n="' + x[1] + '" data-lista="1">' + esc(x[0].name) + '</button></li>'; }).join('') + '</ul>'; }).join('');
+    var rad3 = $('.rk-chips'); function tona() { rad3.classList.toggle('mer', rad3.scrollWidth - rad3.clientWidth - rad3.scrollLeft > 4); } rad3.addEventListener('scroll', tona, { passive: true });
+    rad3.addEventListener('focusin', function (e) { var b = e.target.getBoundingClientRect(), r = rad3.getBoundingClientRect(); if (b.right > r.right - 48) rad3.scrollLeft += b.right - r.right + 48; else if (b.left < r.left + 20) rad3.scrollLeft += b.left - r.left - 20; });
     hint.textContent = L.hint(!!window.matchMedia && matchMedia('(pointer: coarse)').matches); pane.innerHTML = start();
 
     /* ---------- händelser ---------- */

@@ -12,6 +12,8 @@ Supabase (luminus-social), bara status 'publicerad', utan privata inlägg och ut
   select data->>'author' a, data->>'post' p, data->>'text' t, data->'en' en, data->>'tid' d, data->>'kalla' k
     from docs where collection='comments' and data->>'status'='publicerad' and not (data ? 'gast');
 
+Kommentarer på privata inlägg faller bort här i skriptet, eftersom inlägget då saknas i listan.
+
 En båge är något som går att belägga på sajten:
   person – person   minst en av dem har kommenterat den andras inlägg, vikten är antalet kommentarer
   person – plats    platsen står bland personens favoritplatser i profilen
