@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-09",
+ "uppdaterad": "2026-12-22",
  "luckor": [
   {
    "n": 1,
@@ -238,16 +238,20 @@
   {
    "n": 14,
    "d": "2026-12-12",
-   "titel": "",
+   "titel": "Dansa kring bordet",
    "efter": "Hej tomtegubbar",
    "trio": [
     "Micke Strand",
     "Elsa Rydén"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Julmarknaden: verkstädernas bord.",
+   "bildtext": "Det röda ateljéhuset med upplysta spröjsfönster i snön – två ljus tända i adventsljusstaken på den snöiga bänken, två akustiska gitarrer intill.",
    "fika": 14,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka14.jpg",
+   "ljud": "/audio/advent-lucka14.mp3",
+   "video": "/video/advent-lucka14.mp4",
+   "suno": "https://suno.com/song/9c4d3f6c-c992-465e-93b3-94070a34a0ef"
   },
   {
    "n": 15,
