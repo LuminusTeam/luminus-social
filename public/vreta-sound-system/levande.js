@@ -519,7 +519,7 @@
     };
     pollenBand = function (f) { valtBand = f; lovligt(); };
     pollenAvsnitt = function (a) { avsnitt = a; lovligt(); };
-    bandFarg();   // Husbandet är utfällt från start
+    bandFarg();   // Solvarv är utfällt från start
     // första läget: om sidan öppnas en bit ner ska pollen redan synas
     var y0 = w.scrollY || 0, h0 = hero ? hero.offsetHeight : 0;
     mal = h0 ? klamp((y0 - h0 * .3) / (h0 * .45), 0, 1) : 1;

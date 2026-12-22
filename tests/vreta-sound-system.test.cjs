@@ -7,7 +7,7 @@ const krav = {
   menyval: hb.includes("a.textContent = 'Vreta Sound System';") && hb.includes("a.href = '#vreta-sound-system';"),
   rubrik: />Vreta Sound System<\/h1>/.test(hb),
   ingenGammalRubrik: !hb.includes('Husbandets sound') && !hb.includes("a.textContent = 'Husbandet';"),
-  allaBandNamns: ['Husbandet', 'Karavanen', 'Ek &amp; Lin', 'Leonid'].every(b => hb.includes(b)),
+  allaBandNamns: ['Solvarv', 'Karavanen', 'Ek &amp; Lin', 'Leonid'].every(b => hb.includes(b)),
   gamlaAdressenFungerar: hb.includes("location.hash !== '#husbandet' && location.hash !== '#vreta-sound-system'"),
   inglaGamlaLankar: !/href="#husbandet"/.test(hb + mu),
 };

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Mixing Desk · Vreta Sound System</title>
-<meta name="description" content="The mixing desk at Vreta Sound System: two decks, crossfader, effects, loops, passages and a loop machine with the instruments of Husbandet. AI-generated music. Direction, Ideas, text and design by MS, editing and generation by AI.">
+<meta name="description" content="The mixing desk at Vreta Sound System: two decks, crossfader, effects, loops, passages and a loop machine with the instruments of Solvarv. AI-generated music. Direction, Ideas, text and design by MS, editing and generation by AI.">
 <link rel="canonical" href="https://vretasound.com/en/mixer">
 <link rel="alternate" hreflang="sv" href="https://vretasound.com/mixer">
 <link rel="alternate" hreflang="en" href="https://vretasound.com/en/mixer">
@@ -127,7 +127,7 @@ canvas{display:block;width:100%;height:64px;border-radius:12px;background:var(--
 </head>
 <body>
 <div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="startT">
-  <div><p class="eyebrow">Vreta Sound System</p><h2 id="startT" data-t="title">Mixerbordet</h2><p data-t="startP">Två däck, effekter, slingor och en loopmaskin med Husbandets instrument. Tryck för att slå på ljudet.</p><button id="startBtn" type="button" data-t="startB">Slå på bordet</button></div>
+  <div><p class="eyebrow">Vreta Sound System</p><h2 id="startT" data-t="title">Mixerbordet</h2><p data-t="startP">Två däck, effekter, slingor och en loopmaskin med Solvarvs instrument. Tryck för att slå på ljudet.</p><button id="startBtn" type="button" data-t="startB">Slå på bordet</button></div>
 </div>
 <header class="top">
   <a class="mark" id="home" href="/vreta-sound-system">Vreta <i>Sound System</i></a>
@@ -136,7 +136,7 @@ canvas{display:block;width:100%;height:64px;border-radius:12px;background:var(--
 <main class="wrap">
   <p class="eyebrow"><b>05</b> · <span data-t="eb">Mixerbordet</span></p>
   <h1><span data-t="h1a">Mixa</span> <i data-t="h1b">själv</i></h1>
-  <p class="lead" data-t="lead">Lägg en låt på varje däck och tona mellan dem. Ändra tempo och tonhöjd, hoppa mellan passager, lås en slinga och lägg på eko, rymd och filter. Längst ned finns loopmaskinen, där du spelar Husbandets instrument i takt med låten.</p>
+  <p class="lead" data-t="lead">Lägg en låt på varje däck och tona mellan dem. Ändra tempo och tonhöjd, hoppa mellan passager, lås en slinga och lägg på eko, rymd och filter. Längst ned finns loopmaskinen, där du spelar Solvarvs instrument i takt med låten.</p>
   <div class="board">
     <section class="card deck" data-d="A" aria-label="A"></section>
     <div class="mixcol">
@@ -164,7 +164,7 @@ canvas{display:block;width:100%;height:64px;border-radius:12px;background:var(--
   </div>
 
   <section class="card lm" id="lm" aria-labelledby="lmT">
-    <p class="eyebrow"><b>06</b> · <span data-t="lmEb">Husbandets instrument</span></p>
+    <p class="eyebrow"><b>06</b> · <span data-t="lmEb">Solvarvs instrument</span></p>
     <h2 id="lmT" data-t="lmT" style="margin-top:8px">Loopmaskinen</h2>
     <p class="hint" data-t="lmP">Tryck på Spela in och spela på rutorna eller tangenterna. Det du spelar läggs i takt och går runt. Lägg på fler lager, ett instrument i taget.</p>
     <div class="btns" style="margin-top:14px">
@@ -215,13 +215,13 @@ canvas{display:block;width:100%;height:64px;border-radius:12px;background:var(--
 <script>
 const EN = location.pathname.includes("/en/");
 const S = EN ? {
-  title:"The Mixing Desk", startP:"Two decks, effects, loops and a loop machine with Husbandet's instruments. Tap to switch on the sound.", startB:"Switch on the desk", back:"The site", eb:"The mixing desk",
-  h1a:"Mix it", h1b:"yourself", lead:"Put a track on each deck and fade between them. Change tempo and pitch, jump between passages, lock a loop and add echo, space and filter. At the bottom is the loop machine, where you play Husbandet's instruments in time with the track.",
+  title:"The Mixing Desk", startP:"Two decks, effects, loops and a loop machine with Solvarv's instruments. Tap to switch on the sound.", startB:"Switch on the desk", back:"The site", eb:"The mixing desk",
+  h1a:"Mix it", h1b:"yourself", lead:"Put a track on each deck and fade between them. Change tempo and pitch, jump between passages, lock a loop and add echo, space and filter. At the bottom is the loop machine, where you play Solvarv's instruments in time with the track.",
   xf:"Crossfader", fx:"Effects", filter:"Filter", echo:"Dub echo", verb:"Space", hold:"Hold down", hEcho:"Echo out", hMute:"Muffle", hCut:"Cut", reset:"Reset effects", level:"Level", one:"The One",
   fine:"The musicians are AI-created characters and the music is AI-generated. The instruments in the loop machine are synthetic. Direction, Ideas, text and design by MS, editing and generation by AI.",
   tempo:"Tempo", vol:"Volume", loop:"Loop", beats:"beats", pass:"Passages", save:"Save point", saveOn:"Tap a pad", sync:"Match tempo to", orig:"Original", play:"Play", track:"Track", pitch:"Pitch · octaves",
   passP:"Eight jump points spread evenly across the track. Choose Save point and tap a pad to store your own.", loopP:"The loop locks the next beats, in time. The track keeps running silently and comes back in time when you release the loop.", off:"off", low:"low", high:"high",
-  lmEb:"Husbandet's instruments", lmT:"The Loop Machine", lmP:"Tap Record and play the pads or the keys. What you play is placed in time and goes round. Add more layers, one instrument at a time.",
+  lmEb:"Solvarv's instruments", lmT:"The Loop Machine", lmP:"Tap Record and play the pads or the keys. What you play is placed in time and goes round. Add more layers, one instrument at a time.",
   lmPlay:"Play", lmStop:"Stop", lmRec:"Record", lmUndo:"Undo", lmClear:"Clear all", lmClick:"Click", lmLen:"Length · bars", lmSync:"Follows the deck", lmOwn:"Own tempo", lmNudge:"Fine-tune",
   lmSyncP:"When a track is playing, the loop machine follows the track's measured beat. If the hits land in the wrong place, tap The One exactly when the track hits the downbeat. Fine-tune moves everything a few milliseconds.",
   lmPre:"Ready-made patterns", lmDrums:"Drums", lmFills:"Fills", lmKeys:"Keyboard", octDn:"Octave −", octUp:"Octave +", lmKeyP:"The dots show the notes of the track's key; the red one is the root. The key is estimated automatically.",
@@ -426,7 +426,7 @@ function holdBtn(b, set){
 }
 for(const [id, key] of [["hEcho", "echo"], ["hMute", "mute"], ["hCut", "cut"]]){ const b = $("#" + id); holdBtn(b, on => { ensure(); held[key] = on; b.classList.toggle("on", on); applyFx(); }); }
 
-// ---------- instrument: tio syntetiska röster i Husbandets klang ----------
+// ---------- instrument: tio syntetiska röster i Solvarvs klang ----------
 const INST = [{id: "kick"}, {id: "rim"}, {id: "hat"}, {id: "thi"}, {id: "tlo"}, {id: "shk"}, {id: "bass", key: 1, oct: -2, sus: 1}, {id: "harm", key: 1, oct: 0, sus: 1}, {id: "sitar", key: 1, oct: 0}, {id: "didg", key: 1, oct: -2, sus: 1}];
 function env(g, t, peak, dur){ g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(.0008, t + dur); }
 function tone(t, type, f, peak, dur, dest){ const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); env(g, t, peak, dur); o.connect(g); g.connect(dest || loopBus); o.start(t); o.stop(t + dur + .02); return o; }

@@ -1,4 +1,4 @@
-// Kontrollerar att startsidan anger teckenkodning tidigt och att Husbandets rubrik ryms på 320 px.
+// Kontrollerar att startsidan anger teckenkodning tidigt och att Solvarvs rubrik ryms på 320 px.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
 const html = fs.readFileSync('public/index.html', 'utf8');

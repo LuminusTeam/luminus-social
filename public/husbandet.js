@@ -1,15 +1,15 @@
-/* Vreta Sound System – paraplysidan för alla band på Vreta (Husbandet, Karavanen, Ek & Lin, Leonid), med Husbandets signatursound. Läggs till utan att röra resten av sidan. */
+/* Vreta Sound System – paraplysidan för alla band på Vreta (Solvarv, Karavanen, Ek & Lin, Leonid), med Solvarvs signatursound. Läggs till utan att röra resten av sidan. */
 (function () {
   var GROUPS = [
-    ['Husbandet', 'Dub reggae i långsam puls. Signatursoundet som bär kvällarna på Vreta.'],
-    ['Karavanen', 'Världsmusikerna som spelar med Husbandet i olika konstellationer. Karavanen är Husbandet tillsammans med dem.'],
+    ['Solvarv', 'Dub reggae i långsam puls. Signatursoundet som bär kvällarna på Vreta.'],
+    ['Karavanen', 'Världsmusikerna som spelar med Solvarv i olika konstellationer. Karavanen är Solvarv tillsammans med dem.'],
     ['Ek & Lin', 'Akustisk gitarrduo. Allt akustiskt gitarrspel i teamets musik kommer härifrån.'],
     ['Leonid', 'Melodisk techno och trans. Teo mixar och spelar in åt alla banden.']
   ];
   /* Presentation av grupperna i flödets sidopanel: ett kort per grupp med alla musiker som små porträtt */
   function groupsPanel() {
     var all = (typeof TEAM !== 'undefined' && TEAM.people ? TEAM.people : []);
-    function bandOf(p) { return p.band || (p.role === 'Husbandet' ? 'Husbandet' : ''); }
+    function bandOf(p) { return p.band || (p.role === 'Solvarv' ? 'Solvarv' : ''); }
     var cards = GROUPS.map(function (g) {
       var ms = all.filter(function (p) { return bandOf(p) === g[0]; });
       if (!ms.length) return '';
@@ -36,7 +36,7 @@
   }
   function viewHusbandet() {
     var all = (typeof TEAM !== 'undefined' && TEAM.people ? TEAM.people : []);
-    function bandOf(p) { return p.band || (p.role === 'Husbandet' ? 'Husbandet' : ''); }
+    function bandOf(p) { return p.band || (p.role === 'Solvarv' ? 'Solvarv' : ''); }
     function instr(p) { var r = p.role || ''; var i = r.indexOf(' · '); return i >= 0 ? r.slice(i + 3) : ''; }
     function row(p) {
       var sub = [instr(p), (p.character || '') + (p.element ? ' · ' + p.element : '')].filter(Boolean).join(' – ');
@@ -65,9 +65,9 @@
     return '<div class="teamhero" style="display:block"><div>' +
       '<span class="label">Musiken på Vreta</span>' +
       '<h1 style="font-size:clamp(36px,11vw,56px);overflow-wrap:anywhere">Vreta Sound System</h1>' +
-      '<p style="font-size:21px"><i>Paraplyet för alla band på Vreta: Husbandet, Karavanen, Ek &amp; Lin och Leonid. Deras sound bär kvällarna på Vreta, i ladan, i ateljén och vid elden.</i></p>' +
+      '<p style="font-size:21px"><i>Paraplyet för alla band på Vreta: Solvarv, Karavanen, Ek &amp; Lin och Leonid. Deras sound bär kvällarna på Vreta, i ladan, i ateljén och vid elden.</i></p>' +
       '</div></div>' +
-      '<div class="panel" style="margin:24px 0"><span class="label">Husbandet – signatursoundet</span>' +
+      '<div class="panel" style="margin:24px 0"><span class="label">Solvarv – signatursoundet</span>' +
       '<p style="font-size:22px;margin:8px 0 14px">Dub reggae i långsam puls, sjungen av en kvinna och en man. Sparsamma rader, djup bas och långa ekon som låter orden hänga kvar i rummet.</p>' +
       facts +
       '<p style="margin-top:16px;font-size:14px"><span class="ai">AI-skapad musik</span> Musik och röster är skapade med AI och märks så överallt på sidan.</p></div>' +

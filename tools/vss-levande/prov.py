@@ -162,7 +162,7 @@ with sync_playwright() as p:
 
     # banden fälls ut: musikerna ligger direkt under sitt band och ritas först när bandet öppnas
     BAND = "[...document.querySelectorAll('.bandrad')].map(r => [r.dataset.band, r.classList.contains('open'), r.querySelectorAll('.person').length, r.querySelector('.fall').hidden])"
-    koll("från start är Husbandet utfällt med fyra musiker, och de andra banden är inte ritade",
+    koll("från start är Solvarv utfällt med fyra musiker, och de andra banden är inte ritade",
          s.evaluate(BAND) == [["husbandet", True, 4, False], ["karavanen", False, 0, True], ["eklin", False, 0, True], ["leonid", False, 0, True]], s.evaluate(BAND))
     s.evaluate("(() => { window.__anim = 0; const _a = Element.prototype.animate; Element.prototype.animate = function(){ if (this.classList && this.classList.contains('fall')) window.__anim++; return _a.apply(this, arguments); }; })()")
     s.evaluate("document.querySelector('#bandknapp-leonid').scrollIntoView({block: 'center', behavior: 'instant'})")
@@ -369,7 +369,7 @@ with sync_playwright() as p:
     s.evaluate("document.querySelector('#tabs').scrollIntoView({block: 'center', behavior: 'instant'})")
     s.wait_for_timeout(500)
     EN = "[[...document.querySelectorAll('#tabs .tab')].map(t => [t.id, t.textContent.replace(/\\s+/g, ' ').trim(), t.getAttribute('aria-selected')]), [...document.querySelectorAll('.hylla')].map(h => [h.id, h.hidden, h.querySelectorAll('.skivrad').length]), [...document.querySelectorAll('.album')].map(a => a.id), [...document.querySelectorAll('.bandrad')].map(r => [r.dataset.band, r.classList.contains('open'), r.querySelectorAll('.person').length])]"
-    koll("engelska: flikarna Team records och Band records, teamens hylla visas, bara första skivan och Husbandet är ritade",
+    koll("engelska: flikarna Team records och Band records, teamens hylla visas, bara första skivan och Solvarv är ritade",
          s.evaluate(EN) == [[["flik-teamen", "Team records 8", "true"], ["flik-banden", "Band records 3", "false"]], [["hylla-teamen", False, 8], ["hylla-banden", True, 3]], ["album-etern"], [["husbandet", True, 4], ["karavanen", False, 0], ["eklin", False, 0], ["leonid", False, 0]]], s.evaluate(EN))
     s.focus("#flik-teamen")
     s.keyboard.press("ArrowRight")

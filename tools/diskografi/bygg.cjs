@@ -45,7 +45,7 @@ SV.SONGS.forEach((s, i) => { const v = vem(SV.DEDI[i][0]); latId[i] = 'lat-' + s
 SV.ALBUMS.forEach((a, n) => {
   if (!a.tracks.length) return;
   const b = EN.ALBUMS[n]; if (b.k !== a.k) throw new Error('skivorna har olika ordning');
-  skivor.push({ k: a.k, id: 'skiva-' + a.k, namn: [a.name, b.name], kat: a.cat, status: [a.status, b.status], band: a.band || 'Husbandet', farg: a.ac, bild: '/img/skivor/' + a.k + '-v1.svg', spar: a.tracks.map(i => latId[i]) });
+  skivor.push({ k: a.k, id: 'skiva-' + a.k, namn: [a.name, b.name], kat: a.cat, status: [a.status, b.status], band: a.band || 'Solvarv', farg: a.ac, bild: '/img/skivor/' + a.k + '-v1.svg', spar: a.tracks.map(i => latId[i]) });
   a.tracks.forEach((i, m) => { const s = SV.SONGS[i], e = EN.SONGS[i]; latar[latId[i]] = { t: s[0], te: e[0], v: s[2], bpm: s[1], ver: [s[3], e[3]], fil: '/audio/' + SV.FILES[i], s: a.k, nr: m + 1, till: vem(SV.DEDI[i][0]) }; });
 });
 
