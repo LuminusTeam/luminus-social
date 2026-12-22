@@ -1,0 +1,20 @@
+/* Diskografin på profilerna. Direction, Ideas, text and design by MS, editing and generation by AI. */
+.dg h3{font-size:24px;margin:28px 0 10px}
+.dg ul{list-style:none;margin:0;padding:0}
+.dg-sum{font-size:21px;margin:0 0 4px}
+.dg small{display:block;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.dg-skiva{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--rule)}
+.dg-oms img{display:block;width:100%;height:auto;border-radius:8px}
+.dg-info{min-width:0;overflow-wrap:anywhere}
+.dg-n{font-family:var(--f-display);font-size:24px;line-height:1.2;font-weight:600}
+.dg-roll{margin:8px 0;font-weight:600}
+.dg details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.dg details summary::before{content:"+";width:1em}.dg details[open] summary::before{content:"–"}
+.dg-bak{display:inline-block;padding:9px 0}
+.dg-lat{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.dg-spela{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.dg-spela:hover{border-color:var(--ink)}
+.dg-t{font-weight:600}
+.dg-vag li{padding:10px 0;border-top:1px solid var(--rule)}
+@media(max-width:520px){.dg-skiva{grid-template-columns:76px minmax(0,1fr);gap:14px}}
+@media print{.dg-spela{display:none}}

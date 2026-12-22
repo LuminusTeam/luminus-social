@@ -711,7 +711,7 @@
    "name": "Hugo Lindvall",
    "role": "Arkitekt, nybyggnad · gästhus och komplementbyggnader",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Eld"
   },
@@ -720,7 +720,7 @@
    "name": "Camille Durand-Ek",
    "role": "Arkitekt, nybyggnad · orangerier och gästhus",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Vatten"
   },
@@ -729,7 +729,7 @@
    "name": "Tariq Benali",
    "role": "Arkitekt, ombyggnad · ateljé, torp och förråd",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Luft"
   },
@@ -738,7 +738,7 @@
    "name": "Sanna Rautio",
    "role": "Arkitekt, ombyggnad · utekök och materialflöden",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Jord"
   },
@@ -747,7 +747,7 @@
    "name": "Aurora Vélez",
    "role": "Landskapsarkitekt · vatten, stigar och planskisser",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Vatten"
   },
@@ -756,7 +756,7 @@
    "name": "Jens Holmgaard",
    "role": "Landskapsarkitekt · skogsträdgård och kartor",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Jord"
   },
@@ -765,7 +765,7 @@
    "name": "Ruth Okonjo",
    "role": "Konstruktör · stommar i trä och sten",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Jord"
   },
@@ -774,7 +774,7 @@
    "name": "Mikael Strand-Vu",
    "role": "Konstruktör · stål, återbruk och förråd",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Jord"
   },
@@ -783,7 +783,7 @@
    "name": "Beatrice Hallström",
    "role": "Inredningsarkitekt · torpet och mönster",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Vatten"
   },
@@ -792,7 +792,7 @@
    "name": "Omar Haddadi",
    "role": "Inredningsarkitekt · orangeriet och ljuset",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Luft"
   },
@@ -801,7 +801,7 @@
    "name": "Gustav Ödman",
    "role": "Snickare · stommar och provmoduler",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Eld"
   },
@@ -810,7 +810,7 @@
    "name": "Ayasha Lind",
    "role": "Snickare · fönster och återbruk",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Eld"
   },
@@ -819,7 +819,7 @@
    "name": "Elias Brandt-Nyqvist",
    "role": "Finsnickare · möbler och inredning i ek",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Eld"
   },
@@ -828,7 +828,7 @@
    "name": "Keiko Arnesen",
    "role": "Finsnickare · svarvning och skulpturala föremål",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Luft"
   },
@@ -837,7 +837,7 @@
    "name": "Fatou Ceesay",
    "role": "Trädgårdsmästare · orangeriet och medelhavsodlingen",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Vatten"
   },
@@ -846,7 +846,7 @@
    "name": "Per-Olof Danielsson",
    "role": "Trädgårdsmästare · skogsträdgård, äng och planskisser",
    "teams": [
-    "Trädgård och fastighet"
+    "Myllan"
    ],
    "element": "Jord"
   },
@@ -855,7 +855,7 @@
    "name": "Lin Qiao",
    "role": "Keramiker · servis och glasyrer",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Vatten"
   },
@@ -864,7 +864,7 @@
    "name": "Arvo Kallas",
    "role": "Keramiker · vedbränning och lokal lera",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Eld"
   },
@@ -873,7 +873,7 @@
    "name": "Hedda Jonsson",
    "role": "Textilkonstnär · vävning i ull och lin",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Vatten"
   },
@@ -882,7 +882,7 @@
    "name": "Rosa Mbeki-Larsson",
    "role": "Textilkonstnär · lagning, virkning och broderi",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Eld"
   },
@@ -891,7 +891,7 @@
    "name": "Signe Arvidsson",
    "role": "Konstnär · oljemåleri",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Luft"
   },
@@ -900,7 +900,7 @@
    "name": "Mateo Rinaldi",
    "role": "Konstnär · kalkfresker och dekormåleri",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Luft"
   },
@@ -909,7 +909,7 @@
    "name": "Nkechi Adeyemi",
    "role": "Konstnär · skulptur i sten och smide",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Eld"
   },
@@ -918,7 +918,7 @@
    "name": "Tove Lindqvist",
    "role": "Konstnär · levande skulptur i pil och trä",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Luft"
   },
@@ -927,7 +927,7 @@
    "name": "Dex Okafor-Lund",
    "role": "Konstnär · popart och screentryck",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Luft"
   },
@@ -936,7 +936,7 @@
    "name": "Yuna Park",
    "role": "Konstnär · risograf och kollage",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Eld"
   },
@@ -945,7 +945,7 @@
    "name": "Ingrid Mwangi-Berg",
    "role": "Konstnär · visual facilitation",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Vatten"
   },
@@ -954,7 +954,7 @@
    "name": "Jakob Fernández",
    "role": "Konstnär · linjeteckning och infografik",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Jord"
   },
@@ -963,7 +963,7 @@
    "name": "Aiko Tanabe",
    "role": "Konstnär · manga och serieberättelser",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Luft"
   },
@@ -972,7 +972,7 @@
    "name": "Marcus Vale",
    "role": "Konstnär · airbrush och seriealbum",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Eld"
   },
@@ -981,7 +981,7 @@
    "name": "Wilhelmina Sjöstedt",
    "role": "Konstnär · naturvetenskaplig illustration",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Jord"
   },
@@ -990,7 +990,7 @@
    "name": "Anselm Borg",
    "role": "Konstnär · ornamentala kartor och planscher",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Jord"
   },
@@ -999,7 +999,7 @@
    "name": "Theodora Kask",
    "role": "Konstnär · arkitektoniska akvareller",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Jord"
   },
@@ -1008,7 +1008,7 @@
    "name": "Rafael Mendoza-Ek",
    "role": "Konstnär · tekniska akvareller och sektioner",
    "teams": [
-    "Hantverk och konst"
+    "Frukten"
    ],
    "element": "Eld"
   }
