@@ -1,8 +1,17 @@
 {
  "version": 1,
- "uppdaterad": "2026-12-09",
+ "uppdaterad": "2026-12-22",
  "ai_markning": "Allt innehåll på vretacollective.com är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
  "poster": [
+  {
+   "datum": "2026-12-22",
+   "titel": "Sju nya låtar på Vreta Sound System",
+   "text": "Leonid, Ek & Lin och Karavanen har fått sina första sånger, och deras skivor är nu utgivna: Hör skillnaden, Rörelse som bär och Vem får plats med Leonid, Stämd efter gehör med Ek & Lin och En enda klang med Karavanen. Pollen har fått sina två första sånger, Där berättelsen bär och Första raden. Fem av sångerna ligger också under personerna de är skrivna till, och alla sju finns i mixerbordet. All musik är AI-skapad.",
+   "team": "Myceliet",
+   "status": "live",
+   "ai": true,
+   "lank": "https://vretasound.com/"
+  },
   {
    "datum": "2026-12-09",
    "titel": "Nio team på Vreta Collective",

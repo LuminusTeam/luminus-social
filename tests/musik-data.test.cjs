@@ -21,7 +21,7 @@ function kontroller(t) {
   const idAv = Object.fromEntries(team.people.map((p) => [p.name, p.id]));
   const FILES = rad(t.vss, 'FILES'), SONGS = rad(t.vss, 'SONGS'), DEDI = rad(t.vss, 'DEDI');
   const plats = (x) => FILES.indexOf(String(x.fil).replace(/^\/audio\//, ''));
-  k.arEnLista = Array.isArray(mu) && mu.length >= 28;
+  k.arEnLista = Array.isArray(mu) && mu.length >= 33;
   k.varjePostHel = mu.every((x) => x.person && x.titel && /^\/audio\/[a-z0-9-]+-v\d+\.mp3$/.test(x.fil) && Number.isInteger(x.bpm) && x.bpm >= 50 && x.bpm <= 100
     && /^\d:\d\d$/.test(x.langd) && x.version && !Number.isNaN(Date.parse(x.utgivning)));
   k.personenFinns = mu.every((x) => !!person[x.person]);

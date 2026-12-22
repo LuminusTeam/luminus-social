@@ -1,6 +1,7 @@
 // Vreta Sound System: låtarna, skivorna och mixern ska hänga ihop på båda språken.
 // Varje låt har fil, titel, takt, visdomsrad, tillägnan och text, ligger på precis en skiva och finns i mixern med uppmätt takt.
 // Testet läser bara text. Det ser inte om längden stämmer med ljudfilen eller om en engelsk rad hör till rätt svensk rad; det prövas för hand.
+// De sju sista låtarna från 7 dec (Leonid, Ek & Lin, Karavanen och två på Pollen) fick ljud 22 dec 2026; då blev bandskivorna utgivna.
 // Skivsektionen ligger ovanför banden, och menyn följer sidans ordning. Tillkom när 20 låtar och fyra skivor lades in 7 dec 2026.
 // Leonid, Ek & Lin och Karavanen står med sina egna namn på sina skivomslag; övriga skivor är Husbandets (Mattias 7 dec 2026 kl. 20.51).
 // Skivorna ligger under två flikar och fälls ut en i taget, och musikerna ligger under sitt band. Det som är stängt ritas inte (Mattias 7 dec 2026 kl. 20.57).
@@ -40,7 +41,7 @@ function kontroller(t) {
   const n = sv.SONGS ? sv.SONGS.length : -1;
   const k = {};
   const bada = (f) => f(sv, 'sv') && f(en, 'en');
-  k.allaListorLikaLanga = bada((d) => ['FILES', 'SONGS', 'WIS', 'DEDI', 'LYR'].every((x) => Array.isArray(d[x]) && d[x].length === n)) && en.SVT.length === n && n >= 35;
+  k.allaListorLikaLanga = bada((d) => ['FILES', 'SONGS', 'WIS', 'DEDI', 'LYR'].every((x) => Array.isArray(d[x]) && d[x].length === n)) && en.SVT.length === n && n >= 42;
   k.varjeLatHelt = bada((d) => d.SONGS.every((s, i) => s[0] && s[1] >= 50 && s[1] <= 100 && /^\d:\d\d$/.test(s[2]) && s[3] && d.WIS[i] && d.DEDI[i][0] && ['Eld', 'Vatten', 'Luft', 'Jord'].includes(d.DEDI[i][1]) && d.ROLES[d.DEDI[i][0]]));
   k.filnamnen = sv.FILES.every((f) => /^[a-z0-9-]+-v\d+\.mp3$/.test(f)) && new Set(sv.FILES).size === n;
   // filnamnet är tillägnan, titel och version, så två filer kan inte byta plats obemärkt
@@ -148,7 +149,7 @@ const mutationer = [
   { ...t, en: bytRad(t.en, 'SONGS', (x) => { x[33][3] = 'Teamsång'; return x; }) },                       // svenskt versionsord på engelska sidan
   { ...t, sv: t.sv.replace('audio.addEventListener("ended", () => play(nasta()));', 'audio.addEventListener("ended", () => play(cur + 1));') }, // nästa låt efter nummer igen
   { ...t, grid: t.grid.replace(/\{"bpm":[^{]*$/, (m) => m.replace(/"b":\[([^\]]*)\]/, (_, b) => '"b":[' + b.split(',').map((v) => (+v + 30).toFixed(3)).join(',') + ']')) }, // sista låtens slag förskjutna 30 s
-  { ...t, mixer: [t.mixer[0].replace('grid.js?v=2', 'grid.js'), t.mixer[1]] },                            // taktfilen hämtas utan versionsnummer
+  { ...t, mixer: [t.mixer[0].replace(/grid\.js\?v=\d+/, 'grid.js'), t.mixer[1]] },                            // taktfilen hämtas utan versionsnummer
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { delete x[8].band; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { delete x[8].band; return x; }) }, // Leonids skiva har tappat bandets namn
   { ...t, en: t.en.replace('${esc((a.band || "Husbandet").toUpperCase())}</text>', 'HUSBANDET</text>') },  // omslaget säger Husbandet på alla skivor igen
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }) }, // en av Husbandets skivor har fått ett annat bandnamn
