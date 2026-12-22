@@ -628,5 +628,23 @@
   "langd": "4:26",
   "version": "Unplugged",
   "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "polly",
+  "titel": "Öppna dörren",
+  "fil": "/audio/polly-oppna-dorren-unplugged-v1.mp3",
+  "bpm": 83,
+  "langd": "3:32",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T22:00:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Stämd efter gehör",
+  "fil": "/audio/elsa-ryden-stamd-efter-gehor-unplugged-v1.mp3",
+  "bpm": 76,
+  "langd": "4:01",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T22:00:00+01:00"
  }
 ]

@@ -148,7 +148,7 @@ const mutationer = [
   { ...t, en: bytRad(t.en, 'SONGS', (x) => { x[33][3] = 'Teamsång'; return x; }) },                       // svenskt versionsord på engelska sidan
   { ...t, sv: t.sv.replace('audio.addEventListener("ended", () => play(nasta()));', 'audio.addEventListener("ended", () => play(cur + 1));') }, // nästa låt efter nummer igen
   { ...t, grid: t.grid.replace(/\{"bpm":[^{]*$/, (m) => m.replace(/"b":\[([^\]]*)\]/, (_, b) => '"b":[' + b.split(',').map((v) => (+v + 30).toFixed(3)).join(',') + ']')) }, // sista låtens slag förskjutna 30 s
-  { ...t, mixer: [t.mixer[0].replace('grid.js?v=4', 'grid.js'), t.mixer[1]] },                            // taktfilen hämtas utan versionsnummer
+  { ...t, mixer: [t.mixer[0].replace('grid.js?v=5', 'grid.js'), t.mixer[1]] },                            // taktfilen hämtas utan versionsnummer
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { delete x[8].band; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { delete x[8].band; return x; }) }, // Leonids skiva har tappat bandets namn
   { ...t, en: t.en.replace('${esc((a.band || "Solvarv").toUpperCase())}</text>', 'SOLVARV</text>') },  // omslaget säger Solvarv på alla skivor igen
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }) }, // en av Solvarvs skivor har fått ett annat bandnamn
