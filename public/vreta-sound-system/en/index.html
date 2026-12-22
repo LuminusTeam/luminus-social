@@ -957,7 +957,8 @@ function lyricsHTML(i){
   return (LYR[i] || []).map(b => `<div class="${/Chorus/.test(b.h) ? "chorus" : ""}">${b.h ? `<h5>${esc(b.h)}</h5>` : ""}${b.d ? `<p class="dir">(${esc(b.d)})</p>` : ""}${b.l.map(l => `<p>${esc(l)}</p>`).join("")}</div>`).join("");
 }
 // Namnen på baksidan leder till personens diskografi på Vreta Collective, och teamen till teamets sida.
-const UTAN_PROFIL = ["Ingrid Solheim"], TEAM_ID = {"Team Myllan": "team-tradgard-fastighet", "Team Frukten": "team-hantverk-konst"};
+const UTAN_PROFIL = ["Ingrid Solheim"];
+const TEAM_ID = {"Team Myllan": "team-tradgard-fastighet", "Team Frukten": "team-hantverk-konst"};
 const lankaNamn = s => esc(s).replace(/Team \p{Lu}\p{L}+|\p{Lu}[\p{L}-]+ \p{Lu}[\p{L}-]+|^\p{Lu}\p{L}+$/gu, n => {
   if(UTAN_PROFIL.includes(n)) return n;
   const id = TEAM_ID[n] || n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, "-");
