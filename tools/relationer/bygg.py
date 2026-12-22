@@ -100,7 +100,7 @@ for e in sorted(E,key=lambda e:-e[2]):
     a,b=e[0],e[1]
     if e[4]=='samtal':
         if bast[a]>=5 and bast[b]>=5: continue
-        bast[a]+=1; bast[b]+=1; F.append((ix[a],ix[b],.035*min(e[2],30)**.5,.34))
+        bast[a]+=1; bast[b]+=1; F.append((ix[a],ix[b],.016*min(e[2],60)**.95,.24))
     else: F.append((ix[a],ix[b],.35 if e[4] in('lat','prov') else .10,.20))
 for o in N:
     for x in o.get('lag',[])[:1]: F.append((ix[o['id']],ix[x],.16,.5))
@@ -110,6 +110,7 @@ for it in range(2600):
     q=P[B]-P[A]; l=np.sqrt((q**2).sum(-1))+1e-6; f=(q/l[:,None])*(W*np.maximum(0,l-L0))[:,None]; np.add.at(G,A,f); np.add.at(G,B,-f)
     P+=np.clip(G,-t,t); P/=np.linalg.norm(P,axis=1,keepdims=True)
 pe=[i for i,o in enumerate(N) if o['g'] in('person','team')]; D=np.sqrt(((P[pe][:,None]-P[pe][None])**2).sum(-1)); np.fill_diagonal(D,9)
+st=sorted((e for e in E if e[4]=='samtal'),key=lambda e:-e[2])[:40]; print('avstånd starkaste 40 paren: medel %.2f, längst %.2f'%(np.mean([np.linalg.norm(P[ix[e[0]]]-P[ix[e[1]]]) for e in st]),max(np.linalg.norm(P[ix[e[0]]]-P[ix[e[1]]]) for e in st)))
 # --- porträttark: ett kvadratiskt utsnitt per person, rundat
 S=104; KOL=11; ark=Image.new('RGBA',(KOL*S,math.ceil(len(PERS)/KOL)*S),(0,0,0,0)); mask=Image.new('L',(S*4,S*4),0); ImageDraw.Draw(mask).ellipse((2,2,S*4-3,S*4-3),fill=255); mask=mask.resize((S,S),Image.LANCZOS)
 for i,p in enumerate(PERS):
