@@ -1432,7 +1432,9 @@ try{ const s = localStorage.getItem("vss-tema"); if(s === "gryning") setTheme(s)
 reduce ? frame(4000) : HERO.wake();
 
 // mjuk infasning
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+// En hög skivrad (Ek & Lin med julskivan inuti är över 6 000 px) når aldrig 12 % synlighet i en låg mobilskärm.
+// Därför räcker det också att raden fyller en fjärdedel av skärmen, annars förblev den osynlig (Mattias 2026-12-23).
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting && (e.intersectionRatio >= .12 || e.intersectionRect.height >= innerHeight * .25)){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:[0, .02, .05, .12]});
 document.querySelectorAll(".rev").forEach(el => io.observe(el));
 
 // länkar rakt till en skiva: #skiva-etern, dess baksida: #skiva-etern-baksida, eller en låt: #skiva-etern-lat-3
@@ -1442,6 +1444,8 @@ function franAdress(){
   visaFlik(a.band ? "banden" : "teamen"); visaSkiva(a.k, true);
   const rad = document.querySelector(`.skivrad[data-album="${a.k}"]`), al = rad.querySelector(".album"), vand = al.classList.contains("flipped");
   rad.classList.add("in");
+  // också raderna runt omkring (julskivan ligger inuti Ek & Lin), så att ingen förälder står kvar osynlig
+  for(let p = rad.parentElement; p; p = p.parentElement) if(p.classList.contains("rev")) p.classList.add("in");
   if(!!m[2] !== vand) al.querySelector(vand ? ".back .turn" : ".front .cover").click();
   const lat = m[3] && al.querySelectorAll(".front .track")[m[3] - 1], mal = lat || rad;
   const dit = () => mal.scrollIntoView({behavior: "auto", block: lat ? "center" : "start"});

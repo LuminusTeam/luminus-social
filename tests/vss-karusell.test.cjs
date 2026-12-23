@@ -17,6 +17,9 @@ function kontroll(html, sp) {
   if (!html.includes('if(stoppad || document.hidden || ram.matches(":hover") || ram.contains(document.activeElement) || Date.now() - rord < 8000) return;')) fel.push('stannar inte vid pekare, fokus, beröring och paus');
   if (!/<button class="kar-paus" type="button" aria-pressed="false">[^<]+<\/button>/.test(html)) fel.push('pausknappen saknas (WCAG 2.2.2)');
   if (!html.includes('.karusell + .hero{min-height:0;')) fel.push('hjälten trycks ner under vecket');
+  // en hög skivrad (Ek & Lin med Tusen ljus inuti) blev aldrig synlig i en låg mobilskärm (2026-12-23)
+  if (!html.includes('e.intersectionRect.height >= innerHeight * .25')) fel.push('höga skivrader kan förbli osynliga');
+  if (!html.includes('for(let p = rad.parentElement; p; p = p.parentElement) if(p.classList.contains("rev")) p.classList.add("in");')) fel.push('raden runt en underskiva kan stå kvar osynlig');
   if (/\.kar-rubrik\{[^}]*color:var\(--gold\)/.test(html)) fel.push('rubriken i guld har för låg kontrast i Gryning');
   if (!/<button class="kar-pil" data-kar="-1" aria-label="[^"]+">/.test(html) || !/<button class="kar-pil" data-kar="1" aria-label="[^"]+">/.test(html)) fel.push('pilarna saknar etiketter');
   if (!html.includes(`aria-label="${sp === 'en' ? 'Open the album' : 'Öppna skivan'} \${esc(a.name)}`)) fel.push('skivknapparna saknar etikett');
@@ -43,6 +46,8 @@ const mut = [
   ['alla skivor', sv.replace('ALBUMS.filter(a => /^Utgiven/.test(a.status || ""))', 'ALBUMS')],
   ['klick utan adress', sv.replace('if(location.hash === dit) franAdress(); else location.hash = dit;', '')],
   ['rör sig trots lugnt läge', sv.replace(/if\(reduce\) return;(\s*\n\s*\/\/ glider fram)/, '$1')],
+  ['hög rad osynlig', sv.replace(' || e.intersectionRect.height >= innerHeight * .25', '')],
+  ['förälder osynlig', sv.replace('for(let p = rad.parentElement; p; p = p.parentElement) if(p.classList.contains("rev")) p.classList.add("in");', '')],
   ['glider trots fokus', sv.replace(' || ram.contains(document.activeElement)', '')],
   ['ingen pausknapp', sv.replace(/<button class="kar-paus"[^>]*>[^<]*<\/button>/, '')],
   ['hjälten en skärmhöjd', sv.replace('.karusell + .hero{min-height:0;', '.karusell + .hero{min-height:calc(100svh - 120px);')],
