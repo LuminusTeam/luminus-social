@@ -81,8 +81,8 @@ L = {
         'sigill': 'Sigillet är ritat ur instrumentet och elementet.',
         'sida': ['A-sida', 'B-sida'], 'singeln': 'Singeln %s', 'pa_singeln': '%s på singeln %s', 'texten': 'Texten', 'om_sangen': 'Om sången',
         'sangens_sida': 'Sångens sida: text och medverkande', 'andra_sidan': 'Andra sidan av singeln', 'samma_verk': 'Samma upphov som i första inspelningen med %s på skivan %s. Här är texten kortad och bearbetad för kall och kör.',
-        'singel_t': '%s – singel med %s (%s) · Vreta Sound System', 'singel_desc': '%s (%s), singel med %s: %s. Text och musik: %s. AI-skapad musik.', 'och': 'och', 'pa_a': '%s på A-sidan', 'pa_b': '%s på B-sidan',
-        'lat_t': '%s – %s · Vreta Sound System', 'lat_desc': '%s med %s: %s på singeln %s (%s), %s, %s BPM. Text och musik: %s. Lyssna och läs texten. AI-skapad musik.',
+        'singel_t': '%s – singel med %s (%s) · Vreta Sound System', 'singel_desc': '%s (%s), singel med %s: %s. AI-skapad musik.', 'och': 'och', 'pa_a': '%s på A-sidan', 'pa_b': '%s på B-sidan',
+        'lat_t': '%s – %s · Vreta Sound System', 'lat_desc': '%s med %s: %s på singeln %s (%s), %s, %s BPM. Lyssna och läs texten. AI-skapad musik.',
         'utgiven': 'Utgiven %s', 'manader': ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'],
     },
     'en': {
@@ -112,8 +112,8 @@ L = {
         'sigill': 'The sigil is drawn from the instrument and the element.',
         'sida': ['A-side', 'B-side'], 'singeln': 'The single %s', 'pa_singeln': '%s of the single %s', 'texten': 'The lyrics', 'om_sangen': 'About the song',
         'sangens_sida': "The song's page: lyrics and credits", 'andra_sidan': 'The other side of the single', 'samma_verk': 'Same writer as in the first recording by %s on the album %s. Here the lyrics are shortened and reworked for call and choir.',
-        'singel_t': '%s – single by %s (%s) · Vreta Sound System', 'singel_desc': '%s (%s), a single by %s: %s. Lyrics and music: %s. AI-generated music.', 'och': 'and', 'pa_a': '%s on the A-side', 'pa_b': '%s on the B-side',
-        'lat_t': '%s – %s · Vreta Sound System', 'lat_desc': '%s by %s: %s of the single %s (%s), %s, %s BPM. Lyrics and music: %s. Listen, with lyrics. AI-generated music.',
+        'singel_t': '%s – single by %s (%s) · Vreta Sound System', 'singel_desc': '%s (%s), a single by %s: %s. AI-generated music.', 'och': 'and', 'pa_a': '%s on the A-side', 'pa_b': '%s on the B-side',
+        'lat_t': '%s – %s · Vreta Sound System', 'lat_desc': '%s by %s: %s of the single %s (%s), %s, %s BPM. Listen, with lyrics. AI-generated music.',
         'utgiven': 'Released %s', 'manader': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     },
 }
@@ -526,7 +526,7 @@ class Bygge:
         if a['singel']:
             verk = [t['titel'].split(',')[0] for t in a['tracks']]
             sidor_txt = f" {T['och']} ".join(T[k] % v for k, v in zip(('pa_a', 'pa_b'), verk))
-            besk = T['singel_desc'] % (a['name'], a['cat'], bandnamn, sidor_txt, self.upphov(a)[0])
+            besk = T['singel_desc'] % (a['name'], a['cat'], bandnamn, sidor_txt)
             titel = T['singel_t'] % (a['name'], bandnamn, a['cat'])
         sekunder = lambda l: (lambda p: f"PT{int(p[0])}M{int(p[1])}S")(l.split(':'))
         ld = [{'@type': 'MusicAlbum', '@id': kort(sida(sp, 'skiva', s)) + '#skiva', 'name': a['name'], 'url': kort(sida(sp, 'skiva', s)),
@@ -596,9 +596,11 @@ class Bygge:
 {andra_html}
 {self.vidare(sp, [(T['singeln'] % a['name'], skivvag), (bandnamn, sida(sp, 'band', bs)), (T['till_skivor'], sida(sp, 'skiva')), (T['mixa'], bas(sp) + '/mixer')])}"""
         m, sek = (int(x) for x in t['langd'].split(':'))
-        besk = T['lat_desc'] % (verk, bandnamn, sidnamn, a['name'], a['cat'], t['langd'], t['bpm'], text if text == musik else f'{text}, {musik}')
+        besk = T['lat_desc'] % (verk, bandnamn, sidnamn, a['name'], a['cat'], t['langd'], t['bpm'])
         bild = dela(sp, f'lat-{s}')
-        person = lambda namn: {'@type': 'Person', 'name': namn}
+        # flera upphovspersoner står var för sig; Virelai får aldrig stå för text eller musik (regel 23 dec 2026, tests/vss-upphov.test.cjs)
+        person = lambda namn: [{'@type': 'Person', 'name': x} for x in re.split(r', | och | and ', namn)]
+        assert 'Virelai' not in text + musik
         ld = [{'@type': 'MusicRecording', '@id': kort(vag) + '#inspelning', 'name': t['titel'], 'url': kort(vag), 'duration': f'PT{m}M{sek}S',
                'inLanguage': 'sv', 'genre': 'Gospel', 'image': VSS + bild, 'isAccessibleForFree': True,
                'description': (a['latom'] or ['', ''])[n] + (' AI-skapad musik. ' if sp == 'sv' else ' AI-generated music. ') + AI + '.',

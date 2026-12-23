@@ -11,7 +11,7 @@
 // Regler:
 //   Bara utgivna skivor ger bidrag. Sånger som spelas in redovisas för sig, under den person de är tillägnade.
 //   Teamsångerna: skivan säger att hela teamet sjunger med, så teamets medlemmar får rollen kör på sitt teams sång.
-//   Undantag: Mattias (verklig person), Virelai (står redan för texten) och de som kom till efter utgivningen.
+//   Undantag: Mattias (verklig person), Virelai (står inte för text eller musik, regel 23 dec 2026) och de som kom till efter utgivningen.
 //   I klotet får Mattias ingen båge, samma regel som i tools/relationer/bygg.py.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const PUB = path.join(__dirname, '..', '..', 'public'), las = f => fs.readFileSync(path.join(PUB, f), 'utf8');
@@ -33,7 +33,7 @@ const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const vem = n => { const x = pid[n] || tid[n]; if (!x) throw new Error('okänt namn på skivan: ' + n); return x; };
 
 /* roller på baksidan. lat: står också på varje låt. tek: gäller låtarna, men står bara på skivan. */
-const LAT = ['Text', 'Sång', 'Gästsång, baryton', 'Didgeridoo', 'Sitar', 'Bas och tabla', 'Harmonium', 'Gitarr och sång, alt', 'Gitarr och sång, baryton', 'Producent'], TEK = ['Inspelning och mix', 'Redigering', 'Mastering'];
+const LAT = ['Text', 'Musik', 'Sång', 'Gästsång, baryton', 'Didgeridoo', 'Sitar', 'Bas och tabla', 'Harmonium', 'Gitarr och sång, alt', 'Gitarr och sång, baryton', 'Producent'], TEK = ['Inspelning och mix', 'Redigering', 'Mastering'];
 /* En skiva kan ha egen baksida (medv); annars gäller PERFORMERS. Rollerna är alla baksidors rader, PERFORMERS först, så att numren står still. */
 const roller = [], rnr = {};
 function roll([r, v], e) {

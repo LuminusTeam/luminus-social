@@ -56,7 +56,8 @@ function kontroll(sidor0, huvud) {
     const rec = g.find((x) => x['@type'] === 'MusicRecording');
     const skiva = '/vreta-sound-system' + (v.startsWith('/en') ? '/en' : '') + '/skiva/manga-sjalar';
     return rec && rec.url === VSS + v && rec.inAlbum && rec.inAlbum.url === VSS + skiva.replace('/vreta-sound-system', '')
-      && rec.recordingOf && rec.recordingOf.lyricist.name === 'Virelai' && rec.recordingOf.composer.name === 'Virelai'
+      && rec.recordingOf && ['lyricist', 'composer'].every((k) => Array.isArray(rec.recordingOf[k]) && rec.recordingOf[k].length >= 1
+        && rec.recordingOf[k].every((p) => p['@type'] === 'Person' && p.name && p.name !== 'Virelai' && h.includes('>' + p.name + '</a>')))
       && /^PT\d+M\d+S$/.test(rec.duration) && (h.match(/<audio /g) || []).length === 1
       && h.includes('href="' + skiva + '"') && h.includes('class="lyr"') && /property="og:type" content="music\.song"/.test(h)
       && (sidor[skiva.replace('/vreta-sound-system', '')] || '').includes('href="/vreta-sound-system' + v + '"');
@@ -124,7 +125,7 @@ function kontroll(sidor0, huvud) {
     [med('/band/ek-lin', (h) => h.replace('/vreta-sound-system/musiker/elsa-ryden"', '/vreta-sound-system/musiker/elsa-rydn"')), huvud],
     [sidor, [huvud[0].replace('LP("band", LANDNING.band[k])', '""'), huvud[1]]],
     [{ ...sidor, '/en/lat/det-langa-andetaget-heavy-vintage': null }, huvud],
-    [med('/lat/manga-sjalar-heavy-vintage', (h) => h.replace('"composer":{"@type":"Person","name":"Virelai"', '"composer":{"@type":"Person","name":"Någon annan"')), huvud],
+    [med('/lat/manga-sjalar-heavy-vintage', (h) => h.replace('"composer":[{"@type":"Person","name":"Callum Reid"', '"composer":[{"@type":"Person","name":"Virelai"')), huvud],
     [med('/skiva/manga-sjalar', (h) => h.replace('href="/vreta-sound-system/lat/det-langa-andetaget-heavy-vintage"', 'href="/vreta-sound-system/skiva/manga-sjalar"')), huvud],
   ];
   ut.testetFangar = fel.every(([s, h]) => !Object.values(kontroll(s, h)).every(Boolean));
