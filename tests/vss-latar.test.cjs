@@ -84,7 +84,8 @@ function kontroller(t) {
       && /<div class="tabs rev" id="tabs" role="tablist" aria-label="[^"]+"><\/div>/.test(src) && src.includes('role="tab" id="flik-${g}" aria-selected="${n === 0}" aria-controls="hylla-${g}"')
       && src.includes('role="tabpanel" id="hylla-${g}" aria-labelledby="flik-${g}"${n === 0 ? "" : " hidden"}'));
   k.ritasNarDenOppnas = [t.sv, t.en].every((src) => !src.includes('ALBUMS.map(albumHTML)') && src.includes('if(oppna && !p.dataset.ritad){')
-    && src.includes('p.innerHTML = albumHTML(ALBUMS.find(a => a.k === k));') && src.includes('${P.map((x, i) => x[1] === k ? personHTML(x, i) : "").join("")}')
+    // en skiva med fältet under ritas inuti sitt bands skiva (Ek & Lins julskiva), inte fritt i hyllan
+    && src.includes('p.innerHTML = albumHTML(ab) + underHTML(ab);') && src.includes('ALBUMS.filter(a => a.band).filter(a => !a.under)') && src.includes('${P.map((x, i) => x[1] === k ? personHTML(x, i) : "").join("")}')
     && !src.includes('$("#people")') && !src.includes('setFilter'));
   // det som är stängt är helt dolt, och knappen säger om raden är öppen
   k.stangtArDolt = [t.sv, t.en].every((src) => src.includes('.hylla[hidden],.fall[hidden]{display:none}')
@@ -153,7 +154,7 @@ const mutationer = [
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { delete x[8].band; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { delete x[8].band; return x; }) }, // Leonids skiva har tappat bandets namn
   { ...t, en: t.en.replace('${esc((a.band || "Solvarv").toUpperCase())}</text>', 'SOLVARV</text>') },  // omslaget säger Solvarv på alla skivor igen
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }) }, // en av Solvarvs skivor har fått ett annat bandnamn
-  { ...t, sv: t.sv.replace('p.innerHTML = albumHTML(ALBUMS.find(a => a.k === k));', '$("#albums").innerHTML = ALBUMS.map(albumHTML).join("");') },   // alla skivor ritas på en gång igen
+  { ...t, sv: t.sv.replace('p.innerHTML = albumHTML(ab) + underHTML(ab);', '$("#albums").innerHTML = ALBUMS.map(albumHTML).join("");') },   // alla skivor ritas på en gång igen
   { ...t, en: t.en.replace('role="group" aria-labelledby="rygg-${a.k}" hidden></div>', 'role="group" aria-labelledby="rygg-${a.k}"></div>') },    // en stängd skiva är inte dold
   { ...t, sv: t.sv.replace('  leonid:{name:"Leonid",n:3,', '  leonid:{name:"Leonid",n:4,') },                    // bandets antal stämmer inte med korten
   { ...t, sv: t.sv.replace('<section id="ljudet">', '<section id="musikerna"></section><section id="ljudet">') },  // musikerna har fått ett eget avsnitt igen
