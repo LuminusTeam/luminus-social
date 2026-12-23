@@ -237,7 +237,11 @@ footer .flow.inline{margin:calc(var(--s5)*-1) 0 var(--s4)}
 @media(min-width:800px){.face{padding:var(--s5)}}
 .face.back{transform:rotateY(180deg)}
 .album:not(.flipped) .back,.album.flipped .front{pointer-events:none}
-.front{display:grid;gap:var(--s5);align-items:start}
+/* Framsidan bestämmer höjden när den visas: baksidan (medverkande och texter) är ofta mycket längre, och drog annars isär
+   omslaget och texten på framsidan (Mattias 2026-12-23: "en stor lucka mellan skivan och texten"). */
+.flipper{position:relative}
+.album:not(.flipped):not(.lp-vand) .back{position:absolute;inset:0;overflow:hidden}
+.front{display:grid;gap:var(--s5);align-items:start;align-content:start}
 @media(min-width:900px){.front{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
 .cover{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:2px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .cover:hover{transform:translateY(-4px) rotate(-.6deg)}
@@ -530,7 +534,9 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
 @media(prefers-reduced-motion:reduce){.kar-spar{scroll-behavior:auto}.kar-skiva .kar-omslag{transition:none}.kar-paus{display:none}}
 </style>
 <link rel="stylesheet" href="/vreta-sound-system/levande.css"><!-- Rörelselagret: sidan svarar när du rör dig. Stängs av vid minskad rörelse. -->
-<script src="/vreta-sound-system/levande.js" defer></script><!-- defer: körs efter sidans eget skript längst ner, men hämtas redan nu -->
+<script src="/vreta-sound-system/levande.js" defer></script>
+<link rel="stylesheet" href="/vreta-sound-system/hall.css"><!-- Håll kvar på en låt, en skiva eller ett band: delning och sex emojier. -->
+<script src="/vreta-sound-system/hall.js" defer></script><!-- defer: körs efter sidans eget skript längst ner, men hämtas redan nu -->
 </head>
 <body>
 <div class="entre gone" id="entre" role="dialog" aria-modal="true" aria-labelledby="entreT">
@@ -1094,7 +1100,7 @@ function albumHTML(a){
         <p class="atmo">${esc(a.atmo)}</p>
         <p class="atmo-tags">${esc(a.tags)}</p>
         <p class="egen"><a href="${LP("skiva", LANDNING.skiva[a.k])}">Skivans sida →</a></p>
-        <p class="ko-hjalp">Tryck en gång på en sång för att lägga den i kön. Tryck två gånger för att spela den direkt.</p><ul class="tracks">${rows}</ul>
+        <p class="ko-hjalp">Tryck en gång på en sång för att lägga den i kön. Tryck två gånger för att spela den direkt. Håll kvar för att dela eller reagera.</p><ul class="tracks">${rows}</ul>
       </div>
     </div>
     <div class="face back" aria-hidden="true" inert>

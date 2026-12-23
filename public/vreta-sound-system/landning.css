@@ -146,3 +146,6 @@ body.lp-har-spelare{padding-bottom:120px}
 .lp-latkort .q{font:italic 500 22px/1.25 var(--f-display);color:var(--ac);margin:0 0 var(--s3)}
 .lp-latlank{margin:10px 0 4px 66px}
 @media(max-width:520px){.lp-latlank{margin-left:0}}
+
+/* framsidan bestämmer höjden när den visas (samma rättning som på huvudsidan); utan skript står båda sidorna under varandra */
+.lp-vand.kan-vandas:not(.flipped) .back{position:absolute;inset:0;overflow:hidden}
