@@ -1,8 +1,8 @@
--- Barken: inte läst
--- Körd: nej
+-- Barken: Fristående AI-granskare, 2026-12-24
+-- Körd: 2026-12-24
 -- 006 Vreta Sound System: reaktionerna efter Barkens läsning av 005 (granskningen av PR 141, 2026-12-24).
 -- 1. Spärren gäller per källa, inte alla på en gång: högst 20 val i minuten och 200 i timmen från samma källa.
---    Källan är en saltad kontrollsumma av anropets adress. Den sparas i högst en timme och aldrig tillsammans med reaktionen.
+--    Källan är en saltad kontrollsumma av anropets adress. Raderna städas bort när de är äldre än en timme, vid nästa val som görs (inte på tid). De ligger i en egen tabell, men har samma klockslag som reaktionen.
 -- 2. Att ta bort sin reaktion går alltid, också när spärren slår till.
 -- 3. Bara kända saker godtas: listan vss_saker har sajtens låtar, skivor och band. tests/vss-hall.test.cjs larmar
 --    när sajten har en sak som saknas här; då läggs den till i en ny migration.
