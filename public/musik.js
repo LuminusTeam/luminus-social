@@ -14,7 +14,8 @@
     return p ? p.name : id;
   }
   function tracksFor(id) {
-    return TRACKS.filter(function (t) { return t.person === id; });
+    // leder: personen sjunger sången (julskivan, bandets egen sång); den är inte skriven till personen
+    return TRACKS.filter(function (t) { return t.person === id && !t.leder; });
   }
   function meta(t) {
     return [t.bpm ? t.bpm + ' BPM' : '', t.langd || ''].filter(Boolean).join(' · ');
@@ -186,8 +187,7 @@
     .then(function (j) {
       var nu = Date.now();
       TRACKS = Array.isArray(j) ? j.filter(function (t) {
-        // leder: personen sjunger sången (julskivan, bandets egen sång); den är inte skriven till personen
-        return t && t.person && t.fil && t.titel && !t.leder && (!t.utgivning || Date.parse(t.utgivning) <= nu);
+        return t && t.person && t.fil && t.titel && (!t.utgivning || Date.parse(t.utgivning) <= nu);
       }) : [];
       if (TRACKS.length && typeof render === 'function') render();
       if (TRACKS.length && (location.hash === '#husbandet' || location.hash === '#vreta-sound-system')) window.dispatchEvent(new HashChangeEvent('hashchange'));
