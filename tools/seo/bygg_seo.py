@@ -7,7 +7,8 @@ och bygger robots.txt, sitemap.xml och sitemap-vretasound.xml.
 
 - Varje indexerad sida får canonical, Open Graph och Twitter-kort.
 - Samma filer serveras på båda domänerna. Därför pekar canonical alltid på rätt domän:
-  sajten på vretacollective.com, Vreta Sound System på vretasound.com.
+  sajten på vretacollective.com, Vreta Sound System på vretasound.com med korta adresser
+  (/, /en, /mixer, /en/mixer), som middleware.js skriver om utan omdirigering.
 - Startsidan delas mellan / och /en (samma fil). Där sätter js/sprak.js canonical i webbläsaren, inte HTML:en.
 - Vreta Sound System får strukturerad data (skivbolag, band, skivor) byggd från sidornas egen ALBUMS.
 
@@ -57,13 +58,25 @@ SIDOR = {
 EJ_INDEX = ['404.html', 'marknad.html', 'relationskarta.html']  # har redan noindex
 
 VSS_SIDOR = {
-    'vreta-sound-system/index.html': ('sv', '/vreta-sound-system', '/vreta-sound-system/en',
+    'vreta-sound-system/index.html': ('sv', '/', '/en',
                                       'Vreta Sound System – musik och skivor från Vreta'),
-    'vreta-sound-system/en/index.html': ('en', '/vreta-sound-system/en', '/vreta-sound-system',
+    'vreta-sound-system/en/index.html': ('en', '/en', '/',
                                          'Vreta Sound System – music and albums from Vreta'),
-    'vreta-sound-system/mixer/index.html': ('sv', '/vreta-sound-system/mixer', '/vreta-sound-system/en/mixer', None),
-    'vreta-sound-system/en/mixer/index.html': ('en', '/vreta-sound-system/en/mixer', '/vreta-sound-system/mixer', None),
+    'vreta-sound-system/mixer/index.html': ('sv', '/mixer', '/en/mixer', None),
+    'vreta-sound-system/en/mixer/index.html': ('en', '/en/mixer', '/mixer', None),
 }
+# På vretasound.com pekar länkarna på de korta adresserna, så att besökaren aldrig ser /vreta-sound-system.
+# Körs efter sidans egna skript (mixern sätter sina länkar själv). Utan skript fungerar de långa länkarna ändå.
+KORTA_LANKAR = (
+    "<script>/* vretasound.com: korta adresser i länkarna, se middleware.js */"
+    "document.addEventListener('DOMContentLoaded',function(){"
+    "if(location.hostname!=='vretasound.com')return;"
+    "var k=function(v){return v.replace(/^\\/vreta-sound-system(?=\\/|$)/,'')||'/'};"
+    "document.querySelectorAll('a[href^=\"/vreta-sound-system\"]').forEach(function(a){a.setAttribute('href',k(a.getAttribute('href')))});"
+    "document.querySelectorAll('[onclick*=\"/vreta-sound-system\"]').forEach(function(b){"
+    "b.setAttribute('onclick',b.getAttribute('onclick').replace(/'(\\/vreta-sound-system[^']*)'/g,function(_,v){return \"'\"+k(v)+\"'\"}))})"
+    "});</script>"
+)
 BAND = ['Solvarv', 'Karavanen', 'Ek & Lin', 'Leonid']
 
 
@@ -203,6 +216,7 @@ def vss_sidor():
         ] + og(titel, besk, url, BILD_VSS, sprak, ALT_VSS[sprak])
         if '/mixer' not in vag:
             rader.append(ld(vss_data(s, sprak, url, titel, besk)))
+        rader.append(KORTA_LANKAR)
         s = sätt_block(s, rader, r'<meta name="description"[^>]*>')
         skriv(p, s)
 
@@ -211,7 +225,7 @@ def vss_data(s, sprak, url, titel, besk):
     album = json.loads(re.search(r'^const ALBUMS = (.*);$', s, re.M).group(1))
     label = {
         '@type': 'Organization', '@id': VSS + '/#label', 'name': 'Vreta Sound System',
-        'url': VSS + '/vreta-sound-system',
+        'url': VSS + '/',
         'description': ('Skivbolaget för de AI-skapade musikerna och banden på Vreta i Uppland. AI-genererad musik. '
                         if sprak == 'sv' else
                         'The record label for the AI-created musicians and bands at Vreta in Uppland, Sweden. AI-generated music. ') + AI + '.',
@@ -254,9 +268,9 @@ def kartor():
         r.append('</urlset>')
         return '\n'.join(r) + '\n'
     skriv(PUB / 'sitemap.xml', xml(SITE, sid))
-    par = [('sv', '/vreta-sound-system'), ('en', '/vreta-sound-system/en')]
-    mix = [('sv', '/vreta-sound-system/mixer'), ('en', '/vreta-sound-system/en/mixer')]
-    vf = lambda v: v.lstrip('/') + '/index.html'
+    par = [('sv', '/'), ('en', '/en')]
+    mix = [('sv', '/mixer'), ('en', '/en/mixer')]
+    vf = lambda v: 'vreta-sound-system' + v.rstrip('/') + '/index.html'
     skriv(PUB / 'sitemap-vretasound.xml', xml(VSS, [(v, par, vf(v)) for _, v in par] + [(v, mix, vf(v)) for _, v in mix]))
     skriv(PUB / 'robots.txt',
         '# vretacollective.com och vretasound.com. AI-skapat (B-051). ' + AI + '\n'

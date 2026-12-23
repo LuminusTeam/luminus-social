@@ -13,10 +13,11 @@ const SIDOR = {
   'grenar.html': SITE + '/grenar', 'nytt.html': SITE + '/nytt', 'nyhetsbrev.html': SITE + '/nyhetsbrev',
   'sa-marker-vi-ai.html': SITE + '/sa-marker-vi-ai', 'sidkarta.html': SITE + '/sidkarta',
   'symboler.html': SITE + '/symboler', 'tillganglighet.html': SITE + '/tillganglighet',
-  'vreta-sound-system/index.html': VSS + '/vreta-sound-system',
-  'vreta-sound-system/en/index.html': VSS + '/vreta-sound-system/en',
-  'vreta-sound-system/mixer/index.html': VSS + '/vreta-sound-system/mixer',
-  'vreta-sound-system/en/mixer/index.html': VSS + '/vreta-sound-system/en/mixer',
+  // vretasound.com har korta adresser; middleware.js skriver om dem till vreta-sound-system/.
+  'vreta-sound-system/index.html': VSS + '/',
+  'vreta-sound-system/en/index.html': VSS + '/en',
+  'vreta-sound-system/mixer/index.html': VSS + '/mixer',
+  'vreta-sound-system/en/mixer/index.html': VSS + '/en/mixer',
 };
 const STANGDA = ['nyhetsbrev-tack.html', 'nyhetsbrev-fel.html', '404.html', 'marknad.html', 'relationskarta.html'];
 const AI = 'Direction, Ideas, text and design by MS, editing and generation by AI';
@@ -26,6 +27,7 @@ function block(html) {
   return m ? m[1] : '';
 }
 function finnsFil(url) {
+  if (url.startsWith(VSS)) return Object.entries(SIDOR).some(([f, u]) => u === url && fs.existsSync(path.join(PUB, f)));
   const v = url.replace(/^https:\/\/(vretacollective|vretasound)\.com/, '').replace(/\/$/, '');
   if (v === '') return fs.existsSync(path.join(PUB, 'index.html'));
   if (v === '/en') return true; // omskrivning till startsidan
@@ -86,7 +88,7 @@ function kontroll(filer, sprak, karta, kartaVss, robots) {
     /AI/.test(attr(filer[f], /og:description" content="([^"]*)"/) || ''));
   const loc = (x) => [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   r.kartorPekarPaSidor = loc(karta).length >= 10 && loc(karta).every((u) => u.startsWith(SITE) && finnsFil(u))
-    && loc(kartaVss).length === 4 && loc(kartaVss).every((u) => u.startsWith(VSS + '/vreta-sound-system') && finnsFil(u));
+    && loc(kartaVss).length === 4 && loc(kartaVss).every((u) => u.startsWith(VSS + '/') && !u.includes('/vreta-sound-system') && finnsFil(u));
   r.kartorUtanStangdaSidor = !/nyhetsbrev-(tack|fel)|marknad|relationskarta|404/.test(karta);
   r.robotsVisarKartorna = robots.includes('Sitemap: ' + SITE + '/sitemap.xml') && robots.includes('Sitemap: ' + VSS + '/sitemap-vretasound.xml')
     && !/^Disallow: \/\s*$/m.test(robots);
@@ -110,7 +112,7 @@ if (!ut.skriptetAktuellt) console.error((omkorning.stdout || '') + (omkorning.st
 const med = (f, fn) => ({ ...filer, [f]: fn(filer[f]) });
 const fel = [
   [med('nytt.html', (h) => h.replace('href="https://vretacollective.com/nytt"', 'href="https://vretasound.com/nytt"')), sprak, karta, kartaVss, robots],
-  [med('vreta-sound-system/index.html', (h) => h.replace('href="https://vretasound.com/vreta-sound-system">', 'href="https://vretasound.com/">')), sprak, karta, kartaVss, robots],
+  [med('vreta-sound-system/index.html', (h) => h.replace('<link rel="canonical" href="https://vretasound.com/">', '<link rel="canonical" href="https://vretasound.com/vreta-sound-system">')), sprak, karta, kartaVss, robots],
   [med('grenar.html', (h) => h.replace('/img/dela/vretacollective.jpg', '/img/dela/finns-inte.jpg')), sprak, karta, kartaVss, robots],
   [med('index.html', (h) => h.replace('<!-- seo:end -->', '<link rel="canonical" href="https://vretacollective.com/">\n<!-- seo:end -->')), sprak, karta, kartaVss, robots],
   [med('vreta-sound-system/en/index.html', (h) => h.replace('"@type":"MusicAlbum"', '"@type":"MusicRecording"')), sprak, karta, kartaVss, robots],
@@ -119,8 +121,8 @@ const fel = [
   [filer, sprak, karta, kartaVss, robots.replace(/Sitemap: https:\/\/vretasound[^\n]*\n/, '')],
   [med('nyhetsbrev-tack.html', (h) => h.replace('<meta name="robots" content="noindex">\n', '')), sprak, karta, kartaVss, robots],
   [med('nyhetsbrev.html', (h) => h.replace(/<meta name="description"[^>]*>\n/, '')), sprak, karta, kartaVss, robots],
-  [med('vreta-sound-system/index.html', (h) => h.replace('hreflang="en" href="https://vretasound.com/vreta-sound-system/en"', 'hreflang="en" href="https://vretasound.com/en"')), sprak, karta, kartaVss, robots],
-  [med('vreta-sound-system/mixer/index.html', (h) => h.replace('hreflang="x-default" href="https://vretasound.com/vreta-sound-system/mixer"', 'hreflang="x-default" href="https://vretasound.com/vreta-sound-system"')), sprak, karta, kartaVss, robots],
+  [med('vreta-sound-system/index.html', (h) => h.replace('hreflang="en" href="https://vretasound.com/en"', 'hreflang="en" href="https://vretasound.com/vreta-sound-system/en"')), sprak, karta, kartaVss, robots],
+  [med('vreta-sound-system/mixer/index.html', (h) => h.replace('hreflang="x-default" href="https://vretasound.com/mixer"', 'hreflang="x-default" href="https://vretasound.com/"')), sprak, karta, kartaVss, robots],
   [med('nytt.html', (h) => h.replace('og:url" content="https://vretacollective.com/nytt"', 'og:url" content="https://vretacollective.com/"')), sprak, karta, kartaVss, robots],
   [med('vreta-sound-system/en/index.html', (h) => h.replace('og:locale" content="en_GB"', 'og:locale" content="sv_SE"')), sprak, karta, kartaVss, robots],
   [med('marknad.html', (h) => h.replace(/<meta name="robots" content="noindex">/, '')), sprak, karta, kartaVss, robots],
