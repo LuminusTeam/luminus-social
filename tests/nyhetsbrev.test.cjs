@@ -1,11 +1,12 @@
 // Kontrollerar nyhetsbrevsformuläret (SM-12, k-045): sidorna och funktionen /api/prenumerera med låtsad MailerLite.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
+const utanSeo = require('./seo-block.cjs');
 const path = require('path');
 const { pathToFileURL } = require('url');
-const sida = fs.readFileSync('public/nyhetsbrev.html', 'utf8');
+const sida = utanSeo(fs.readFileSync('public/nyhetsbrev.html', 'utf8'));
 const utanKommentarer = sida.replace(/<!--[\s\S]*?-->/g, '');
-const alla = ['nyhetsbrev.html', 'nyhetsbrev-tack.html', 'nyhetsbrev-fel.html'].map((f) => fs.readFileSync('public/' + f, 'utf8'));
+const alla = ['nyhetsbrev.html', 'nyhetsbrev-tack.html', 'nyhetsbrev-fel.html'].map((f) => utanSeo(fs.readFileSync('public/' + f, 'utf8')));
 (async () => {
   const { default: handler } = await import(pathToFileURL(path.resolve('api/prenumerera.js')).href);
   let anrop = [];

@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""SEO för vretacollective.com och vretasound.com (Mattias 2026-12-23: "SEO optimera Vretasound.com samt Vretacollective.com").
+
+Kör från repots rot:  python3 tools/seo/bygg_seo.py
+Skriptet går att köra om. Det skriver om blocket mellan <!-- seo:start --> och <!-- seo:end --> i varje sida,
+och bygger robots.txt, sitemap.xml och sitemap-vretasound.xml.
+
+- Varje indexerad sida får canonical, Open Graph och Twitter-kort.
+- Samma filer serveras på båda domänerna. Därför pekar canonical alltid på rätt domän:
+  sajten på vretacollective.com, Vreta Sound System på vretasound.com.
+- Startsidan delas mellan / och /en (samma fil). Där sätter js/sprak.js canonical i webbläsaren, inte HTML:en.
+- Vreta Sound System får strukturerad data (skivbolag, band, skivor) byggd från sidornas egen ALBUMS.
+
+AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
+"""
+import html
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+ROT = Path(__file__).resolve().parents[2]
+PUB = ROT / 'public'
+SITE = 'https://vretacollective.com'
+VSS = 'https://vretasound.com'
+IDAG = date.today().isoformat()
+BILD_SITE = SITE + '/img/dela/vretacollective.jpg'
+BILD_VSS = VSS + '/img/dela/vretasound.jpg'
+AI = 'Direction, Ideas, text and design by MS, editing and generation by AI'
+START, SLUT = '<!-- seo:start -->', '<!-- seo:end -->'
+
+ORG = {
+    '@type': 'Organization',
+    '@id': SITE + '/#org',
+    'name': 'Vreta Collective',
+    'url': SITE + '/',
+    'image': BILD_SITE,
+    'description': 'Ett kollektiv av AI-skapade karaktärer på Vreta i Uppland. ' + AI + '.',
+    'subOrganization': {'@id': VSS + '/#label'},
+}
+
+# Sidor på vretacollective.com: fil -> (sökväg, beskrivning om sidan saknar, indexeras?)
+SIDOR = {
+    'adventskalender.html': ('/adventskalender', None, True),
+    'besok-vreta.html': ('/besok-vreta', 'Besök Vreta i Uppland: bokning, mat och café, året runt och byggnaderna. Vreta Collective, med AI-skapade karaktärer.', True),
+    'grenar.html': ('/grenar', None, True),
+    'nytt.html': ('/nytt', None, True),
+    'nyhetsbrev.html': ('/nyhetsbrev', 'Prenumerera på nyhetsbrevet från Vreta Collective: nya sånger, reportage och vad som händer på Vreta. AI-skapat innehåll.', True),
+    'sa-marker-vi-ai.html': ('/sa-marker-vi-ai', None, True),
+    'sidkarta.html': ('/sidkarta', None, True),
+    'symboler.html': ('/symboler', None, True),
+    'tillganglighet.html': ('/tillganglighet', None, True),
+    'nyhetsbrev-tack.html': ('/nyhetsbrev-tack', 'Tack för att du prenumererar på nyhetsbrevet från Vreta Collective.', False),
+    'nyhetsbrev-fel.html': ('/nyhetsbrev-fel', 'Prenumerationen på nyhetsbrevet från Vreta Collective gick inte igenom.', False),
+}
+EJ_INDEX = ['404.html', 'marknad.html', 'relationskarta.html']  # har redan noindex
+
+VSS_SIDOR = {
+    'vreta-sound-system/index.html': ('sv', '/vreta-sound-system', '/vreta-sound-system/en',
+                                      'Vreta Sound System – musik och skivor från Vreta'),
+    'vreta-sound-system/en/index.html': ('en', '/vreta-sound-system/en', '/vreta-sound-system',
+                                         'Vreta Sound System – music and albums from Vreta'),
+    'vreta-sound-system/mixer/index.html': ('sv', '/vreta-sound-system/mixer', '/vreta-sound-system/en/mixer', None),
+    'vreta-sound-system/en/mixer/index.html': ('en', '/vreta-sound-system/en/mixer', '/vreta-sound-system/mixer', None),
+}
+BAND = ['Solvarv', 'Karavanen', 'Ek & Lin', 'Leonid']
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def hamta(s, monster):
+    m = re.search(monster, s, re.S | re.I)
+    return html.unescape(m.group(1)) if m else None
+
+
+def ld(obj):
+    t = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return '<script type="application/ld+json">' + t + '</script>'
+
+
+def sätt_block(s, rader, efter):
+    """Lägg blocket direkt efter raden som matchar `efter` (eller ersätt ett befintligt block)."""
+    block = START + '\n' + '\n'.join(rader) + '\n' + SLUT
+    if START in s:
+        return re.sub(re.escape(START) + '.*?' + re.escape(SLUT), lambda _: block, s, count=1, flags=re.S)
+    m = re.search(efter, s)
+    assert m, efter
+    return s[:m.end()] + '\n' + block + s[m.end():]
+
+
+def og(titel, besk, url, bild, sprak, alt):
+    r = [
+        f'<meta property="og:type" content="website">',
+        f'<meta property="og:site_name" content="{e("Vreta Sound System" if bild == BILD_VSS else "Vreta Collective")}">',
+        f'<meta property="og:title" content="{e(titel)}">',
+        f'<meta property="og:description" content="{e(besk)}">',
+        f'<meta property="og:locale" content="{"en_GB" if sprak == "en" else "sv_SE"}">',
+        f'<meta property="og:image" content="{bild}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{e(alt)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    if url:
+        r.insert(1, f'<meta property="og:url" content="{url}">')
+    return r
+
+
+ALT_SITE = 'AI-skapad bild: karaktärerna i Vreta Collective samlade kring en eld vid tipin på Vreta en höstkväll.'
+ALT_VSS = {'sv': 'Startsidan för Vreta Sound System: namnet i stor stil över ringar som liknar årsringar, på natthimmel.',
+           'en': 'The Vreta Sound System front page: the name in large type over rings like tree rings, on a night sky.'}
+
+
+def sidor_site():
+    for fil, (vag, ny_besk, index) in SIDOR.items():
+        p = PUB / fil
+        s = p.read_text()
+        titel = hamta(s, r'<title>(.*?)</title>')
+        besk = hamta(s, r'<meta name="description" content="(.*?)"') or ny_besk
+        assert besk, fil
+        rader = []
+        if not re.search(r'<meta name="description"', s):
+            rader.append(f'<meta name="description" content="{e(besk)}">')
+        if not index and 'name="robots"' not in s:
+            rader.append('<meta name="robots" content="noindex">')
+        url = SITE + vag
+        rader.append(f'<link rel="canonical" href="{url}">')
+        if index:
+            rader += og(titel, besk, url, BILD_SITE, 'sv', ALT_SITE)
+        s = sätt_block(s, rader, r'<title>.*?</title>')
+        p.write_text(s)
+
+
+def startsidan():
+    p = PUB / 'index.html'
+    s = p.read_text()
+    # Gamla hreflang-rader ersätts av blocket (med x-default).
+    s = re.sub(r'<link rel="alternate" hreflang="(sv|en)" href="https://vretacollective\.com/(en)?">\n', '', s)
+    s = s.replace('<title>Vreta Collective – sociala sidan</title>',
+                  '<title>Vreta Collective – kollektivet på Vreta i Uppland</title>')
+    besk = ('Vreta Collective är ett kollektiv av AI-skapade karaktärer på Vreta i Uppland: '
+            'profiler, flöde, musik från Vreta Sound System, adventskalender och reportage.')
+    rader = [
+        f'<meta name="description" content="{e(besk)}">',
+        f'<link rel="alternate" hreflang="sv" href="{SITE}/">',
+        f'<link rel="alternate" hreflang="en" href="{SITE}/en">',
+        f'<link rel="alternate" hreflang="x-default" href="{SITE}/">',
+        '<!-- canonical, og:url och engelsk beskrivning sätts av js/sprak.js, eftersom / och /en är samma fil -->',
+    ] + og('Vreta Collective – kollektivet på Vreta i Uppland', besk, None, BILD_SITE, 'sv', ALT_SITE) + [
+        ld({'@context': 'https://schema.org', '@graph': [
+            ORG,
+            {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Vreta Collective', 'url': SITE + '/',
+             'inLanguage': ['sv', 'en'], 'publisher': {'@id': SITE + '/#org'}},
+        ]}),
+    ]
+    s = sätt_block(s, rader, r'<title>.*?</title>')
+    p.write_text(s)
+
+
+def vss_sidor():
+    for fil, (sprak, vag, annan, ny_titel) in VSS_SIDOR.items():
+        p = PUB / fil
+        s = p.read_text()
+        # Gamla canonical/hreflang/og-rader pekade på vretasound.com/ som bara omdirigerar.
+        s = re.sub(r'<link rel="(canonical|alternate)"[^>]*vretasound\.com[^>]*>\n', '', s)
+        s = re.sub(r'<meta property="og:(title|description)"[^>]*>\n', '', s)
+        if ny_titel:
+            s = re.sub(r'<title>.*?</title>', f'<title>{e(ny_titel)}</title>', s, count=1)
+        titel = hamta(s, r'<title>(.*?)</title>')
+        besk = hamta(s, r'<meta name="description" content="(.*?)"')
+        url, url_annan = VSS + vag, VSS + annan
+        sv_url, en_url = (url, url_annan) if sprak == 'sv' else (url_annan, url)
+        rader = [
+            f'<link rel="canonical" href="{url}">',
+            f'<link rel="alternate" hreflang="sv" href="{sv_url}">',
+            f'<link rel="alternate" hreflang="en" href="{en_url}">',
+            f'<link rel="alternate" hreflang="x-default" href="{sv_url}">',
+        ] + og(titel, besk, url, BILD_VSS, sprak, ALT_VSS[sprak])
+        if '/mixer' not in vag:
+            rader.append(ld(vss_data(s, sprak, url, titel, besk)))
+        s = sätt_block(s, rader, r'<meta name="description"[^>]*>')
+        p.write_text(s)
+
+
+def vss_data(s, sprak, url, titel, besk):
+    album = json.loads(re.search(r'^const ALBUMS = (.*);$', s, re.M).group(1))
+    label = {
+        '@type': 'Organization', '@id': VSS + '/#label', 'name': 'Vreta Sound System',
+        'url': VSS + '/vreta-sound-system',
+        'description': ('Skivbolaget för de AI-skapade musikerna och banden på Vreta i Uppland. AI-genererad musik. '
+                        if sprak == 'sv' else
+                        'The record label for the AI-created musicians and bands at Vreta in Uppland, Sweden. AI-generated music. ') + AI + '.',
+        'parentOrganization': {'@id': SITE + '/#org'},
+    }
+    graf = [
+        label,
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': titel, 'description': besk, 'inLanguage': sprak,
+         'publisher': {'@id': VSS + '/#label'}, 'primaryImageOfPage': BILD_VSS},
+    ]
+    for b in BAND:
+        graf.append({'@type': 'MusicGroup', '@id': VSS + '/#band-' + re.sub(r'\W+', '-', b.lower()).strip('-'),
+                     'name': b, 'recordLabel': {'@id': VSS + '/#label'}})
+    for a in album:
+        if not a['tracks']:
+            continue  # under inspelning
+        skiva = {'@type': 'MusicAlbum', 'name': a['name'], 'identifier': a['cat'], 'numTracks': len(a['tracks']),
+                 'url': url + '#skiva-' + a['k'], 'recordLabel': {'@id': VSS + '/#label'},
+                 'albumProductionType': 'https://schema.org/StudioAlbum'}
+        if a.get('band') in BAND:
+            skiva['byArtist'] = {'@id': VSS + '/#band-' + re.sub(r'\W+', '-', a['band'].lower()).strip('-')}
+        graf.append(skiva)
+    return {'@context': 'https://schema.org', '@graph': graf}
+
+
+def kartor():
+    sid = [('/', [('sv', '/'), ('en', '/en')]), ('/en', [('sv', '/'), ('en', '/en')])]
+    sid += [(v, None) for v, _, i in SIDOR.values() if i]
+    def xml(bas, poster):
+        r = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+        for vag, alt in poster:
+            r.append(f'  <url><loc>{bas}{vag}</loc><lastmod>{IDAG}</lastmod>')
+            for sp, av in alt or []:
+                r.append(f'    <xhtml:link rel="alternate" hreflang="{sp}" href="{bas}{av}"/>')
+            r.append('  </url>')
+        r.append('</urlset>')
+        return '\n'.join(r) + '\n'
+    (PUB / 'sitemap.xml').write_text(xml(SITE, sid))
+    par = [('sv', '/vreta-sound-system'), ('en', '/vreta-sound-system/en')]
+    mix = [('sv', '/vreta-sound-system/mixer'), ('en', '/vreta-sound-system/en/mixer')]
+    (PUB / 'sitemap-vretasound.xml').write_text(xml(VSS, [(v, par) for _, v in par] + [(v, mix) for _, v in mix]))
+    (PUB / 'robots.txt').write_text(
+        '# vretacollective.com och vretasound.com. AI-skapat (B-051). ' + AI + '\n'
+        'User-agent: *\n'
+        'Disallow: /seed/\n'
+        'Disallow: /api/\n'
+        '\n'
+        f'Sitemap: {SITE}/sitemap.xml\n'
+        f'Sitemap: {VSS}/sitemap-vretasound.xml\n')
+
+
+if __name__ == '__main__':
+    sidor_site()
+    startsidan()
+    vss_sidor()
+    kartor()
+    print('SEO klart:', len(SIDOR) + 1 + len(VSS_SIDOR), 'sidor, robots.txt och två sajtkartor')

@@ -27,6 +27,26 @@
     window.addEventListener('hashchange', upd);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sprakval); else sprakval();
+  /* SEO (2026-12-23): / och /en är samma fil, så canonical och og:url sätts här, och /en får engelsk beskrivning.
+     Gäller bara startsidan på vretacollective.com; tools/seo/bygg_seo.py skriver resten. */
+  (function seo() {
+    if (!document.head || (vag !== '' && vag !== '/en')) return;
+    var url = 'https://vretacollective.com' + (en ? '/en' : '/');
+    function satt(sel, skapa, attr, varde) {
+      var el = document.head.querySelector(sel);
+      if (!el) { el = document.createElement(skapa[0]); el.setAttribute(skapa[1], skapa[2]); document.head.appendChild(el); }
+      el.setAttribute(attr, varde);
+    }
+    satt('link[rel="canonical"]', ['link', 'rel', 'canonical'], 'href', url);
+    satt('meta[property="og:url"]', ['meta', 'property', 'og:url'], 'content', url);
+    if (!en) return;
+    var besk = 'Vreta Collective is a collective of AI-created characters at Vreta in Uppland, Sweden: profiles, a feed, music from Vreta Sound System, an advent calendar and reportage.';
+    satt('meta[name="description"]', ['meta', 'name', 'description'], 'content', besk);
+    satt('meta[property="og:description"]', ['meta', 'property', 'og:description'], 'content', besk);
+    satt('meta[property="og:title"]', ['meta', 'property', 'og:title'], 'content', 'Vreta Collective – the collective at Vreta in Uppland, Sweden');
+    satt('meta[property="og:locale"]', ['meta', 'property', 'og:locale'], 'content', 'en_GB');
+    satt('meta[property="og:image:alt"]', ['meta', 'property', 'og:image:alt'], 'content', 'AI-created image: the characters of Vreta Collective gathered round a fire by the tipi at Vreta on an autumn evening.');
+  })();
   if (!en) { document.documentElement.lang = 'sv'; return; }
   document.documentElement.lang = 'en';
 

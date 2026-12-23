@@ -3,12 +3,13 @@
 // AI-märkning och länk i startsidans sidfot. En ny sida i public/ utan rad i sidkartan gör testet rött.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
+const utanSeo = require('./seo-block.cjs');
 const path = require('path');
 
 const pub = 'public';
 const fil = path.join(pub, 'sidkarta.html');
 const finns = fs.existsSync(fil);
-const html = finns ? fs.readFileSync(fil, 'utf8') : '';
+const html = finns ? utanSeo(fs.readFileSync(fil, 'utf8')) : '';
 const utanKommentarer = html.replace(/<!--[\s\S]*?-->/g, '');
 const hrefs = [...utanKommentarer.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
 const fattas = [];
