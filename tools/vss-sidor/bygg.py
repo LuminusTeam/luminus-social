@@ -278,6 +278,14 @@ class Bygge:
             ut.append(e(b)); i += 1
         return ''.join(ut)
 
+    # ---- håll kvar för att dela eller reagera (hall.js): elementet säger själv vad det är
+    def hall(self, sp, sak, titel, vag):
+        return f' data-hall="{e(sak)}" data-hall-titel="{e(titel)}" data-hall-url="{e(kort(vag) if "#" not in vag else kort(vag.split("#")[0]) + "#" + vag.split("#")[1])}"'
+
+    def hall_lat(self, sp, a, t):
+        vag = sida(sp, 'lat', self.lat_slug[t['i']]) if t['i'] in self.lat_slug else sida(sp, 'skiva', self.album_slug[a['k']]) + f'#lat-{t["i"]}'
+        return self.hall(sp, 'lat:' + re.sub(r'\.mp3$', '', t['fil']), t['titel'], vag)
+
     # ---- sidans skal
     def skal(self, sp, typ, s, titel, besk, bild, bildalt, brod, innehall, ld, og='website', head=''):
         T = L[sp]
@@ -339,6 +347,8 @@ class Bygge:
 <link rel="stylesheet" href="/vreta-sound-system/landning.css">
 <link rel="stylesheet" href="/vreta-sound-system/levande.css">
 <script src="/vreta-sound-system/levande.js" defer></script>{skript}
+<link rel="stylesheet" href="/vreta-sound-system/hall.css">
+<script src="/vreta-sound-system/hall.js" defer></script>
 {KORTA_LANKAR}
 </head>
 <body class="lp lp-{typ}">
@@ -355,7 +365,7 @@ class Bygge:
 
     # ---- delar
     def albumrad(self, sp, a):
-        return (f'<a class="rygg lp-rad" style="--ac:{a["ac"]}" href="{sida(sp, "skiva", self.album_slug[a["k"]])}">'
+        return (f'<a class="rygg lp-rad"{self.hall(sp, "skiva:" + a["k"], a["name"], sida(sp, "skiva", self.album_slug[a["k"]]))} style="--ac:{a["ac"]}" href="{sida(sp, "skiva", self.album_slug[a["k"]])}">'
                 f'<span class="mini">{a["mini"]}</span><span class="t"><span class="nm">{e(a["name"])}</span>'
                 f'<span class="meta"><span class="cat">{e(a["cat"])}</span><span class="st"> · {e(a["statusrad"])}</span></span></span>'
                 f'<span class="lp-pil" aria-hidden="true">→</span></a>')
@@ -384,7 +394,7 @@ class Bygge:
             if t['efter']:
                 vem += f' · {e(T["efter"])} {e(t["efter"])}'
             rader.append(
-                f'<li class="lp-lat" id="lat-{t["i"]}"><div class="track lp-track"><span class="art">{t["art"]}</span>'
+                f'<li class="lp-lat" id="lat-{t["i"]}"{self.hall_lat(sp, a, t)}><div class="track lp-track"><span class="art">{t["art"]}</span>'
                 f'<span><span class="tt">{e(t["titel"])}</span><span class="wis">{e(t["wis"])}</span>'
                 f'<span class="lp-vem">{vem}</span></span><span class="d">{t["bpm"]} BPM<br>{e(t["langd"])}</span></div>'
                 f'<audio class="lp-ljud" controls preload="none" src="/audio/{e(t["fil"])}" aria-label="{e(T["lyssna"])}: {e(t["titel"])}">'
@@ -409,7 +419,7 @@ class Bygge:
         mus = [m for m in D['musiker'] if m['band'] == b['k']]
         skivor = self.bandets_skivor(sp, b)
         rubrik = T['solvarv_skivor'] if b['k'] == 'husbandet' else T['bandets_skivor']
-        inneh = f"""<section class="lp-hero" style="--c:var(--{b['k']})"><div class="wrap">
+        inneh = f"""<section class="lp-hero" style="--c:var(--{b['k']})"><div class="wrap"{self.hall(sp, 'band:' + b['k'], b['name'], sida(sp, 'band', s))}>
   <p class="eyebrow"><b>{e(T['band'])}</b> · Vreta Sound System · {e(T['nmusiker'](len(mus)))}</p>
   <h1>{e(b['name'])}</h1>
   <p class="lead">{e(b['desc'])}</p>
@@ -498,7 +508,7 @@ class Bygge:
         # Utan skript står båda sidorna under varandra, så inget göms för den som inte kan vända (landning.js slår på vändningen).
         inneh = f"""<article class="album lp-vand in" id="skivan" style="--ac:{a['ac']}"><div class="wrap"><div class="flipper">
 <div class="face front">
-  <section class="lp-hero lp-skiva"><div class="lp-grid">
+  <section class="lp-hero lp-skiva"><div class="lp-grid"{self.hall(sp, 'skiva:' + a['k'], a['name'], sida(sp, 'skiva', s))}>
     <button class="cover lp-cover" type="button" data-flip aria-label="{e(T['vand_aria'] % a['name'])}">{a['cover']}<span class="hint">{e(T['vand'])}</span></button>
     <div class="ainfo">
       <p class="eyebrow"><b>{e(a['cat'])}</b> · <a href="{sida(sp, 'band', bs)}">{e(bandnamn)}</a> · Vreta Sound System</p>
@@ -576,7 +586,7 @@ class Bygge:
                  if etern else '')
         fakta = ' · '.join(x for x in (T['pa_singeln'] % (sidnamn, a['name']), t['langd'], f"{t['bpm']} BPM", e(t['version']), T['utgiven'] % manad if manad else '') if x)
         inneh = f"""<article class="lp-latsida" style="--ac:{a['ac']}">
-<section class="lp-hero lp-skiva"><div class="wrap"><div class="lp-grid">
+<section class="lp-hero lp-skiva"><div class="wrap"><div class="lp-grid"{self.hall_lat(sp, a, t)}>
   <div class="cover lp-cover" role="img" aria-label="{e(T['skiva'])}: {e(a['name'])}, {e(a['cat'])}. {e(T['ai_bild'])}.">{a['cover']}</div>
   <div class="ainfo">
     <p class="eyebrow"><b>{e(sidnamn)} · {e(a['cat'])}</b> · <a href="{sida(sp, 'band', bs)}">{e(bandnamn)}</a> · Vreta Sound System</p>
@@ -625,7 +635,7 @@ class Bygge:
     def hub(self, sp, typ):
         T, D = L[sp], self.d[sp]
         if typ == 'band':
-            rad = ''.join(f"""<article class="lp-bandkort" style="--c:var(--{b['k']})"><a href="{sida(sp, 'band', self.band_slug[b['k']])}">
+            rad = ''.join(f"""<article class="lp-bandkort"{self.hall(sp, 'band:' + b['k'], b['name'], sida(sp, 'band', self.band_slug[b['k']]))} style="--c:var(--{b['k']})"><a href="{sida(sp, 'band', self.band_slug[b['k']])}">
   <figure class="fphoto"><div class="ph"><img src="{b['photo'][0]}" alt="{e(b['photo'][1])}" loading="lazy" style="object-position:{b['photo'][2]}"></div></figure>
   <h2>{e(b['name'])}</h2><p class="eyebrow">{e(T['nmusiker'](len([m for m in D['musiker'] if m['band'] == b['k']])))} · {e(b['tags'])}</p><p>{e(b['desc'])}</p></a></article>""" for b in D['bands'])
             t, h, l = T['hub_band_t'], T['hub_band_h'], T['hub_band_l']

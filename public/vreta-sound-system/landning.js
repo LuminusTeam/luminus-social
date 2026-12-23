@@ -37,9 +37,9 @@
   if(!rader.length) return;
   var en = /^en/i.test(document.documentElement.lang || "");
   var T = en
-    ? {hjalp: "Tap a song once to add it to the queue. Tap twice to play it right away.", nu: "Playing now", paus: "Paused", ko: "In queue", spela: "Play", pausa: "Pause", nasta: "Next song", spelare: "Player", tid: "Position in the song",
+    ? {hjalp: "Tap a song once to add it to the queue. Tap twice to play it right away. Hold to share or react.", nu: "Playing now", paus: "Paused", ko: "In queue", spela: "Play", pausa: "Pause", nasta: "Next song", spelare: "Player", tid: "Position in the song",
        lagd: " added to the queue", bort: " removed from the queue", spelas: "Playing ", tom: "Nothing in the queue", iko: function(n){ return n === 1 ? "1 song in the queue" : n + " songs in the queue"; }, tang: " Shift and Enter plays it right away."}
-    : {hjalp: "Tryck en gång på en sång för att lägga den i kön. Tryck två gånger för att spela den direkt.", nu: "Spelas nu", paus: "Pausad", ko: "I kö", spela: "Spela", pausa: "Pausa", nasta: "Nästa sång", spelare: "Spelare", tid: "Plats i sången",
+    : {hjalp: "Tryck en gång på en sång för att lägga den i kön. Tryck två gånger för att spela den direkt. Håll kvar för att dela eller reagera.", nu: "Spelas nu", paus: "Pausad", ko: "I kö", spela: "Spela", pausa: "Pausa", nasta: "Nästa sång", spelare: "Spelare", tid: "Plats i sången",
        lagd: " ligger i kön", bort: " är borttagen ur kön", spelas: "Spelar ", tom: "Inget i kön", iko: function(n){ return n === 1 ? "1 sång i kön" : n + " sånger i kön"; }, tang: " Skift och Enter spelar den direkt."};
   var ljud = new Audio(); ljud.preload = "none";
   var lat = rader.map(function(li, n){
