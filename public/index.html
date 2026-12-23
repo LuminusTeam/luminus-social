@@ -340,7 +340,7 @@ oversattData(TEAM);/* engelska: profiler och team ur /data/en/data.json */
 const P = Object.fromEntries(TEAM.people.map(p=>[p.id,p]));
 const TEAMS = TEAM.teams;
 const TEAM_BY_NAME = Object.fromEntries(TEAMS.map(t=>[t.name,t]));
-const EL = {Luft:'luft',Eld:'eld',Jord:'jord',Vatten:'vatten'};
+const EL = {Luft:'luft',Eld:'eld',Jord:'jord',Vatten:'vatten'}; const EL_EN = {Air:'luft',Fire:'eld',Earth:'jord',Water:'vatten'}; /* på /en är elementet redan översatt när pillret ritas */
 const REACTIONS = [['gilla','Gilla'],['skratta','Skratta'],['uppskatta','Uppskatta'],['omtanke','Omtanke']];
 const RICON={gilla:'<path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.5 0 2.5 1 2.5 2.5V9h5.2c1.2 0 2 1 1.8 2.2l-1.2 7c-.2 1-1 1.8-2 1.8H7"/>',skratta:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.500 3 4 3s3-1 4-3"/><path d="M9 9.500h.01M15 9.500h.01"/>',uppskatta:'<path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/>',omtanke:'<path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>'};
 const NO_AI_REPLY = new Set(['mattias-seger']);
@@ -370,7 +370,7 @@ function avatar(p,size='sm'){
   return `<span class="arch ${size}${sc}"${tt}><span class="ini">${esc(initials(p.name))}</span></span>`;
 }
 function lanternSvg(w){return `<svg width="${w}" viewBox="0 0 520 720" aria-hidden="true"><defs><radialGradient id="lg${w}" cx="50%" cy="55%" r="50%"><stop offset="0%" stop-color="#FFF4D6"/><stop offset="35%" stop-color="#D9BC72" stop-opacity=".75"/><stop offset="100%" stop-color="#171B33" stop-opacity="0"/></radialGradient></defs><circle cx="260" cy="400" r="250" fill="url(#lg${w})"/><rect x="180" y="120" width="160" height="26" fill="#9A7832"/><path d="M190 146 L170 560 L350 560 L330 146 Z" fill="#FFF4D6" fill-opacity=".18" stroke="#D9BC72" stroke-width="10"/><path d="M260 300 C230 350 232 400 260 430 C288 400 290 350 260 300 Z" fill="#FFE7A8"/><rect x="160" y="560" width="200" height="30" fill="#9A7832"/></svg>`}
-function elPill(p){if(!p)return'';if(p.special)return `<span class="pill ljus">${esc(p.character)} · ljuset</span>`;const c=EL[p.element];return c?`<span class="pill ${c}">${esc(p.character)} · ${esc(p.element)}</span>`:''}
+function elPill(p){if(!p)return'';if(p.special)return `<span class="pill ljus">${esc(p.character)} · ljuset</span>`;const c=(EL[p.element]||EL_EN[p.element]);return c?`<span class="pill ${c}">${esc(p.character)} · ${esc(p.element)}</span>`:''}
 function teamLinks(p){return (p.teams||[]).map(t=>TEAM_BY_NAME[t]?`<a class="chip" href="#team-${TEAM_BY_NAME[t].id}">${esc(t)}</a>`:esc(t)).join(' · ')}
 
 /* författare */
@@ -826,7 +826,7 @@ function profileTab(p,tab){
   if(tab==='reflektioner')return `<div class="sec"><p class="hint" style="margin-top:0">Vad ${esc(p.name.split(' ')[0])} provade, såg och gör annorlunda, efter avstämningarna och varje kväll, med veckans sammanfattning och förslagen som växer ur reflektionerna.</p>${window.luminusProfil?window.luminusProfil.reflektioner(p):'<p class="hint">Reflektionerna hämtas …</p>'}</div>`;
   if(tab==='inspiration'){const l=sortPosts(state.posts).filter(x=>x.typ==='inspiration'&&x.author===p.id);return `<div class="sec">${window.luminusProfil?window.luminusProfil.inspiration(p):'<p class="hint">Inspirationen hämtas …</p>'}</div><h3 style="margin:22px 0 10px">Inspirationsinlägg</h3><div class="feed">${l.length?l.map(postCard).join(''):'<div class="empty">Inga inspirationsinlägg ännu. Ett kommer varje vecka.</div>'}</div>`}
   const secs=profileSections(p);
-  return `<div class="secs">${secs.map(s=>`<div class="sec"><h3 style="color:var(--${EL[p.element]||'gold'}-text)">${esc(s.title)}</h3>${s.items.map(i=>`<p>${i.label?`<span class="k">${esc(i.label)}</span> `:''}${esc(i.text)}</p>`).join('')}</div>`).join('')}${p.summary?`<div class="sec"><p>${esc(p.summary)}</p></div>`:''}</div>`;
+  return `<div class="secs">${secs.map(s=>`<div class="sec"><h3 style="color:var(--${(EL[p.element]||EL_EN[p.element])||'gold'}-text)">${esc(s.title)}</h3>${s.items.map(i=>`<p>${i.label?`<span class="k">${esc(i.label)}</span> `:''}${esc(i.text)}</p>`).join('')}</div>`).join('')}${p.summary?`<div class="sec"><p>${esc(p.summary)}</p></div>`:''}</div>`;
 }
 function shelf(p){
   const cmd=field(p,'Commander'),fav=field(p,'Favoritlek/favoritspel'),other=field(p,'Andra favoritlekar och spel'),mus=field(p,'Musicerande'),musik=field(p,'Musik');
