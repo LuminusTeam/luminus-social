@@ -158,9 +158,9 @@ const mutationer = [
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { delete x[8].band; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { delete x[8].band; return x; }) }, // Leonids skiva har tappat bandets namn
   { ...t, en: t.en.replace('${esc((a.band || "Solvarv").toUpperCase())}</text>', 'SOLVARV</text>') },  // omslaget säger Solvarv på alla skivor igen
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }) }, // en av Solvarvs skivor har fått ett annat bandnamn
-  { ...t, sv: t.sv.replace('p.innerHTML = albumHTML(ab) + underHTML(ab);', '$("#albums").innerHTML = ALBUMS.map(albumHTML).join("");') },
+  { ...t, sv: t.sv.replace('p.innerHTML = albumHTML(ab) + underHTML(ab);', '$("#albums").innerHTML = ALBUMS.map(albumHTML).join("");') },   // alla skivor ritas på en gång igen
   { ...t, en: t.en.replace('"under": "eklin"', '"x": "eklin"') },   // julskivan hamnar fritt i hyllan igen
-  { ...t, sv: t.sv.replace('(oppna && !(yttre && yttre.classList.contains("open")))', 'false') },   // underskivan öppnas i en stängd panel   // alla skivor ritas på en gång igen
+  { ...t, sv: t.sv.replace('(oppna && !(yttre && yttre.classList.contains("open")))', 'false') },   // underskivan öppnas i en stängd panel
   { ...t, en: t.en.replace('role="group" aria-labelledby="rygg-${a.k}" hidden></div>', 'role="group" aria-labelledby="rygg-${a.k}"></div>') },    // en stängd skiva är inte dold
   { ...t, sv: t.sv.replace('  leonid:{name:"Leonid",n:3,', '  leonid:{name:"Leonid",n:4,') },                    // bandets antal stämmer inte med korten
   { ...t, sv: t.sv.replace('<section id="ljudet">', '<section id="musikerna"></section><section id="ljudet">') },  // musikerna har fått ett eget avsnitt igen

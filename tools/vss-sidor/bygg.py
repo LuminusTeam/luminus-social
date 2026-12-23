@@ -613,7 +613,7 @@ html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--g
 <div class="ai">{ai[sp]} · {AI}</div></body></html>""", wait_until='networkidle')
                 pg.evaluate('document.fonts.ready')
                 pg.wait_for_timeout(200)
-                assert pg.evaluate("document.fonts.check('italic 500 64px \"Bodoni Moda\"')"), 'Bodoni Moda laddades inte'
+                assert pg.evaluate("document.fonts.load('italic 500 64px \"Bodoni Moda\"').then(l => l.length > 0 && l.every(f => f.status === 'loaded'))"), 'Bodoni Moda laddades inte'
                 pg.screenshot(path=str(fil), type='jpeg', quality=78)
         br.close()
 
