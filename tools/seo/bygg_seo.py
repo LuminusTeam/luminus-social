@@ -179,7 +179,7 @@ def startsidan():
         ]}),
     ]
     s = sätt_block(s, rader, r'<title>.*?</title>')
-    p.write_text(s)
+    skriv(p, s)
 
 
 def vss_sidor():
