@@ -99,3 +99,38 @@
 
 .lp-vidare{padding-bottom:var(--s6)}
 .lp-vidare .cta{display:flex;flex-wrap:wrap;gap:var(--s2)}
+
+/* skivans egen sida går att vända (landning.js). Utan skript står framsida och baksida under varandra. */
+.lp-vand{padding-top:var(--s5);scroll-margin-top:80px}
+.lp-vand .lp-hero{padding:0}
+.lp-vand .front{display:block}
+.lp-vand .lp-cover{cursor:pointer;padding:0;border:0;background:none;color:inherit;text-align:inherit}
+.lp-vand.kan-vandas .lp-cover:hover{transform:translateY(-4px) rotate(-.6deg)}
+.lp-vand .lp-sek{padding-top:var(--s5)}
+.lp-baknamn{font:italic 500 38px/1 var(--f-display);color:var(--ac);margin:0;overflow-wrap:anywhere}
+.lp-vand .back-head .mini{padding:0;border:0;background:none;cursor:pointer}
+.lp-vand:not(.kan-vandas) .flipper{display:block;transform:none}
+.lp-vand:not(.kan-vandas) .face{backface-visibility:visible;-webkit-backface-visibility:visible}
+.lp-vand:not(.kan-vandas) .face.back{transform:none;margin-top:var(--s5);pointer-events:auto}
+.lp-vand:not(.kan-vandas) .hint,.lp-vand:not(.kan-vandas) .turn{display:none}
+.lp-vand:not(.kan-vandas) .lp-cover{cursor:default}
+@media(hover:none){.lp-vand.kan-vandas .cover .hint{opacity:1}}
+
+/* en spelare för hela sidan, med kö (landning.js): ett tryck lägger sången i kön, två tryck spelar den direkt */
+.lp-spelare-pa .lp-ljud{display:none}
+.lp-kohjalp{font-size:14px;line-height:1.5;color:var(--ink-muted);margin:0 0 var(--s3);max-width:60ch}
+html:not(.lp-spelare-pa) .lp-kohjalp{display:none}
+.lp-spelare-pa .lp-lat .lp-track{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.lp-lat .lp-track:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lp-lat.spelas .lp-track{background:color-mix(in srgb,var(--ac) 12%,transparent);padding-inline:12px}
+.lp-ko{display:block;font:500 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-top:6px}
+.lp-rost{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lp-spelare{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px var(--s4) calc(10px + env(safe-area-inset-bottom));background:var(--ground-raised);border-top:1px solid var(--hairline)}
+.lp-spelare[hidden]{display:none}
+.lp-sp-knapp{width:44px;height:44px;border:1px solid var(--hairline);border-radius:999px;font:500 15px/1 var(--f-sans);color:var(--ink);background:none;cursor:pointer}
+.lp-sp-nasta{font-size:24px}
+.lp-sp-text{min-width:0}
+.lp-sp-text b{display:block;font:italic 500 19px/1.2 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-sp-text span{display:block;font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.lp-sp-tid{grid-column:1/-1;width:100%;height:20px;margin:0;accent-color:var(--gold)}
+body.lp-har-spelare{padding-bottom:120px}
