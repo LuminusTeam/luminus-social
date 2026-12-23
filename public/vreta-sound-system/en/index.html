@@ -1459,6 +1459,9 @@ function franAdress(){
 (function karusell(){
   const spar = $("#karusell"); if(!spar) return;
   const ute = ALBUMS.filter(a => /^Released/.test(a.status || ""));
+  // Tusen ljus först i karusellen (Mattias 2026-12-23), sedan de andra i katalogordning
+  const FORST = ["eklinjul"];
+  ute.sort((a, b) => (FORST.includes(a.k) ? FORST.indexOf(a.k) : 99) - (FORST.includes(b.k) ? FORST.indexOf(b.k) : 99));
   spar.innerHTML = ute.map(a => `<li><button class="kar-skiva" data-skiva="${a.k}" aria-label="Open the album ${esc(a.name)}, ${esc(a.cat)}"><span class="kar-omslag" aria-hidden="true">${coverArt(a, 1, true)}</span><span class="kar-namn">${esc(a.name)}</span><span class="kar-info">${esc(a.cat)} · ${esc(a.band || "Solvarv")}</span></button></li>`).join("");
   spar.addEventListener("click", e => {
     const b = e.target.closest("[data-skiva]"); if(!b) return;
