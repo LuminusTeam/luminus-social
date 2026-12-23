@@ -1,0 +1,88 @@
+/* Landningssidorna på vretacollective.com: medlemmar och team (tools/sajt-sidor/bygg.py).
+   Samma färger och typsnitt som appen (public/index.html). Rörelse via /css/levande.css och /js/levande.js;
+   allt stängs av vid prefers-reduced-motion (/css/lugnt-lage.css).
+   AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI */
+:root{
+  --bg:#F4EEE3; --bg-alt:#E8DFCC; --paper:#FAF6EE; --ink:#1E1B2E; --ink-soft:#544E63;
+  --gold:#9A7832; --gold-text:#7A5C1E; --rule:#D3C8B4; --night:#171B33; --moon:#E8E1D3;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --lv-accent:var(--gold); --lv-accent-2:var(--gold-text); --lv-skugga:0 14px 34px rgba(30,27,46,.16);
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#171B33; --bg-alt:#232A4B; --paper:#1D2240; --ink:#E8E1D3; --ink-soft:#B8B2C8;
+  --gold:#D9BC72; --gold-text:#D9BC72; --rule:#3B4268; --lv-skugga:0 14px 34px rgba(0,0,0,.45);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--gold-text)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.hoppa{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:10}
+.hoppa:focus{left:12px}
+.topp,.brod,main,.fot{max-width:1120px;margin:0 auto;padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
+.topp{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:10px}
+.topp .namn{font-weight:700;letter-spacing:-.01em;font-size:19px;text-decoration:none}
+.topp nav{display:flex;flex-wrap:wrap;gap:6px}
+.topp nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 13px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);transition:border-color .2s,background .2s}
+.topp nav a:hover{border-color:var(--gold)}
+.brod{font-size:14px;color:var(--ink-soft);padding-top:6px;padding-bottom:6px}
+.brod a{color:var(--ink-soft)}
+main{padding-bottom:40px}
+h1,h2{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,64px);font-weight:700}
+h2{font-size:clamp(23px,3vw,30px);font-weight:650;margin-bottom:16px}
+section{margin-top:52px}
+/* Hjälten: porträtt och namn, med ett långsamt ljus bakom */
+.hjalte{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:22px;padding:clamp(22px,4vw,44px);background:var(--paper);border:1px solid var(--rule);border-radius:28px;overflow:hidden;isolation:isolate}
+.hjalte::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%);animation:glod 16s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glod{from{transform:translate(-18%,-10%) scale(.9)}to{transform:translate(22%,14%) scale(1.15)}}
+.hjalte-team{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.hjalte-hub{grid-template-columns:1fr}
+.portratt{margin:0;position:relative}
+.portratt img,.teambild img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:var(--lv-skugga)}
+.portratt img{aspect-ratio:1;object-fit:cover}
+.teambild{margin:0;position:relative}
+.teambild img{aspect-ratio:3/2;object-fit:cover}
+figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;letter-spacing:.04em;background:rgba(23,27,51,.8);color:#E8E1D3;padding:5px 9px;border-radius:7px}
+.ogon{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin:0 0 14px}
+.ogon a{text-decoration:none}
+.roll{font-size:clamp(18px,2.2vw,22px);color:var(--ink-soft);margin:14px 0 0}
+.pill,.etikett{display:inline-block;margin:16px 8px 0 0;font-size:14px;font-weight:600;padding:6px 13px;border-radius:999px}
+.pill{background:var(--bg-alt);border:1px solid var(--rule)}
+.etikett{border:1px dashed var(--gold);color:var(--gold-text)}
+.ingress{font-size:clamp(18px,2vw,20px);margin:20px 0 0;max-width:46ch}
+.verklig{margin:16px 0 0;color:var(--ink-soft);font-size:15px}
+.knapp{display:inline-block;margin-top:22px;font-weight:650;font-size:15px;text-decoration:none;padding:11px 20px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.knapp:hover{background:var(--gold);color:var(--night)}
+.fakta{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.fakta dt{font-size:13px;color:var(--ink-soft)} .fakta dd{margin:0;font-weight:600}
+/* Profilens avsnitt */
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+dl>div{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:14px 18px}
+dt{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text)}
+dd{margin:4px 0 0}
+section>ul:not(.rutnat):not(.lankar){padding-left:1.2em;margin:0} section>ul li{margin:6px 0}
+/* Kort i rutnät: personer och team */
+.rutnat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.rutnat-team{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.kort a{display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:12px;transition:border-color .25s}
+.kort a:hover{border-color:var(--gold);color:inherit}
+.kort img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--bg-alt)}
+.teamkort img{aspect-ratio:3/2}
+.ini{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:12px;background:var(--bg-alt);font-weight:700;font-size:30px;color:var(--ink-soft)}
+.kn{font-weight:650;margin-top:10px;line-height:1.25}
+.kr{font-size:14px;color:var(--ink-soft);margin-top:3px;line-height:1.35}
+.km{font-size:15px;margin-top:8px}
+.lankar{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lankar a{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
+.lankar a:hover{border-color:var(--gold)}
+.fot{border-top:1px solid var(--rule);color:var(--ink-soft);font-size:14px;padding-top:18px;padding-bottom:36px}
+@media (max-width:760px){
+  .hjalte,.hjalte-team{grid-template-columns:1fr;border-radius:22px}
+  .portratt{max-width:340px}
+  .rutnat{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .rutnat-team{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){.hjalte::before{animation:none}}
+@media print{.topp nav,.knapp,.hoppa{display:none}.hjalte::before{display:none}body{background:#fff;color:#000}}
