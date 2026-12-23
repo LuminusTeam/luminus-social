@@ -25,7 +25,7 @@ function kontroll(sidor0, huvud) {
   r.allaSidorFinns = Object.values(sidor0).every(Boolean);
   const sidor = Object.fromEntries(Object.entries(sidor0).map(([k, v]) => [k, v || '']));
   const typ = (t) => lista.filter((v) => v.startsWith('/' + t + '/'));
-  r.allaTyper = typ('band').length === 4 && typ('musiker').length === 23 && typ('skiva').length === 14
+  r.allaTyper = typ('band').length === 4 && typ('musiker').length === 23 && typ('skiva').length === 15
     && ['/band', '/musiker', '/skiva'].every((v) => lista.includes(v));
   r.bådaSpråken = lista.every((v) => sidor[v] && sidor['/en' + v]);
   r.kortCanonical = Object.entries(sidor).every(([v, h]) => h && attr(h, /<link rel="canonical" href="([^"]+)">/) === VSS + v);

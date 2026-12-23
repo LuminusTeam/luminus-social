@@ -368,4 +368,12 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretasound.com/skiva/tusen-ljus"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretasound.com/en/skiva/tusen-ljus"/>
   </url>
+  <url><loc>https://vretasound.com/skiva/manga-sjalar</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vretasound.com/skiva/manga-sjalar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vretasound.com/en/skiva/manga-sjalar"/>
+  </url>
+  <url><loc>https://vretasound.com/en/skiva/manga-sjalar</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://vretasound.com/skiva/manga-sjalar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vretasound.com/en/skiva/manga-sjalar"/>
+  </url>
 </urlset>
