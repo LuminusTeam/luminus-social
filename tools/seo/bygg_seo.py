@@ -14,6 +14,8 @@ och bygger robots.txt, sitemap.xml och sitemap-vretasound.xml.
 AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 """
 import html
+import subprocess
+import sys
 import json
 import re
 from datetime import date
@@ -23,7 +25,6 @@ ROT = Path(__file__).resolve().parents[2]
 PUB = ROT / 'public'
 SITE = 'https://vretacollective.com'
 VSS = 'https://vretasound.com'
-IDAG = date.today().isoformat()
 BILD_SITE = SITE + '/img/dela/vretacollective.jpg'
 BILD_VSS = VSS + '/img/dela/vretasound.jpg'
 AI = 'Direction, Ideas, text and design by MS, editing and generation by AI'
@@ -75,6 +76,27 @@ def hamta(s, monster):
     return html.unescape(m.group(1)) if m else None
 
 
+def utan_block(s):
+    return re.sub(re.escape(START) + '.*?' + re.escape(SLUT) + r'\n?', '', s, flags=re.S)
+
+
+def ändrad(fil):
+    """Datum för senaste commit som rörde filen, så att sajtkartan inte ändras bara för att skriptet körs."""
+    try:
+        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', str(fil)], cwd=ROT,
+                           capture_output=True, text=True).stdout.strip()
+    except OSError:
+        d = ''
+    return d or date.today().isoformat()
+
+
+SKRIVNA = {}
+
+
+def skriv(p, text):
+    SKRIVNA[p] = text
+
+
 def ld(obj):
     t = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return '<script type="application/ld+json">' + t + '</script>'
@@ -117,20 +139,21 @@ def sidor_site():
     for fil, (vag, ny_besk, index) in SIDOR.items():
         p = PUB / fil
         s = p.read_text()
-        titel = hamta(s, r'<title>(.*?)</title>')
-        besk = hamta(s, r'<meta name="description" content="(.*?)"') or ny_besk
+        utan = utan_block(s)
+        titel = hamta(utan, r'<title>(.*?)</title>')
+        besk = hamta(utan, r'<meta name="description" content="(.*?)"') or ny_besk
         assert besk, fil
         rader = []
-        if not re.search(r'<meta name="description"', s):
+        if not re.search(r'<meta name="description"', utan):
             rader.append(f'<meta name="description" content="{e(besk)}">')
-        if not index and 'name="robots"' not in s:
+        if not index and 'name="robots"' not in utan:
             rader.append('<meta name="robots" content="noindex">')
         url = SITE + vag
         rader.append(f'<link rel="canonical" href="{url}">')
         if index:
-            rader += og(titel, besk, url, BILD_SITE, 'sv', ALT_SITE)
+            rader += og(titel, besk if 'AI' in besk else besk + ' AI-skapat.', url, BILD_SITE, 'sv', ALT_SITE)
         s = sätt_block(s, rader, r'<title>.*?</title>')
-        p.write_text(s)
+        skriv(p, s)
 
 
 def startsidan():
@@ -181,7 +204,7 @@ def vss_sidor():
         if '/mixer' not in vag:
             rader.append(ld(vss_data(s, sprak, url, titel, besk)))
         s = sätt_block(s, rader, r'<meta name="description"[^>]*>')
-        p.write_text(s)
+        skriv(p, s)
 
 
 def vss_data(s, sprak, url, titel, besk):
@@ -197,11 +220,14 @@ def vss_data(s, sprak, url, titel, besk):
     graf = [
         label,
         {'@type': 'WebPage', '@id': url, 'url': url, 'name': titel, 'description': besk, 'inLanguage': sprak,
-         'publisher': {'@id': VSS + '/#label'}, 'primaryImageOfPage': BILD_VSS},
+         'publisher': {'@id': VSS + '/#label'},
+         'primaryImageOfPage': {'@type': 'ImageObject', 'url': BILD_VSS, 'width': 1200, 'height': 630}},
     ]
     for b in BAND:
         graf.append({'@type': 'MusicGroup', '@id': VSS + '/#band-' + re.sub(r'\W+', '-', b.lower()).strip('-'),
-                     'name': b, 'recordLabel': {'@id': VSS + '/#label'}})
+                     'name': b, 'recordLabel': {'@id': VSS + '/#label'},
+                     'description': ('AI-skapat band på Vreta Sound System.' if sprak == 'sv'
+                                     else 'AI-created band on Vreta Sound System.')})
     for a in album:
         if not a['tracks']:
             continue  # under inspelning
@@ -215,23 +241,24 @@ def vss_data(s, sprak, url, titel, besk):
 
 
 def kartor():
-    sid = [('/', [('sv', '/'), ('en', '/en')]), ('/en', [('sv', '/'), ('en', '/en')])]
-    sid += [(v, None) for v, _, i in SIDOR.values() if i]
+    sid = [('/', [('sv', '/'), ('en', '/en')], 'index.html'), ('/en', [('sv', '/'), ('en', '/en')], 'index.html')]
+    sid += [(v, None, f) for f, (v, _, i) in SIDOR.items() if i]
     def xml(bas, poster):
         r = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-        for vag, alt in poster:
-            r.append(f'  <url><loc>{bas}{vag}</loc><lastmod>{IDAG}</lastmod>')
+        for vag, alt, fil in poster:
+            r.append(f'  <url><loc>{bas}{vag}</loc><lastmod>{ändrad(PUB / fil)}</lastmod>')
             for sp, av in alt or []:
                 r.append(f'    <xhtml:link rel="alternate" hreflang="{sp}" href="{bas}{av}"/>')
             r.append('  </url>')
         r.append('</urlset>')
         return '\n'.join(r) + '\n'
-    (PUB / 'sitemap.xml').write_text(xml(SITE, sid))
+    skriv(PUB / 'sitemap.xml', xml(SITE, sid))
     par = [('sv', '/vreta-sound-system'), ('en', '/vreta-sound-system/en')]
     mix = [('sv', '/vreta-sound-system/mixer'), ('en', '/vreta-sound-system/en/mixer')]
-    (PUB / 'sitemap-vretasound.xml').write_text(xml(VSS, [(v, par) for _, v in par] + [(v, mix) for _, v in mix]))
-    (PUB / 'robots.txt').write_text(
+    vf = lambda v: v.lstrip('/') + '/index.html'
+    skriv(PUB / 'sitemap-vretasound.xml', xml(VSS, [(v, par, vf(v)) for _, v in par] + [(v, mix, vf(v)) for _, v in mix]))
+    skriv(PUB / 'robots.txt',
         '# vretacollective.com och vretasound.com. AI-skapat (B-051). ' + AI + '\n'
         'User-agent: *\n'
         'Disallow: /seed/\n'
@@ -242,8 +269,20 @@ def kartor():
 
 
 if __name__ == '__main__':
+    # --kontroll: skriv inget, avsluta med 1 om något skulle ändras (används av tests/seo.test.cjs).
+    kontroll = '--kontroll' in sys.argv
     sidor_site()
     startsidan()
     vss_sidor()
     kartor()
-    print('SEO klart:', len(SIDOR) + 1 + len(VSS_SIDOR), 'sidor, robots.txt och två sajtkartor')
+    andrade = [str(p.relative_to(ROT)) for p, t in SKRIVNA.items() if not p.exists() or p.read_text() != t]
+    if kontroll:
+        # lastmod följer git och flyttas av vanliga commits; det räknas inte som att blocken är inaktuella.
+        nolla = lambda t: re.sub(r'<lastmod>[^<]*</lastmod>', '', t)
+        andrade = [str(p.relative_to(ROT)) for p, t in SKRIVNA.items()
+                   if not p.exists() or nolla(p.read_text()) != nolla(t)]
+        print('SEO-blocken är aktuella' if not andrade else 'Skulle ändras: ' + ', '.join(andrade))
+        sys.exit(1 if andrade else 0)
+    for p, t in SKRIVNA.items():
+        p.write_text(t)
+    print('SEO klart:', len(andrade), 'filer ändrade av', len(SKRIVNA))
