@@ -115,7 +115,8 @@ function kontroller(t) {
     && d.ingress.toLowerCase().includes(s === 'sv' ? `${ORD.sv[ute]} skivor är utgivna och ${ORD.sv[in_]} spelas in` : `${ORD.en[ute]} records are out and ${ORD.en[in_]} are being recorded`));
   k.entalIStatusraden = t.sv.includes('n === 1 ? "1 sång"') && t.en.includes('n === 1 ? "1 song"') && !/\$\{a\.(up|tracks)\.length\} (sånger|songs)/.test(t.sv + t.en);
   k.nastaFoljerSkivorna = [t.sv, t.en].every((src) => src.includes('const ORDER = ALBUMS.flatMap(a => a.tracks);') && !src.includes('% SONGS.length')
-    && src.includes('const nasta = () => ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];')
+    // kön går före (2026-12-23); är den tom följer nästa sång skivornas ordning
+    && src.includes('const nasta = () => ko.length ? ko[0] : ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];')
     && src.includes('$("#nx").addEventListener("click", () => play(nasta()));') && src.includes('audio.addEventListener("ended", () => play(nasta()));'));
   // mixern: samma låtar i samma ordning, med uppmätt takt för var och en
   const g = JSON.parse(t.grid.slice(t.grid.indexOf('['), t.grid.lastIndexOf(']') + 1));
