@@ -646,5 +646,131 @@
   "langd": "4:01",
   "version": "Unplugged",
   "utgivning": "2026-12-22T22:00:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Tusen ljus i Vreta",
+  "fil": "/audio/elsa-ryden-tusen-ljus-i-vreta-julsang-v1.mp3",
+  "bpm": 81,
+  "langd": "3:02",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Hosianna i snön",
+  "fil": "/audio/micke-strand-hosianna-i-snon-julsang-v1.mp3",
+  "bpm": 62,
+  "langd": "2:22",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Månskära över Vreta",
+  "fil": "/audio/elsa-ryden-manskara-over-vreta-julsang-v1.mp3",
+  "bpm": 68,
+  "langd": "3:52",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Skotta vägen fram",
+  "fil": "/audio/micke-strand-skotta-vagen-fram-julsang-v1.mp3",
+  "bpm": 72,
+  "langd": "3:58",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Lyktan vid dammen",
+  "fil": "/audio/elsa-ryden-lyktan-vid-dammen-julsang-v1.mp3",
+  "bpm": 68,
+  "langd": "3:09",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Bjällror över Vreta",
+  "fil": "/audio/micke-strand-bjallror-over-vreta-julsang-v1.mp3",
+  "bpm": 96,
+  "langd": "3:07",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Rosen vid grinden",
+  "fil": "/audio/elsa-ryden-rosen-vid-grinden-julsang-v1.mp3",
+  "bpm": 72,
+  "langd": "3:33",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Kom till elden",
+  "fil": "/audio/micke-strand-kom-till-elden-julsang-v1.mp3",
+  "bpm": 56,
+  "langd": "3:03",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Spår i snön",
+  "fil": "/audio/elsa-ryden-spar-i-snon-julsang-v1.mp3",
+  "bpm": 92,
+  "langd": "3:40",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Jubel under stjärnorna",
+  "fil": "/audio/micke-strand-jubel-under-stjarnorna-julsang-v1.mp3",
+  "bpm": 96,
+  "langd": "3:05",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Pynta Vreta",
+  "fil": "/audio/elsa-ryden-pynta-vreta-julsang-v1.mp3",
+  "bpm": 96,
+  "langd": "3:06",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Stalldrängens stjärna",
+  "fil": "/audio/micke-strand-stalldrangens-stjarna-julsang-v1.mp3",
+  "bpm": 56,
+  "langd": "3:42",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Glädjen kommer hem",
+  "fil": "/audio/elsa-ryden-gladjen-kommer-hem-julsang-v1.mp3",
+  "bpm": 86,
+  "langd": "3:45",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Dansa kring bordet",
+  "fil": "/audio/micke-strand-dansa-kring-bordet-julsang-v1.mp3",
+  "bpm": 96,
+  "langd": "2:48",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00"
  }
 ]
