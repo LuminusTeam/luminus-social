@@ -7,6 +7,9 @@
 .hall-knapp.hall-har{color:var(--ink)}
 .hall-knapp.hall-min{border-color:var(--ac,var(--gold))}
 .hall-knapp.hall-fri{margin:14px 0 0}
+/* skivans knapp direkt under omslaget: på bred skärm i omslagets spalt, med texten bredvid över båda raderna */
+.hall-knapp.hall-under{justify-self:start;align-self:start;margin:calc(12px - var(--s5)) 0 0}
+@media(min-width:900px){.hall-galler{grid-template-rows:auto 1fr}.hall-galler > .ainfo{grid-column:2;grid-row:1 / span 2}.hall-galler > .hall-knapp.hall-under{grid-column:1;grid-row:2}}
 @media(max-width:520px){.hall-knapp{margin-left:0}}
 .hall-meny{position:fixed;inset:0;z-index:400;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(8,6,16,.62)}
 .hall-meny[hidden]{display:none}

@@ -140,12 +140,13 @@
   }
   function marke(el){
     var s = sak(el); if(!s) return;
-    var fri = !el.closest("li.lp-lat, .tracks li"), li = fri ? el.parentNode : el.closest("li"), k = li.querySelector(":scope > .hall-knapp");
+    /* skivans knapp sitter direkt under omslaget (Mattias 2026-12-24), låtens under raden, bandets vid rubriken */
+    var under = el.matches(".cover"), fri = under || !el.closest("li.lp-lat, .tracks li"), li = fri ? el.parentNode : el.closest("li"), k = li.querySelector(":scope > .hall-knapp");
     if(!k){
       k = document.createElement("button"); k.type = "button"; k.className = "hall-knapp";
       k.addEventListener("click", function(ev){ ev.stopPropagation(); var nu = sak(el); if(nu) oppna(nu, k); });
       if(fri) k.classList.add("hall-fri");
-      li.appendChild(k);
+      if(under){ k.classList.add("hall-under"); li.classList.add("hall-galler"); el.after(k); } else li.appendChild(k);
     }
     var a = antal[s.id] || {}, bitar = EMOJI.filter(function(e){ return a[e[0]]; }).map(function(e){ return e[1] + " " + a[e[0]]; });
     var summa = Object.keys(a).reduce(function(n, x){ return n + a[x]; }, 0);
@@ -154,7 +155,7 @@
     k.setAttribute("aria-label", T.oppna + s.titel + (summa ? ", " + T.antal(summa) : ""));
   }
   var vantar = 0;
-  function marken(){ clearTimeout(vantar); vantar = setTimeout(function(){ [].forEach.call(document.querySelectorAll(".track.song[data-i], li.lp-lat[data-hall], .lp-grid[data-hall] h1, .lp-hero .wrap[data-hall] h1, .skivrad[data-album] .ainfo .eyebrow"), marke); }, 60); }
+  function marken(){ clearTimeout(vantar); vantar = setTimeout(function(){ [].forEach.call(document.querySelectorAll(".track.song[data-i], li.lp-lat[data-hall], .lp-grid[data-hall] > .cover, .lp-hero .wrap[data-hall] h1, .skivrad[data-album] .front > .cover"), marke); }, 60); }
 
   /* ---- håll kvar, högerklick och tangent */
   var tid = 0, x0 = 0, y0 = 0, svalj = 0, nere = false, vantaSlapp = false, slappt = 0, finger = false;
