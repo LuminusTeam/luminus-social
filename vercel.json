@@ -1,5 +1,7 @@
 {
  "cleanUrls": true,
+ "buildCommand": "node tools/seo/engelsk-start.mjs",
+ "outputDirectory": "public",
  "headers": [
   {
    "source": "/img/(.*)",

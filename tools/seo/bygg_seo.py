@@ -27,6 +27,8 @@ PUB = ROT / 'public'
 SITE = 'https://vretacollective.com'
 VSS = 'https://vretasound.com'
 BILD_SITE = SITE + '/img/dela/vretacollective.jpg'
+BILD_SITE_EN = SITE + '/img/dela/en/vretacollective.jpg'   # tools/seo/delningsbild_site.py
+START_EN = ROT / 'tools/seo/start-en.html'   # engelska huvudet för /en; tools/seo/engelsk-start.mjs lägger in det vid bygget
 BILD_VSS = VSS + '/img/dela/vretasound.jpg'
 AI = 'Direction, Ideas, text and design by MS, editing and generation by AI'
 START, SLUT = '<!-- seo:start -->', '<!-- seo:end -->'
@@ -143,6 +145,10 @@ def og(titel, besk, url, bild, sprak, alt):
     return r
 
 
+ALT_SITE_EN = 'AI-created image: the characters of Vreta Collective gathered round a fire by the tipi at Vreta on an autumn evening.'
+TITEL_EN = 'Vreta Collective – the collective at Vreta in Uppland, Sweden'
+BESK_EN = ('Vreta Collective is a collective of AI-created characters at Vreta in Uppland, Sweden: '
+           'profiles, a feed, music from Vreta Sound System, an advent calendar and reportage.')
 ALT_SITE = 'AI-skapad bild: karaktärerna i Vreta Collective samlade kring en eld vid tipin på Vreta en höstkväll.'
 ALT_VSS = {'sv': 'Startsidan för Vreta Sound System: namnet i stor stil över ringar som liknar årsringar, på natthimmel.',
            'en': 'The Vreta Sound System front page: the name in large type over rings like tree rings, on a night sky.'}
@@ -193,6 +199,24 @@ def startsidan():
     ]
     s = sätt_block(s, rader, r'<title>.*?</title>')
     skriv(p, s)
+    # Mattias 2026-12-23: "Korrigera så engelsk text visas på sociala medier". Delningstjänsterna kör inte
+    # JavaScript, så /en får ett eget engelskt huvud i HTML:en. Vercel bygger public/en/index.html av
+    # public/index.html med det här huvudet (tools/seo/engelsk-start.mjs), så sidan i övrigt alltid är densamma.
+    en_rader = [
+        f'<meta name="description" content="{e(BESK_EN)}">',
+        f'<link rel="canonical" href="{SITE}/en">',
+        f'<link rel="alternate" hreflang="sv" href="{SITE}/">',
+        f'<link rel="alternate" hreflang="en" href="{SITE}/en">',
+        f'<link rel="alternate" hreflang="x-default" href="{SITE}/">',
+    ] + og(TITEL_EN, BESK_EN, SITE + '/en', BILD_SITE_EN, 'en', ALT_SITE_EN) + [
+        ld({'@context': 'https://schema.org', '@graph': [
+            dict(ORG, description='A collective of AI-created characters at Vreta in Uppland, Sweden. ' + AI + '.'),
+            {'@type': 'WebPage', '@id': SITE + '/en#page', 'name': TITEL_EN, 'url': SITE + '/en',
+             'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#site'}},
+        ]}),
+    ]
+    skriv(START_EN, '<!-- Skrivs av tools/seo/bygg_seo.py. Ändra inte för hand. -->\n'
+          f'<title>{e(TITEL_EN)}</title>\n' + START + '\n' + '\n'.join(en_rader) + '\n' + SLUT + '\n')
 
 
 def vss_sidor():
