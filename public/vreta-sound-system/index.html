@@ -493,8 +493,13 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
 
 /* Skivkarusell ovanför hjälten (Mattias 2026-12-23): alla utgivna skivor, ett klick öppnar skivan med låtarna.
    Glider långsamt framåt av sig själv, stannar vid pekare, fokus och beröring, och står still vid prefers-reduced-motion. */
-.karusell{position:relative;padding:84px 0 18px;background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 70%,#000) 0,var(--ground) 100%);border-bottom:1px solid var(--hairline)}
-.kar-rubrik{font:500 12px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;padding-inline:24px}
+.karusell{position:relative;padding:84px 0 18px;background:var(--ground);border-bottom:1px solid var(--hairline)}
+.kar-topp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding-inline:24px}
+.kar-rubrik{font:500 12px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin:0;display:flex;align-items:center;gap:10px}
+.kar-rubrik::before{content:"";width:22px;height:2px;background:var(--gold)}
+.kar-paus{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--hairline);border-radius:999px;padding:7px 12px;cursor:pointer}
+.kar-paus:hover,.kar-paus:focus-visible{border-color:var(--gold)}
+.kar-paus[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ground)}
 .kar-ram{position:relative;display:flex;align-items:center}
 .kar-spar{list-style:none;margin:0;padding:6px 24px 10px;scroll-padding-inline:24px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
 .kar-spar::-webkit-scrollbar{display:none}
@@ -508,10 +513,12 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
 .kar-info{font:500 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
 .kar-pil{flex:none;width:40px;height:40px;margin:0 6px;border-radius:50%;border:1px solid var(--hairline);background:color-mix(in srgb,var(--ground) 80%,transparent);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:none}
 .kar-pil:hover,.kar-pil:focus-visible{border-color:var(--gold);color:var(--gold)}
-@media(min-width:700px){.kar-pil{display:grid;place-items:center}.kar-rubrik{padding-inline:calc(var(--s4) + 52px + 8px)}}
-@media(min-width:860px){.karusell{padding-top:92px}.kar-skiva,.kar-skiva .kar-omslag{width:168px}.kar-skiva .kar-omslag{height:168px}}
-.karusell + .hero{min-height:calc(100svh - 120px);padding-top:var(--s6)}
-@media(prefers-reduced-motion:reduce){.kar-spar{scroll-behavior:auto}.kar-skiva .kar-omslag{transition:none}}
+@media(min-width:700px){.kar-pil{display:grid;place-items:center}.kar-topp{padding-inline:76px}}
+@media(min-width:860px){.karusell{padding-top:92px}.kar-skiva,.kar-skiva .kar-omslag{width:136px}.kar-skiva .kar-omslag{height:136px}}
+.karusell + .hero{min-height:0;padding-top:var(--s5)}
+/* rubriken får plats ovanför vecket även med karusellen ovanför */
+.karusell + .hero h1{font-size:clamp(56px,min(15vw,14svh),188px)}
+@media(prefers-reduced-motion:reduce){.kar-spar{scroll-behavior:auto}.kar-skiva .kar-omslag{transition:none}.kar-paus{display:none}}
 </style>
 <link rel="stylesheet" href="/vreta-sound-system/levande.css"><!-- Rörelselagret: sidan svarar när du rör dig. Stängs av vid minskad rörelse. -->
 <script src="/vreta-sound-system/levande.js" defer></script><!-- defer: körs efter sidans eget skript längst ner, men hämtas redan nu -->
@@ -552,7 +559,7 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
 
 <main id="topp">
 <section class="karusell" aria-labelledby="karusell-rubrik">
-  <h2 class="kar-rubrik" id="karusell-rubrik">Utgivna skivor</h2>
+  <div class="kar-topp"><p class="kar-rubrik" id="karusell-rubrik">Utgivna skivor</p><button class="kar-paus" type="button" aria-pressed="false">Pausa karusellen</button></div>
   <div class="kar-ram" role="group" aria-roledescription="Skivkarusell"><button class="kar-pil" data-kar="-1" aria-label="Föregående skivor">‹</button><ul class="kar-spar" id="karusell"></ul><button class="kar-pil" data-kar="1" aria-label="Nästa skivor">›</button></div>
 </section>
 <div class="hero">
@@ -1457,11 +1464,17 @@ function franAdress(){
     else spar.scrollBy({left: dir * w, behavior: reduce ? "auto" : "smooth"}); };
   document.querySelectorAll("[data-kar]").forEach(b => b.addEventListener("click", () => steg(+b.dataset.kar)));
   if(reduce) return;
-  // glider fram en skiva i taget; stannar när någon pekar, rör vid eller har fokus i karusellen, och när fliken inte syns
-  let paus = false; const ram = spar.closest(".karusell");
-  ["pointerenter", "focusin", "touchstart"].forEach(h => ram.addEventListener(h, () => paus = true, {passive: true}));
-  ["pointerleave", "focusout"].forEach(h => ram.addEventListener(h, () => paus = false));
-  setInterval(() => { if(!paus && !document.hidden && ram.getBoundingClientRect().bottom > 0) steg(1); }, 3800);
+  // glider fram en skiva i taget. Står still när pekaren är över karusellen, när fokus är i den, några sekunder
+  // efter en beröring, när någon har tryckt på Pausa (WCAG 2.2.2) och när fliken inte syns.
+  const ram = spar.closest(".karusell"), knapp = ram.querySelector(".kar-paus");
+  let stoppad = false, rord = 0;
+  ram.addEventListener("touchstart", () => rord = Date.now(), {passive: true});
+  spar.addEventListener("scroll", () => { if(Date.now() - rord < 1500) rord = Date.now(); }, {passive: true});
+  knapp.addEventListener("click", () => { stoppad = !stoppad; knapp.setAttribute("aria-pressed", stoppad); });
+  setInterval(() => {
+    if(stoppad || document.hidden || ram.matches(":hover") || ram.contains(document.activeElement) || Date.now() - rord < 8000) return;
+    if(ram.getBoundingClientRect().bottom > 0) steg(1);
+  }, 3800);
 })();
 addEventListener("hashchange", franAdress);
 addEventListener("load", franAdress);

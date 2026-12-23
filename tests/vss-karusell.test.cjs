@@ -10,11 +10,14 @@ function kontroll(html, sp) {
   const k = html.indexOf('<section class="karusell"'), h = html.indexOf('<div class="hero">');
   if (k < 0) fel.push('karusellen saknas');
   else if (!(k < h && html.indexOf('<main id="topp">') < k)) fel.push('karusellen ligger inte överst, ovanför hjälten');
-  if (!html.includes(sp === 'en' ? '>Released albums</h2>' : '>Utgivna skivor</h2>')) fel.push('rubriken saknas eller är på fel språk');
+  if (!html.includes(sp === 'en' ? '>Released albums</p>' : '>Utgivna skivor</p>')) fel.push('rubriken saknas eller är på fel språk');
   if (!html.includes(`ALBUMS.filter(a => /^${sp === 'en' ? 'Released' : 'Utgiven'}/.test(a.status || ""))`)) fel.push('visar inte just de utgivna skivorna');
   if (!html.includes('const dit = "#skiva-" + b.dataset.skiva;') || !html.includes('if(location.hash === dit) franAdress(); else location.hash = dit;')) fel.push('klicket öppnar inte skivan');
   if (!/if\(reduce\) return;\s*\n\s*\/\/ glider fram/.test(html)) fel.push('glider även vid minskad rörelse');
-  if (!html.includes('["pointerenter", "focusin", "touchstart"]')) fel.push('stannar inte vid pekare, fokus och beröring');
+  if (!html.includes('if(stoppad || document.hidden || ram.matches(":hover") || ram.contains(document.activeElement) || Date.now() - rord < 8000) return;')) fel.push('stannar inte vid pekare, fokus, beröring och paus');
+  if (!/<button class="kar-paus" type="button" aria-pressed="false">[^<]+<\/button>/.test(html)) fel.push('pausknappen saknas (WCAG 2.2.2)');
+  if (!html.includes('.karusell + .hero{min-height:0;')) fel.push('hjälten trycks ner under vecket');
+  if (/\.kar-rubrik\{[^}]*color:var\(--gold\)/.test(html)) fel.push('rubriken i guld har för låg kontrast i Gryning');
   if (!/<button class="kar-pil" data-kar="-1" aria-label="[^"]+">/.test(html) || !/<button class="kar-pil" data-kar="1" aria-label="[^"]+">/.test(html)) fel.push('pilarna saknar etiketter');
   if (!html.includes(`aria-label="${sp === 'en' ? 'Open the album' : 'Öppna skivan'} \${esc(a.name)}`)) fel.push('skivknapparna saknar etikett');
   if (!html.includes('.kar-skiva .kar-omslag{transition:none}')) fel.push('rörelsen stängs inte av vid prefers-reduced-motion');
@@ -40,6 +43,9 @@ const mut = [
   ['alla skivor', sv.replace('ALBUMS.filter(a => /^Utgiven/.test(a.status || ""))', 'ALBUMS')],
   ['klick utan adress', sv.replace('if(location.hash === dit) franAdress(); else location.hash = dit;', '')],
   ['rör sig trots lugnt läge', sv.replace(/if\(reduce\) return;(\s*\n\s*\/\/ glider fram)/, '$1')],
+  ['glider trots fokus', sv.replace(' || ram.contains(document.activeElement)', '')],
+  ['ingen pausknapp', sv.replace(/<button class="kar-paus"[^>]*>[^<]*<\/button>/, '')],
+  ['hjälten en skärmhöjd', sv.replace('.karusell + .hero{min-height:0;', '.karusell + .hero{min-height:calc(100svh - 120px);')],
 ];
 const missade = mut.filter(([, m]) => kontroll(m, 'sv').length === 0).map(([n]) => n);
 if (missade.length) { ok = false; console.log('FEL mutationer fångades inte: ' + missade.join(', ')); } else console.log('OK  alla mutationer fångas');
