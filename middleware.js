@@ -16,7 +16,8 @@ export const SIDOR = {
 
 // Samma svar som rewrite() i @vercel/functions ger, utan beroendet.
 export function vart(host, pathname) {
-  if ((host || '').split(':')[0].toLowerCase() !== 'vretasound.com') return null;
+  const h = (host || '').split(':')[0].toLowerCase();
+  if (h !== 'vretasound.com' && !h.endsWith('-git-vretasound-utan-omdirigering-mattias-seger.vercel.app')) return null; // TILLFÄLLIGT PROV
   const vag = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   return SIDOR[vag] || null;
 }
