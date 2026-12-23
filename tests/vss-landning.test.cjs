@@ -60,8 +60,15 @@ function kontroll(sidor0, huvud) {
       || fs.existsSync(path.join(PUB, v, 'index.html'));
   }));
   r.inteTyper = Object.values(sidor).every((h) => !/\b(typer|typpar)\b/i.test(h));
-  r.nyaKaraktarsnamn = Object.entries(sidor).filter(([v]) => !v.startsWith('/en')).every(([, h]) =>
-    !/<dd>(Kejsaren|Kejsarinnan|Modern|Prinsessan|Prinsen|Vetenskapsmannen|Narren|Generalen) ·/.test(h));
+  // B-092 (karaktärsdata v1.1): nya namn på båda språken, elementen på engelska på /en
+  r.nyaKaraktarsnamn = Object.entries(sidor).every(([v, h]) => v.startsWith('/en')
+    ? !/<dd>The (Emperor|Empress|Mother|Princess|Prince|Scientist|Fool|General|Collaborator|Craftsman|Sage|Steward) ·/.test(h) && !/<dd>The [A-Za-z]+ · (Eld|Vatten|Luft|Jord)<\/dd>/.test(h)
+    : !/<dd>(Kejsaren|Kejsarinnan|Modern|Prinsessan|Prinsen|Vetenskapsmannen|Narren|Generalen) ·/.test(h));
+  // varje låt har en egen spelare
+  r.varjeLatSpelare = Object.entries(sidor).filter(([v]) => /\/skiva\/./.test(v)).every(([, h]) =>
+    (h.match(/<li class="lp-lat"/g) || []).length === (h.match(/<audio class="lp-ljud"[^>]+src="\/audio\//g) || []).length);
+  // rubrikerna i avsnitten visas: sidan sätter .in på avsnitten (levande.js gömmer .sec-head tills dess)
+  r.avsnittVisas = Object.values(sidor).every((h) => h.includes("x.target.classList.add('in')") && h.includes("sek.forEach(function(x){x.classList.add('in')})"));
   r.huvudsidanLankar = huvud.every((h) => /^const LANDNING = \{"band":\{.*"husbandet":"solvarv".*\},"skiva":\{.*"eklinjul":"tusen-ljus".*\}\};$/m.test(h)
     && h.includes('LP("musiker", slug(p[0]))') && h.includes('LP("band", LANDNING.band[k])') && h.includes('LP("skiva", LANDNING.skiva[a.k])'));
   return r;
@@ -89,6 +96,10 @@ function kontroll(sidor0, huvud) {
     [med('/musiker/grace-achieng-otieno', (h) => h.replace(/#p-grace-otieno/g, '#p-grace-achieng-otieno')), huvud],
     [med('/band/solvarv', (h) => h.replace(/\/img\/dela\/band-solvarv\.jpg/, '/img/dela/saknas.jpg')), huvud],
     [med('/musiker/elsa-ryden', (h) => h.replace('<dd>Uppskattaren ·', '<dd>Prinsessan ·')), huvud],
+    [med('/en/musiker/elsa-ryden', (h) => h.replace('<dd>The Appreciator ·', '<dd>The Princess ·')), huvud],
+    [med('/en/musiker/callum-reid', (h) => h.replace(/ · Fire<\/dd>/, ' · Eld</dd>')), huvud],
+    [med('/skiva/etern', (h) => h.replace(/<audio class="lp-ljud"[^>]*>[\s\S]*?<\/audio>/, '')), huvud],
+    [med('/band/leonid', (h) => h.replace("x.target.classList.add('in')", '')), huvud],
     [med('/musiker/micke-strand', (h) => h.replace(/#lat-\d+"/g, '"')), huvud],
     [med('/band/ek-lin', (h) => h.replace('/vreta-sound-system/musiker/elsa-ryden"', '/vreta-sound-system/musiker/elsa-rydn"')), huvud],
     [sidor, [huvud[0].replace('LP("band", LANDNING.band[k])', '""'), huvud[1]]],

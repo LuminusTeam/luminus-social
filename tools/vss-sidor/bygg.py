@@ -39,6 +39,17 @@ TYPER = ('band', 'musiker', 'skiva')
 # Karaktärernas namn enligt B-092 (huvudsidans data har ännu äldre namn på några musiker).
 KARAKTAR_SV = {'Kejsaren': 'Härskaren', 'Kejsarinnan': 'Värden', 'Modern': 'Omsorgsgivaren', 'Prinsessan': 'Uppskattaren',
                'Prinsen': 'Charmören', 'Vetenskapsmannen': 'Forskaren', 'Narren': 'Gycklaren', 'Generalen': 'Befälhavaren'}
+# Engelska enligt karaktärsdata v1.1 (B-092); övriga namn som i 202502 (Artisan, Uniter, Wise, Trustee …).
+KARAKTAR_EN = {'The Emperor': 'The Ruler', 'The Empress': 'The Host', 'The Mother': 'The Caregiver', 'The Princess': 'The Appreciator',
+               'The Prince': 'The Charmer', 'The Scientist': 'The Researcher', 'The Fool': 'The Jester', 'The General': 'The Commander',
+               'The Collaborator': 'The Uniter', 'The Craftsman': 'The Artisan', 'The Sage': 'The Wise', 'The Steward': 'The Trustee'}
+ELEMENT_EN = {'Eld': 'Fire', 'Vatten': 'Water', 'Luft': 'Air', 'Jord': 'Earth'}
+
+
+def karaktar(sp, m):
+    if sp == 'sv':
+        return KARAKTAR_SV.get(m['karaktar'], m['karaktar']), m['element']
+    return KARAKTAR_EN.get(m['karaktar'], m['karaktar']), ELEMENT_EN.get(m['element'], m['element'])
 
 L = {
     'sv': {
@@ -48,7 +59,7 @@ L = {
         'brod': 'Du är här', 'nmusiker': lambda n: f'{n} musiker', 'nsanger': lambda n: '1 sång' if n == 1 else f'{n} sånger',
         'bandets_musiker': 'Musikerna i bandet', 'bandets_skivor': 'Bandets skivor', 'solvarv_skivor': 'Skivorna Solvarv spelar på',
         'musiken': 'Musiken', 'pa_vreta': 'På Vreta', 'talang': 'Hemlig talang', 'karaktar': 'Karaktär och element',
-        'spelar_pa': 'Spelar på', 'leder': 'Sånger som %s leder', 'tillagnade': 'Sånger till %s',
+        'spelar_pa': 'Medverkar på', 'leder': 'Sånger som %s leder', 'tillagnade': 'Sånger till %s',
         'profil': 'Hela profilen på vretacollective.com', 'profil_kort': 'Profil på vretacollective.com',
         'egen_sida': 'Musikerns sida', 'bandets_sida': 'Bandets sida', 'skivans_sida': 'Skivans sida',
         'sangerna': 'Sångerna', 'lyssna': 'Lyssna', 'spelas_in': 'Spelas in', 'medverkande': 'Medverkande',
@@ -74,7 +85,7 @@ L = {
         'brod': 'You are here', 'nmusiker': lambda n: f'{n} musicians', 'nsanger': lambda n: '1 song' if n == 1 else f'{n} songs',
         'bandets_musiker': 'The musicians in the band', 'bandets_skivor': "The band's albums", 'solvarv_skivor': 'Albums Solvarv plays on',
         'musiken': 'The music', 'pa_vreta': 'At Vreta', 'talang': 'Secret talent', 'karaktar': 'Character and element',
-        'spelar_pa': 'Plays on', 'leder': 'Songs %s leads', 'tillagnade': 'Songs for %s',
+        'spelar_pa': 'Appears on', 'leder': 'Songs %s leads', 'tillagnade': 'Songs for %s',
         'profil': 'Full profile on vretacollective.com', 'profil_kort': 'Profile on vretacollective.com',
         'egen_sida': "Musician's page", 'bandets_sida': "Band's page", 'skivans_sida': "Album's page",
         'sangerna': 'The songs', 'lyssna': 'Listen', 'spelas_in': 'Recording', 'medverkande': 'Credits',
@@ -201,6 +212,11 @@ TEMA = ("<script>/* tema och meny, som på huvudsidan */(function(){var r=docume
         "if(t)t.addEventListener('click',function(){s(r.dataset.theme==='natt'?'gryning':'natt')});"
         "if(m)m.addEventListener('click',function(){var o=!d.classList.contains('open');d.classList.toggle('open',o);m.setAttribute('aria-expanded',o)});"
         "addEventListener('keydown',function(ev){if(ev.key==='Escape'&&d){d.classList.remove('open');m.setAttribute('aria-expanded',false)}});"
+        # avsnitten: levande.js visar rubrikerna när avsnittet har .in, som huvudsidans skript sätter där
+        "var sek=[].slice.call(document.querySelectorAll('main section, main .sec-head'));"
+        "if(!('IntersectionObserver' in window)){sek.forEach(function(x){x.classList.add('in')})}else{"
+        "var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});"
+        "sek.forEach(function(x){io.observe(x)})}"
         "})();</script>")
 
 
@@ -226,7 +242,7 @@ class Bygge:
             if n in D['utanProfil']:
                 return e(n)
             tid = D['teamId'].get(n) or ''.join(c for c in unicodedata.normalize('NFD', n) if not unicodedata.combining(c)).lower().replace(' ', '-')
-            return f'<a class="pl" href="{SITE}/#{"" if n.startswith("Team ") else "diskografi-"}{tid}">{e(n)}</a>'
+            return f'<a class="pl" href="{SITE}{"/en" if sp == "en" else "/"}#{"" if n.startswith("Team ") else "diskografi-"}{tid}">{e(n)}</a>'
         stor = lambda w: w[:1].isupper()
         bitar = re.split(r'([\w-]+)', text)
         ord_ = [(i, b) for i, b in enumerate(bitar) if i % 2 == 1]
@@ -247,7 +263,6 @@ class Bygge:
         annan = sida(T['annat'], typ, s)
         svv, env = (vag, annan) if sp == 'sv' else (annan, vag)
         D = self.d[sp]
-        header = D['header']
         # huvudsidans meny byter avsnitt med skript; här är det vanliga länkar
         nav = (f'<nav class="nav" aria-label="{e(T["banden"])}">'
                f'<a href="{sida(sp, "skiva")}">{e(T["albumen"])}</a><a href="{sida(sp, "band")}">{e(T["banden"])}</a>'
@@ -270,7 +285,7 @@ class Bygge:
             for i, (n, h) in enumerate(brodsmulor)]}
         graf = [ldbrod] + (ld or [])
         ldtxt = json.dumps({'@context': 'https://schema.org', '@graph': graf}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-        footer = D['footer'].replace('/vreta-sound-system/', '/vreta-sound-system/')
+        footer = D['footer']
         return f"""<!DOCTYPE html>
 <html lang="{sp}" data-theme="natt">
 <head>
@@ -323,11 +338,11 @@ class Bygge:
 
     def musikerkort(self, sp, m, band_namn, oppen=True):
         T = L[sp]
-        kar = KARAKTAR_SV.get(m['karaktar'], m['karaktar']) if sp == 'sv' else m['karaktar']
+        kar, el = karaktar(sp, m)
         alt = (f"{m['namn']} med {m['inst'].lower()} på Vreta. AI-skapad bild." if sp == 'sv'
                else f"{m['namn']} with {m['inst'].lower()} at Vreta. AI-created image.")
         mer = (f'<dl class="more"><dt>{e(T["musiken"])}</dt><dd>{e(m["musik"])}</dd><dt>{e(T["pa_vreta"])}</dt><dd>{e(m["vreta"])}</dd>'
-               f'<dt>{e(T["talang"])}</dt><dd>{e(m["talang"])}.</dd><dt>{e(T["karaktar"])}</dt><dd>{e(kar)} · {e(m["element"])}</dd></dl>') if oppen else ''
+               f'<dt>{e(T["talang"])}</dt><dd>{e(m["talang"])}.</dd><dt>{e(T["karaktar"])}</dt><dd>{e(kar)} · {e(el)}</dd></dl>') if oppen else ''
         return (f'<article class="person{" open" if oppen else ""}" style="--c:var(--{m["band"]})" data-band="{m["band"]}">'
                 f'<figure class="ph"><img src="{m["portratt"]}" alt="{e(alt)}" loading="lazy"></figure>'
                 f'<div class="pbody">{m["sigill"]}<h3 class="lp-h4"><a href="{sida(sp, "musiker", m["slug"])}">{e(m["namn"])}</a></h3>'
@@ -396,7 +411,7 @@ class Bygge:
         T, D = L[sp], self.d[sp]
         b = next(x for x in D['bands'] if x['k'] == m['band'])
         bs = self.band_slug[b['k']]
-        kar = KARAKTAR_SV.get(m['karaktar'], m['karaktar']) if sp == 'sv' else m['karaktar']
+        kar, el = karaktar(sp, m)
         spelar = [a for a in D['albums'] if any(m['namn'] in c['namn'] for c in a['credits'])]
         for a in self.bandets_skivor(sp, b):
             if a not in spelar:
@@ -425,7 +440,7 @@ class Bygge:
     <h1>{e(m['namn'])}</h1>
     <p class="lead">{e(m['fran'])}. {e(m['namn'])} {e(T['ai_musiker'] % b['name'])}</p>
     <dl class="spec lp-spec"><div><dt>{e(T['musiken'])}</dt><dd>{e(m['musik'])}</dd></div><div><dt>{e(T['pa_vreta'])}</dt><dd>{e(m['vreta'])}</dd></div>
-    <div><dt>{e(T['talang'])}</dt><dd>{e(m['talang'])}.</dd></div><div><dt>{e(T['karaktar'])}</dt><dd>{e(kar)} · {e(m['element'])}</dd></div></dl>
+    <div><dt>{e(T['talang'])}</dt><dd>{e(m['talang'])}.</dd></div><div><dt>{e(T['karaktar'])}</dt><dd>{e(kar)} · {e(el)}</dd></div></dl>
     <div class="cta"><a class="btn primary" href="{profil(sp, m['namn'])}">{e(T['profil'])}</a><a class="btn" href="{sida(sp, 'band', bs)}">{e(b['name'])}</a></div>
   </div>
 </div></section>
