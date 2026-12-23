@@ -63,7 +63,7 @@ L = {
         'profil': 'Hela profilen på vretacollective.com', 'profil_kort': 'Profil på vretacollective.com',
         'egen_sida': 'Musikerns sida', 'bandets_sida': 'Bandets sida', 'skivans_sida': 'Skivans sida',
         'sangerna': 'Sångerna', 'lyssna': 'Lyssna', 'spelas_in': 'Spelas in', 'medverkande': 'Medverkande',
-        'texter': 'Texterna', 'oppna_skivan': 'Öppna skivan i spelaren', 'till_banden': 'Alla band', 'till_musiker': 'Alla musiker',
+        'texter': 'Texterna', 'vand': 'Vänd skivan', 'vand_aria': 'Vänd skivan %s och se medverkande och texter', 'vand_tillbaka': 'Vänd tillbaka', 'baksida': 'Konvolutets baksida', 'oppna_skivan': 'Öppna skivan i spelaren', 'till_banden': 'Alla band', 'till_musiker': 'Alla musiker',
         'till_skivor': 'Alla skivor', 'mixa': 'Mixa själv', 'tillagnad': 'Tillägnad', 'leds_av': 'leder', 'efter': 'Fri tolkning efter',
         'lyssna_alla': 'Lyssna på hela sajten', 'ingen_ljud': 'Din webbläsare kan inte spela ljudet.',
         'teamens': 'Teamens skivor', 'bandens': 'Bandens skivor', 'under': 'Fler skivor av %s',
@@ -88,7 +88,7 @@ L = {
         'spelar_pa': 'Appears on', 'leder': 'Songs %s leads', 'tillagnade': 'Songs for %s',
         'profil': 'Full profile on vretacollective.com', 'profil_kort': 'Profile on vretacollective.com',
         'egen_sida': "Musician's page", 'bandets_sida': "Band's page", 'skivans_sida': "Album's page",
-        'sangerna': 'The songs', 'lyssna': 'Listen', 'spelas_in': 'Recording', 'medverkande': 'Credits',
+        'sangerna': 'The songs', 'lyssna': 'Listen', 'spelas_in': 'Recording', 'medverkande': 'Credits', 'vand': 'Turn over', 'vand_aria': 'Turn over %s to see credits and lyrics', 'vand_tillbaka': 'Turn back', 'baksida': 'Back of the sleeve',
         'texter': 'The lyrics', 'oppna_skivan': 'Open the album in the player', 'till_banden': 'All bands', 'till_musiker': 'All musicians',
         'till_skivor': 'All albums', 'mixa': 'Mix it yourself', 'tillagnad': 'Dedicated to', 'leds_av': 'leads', 'efter': 'Free interpretation of',
         'lyssna_alla': 'Listen on the whole site', 'ingen_ljud': 'Your browser cannot play the audio.',
@@ -265,6 +265,8 @@ class Bygge:
     def skal(self, sp, typ, s, titel, besk, bild, bildalt, brod, innehall, ld):
         T = L[sp]
         vag = sida(sp, typ, s)
+        # skivornas egna sidor går att vända och har en spelare med kö; skriptet behövs bara där
+        skript = '<script src="/vreta-sound-system/landning.js" defer></script>' if typ == 'skiva' and s else ''
         annan = sida(T['annat'], typ, s)
         svv, env = (vag, annan) if sp == 'sv' else (annan, vag)
         D = self.d[sp]
@@ -319,7 +321,7 @@ class Bygge:
 <link rel="stylesheet" href="/vreta-sound-system/vss.css">
 <link rel="stylesheet" href="/vreta-sound-system/landning.css">
 <link rel="stylesheet" href="/vreta-sound-system/levande.css">
-<script src="/vreta-sound-system/levande.js" defer></script>
+<script src="/vreta-sound-system/levande.js" defer></script>{skript}
 {KORTA_LANKAR}
 </head>
 <body class="lp lp-{typ}">
@@ -473,22 +475,31 @@ class Bygge:
                          + ''.join(self.albumrad(sp, x) for x in (under or [over])) + '</div></section>')
         latsek = (f'<h2 class="lp-h2">{e(T["sangerna"])}</h2>{self.latlista(sp, a)}'
                   f'<p class="lp-mer"><a href="{bas(sp)}/#skiva-{a["k"]}">{e(T["oppna_skivan"])}</a></p>')
-        inneh = f"""<section class="lp-hero lp-skiva" style="--ac:{a['ac']}"><div class="wrap lp-grid">
-  <div class="cover lp-cover" role="img" aria-label="{e(a['name'])}">{a['cover']}</div>
-  <div class="ainfo">
-    <p class="eyebrow"><b>{e(a['cat'])}</b> · <a href="{sida(sp, 'band', bs)}">{e(bandnamn)}</a> · Vreta Sound System</p>
-    <h1 class="lp-albumnamn">{e(a['name'])}</h1>
-    <p class="status{'' if a['tracks'] else ' soon'}">{e(a['statusrad'])}</p>
-    <p class="atmo">{e(a['atmo'])}</p>
-    <p class="atmo-tags">{e(a['tags'])}</p>
+        # Skivan går att vända som på huvudsidan: framsidan har omslaget och sångerna, baksidan medverkande och texterna.
+        # Utan skript står båda sidorna under varandra, så inget göms för den som inte kan vända (landning.js slår på vändningen).
+        inneh = f"""<article class="album lp-vand in" id="skivan" style="--ac:{a['ac']}"><div class="wrap"><div class="flipper">
+<div class="face front">
+  <section class="lp-hero lp-skiva"><div class="lp-grid">
+    <button class="cover lp-cover" type="button" data-flip aria-label="{e(T['vand_aria'] % a['name'])}">{a['cover']}<span class="hint">{e(T['vand'])}</span></button>
+    <div class="ainfo">
+      <p class="eyebrow"><b>{e(a['cat'])}</b> · <a href="{sida(sp, 'band', bs)}">{e(bandnamn)}</a> · Vreta Sound System</p>
+      <h1 class="lp-albumnamn">{e(a['name'])}</h1>
+      <p class="status{'' if a['tracks'] else ' soon'}">{e(a['statusrad'])}</p>
+      <p class="atmo">{e(a['atmo'])}</p>
+      <p class="atmo-tags">{e(a['tags'])}</p>
+    </div>
+  </div></section>
+  <section class="lp-sek lp-album">{latsek}</section>
+</div>
+<div class="face back" id="baksida">
+  <div class="back-head"><button class="mini" type="button" data-flip aria-label="{e(T['vand_tillbaka'])}">{a['mini']}</button><div><p class="lp-baknamn">{e(a['name'])}</p><p class="eyebrow">{e(a['cat'])} · {e(T['baksida'])}</p></div><button class="turn" type="button" data-flip>{e(T['vand_tillbaka'])}</button></div>
+  <div class="liner lp-liner lp-album">
+    <div class="credits"><h2 class="lp-h2">{e(T['medverkande'])}</h2><dl>{credits}</dl>
+    <h3 class="lp-h3">{e(a['dedRubrik'])}</h3><p class="lp-ded">{a['dedHTML']}</p><p class="fine">{a['fine']}</p></div>
+    <div class="tdetail">{re.sub(r'<h4>[^<]*</h4>', f'<h2 class="lp-h2">{e(T["texter"])}</h2>', a['detaljer'], count=1)}</div>
   </div>
-</div></section>
-<section class="wrap lp-sek lp-album" style="--ac:{a['ac']}">{latsek}</section>
-<section class="wrap lp-sek lp-album" style="--ac:{a['ac']}"><div class="liner lp-liner">
-  <div class="credits"><h2 class="lp-h2">{e(T['medverkande'])}</h2><dl>{credits}</dl>
-  <h3 class="lp-h3">{e(a['dedRubrik'])}</h3><p class="lp-ded">{a['dedHTML']}</p><p class="fine">{a['fine']}</p></div>
-  <div class="tdetail">{re.sub(r'<h4>[^<]*</h4>', f'<h2 class="lp-h2">{e(T["texter"])}</h2>', a['detaljer'], count=1)}</div>
-</div></section>
+</div>
+</div></div></article>
 {relaterat}
 {self.vidare(sp, [(T['till_skivor'], sida(sp, 'skiva')), (bandnamn, sida(sp, 'band', bs)), (T['mixa'], bas(sp) + '/mixer')])}"""
         besk = T['sk_desc'] % (a['name'], a['cat'], a['atmo'].split('. ')[0].rstrip('.') + '.')
