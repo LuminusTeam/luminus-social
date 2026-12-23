@@ -150,6 +150,13 @@ def karaktar_text(sp, p):
     return k + (f' · {el}' if el else '')
 
 
+def gemen(roll):
+    """Rollen mitt i en mening: liten första bokstav, utom i egennamn och förkortningar (AI, Team Källan)."""
+    if len(roll) > 1 and roll[0].isupper() and roll[1].islower() and not roll.startswith(('Team ', 'Vreta', 'Luminus', 'Ek ', 'Mattias')):
+        return roll[0].lower() + roll[1:]
+    return roll
+
+
 def kort_roll(roll, n):
     """Rollen i sidtiteln: första ledet om hela rollen gör titeln för lång, avkortad vid ett ord."""
     if len(roll) <= n:
@@ -272,7 +279,7 @@ class Bygge:
         t = TXT[sp]
         teams = [self.team_av(sp, n) for n in p['teams']]
         team_lank = ' · '.join(f'<a href="{u(sp, "/team/" + x["id"])}">{e(t["team"])} {e(x["name"])}</a>' for x in teams)
-        kar = karaktar_text(sp, p)
+        kar = karaktar_text(sp, self.folk('sv')[p['id']])
         sektioner = []
         for s in p['sections']:
             rader = [i for i in s['items'] if i.get('text')]
@@ -282,7 +289,8 @@ class Bygge:
                 kropp = '<dl>' + ''.join(f'<div><dt>{e(i["label"])}</dt><dd>{e(i["text"])}</dd></div>' for i in rader) + '</dl>'
             else:
                 kropp = '<ul>' + ''.join(f'<li>{e(i["text"])}</li>' for i in rader) + '</ul>'
-            sektioner.append(f'<section><h2>{e(s["title"])}</h2>{kropp}</section>')
+            rubrik = 'Meriter' if sp == 'sv' and s['title'] == 'Achievements' else s['title']
+            sektioner.append(f'<section><h2>{e(rubrik)}</h2>{kropp}</section>')
         musik = ''
         if p.get('band'):
             ms = slug(p['name'])
@@ -323,10 +331,10 @@ class Bygge:
         team_namn = ', '.join(x['name'] for x in teams)
         titel = f"{p['name']} – {kort_roll(roll, 68 - len(p['name']))} | Vreta Collective" if roll else f"{p['name']} | Vreta Collective"
         if sp == 'sv':
-            besk = (f"{p['name']}, {roll.lower() if roll[:1].isupper() and not roll[:2].isupper() else roll} i Team {team_namn} på Vreta Collective i Uppland."
+            besk = (f"{p['name']}, {gemen(roll)}{'' if 'Team ' + team_namn in roll else ' i Team ' + team_namn} på Vreta Collective i Uppland."
                     + (f" {kar}." if kar else '') + (' Grundare och verklig person.' if verklig else ' AI-skapad karaktär.'))
         else:
-            besk = (f"{p['name']}, {roll} in Team {team_namn} at Vreta Collective in Uppland, Sweden."
+            besk = (f"{p['name']}, {gemen(roll)}{'' if 'Team ' + team_namn in roll else ' in Team ' + team_namn} at Vreta Collective in Uppland, Sweden."
                     + (f" {kar}." if kar else '') + (' Founder and a real person.' if verklig else ' AI-created character.'))
         if ingress and len(besk) < 120:
             besk += ' ' + ingress
@@ -426,7 +434,7 @@ class Bygge:
         ld = [{'@type': 'CollectionPage', 'url': SITE + u(sp, '/medlem'), 'name': t['hub_m_t'], 'inLanguage': sp}]
         brod = [('Vreta Collective', t['hem']), (t['medlemmar'], None)]
         return skal(sp, '/medlem', t['hub_m_t'] + ' | Vreta Collective', t['hub_m_b'],
-                    dela(sp, 'team', 'alla'), t['hub_m_t'], brod, innehall, ld)
+                    dela(sp, 'medlem', 'alla'), t['hub_m_t'], brod, innehall, ld)
 
     # -- skriv
     def lagg(self, vag, sv, en):
@@ -467,6 +475,8 @@ def delningsbilder(by, om=False):
                          (x.get('eyebrow') or '').split('·')[-1].strip(), t['ai_bild'] + ' · ' + AI, 'bred'))
         jobb.append((sp, dela(sp, 'team', 'alla'), d['teams'][0].get('image') and by.sv['cover'], 'Vreta Collective',
                      t['hub_team_t'], '', t['ai_bild'] + ' · ' + AI, 'bred'))
+        jobb.append((sp, dela(sp, 'medlem', 'alla'), by.sv['cover'], 'Vreta Collective',
+                     t['hub_m_t'], '', t['ai_bild'] + ' · ' + AI, 'bred'))
     jobb = [j for j in jobb if om or not (PUB / j[1].lstrip('/')).exists()]
     if not jobb:
         return 0

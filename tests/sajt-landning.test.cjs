@@ -26,6 +26,7 @@ function kontrollera(sida, vag, sp, typ, p) {
   if (t.length < 10 || t.length > 90) fel.push('titelns längd ' + t.length);
   const b = meta(sida, 'name', 'description') || '';
   if (b.length < 50 || b.length > 320) fel.push('beskrivningens längd ' + b.length);
+  if (/\b(team (etern|källan|myceliet|blomman|lunden|barken|pollen|myllan|frukten)|luminusprofilen|vreta regenerative|ek &amp; lin|ai-system)/.test(b)) fel.push('egennamn med gemener i beskrivningen');
   const bild = meta(sida, 'property', 'og:image') || '';
   if (!bild.startsWith(SITE + (sp === 'en' ? '/img/dela/en/' : '/img/dela/'))) fel.push('delningsbild på fel språk: ' + bild);
   else if (sp === 'sv' && bild.startsWith(SITE + '/img/dela/en/')) fel.push('svensk sida med engelsk delningsbild');
@@ -70,9 +71,10 @@ function kontrollera(sida, vag, sp, typ, p) {
     }
   }
   if (sp === 'en') {
-    const text = (sida.split('<main')[1] || '').split('</main>')[0].replace(/<[^>]+>/g, ' ');
-    const sv = (text.match(/\b(och|på|med|för|som|inte|gärna|hon|han|när)\b/g) || []).length;
-    if (sv > 2) fel.push(`svensk text på engelska sidan (${sv} svenska småord)`);
+    // Svenska titlar på böcker och filmer får stå kvar när de följs av en engelsk översättning inom parentes.
+    const text = (sida.split('<main')[1] || '').split('</main>')[0].replace(/<[^>]+>/g, ' ').replace(/[^.,;:>]*\([^)]*\)/g, ' ');
+    const sv = text.match(/\b(och|på|med|för|som|inte|gärna|hon|han|när|ser|hur|blir|till|av|är)\b/g) || [];
+    if (sv.length) fel.push(`svensk text på engelska sidan (${sv.slice(0, 5).join(', ')})`);
   }
   return fel;
 }
@@ -118,6 +120,8 @@ const mut = [
   ['ingen AI-märkning', () => kontrollera(g.split('AI-skapad karaktär').join('karaktär'), '/medlem/grace-otieno', 'sv', 'medlem', p0)],
   ['Mattias märkt som AI', () => kontrollera(ms.replace('</h1>', '</h1><p>AI-skapad karaktär</p>'), '/medlem/mattias-seger', 'sv', 'medlem', m0)],
   ['svensk text på engelska', () => kontrollera(ge.replace('</main>', '<p>Hon spelar gärna och sjunger när hon kan, med och för alla.</p></main>'), '/medlem/grace-otieno', 'en', 'medlem', p0)],
+  ['en halvöversatt mening', () => kontrollera(ge.replace('</main>', '<p>Visiting historiska växthus och fotograferar ventilationsluckor.</p></main>'), '/medlem/grace-otieno', 'en', 'medlem', p0)],
+  ['gemen i egennamn', () => kontrollera(g.replace(/(<meta name="description" content="[^"]*?)Team Pollen/, '$1team pollen'), '/medlem/grace-otieno', 'sv', 'medlem', p0)],
   ['trasig länk', () => kontrollera(g.replace('</main>', '<a href="/medlem/finns-inte">x</a></main>'), '/medlem/grace-otieno', 'sv', 'medlem', p0)],
   ['gammalt namn', () => kontrollera(g.replace('</main>', '<p>Narren</p></main>'), '/medlem/grace-otieno', 'sv', 'medlem', p0)],
   ['trasig JSON-LD', () => kontrollera(g.replace('"@graph":', '"@graph":,'), '/medlem/grace-otieno', 'sv', 'medlem', p0)],
