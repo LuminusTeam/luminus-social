@@ -787,5 +787,23 @@
   "version": "Julsång",
   "utgivning": "2026-12-23T01:00:00+01:00",
   "leder": true
+ },
+ {
+  "person": "ingrid-hallberg",
+  "titel": "Många själar, heavy vintage",
+  "fil": "/audio/ingrid-hallberg-manga-sjalar-heavy-vintage-lang-version-v1.mp3",
+  "bpm": 71,
+  "langd": "9:17",
+  "version": "Lång version",
+  "utgivning": "2026-12-23T22:45:00+01:00"
+ },
+ {
+  "person": "eon",
+  "titel": "Det långa andetaget, heavy vintage",
+  "fil": "/audio/eon-det-langa-andetaget-heavy-vintage-lang-version-v1.mp3",
+  "bpm": 65,
+  "langd": "8:53",
+  "version": "Lång version",
+  "utgivning": "2026-12-23T22:45:00+01:00"
  }
 ]

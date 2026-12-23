@@ -8,11 +8,13 @@
 export const config = {
   matcher: ['/', '/en', '/en/', '/mixer', '/mixer/', '/en/mixer', '/en/mixer/',
     '/band', '/band/:path*', '/musiker', '/musiker/:path*', '/skiva', '/skiva/:path*',
-    '/en/band', '/en/band/:path*', '/en/musiker', '/en/musiker/:path*', '/en/skiva', '/en/skiva/:path*'],
+    '/en/band', '/en/band/:path*', '/en/musiker', '/en/musiker/:path*', '/en/skiva', '/en/skiva/:path*',
+    '/lat/:path*', '/en/lat/:path*'],
 };
 
 // Landningssidorna för band, musiker och skivor (tools/vss-sidor/bygg.py), t.ex. /band/solvarv och /en/skiva/etern.
-const LANDNING = /^(\/en)?\/(band|musiker|skiva)(\/[a-z0-9-]+)?$/;
+// Sångerna på en singel har egna sidor, /lat/<namn> (2026-12-23); de har ingen översikt, så /lat ensamt skrivs inte om.
+const LANDNING = /^(\/en)?\/((band|musiker|skiva)(\/[a-z0-9-]+)?|lat\/[a-z0-9-]+)$/;
 
 export const SIDOR = {
   '/': '/vreta-sound-system',

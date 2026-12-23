@@ -59,7 +59,7 @@ function kontroller(t) {
   k.omslagFinns = [t.sv, t.en].every((src) => sv.ALBUMS.every((a) => a.motif === 'pollen' || src.includes('a.motif === "' + a.motif + '"')));
   // bandens egna skivor bär bandets namn på omslaget och i raden bredvid; övriga skivor är Solvarvs
   // ett band kan ha fler skivor än sin första (Ek & Lins julskiva): bara bandets egen skiva heter som bandet
-  const BAND = { leonid: 'Leonid', eklin: 'Ek & Lin', karavanen: 'Karavanen', eklinjul: 'Ek & Lin' }, EGEN = new Set(['leonid', 'eklin', 'karavanen']);
+  const BAND = { leonid: 'Leonid', eklin: 'Ek & Lin', karavanen: 'Karavanen', eklinjul: 'Ek & Lin', mangasjalar: 'Karavanen' }, EGEN = new Set(['leonid', 'eklin', 'karavanen']);
   k.bandetsNamnPaOmslaget = bada((d) => d.ALBUMS.every((a) => (a.band || '') === (BAND[a.k] || '') && (!a.band || !EGEN.has(a.k) || a.band === a.name)))
     && [t.sv, t.en].every((src) => src.includes('fill="${ac}">${esc((a.band || "Solvarv").toUpperCase())}</text>') && !src.includes('>SOLVARV</text>')
       && src.includes('· ${esc(a.band || "Solvarv")} · Vreta Sound System') && src.split('(al && al.band ? "" : "Solvarv · ")').length === 3 && !src.includes('"Solvarv · " +'));
@@ -90,7 +90,9 @@ function kontroller(t) {
     // en underskiva öppnar sin yttre skiva även när den yttre har stängts igen (granskningen av PR 128)
     && src.includes('(oppna && !(yttre && yttre.classList.contains("open")))'))
     // datan: julskivan (VSS-014) ligger under Ek & Lins skiva på båda språken
-    && bada((d) => d.ALBUMS.some((a) => a.cat === 'VSS-014' && a.under === 'eklin'));
+    && bada((d) => d.ALBUMS.some((a) => a.cat === 'VSS-014' && a.under === 'eklin'))
+    // singeln Många själar (VSS-015) ligger under Karavanens skiva, och omslaget har sitt eget motiv
+    && bada((d) => d.ALBUMS.some((a) => a.cat === 'VSS-015' && a.under === 'karavanen' && a.motif === 'sjalar' && a.tracks.length === 2));
   // det som är stängt är helt dolt, och knappen säger om raden är öppen
   k.stangtArDolt = [t.sv, t.en].every((src) => src.includes('.hylla[hidden],.fall[hidden]{display:none}')
     && src.includes('<div class="fall" id="skiva-${a.k}" role="group" aria-labelledby="rygg-${a.k}" hidden></div>') && src.includes('<div class="fall" id="band-${k}" role="group" aria-labelledby="bandknapp-${k}" hidden></div>')
@@ -155,7 +157,7 @@ const mutationer = [
   { ...t, en: bytRad(t.en, 'SONGS', (x) => { x[33][3] = 'Teamsång'; return x; }) },                       // svenskt versionsord på engelska sidan
   { ...t, sv: t.sv.replace('audio.addEventListener("ended", () => play(nasta()));', 'audio.addEventListener("ended", () => play(cur + 1));') }, // nästa låt efter nummer igen
   { ...t, grid: t.grid.replace(/\{"bpm":[^{]*$/, (m) => m.replace(/"b":\[([^\]]*)\]/, (_, b) => '"b":[' + b.split(',').map((v) => (+v + 30).toFixed(3)).join(',') + ']')) }, // sista låtens slag förskjutna 30 s
-  { ...t, mixer: [t.mixer[0].replace('grid.js?v=6', 'grid.js'), t.mixer[1]] },                            // taktfilen hämtas utan versionsnummer
+  { ...t, mixer: [t.mixer[0].replace('grid.js?v=7', 'grid.js'), t.mixer[1]] },                            // taktfilen hämtas utan versionsnummer
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { delete x[8].band; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { delete x[8].band; return x; }) }, // Leonids skiva har tappat bandets namn
   { ...t, en: t.en.replace('${esc((a.band || "Solvarv").toUpperCase())}</text>', 'SOLVARV</text>') },  // omslaget säger Solvarv på alla skivor igen
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }) }, // en av Solvarvs skivor har fått ett annat bandnamn

@@ -25,7 +25,7 @@ function kontroll(sidor0, huvud) {
   r.allaSidorFinns = Object.values(sidor0).every(Boolean);
   const sidor = Object.fromEntries(Object.entries(sidor0).map(([k, v]) => [k, v || '']));
   const typ = (t) => lista.filter((v) => v.startsWith('/' + t + '/'));
-  r.allaTyper = typ('band').length === 4 && typ('musiker').length === 23 && typ('skiva').length === 14
+  r.allaTyper = typ('band').length === 4 && typ('musiker').length === 23 && typ('skiva').length === 15 && typ('lat').length === 2 && !lista.includes('/lat')
     && ['/band', '/musiker', '/skiva'].every((v) => lista.includes(v));
   r.bådaSpråken = lista.every((v) => sidor[v] && sidor['/en' + v]);
   r.kortCanonical = Object.entries(sidor).every(([v, h]) => h && attr(h, /<link rel="canonical" href="([^"]+)">/) === VSS + v);
@@ -48,7 +48,21 @@ function kontroll(sidor0, huvud) {
     const m = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     try { return m && JSON.parse(m[1])['@graph'].some((x) => x['@type'] === 'BreadcrumbList'); } catch (e) { return false; }
   });
-  r.latarnaGarAttSpela = Object.entries(sidor).filter(([v]) => /\/skiva\/./.test(v)).every(([, h]) => {
+  // sångernas egna sidor: en spelare, strukturdata för inspelningen med samma upphov som originalet, länk till singeln och tillbaka
+  const latsidor = Object.entries(sidor).filter(([v]) => /\/lat\/./.test(v));
+  r.latsidorna = latsidor.length === 4 && latsidor.every(([v, h]) => {
+    const m = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    let g = []; try { g = JSON.parse(m[1])['@graph']; } catch (e) { return false; }
+    const rec = g.find((x) => x['@type'] === 'MusicRecording');
+    const skiva = '/vreta-sound-system' + (v.startsWith('/en') ? '/en' : '') + '/skiva/manga-sjalar';
+    return rec && rec.url === VSS + v && rec.inAlbum && rec.inAlbum.url === VSS + skiva.replace('/vreta-sound-system', '')
+      && rec.recordingOf && ['lyricist', 'composer'].every((k) => Array.isArray(rec.recordingOf[k]) && rec.recordingOf[k].length >= 1
+        && rec.recordingOf[k].every((p) => p['@type'] === 'Person' && p.name && p.name !== 'Virelai' && h.includes('>' + p.name + '</a>')))
+      && /^PT\d+M\d+S$/.test(rec.duration) && (h.match(/<audio /g) || []).length === 1
+      && h.includes('href="' + skiva + '"') && h.includes('class="lyr"') && /property="og:type" content="music\.song"/.test(h)
+      && (sidor[skiva.replace('/vreta-sound-system', '')] || '').includes('href="/vreta-sound-system' + v + '"');
+  });
+  r.latarnaGarAttSpela = Object.entries(sidor).filter(([v]) => /\/(skiva|lat)\/./.test(v)).every(([, h]) => {
     const src = [...h.matchAll(/<audio[^>]+src="(\/audio\/[^"]+)"/g)].map((m) => m[1]);
     return src.every((s) => fs.existsSync(path.join(PUB, decodeURIComponent(s))));
   }) && Object.entries(sidor).filter(([v]) => /\/skiva\/./.test(v)).reduce((n, [, h]) => n + (h.match(/<audio /g) || []).length, 0) > 0;
@@ -89,7 +103,8 @@ function kontroll(sidor0, huvud) {
     && mw.vart('vretasound.com', '/en' + v) === '/vreta-sound-system/en' + v
     && mw.vart('vretasound.com', v + '/') === '/vreta-sound-system' + v)
     && mw.vart('vretasound.com', '/band/a/b') === null && mw.vart('vretacollective.com', '/band/solvarv') === null
-    && ['/band/:path*', '/en/skiva/:path*', '/musiker'].every((m) => mw.config.matcher.includes(m));
+    && mw.vart('vretasound.com', '/lat') === null && mw.vart('vretasound.com', '/en/lat/') === null
+    && ['/band/:path*', '/en/skiva/:path*', '/musiker', '/lat/:path*', '/en/lat/:path*'].every((m) => mw.config.matcher.includes(m));
 
   const med = (v, fn) => ({ ...sidor, [v]: fn(sidor[v]) });
   const fel = [
@@ -109,6 +124,9 @@ function kontroll(sidor0, huvud) {
     [med('/musiker/micke-strand', (h) => h.replace(/#lat-\d+"/g, '"')), huvud],
     [med('/band/ek-lin', (h) => h.replace('/vreta-sound-system/musiker/elsa-ryden"', '/vreta-sound-system/musiker/elsa-rydn"')), huvud],
     [sidor, [huvud[0].replace('LP("band", LANDNING.band[k])', '""'), huvud[1]]],
+    [{ ...sidor, '/en/lat/det-langa-andetaget-heavy-vintage': null }, huvud],
+    [med('/lat/manga-sjalar-heavy-vintage', (h) => h.replace('"composer":[{"@type":"Person","name":"Callum Reid"', '"composer":[{"@type":"Person","name":"Virelai"')), huvud],
+    [med('/skiva/manga-sjalar', (h) => h.replace('href="/vreta-sound-system/lat/det-langa-andetaget-heavy-vintage"', 'href="/vreta-sound-system/skiva/manga-sjalar"')), huvud],
   ];
   ut.testetFangar = fel.every(([s, h]) => !Object.values(kontroll(s, h)).every(Boolean));
   ut.aiMarkt = fs.readFileSync(__filename, 'utf8').includes(AI);
