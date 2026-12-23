@@ -186,7 +186,8 @@
     .then(function (j) {
       var nu = Date.now();
       TRACKS = Array.isArray(j) ? j.filter(function (t) {
-        return t && t.person && t.fil && t.titel && (!t.utgivning || Date.parse(t.utgivning) <= nu);
+        // leder: personen sjunger sången (julskivan, bandets egen sång); den är inte skriven till personen
+        return t && t.person && t.fil && t.titel && !t.leder && (!t.utgivning || Date.parse(t.utgivning) <= nu);
       }) : [];
       if (TRACKS.length && typeof render === 'function') render();
       if (TRACKS.length && (location.hash === '#husbandet' || location.hash === '#vreta-sound-system')) window.dispatchEvent(new HashChangeEvent('hashchange'));
