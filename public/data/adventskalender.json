@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-22",
+ "uppdaterad": "2026-12-23",
  "luckor": [
   {
    "n": 1,
@@ -256,16 +256,20 @@
   {
    "n": 15,
    "d": "2026-12-13",
-   "titel": "",
+   "titel": "Ljuset över isen",
    "efter": "Sankta Lucia",
    "trio": [
     "Elsa Rydén",
     "Micke Strand"
    ],
    "klang": "unplugged, två akustiska gitarrer",
-   "bildtext": "Luciatåget kl. 17 ned mot dammen.",
+   "bildtext": "Bryggan på den frusna dammen med lyktor i skymningen – tre ljus tända i adventsljusstaken, två akustiska gitarrer intill.",
    "fika": 15,
-   "band": "Ek & Lin"
+   "band": "Ek & Lin",
+   "bild": "/img/advent/lucka15.jpg",
+   "ljud": "/audio/advent-lucka15.mp3",
+   "video": "/video/advent-lucka15.mp4",
+   "suno": "https://suno.com/song/68a39199-73ea-4358-bd5e-5b31f1e9bd28"
   },
   {
    "n": 16,
