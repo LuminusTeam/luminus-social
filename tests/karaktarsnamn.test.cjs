@@ -22,6 +22,9 @@ function kontroll(f) {
   r.musikernaSvenska = !GAMLA_SV.test(pBlock(f.vss));
   r.musikernaEngelska = !GAMLA_EN.test(pBlock(f.vssEn));
   r.elementPaEngelska = f.vssEn.includes('<dt>Character and element</dt><dd>${p[7]} · ${ELEM[p[8]]}</dd>');
+  // på /en är elementet redan översatt när pillret med karaktär och element ritas (granskningen av PR 131)
+  r.pillretPaEngelska = f.index.includes("const EL_EN = {Air:'luft',Fire:'eld',Earth:'jord',Water:'vatten'};")
+    && (f.index.match(/\(EL\[p\.element\]\|\|EL_EN\[p\.element\]\)/g) || []).length === 2;
   return r;
 }
 
@@ -33,6 +36,7 @@ const ut = kontroll(f);
 const fel = [
   { ...f, index: f.index.replace('"character":"Gycklaren"', '"character":"Narren"') },
   { ...f, insp: f.insp.replace('Gycklaren', 'Narren') },
+  { ...f, index: f.index.replace(/\(EL\[p\.element\]\|\|EL_EN\[p\.element\]\)/, 'EL[p.element]') },
   { ...f, data: f.data.replace('"The Ruler"', '"The Emperor"') },
   { ...f, vss: f.vss.replace(/("Uppskattaren")/, '"Prinsessan"') },
   { ...f, vssEn: f.vssEn.replace('"The Appreciator"', '"The Princess"') },

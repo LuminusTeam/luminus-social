@@ -488,7 +488,7 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
 .bandrad .fphoto{margin:var(--s2) 0 var(--s4)}
 .bdesc{font-size:clamp(17px,2.2vw,20px);line-height:1.5;max-width:56ch;margin:0 0 var(--s4)}
 .bandrad .people{margin-bottom:var(--s6)}
-@media(max-width:420px){.band{grid-template-columns:52px minmax(0,1fr) 28px}.band .badge{width:52px;height:52px}.rygg{grid-template-columns:48px minmax(0,1fr) 28px}.rygg .mini{width:48px;height:48px}.rygg .meta,.band .n{letter-spacing:.1em}}
+@media(max-width:420px){.band{grid-template-columns:52px minmax(0,1fr) 28px}.band .badge{width:52px;height:52px}.rygg{grid-template-columns:48px minmax(0,1fr) 28px}.rygg .mini{width:48px;height:48px}.skivrad.open .skivrad:not(.open) .rygg{grid-template-columns:48px minmax(0,1fr) 28px}.rygg .meta,.band .n{letter-spacing:.1em}}
 .tracks .cdrubrik,.tdetail .cdrubrik{font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:var(--s4,1rem) 0 var(--s2,.4rem);list-style:none;font-weight:500}
 </style>
 <link rel="stylesheet" href="/vreta-sound-system/levande.css"><!-- Rörelselagret: sidan svarar när du rör dig. Stängs av vid minskad rörelse. -->
@@ -1080,7 +1080,9 @@ function visaFlik(g, fokus){
 }
 function visaSkiva(k, oppna){
   const ab = ALBUMS.find(a => a.k === k);
-  if(ab.under && !document.querySelector(`.skivrad[data-album="${k}"]`)) visaSkiva(ab.under, true);
+  // en skiva som ligger under en annan (julskivan under Ek & Lin): öppna den yttre först, även om den har stängts igen
+  const yttre = ab.under && document.querySelector(`.skivrad[data-album="${ab.under}"]`);
+  if(ab.under && (!document.querySelector(`.skivrad[data-album="${k}"]`) || (oppna && !(yttre && yttre.classList.contains("open"))))) visaSkiva(ab.under, true);
   const rad = document.querySelector(`.skivrad[data-album="${k}"]`), p = rad.querySelector(".fall");
   if(oppna && !p.dataset.ritad){
     p.dataset.ritad = "1";

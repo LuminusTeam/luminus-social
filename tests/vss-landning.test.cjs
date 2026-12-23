@@ -35,10 +35,14 @@ function kontroll(sidor0, huvud) {
       && attr(h, /hreflang="x-default" href="([^"]+)"/) === VSS + sv;
   });
   r.ettH1 = Object.values(sidor).every((h) => (h.match(/<h1[\s>]/g) || []).length === 1);
-  r.delningsbild = Object.values(sidor).every((h) => {
+  // delningsbilden finns, och de engelska sidorna har egna bilder med engelsk text (img/dela/en/)
+  r.delningsbild = Object.entries(sidor).every(([v, h]) => {
     const m = attr(h, /og:image" content="https:\/\/vretasound\.com(\/[^"]+)"/);
-    return m && fs.existsSync(path.join(PUB, m));
+    return m && fs.existsSync(path.join(PUB, m)) && m.includes('/img/dela/en/') === v.startsWith('/en');
   });
+  // varje bild har en alt-text som säger att den är AI-skapad (dekor i SVG räknas inte)
+  r.altTexter = Object.values(sidor).every((h) => [...h.matchAll(/<img\b[^>]*>/g)].every((m) =>
+    /alt="[^"]{12,}"/.test(m[0]) && /alt="[^"]*AI-(skapad|created|generated)[^"]*"/.test(m[0])));
   r.aiMarktSida = Object.values(sidor).every((h) => h.includes(AI) && /AI-(skapad|created|generated)/.test(h));
   r.strukturdata = Object.values(sidor).every((h) => {
     const m = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -95,6 +99,8 @@ function kontroll(sidor0, huvud) {
     [med('/skiva/barken', (h) => h.replace(/src="\/audio\/[^"]+"/, 'src="/audio/finns-inte.mp3"')), huvud],
     [med('/musiker/grace-achieng-otieno', (h) => h.replace(/#p-grace-otieno/g, '#p-grace-achieng-otieno')), huvud],
     [med('/band/solvarv', (h) => h.replace(/\/img\/dela\/band-solvarv\.jpg/, '/img/dela/saknas.jpg')), huvud],
+    [med('/en/band/solvarv', (h) => h.replace('/img/dela/en/band-solvarv.jpg', '/img/dela/band-solvarv.jpg')), huvud],
+    [med('/musiker/arvid-lonn', (h) => h.replace(/(<img [^>]*?)alt="[^"]*"/, '$1alt=""')), huvud],
     [med('/musiker/elsa-ryden', (h) => h.replace('<dd>Uppskattaren ·', '<dd>Prinsessan ·')), huvud],
     [med('/en/musiker/elsa-ryden', (h) => h.replace('<dd>The Appreciator ·', '<dd>The Princess ·')), huvud],
     [med('/en/musiker/callum-reid', (h) => h.replace(/ · Fire<\/dd>/, ' · Eld</dd>')), huvud],

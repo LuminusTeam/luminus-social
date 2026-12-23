@@ -190,6 +190,11 @@ def team_id():
 TEAM = {}
 
 
+def dela(sp, namn):
+    """Delningsbilden: engelska sidor har egna bilder med engelsk text (img/dela/en/)."""
+    return f"/vreta-sound-system/img/dela/{'en/' if sp == 'en' else ''}{namn}.jpg"
+
+
 def profil(sp, namn):
     pid = TEAM.get(namn)
     assert pid, f'Ingen profil på vretacollective.com för {namn}'
@@ -404,7 +409,7 @@ class Bygge:
                                       'description': 'AI-skapad karaktär' if sp == 'sv' else 'AI-created character'}} for m in mus],
                'album': [{'@type': 'MusicAlbum', 'name': a['name'], 'url': kort(sida(sp, 'skiva', self.album_slug[a['k']]))} for a in skivor]}]
         return self.skal(sp, 'band', s, f"{b['name']} – band på Vreta Sound System" if sp == 'sv' else f"{b['name']} – band on Vreta Sound System",
-                         besk, f'/vreta-sound-system/img/dela/band-{s}.jpg', b['photo'][1],
+                         besk, dela(sp, f'band-{s}'), b['photo'][1],
                          [(T['banden'], sida(sp, 'band')), (b['name'], None)], inneh, ld)
 
     def musiker(self, sp, m):
@@ -450,7 +455,7 @@ class Bygge:
         besk = T['mus_desc'] % (m['namn'], m['inst'].lower(), b['name'], m['musik'])
         return self.skal(sp, 'musiker', m['slug'],
                          f"{m['namn']} – {m['inst'].lower()} i {b['name']} · Vreta Sound System" if sp == 'sv' else f"{m['namn']} – {m['inst'].lower()} in {b['name']} · Vreta Sound System",
-                         besk, f'/vreta-sound-system/img/dela/musiker-{m["slug"]}.jpg', alt,
+                         besk, dela(sp, f'musiker-{m["slug"]}'), alt,
                          [(T['musikerna'], sida(sp, 'musiker')), (m['namn'], None)], inneh, [])
 
     def skiva(self, sp, a):
@@ -495,7 +500,7 @@ class Bygge:
                'track': [{'@type': 'MusicRecording', 'name': t['titel'], 'position': n + 1, 'duration': sekunder(t['langd']),
                           'url': kort(sida(sp, 'skiva', s)) + f'#lat-{t["i"]}'} for n, t in enumerate(a['tracks'])]}]
         return self.skal(sp, 'skiva', s, f"{a['name']} ({a['cat']}) – {bandnamn} · Vreta Sound System", besk,
-                         f'/vreta-sound-system/img/dela/skiva-{s}.jpg', f"{T['skiva']}: {a['name']}, {a['cat']}. {T['ai_bild']}.",
+                         dela(sp, f'skiva-{s}'), f"{T['skiva']}: {a['name']}, {a['cat']}. {T['ai_bild']}.",
                          [(T['albumen'], sida(sp, 'skiva')), (a['name'], None)], inneh, ld)
 
     def vidare(self, sp, lankar):
@@ -526,7 +531,7 @@ class Bygge:
 <section class="wrap lp-sek">{kropp}</section>"""
         namn = {'band': T['banden'], 'musiker': T['musikerna'], 'skiva': T['albumen']}[typ]
         bild = {'band': 'band-solvarv', 'musiker': 'band-karavanen', 'skiva': 'skiva-etern'}[typ]
-        return self.skal(sp, typ, None, t, l, f'/vreta-sound-system/img/dela/{bild}.jpg', T['ai_kort'], [(namn, None)], inneh,
+        return self.skal(sp, typ, None, t, l, dela(sp, bild), T['ai_kort'], [(namn, None)], inneh,
                          [{'@type': 'CollectionPage', 'name': t, 'url': kort(sida(sp, typ)), 'description': l, 'isPartOf': {'@id': VSS + '/#label'}}])
 
     # ---- skriv allt
@@ -567,30 +572,34 @@ def stilmall():
 
 
 def delningsbilder(by, port):
-    """1200×630 per band, musiker och skiva, med synlig AI-märkning (lärdom från granskningen av PR 129)."""
+    """1200×630 per band, musiker, skiva och översikt, på svenska och engelska, med synlig AI-märkning
+    (lärdom från granskningen av PR 129). Sidan laddas från den lokala servern (<base>), så att sajtens typsnitt
+    hittas; bilder som redan finns görs inte om."""
     from playwright.sync_api import sync_playwright
-    ut = VSSDIR / 'img' / 'dela'
-    ut.mkdir(parents=True, exist_ok=True)
-    D = by.d['sv']
-    jobb = []
-    for b in D['bands']:
-        jobb.append((f"band-{by.band_slug[b['k']]}", b['photo'][0], b['name'], 'Band · Vreta Sound System', None))
-    for m in D['musiker']:
-        bn = next(x['name'] for x in D['bands'] if x['k'] == m['band'])
-        jobb.append((f"musiker-{m['slug']}", m['portratt'], m['namn'], f"{m['inst']} · {bn}", None))
-    for a in D['albums']:
-        jobb.append((f"skiva-{by.album_slug[a['k']]}", None, a['name'], f"{a['cat']} · {a['band'] or 'Solvarv'}", a['cover']))
     css = (VSSDIR / 'vss.css').read_text()
+    ai = {'sv': 'AI-skapad bild', 'en': 'AI-created image'}
     with sync_playwright() as pw:
         br = pw.chromium.launch()
         pg = br.new_page(viewport={'width': 1200, 'height': 630})
-        for namn, bild, titel, rad, svg in jobb:
-            fil = ut / f'{namn}.jpg'
-            if fil.exists():
-                continue
-            vis = (f'<div class="b" style="background-image:url(http://127.0.0.1:{port}{bild})"></div>' if bild
-                   else f'<div class="c">{svg}</div>')
-            pg.set_content(f"""<html data-theme="natt"><head><link rel="stylesheet" href="http://127.0.0.1:{port}/fonts/typsnitt.css"><style>{css}
+        pg.goto(f'http://127.0.0.1:{port}/404.html')  # samma ursprung som typsnitten, annars stoppas de
+        for sp in ('sv', 'en'):
+            D = by.d[sp]
+            ut = VSSDIR / 'img' / 'dela' / ('en' if sp == 'en' else '')
+            ut.mkdir(parents=True, exist_ok=True)
+            bandnamn = {x['k']: x['name'] for x in D['bands']}
+            jobb = []
+            for b in D['bands']:
+                jobb.append((f"band-{by.band_slug[b['k']]}", b['photo'][0], b['name'], 'Band · Vreta Sound System', None))
+            for m in D['musiker']:
+                jobb.append((f"musiker-{m['slug']}", m['portratt'], m['namn'], f"{m['inst']} · {bandnamn[m['band']]}", None))
+            for a in D['albums']:
+                jobb.append((f"skiva-{by.album_slug[a['k']]}", None, a['name'], f"{a['cat']} · {a['band'] or 'Solvarv'}", a['cover']))
+            for namn, bild, titel, rad, svg in jobb:
+                fil = ut / f'{namn}.jpg'
+                if fil.exists():
+                    continue
+                vis = (f'<div class="b" style="background-image:url({bild})"></div>' if bild else f'<div class="c">{svg}</div>')
+                pg.set_content(f"""<html data-theme="natt"><head><link rel="stylesheet" href="/fonts/typsnitt.css"><style>{css}
 html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--ground)}}
 .b{{position:absolute;inset:0 0 0 520px;background-size:cover;background-position:50% 30%}}
 .b::after{{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ground) 0,transparent 45%)}}
@@ -601,9 +610,11 @@ html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--g
 .t p{{font:400 22px/1.3 var(--f-sans);color:var(--ink-muted);margin:0}}
 .ai{{position:absolute;left:64px;bottom:34px;font:500 14px/1.4 var(--f-mono);color:var(--ink);background:rgba(15,12,25,.78);padding:8px 12px;border-radius:8px}}
 </style></head><body>{vis}<div class="t"><span class="k">Vreta Sound System</span><h1>{e(titel)}</h1><p>{e(rad)}</p></div>
-<div class="ai">AI-skapad bild · AI-created image · {AI}</div></body></html>""", wait_until='networkidle')
-            pg.wait_for_timeout(300)
-            pg.screenshot(path=str(fil), type='jpeg', quality=80)
+<div class="ai">{ai[sp]} · {AI}</div></body></html>""", wait_until='networkidle')
+                pg.evaluate('document.fonts.ready')
+                pg.wait_for_timeout(200)
+                assert pg.evaluate("document.fonts.check('italic 500 64px \"Bodoni Moda\"')"), 'Bodoni Moda laddades inte'
+                pg.screenshot(path=str(fil), type='jpeg', quality=78)
         br.close()
 
 
