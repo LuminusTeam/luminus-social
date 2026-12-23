@@ -271,7 +271,14 @@ def kartor():
     par = [('sv', '/'), ('en', '/en')]
     mix = [('sv', '/mixer'), ('en', '/en/mixer')]
     vf = lambda v: 'vreta-sound-system' + v.rstrip('/') + '/index.html'
-    skriv(PUB / 'sitemap-vretasound.xml', xml(VSS, [(v, par, vf(v)) for _, v in par] + [(v, mix, vf(v)) for _, v in mix]))
+    poster = [(v, par, vf(v)) for _, v in par] + [(v, mix, vf(v)) for _, v in mix]
+    # landningssidorna för band, musiker och skivor (tools/vss-sidor/bygg.py skriver förteckningen)
+    lp = PUB / 'vreta-sound-system' / 'sidor.json'
+    if lp.exists():
+        for v in json.loads(lp.read_text())['sidor']:
+            alt = [('sv', v), ('en', '/en' + v)]
+            poster += [(v, alt, vf(v)), ('/en' + v, alt, vf('/en' + v))]
+    skriv(PUB / 'sitemap-vretasound.xml', xml(VSS, poster))
     skriv(PUB / 'robots.txt',
         '# vretacollective.com och vretasound.com. AI-skapat (B-051). ' + AI + '\n'
         'User-agent: *\n'

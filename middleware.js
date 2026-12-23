@@ -2,10 +2,17 @@
 // "Kan du göra så att besökare inte skickas vidare, uppdatera vretasound.com").
 // Vercel låter filer gå före omskrivningar i vercel.json, och public/index.html är Vreta Collectives startsida.
 // Därför skrivs adresserna om här, i Routing Middleware, som körs före filerna. Webbläsaren behåller adressen.
-// Gäller bara vretasound.com. www.vretasound.com och luminusloom.net omdirigeras som förut i vercel.json.
+// Samma gäller landningssidorna /band/…, /musiker/… och /skiva/… (2026-12-23). Gäller bara vretasound.com. www.vretasound.com och luminusloom.net omdirigeras som förut i vercel.json.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 
-export const config = { matcher: ['/', '/en', '/en/', '/mixer', '/mixer/', '/en/mixer', '/en/mixer/'] };
+export const config = {
+  matcher: ['/', '/en', '/en/', '/mixer', '/mixer/', '/en/mixer', '/en/mixer/',
+    '/band', '/band/:path*', '/musiker', '/musiker/:path*', '/skiva', '/skiva/:path*',
+    '/en/band', '/en/band/:path*', '/en/musiker', '/en/musiker/:path*', '/en/skiva', '/en/skiva/:path*'],
+};
+
+// Landningssidorna för band, musiker och skivor (tools/vss-sidor/bygg.py), t.ex. /band/solvarv och /en/skiva/etern.
+const LANDNING = /^(\/en)?\/(band|musiker|skiva)(\/[a-z0-9-]+)?$/;
 
 export const SIDOR = {
   '/': '/vreta-sound-system',
@@ -18,7 +25,8 @@ export const SIDOR = {
 export function vart(host, pathname) {
   if ((host || '').split(':')[0].toLowerCase() !== 'vretasound.com') return null;
   const vag = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  return SIDOR[vag] || null;
+  if (SIDOR[vag]) return SIDOR[vag];
+  return LANDNING.test(vag) ? '/vreta-sound-system' + vag : null;
 }
 
 export default function middleware(request) {

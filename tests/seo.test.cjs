@@ -20,6 +20,7 @@ const SIDOR = {
   'vreta-sound-system/en/mixer/index.html': VSS + '/en/mixer',
 };
 const STANGDA = ['nyhetsbrev-tack.html', 'nyhetsbrev-fel.html', '404.html', 'marknad.html', 'relationskarta.html'];
+const LANDNING = JSON.parse(fs.readFileSync('public/vreta-sound-system/sidor.json', 'utf8')).sidor;
 const AI = 'Direction, Ideas, text and design by MS, editing and generation by AI';
 
 function block(html) {
@@ -27,7 +28,12 @@ function block(html) {
   return m ? m[1] : '';
 }
 function finnsFil(url) {
-  if (url.startsWith(VSS)) return Object.entries(SIDOR).some(([f, u]) => u === url && fs.existsSync(path.join(PUB, f)));
+  if (url.startsWith(VSS)) {
+    if (Object.entries(SIDOR).some(([f, u]) => u === url && fs.existsSync(path.join(PUB, f)))) return true;
+    // landningssidorna /band/…, /musiker/…, /skiva/… (middleware.js skriver om dem till vreta-sound-system/)
+    const v = url.slice(VSS.length);
+    return /^(\/en)?\/(band|musiker|skiva)(\/[a-z0-9-]+)?$/.test(v) && fs.existsSync(path.join(PUB, 'vreta-sound-system', v, 'index.html'));
+  }
   const v = url.replace(/^https:\/\/(vretacollective|vretasound)\.com/, '').replace(/\/$/, '');
   if (v === '') return fs.existsSync(path.join(PUB, 'index.html'));
   if (v === '/en') return true; // omskrivning till startsidan
@@ -88,7 +94,7 @@ function kontroll(filer, sprak, karta, kartaVss, robots) {
     /AI/.test(attr(filer[f], /og:description" content="([^"]*)"/) || ''));
   const loc = (x) => [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   r.kartorPekarPaSidor = loc(karta).length >= 10 && loc(karta).every((u) => u.startsWith(SITE) && finnsFil(u))
-    && loc(kartaVss).length === 4 && loc(kartaVss).every((u) => u.startsWith(VSS + '/') && !u.includes('/vreta-sound-system') && finnsFil(u));
+    && loc(kartaVss).length === 4 + 2 * LANDNING.length && loc(kartaVss).every((u) => u.startsWith(VSS + '/') && !u.includes('/vreta-sound-system') && finnsFil(u));
   r.kartorUtanStangdaSidor = !/nyhetsbrev-(tack|fel)|marknad|relationskarta|404/.test(karta);
   r.robotsVisarKartorna = robots.includes('Sitemap: ' + SITE + '/sitemap.xml') && robots.includes('Sitemap: ' + VSS + '/sitemap-vretasound.xml')
     && !/^Disallow: \/\s*$/m.test(robots);

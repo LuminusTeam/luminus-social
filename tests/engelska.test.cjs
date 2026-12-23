@@ -37,14 +37,14 @@ function kontroll(html, js, ui, data, vercel) {
   r.svenskaOrort = sv.SPRAK === 'sv' && sv.T('Flöde') === 'Flöde' && sv.lokalt({ text: 'Hej', text_en: 'Hi' }).text === 'Hej';
   r.granssnitt = en.SPRAK === 'en' && en.LOC === 'en-GB' && T('Flöde') === 'Feed' && T('Logga in för att kommentera') === 'Sign in to comment';
   r.monster = T('Gilla: 3') === 'Like: 3' && T('Etern · 9 medarbetare') === 'Etern · 9 people' && T('Arbetar, inte tillgänglig: Resa till Vreta – bil, 25 min') === 'Working, not available: Travelling to Vreta – car, 25 min';
-  r.data = T('Den Vise') === 'The Sage' && T('Körkort: Ja. 40 % distans eller resor, 60 % på Vreta.') === 'Driving licence: Yes. 40% remote or travelling, 60% at Vreta.';
+  r.data = T('Den Vise') === 'The Wise' && T('Körkort: Ja. 40 % distans eller resor, 60 % på Vreta.') === 'Driving licence: Yes. 40% remote or travelling, 60% at Vreta.';
   r.namnLamnas = T('Tor Ekvall') === 'Tor Ekvall' && T('anneli-berg') === 'anneli-berg';
   const rad = en.lokalt({ text: 'Hej', text_en: 'Hi', plats: 'Hemma', plats_en: 'Home', handelser: [{ titel: 'Fika', titel_en: 'Coffee break' }] });
   r.inlaggPaEngelska = rad.text === 'Hi' && rad._sv === 'Hej' && rad.plats === 'Home' && rad.handelser[0].titel === 'Coffee break' && en.lokalt({ text: 'Hej' }).text === 'Hej';
   const ov = en.lokalt({ text: 'Hej', bidrag: [{ text: 'Förslag' }], en: { text: 'Hi', bidrag: [{ text: 'Proposal' }] } });
   r.overlagring = ov.text === 'Hi' && ov._sv === 'Hej' && ov.bidrag[0].text === 'Proposal';
   const walk = en.oversattData({ name: 'Eon', character: 'Den Vise', id: 'eon' });
-  r.objektOversatts = walk.character === 'The Sage' && walk.name === 'Eon' && walk.id === 'eon';
+  r.objektOversatts = walk.character === 'The Wise' && walk.name === 'Eon' && walk.id === 'eon';
   r.karaktarerInteTyper = !/\btypes?\b/i.test(ui) && !/\btyper\b/.test(ui);
   r.ingaExternaResurser = !/https?:\/\/(?!vretacollective\.com)/.test(js.replace(/\/\*[\s\S]*?\*\//g, ''));
   return r;
