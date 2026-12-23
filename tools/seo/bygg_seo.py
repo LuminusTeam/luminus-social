@@ -281,6 +281,12 @@ def vss_data(s, sprak, url, titel, besk):
 def kartor():
     sid = [('/', [('sv', '/'), ('en', '/en')], 'index.html'), ('/en', [('sv', '/'), ('en', '/en')], 'index.html')]
     sid += [(v, None, f) for f, (v, _, i) in SIDOR.items() if i]
+    # landningssidorna för team och medlemmar (tools/sajt-sidor/bygg.py skriver förteckningen)
+    sp = PUB / 'sidor.json'
+    if sp.exists():
+        for v in json.loads(sp.read_text())['sidor']:
+            alt = [('sv', v), ('en', '/en' + v)]
+            sid += [(v, alt, v.lstrip('/') + '/index.html'), ('/en' + v, alt, 'en' + v + '/index.html')]
     def xml(bas, poster):
         r = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

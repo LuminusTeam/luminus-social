@@ -782,6 +782,7 @@ function viewTeam(id){
   const posts=sortPosts(state.posts).filter(x=>x.team===t.name||(P[x.author]&&(P[x.author].teams||[]).includes(t.name))).slice(0,6);
   return `<div class="teamhero"><figure>${t.image?`<img src="${esc(t.image)}" alt="${esc(t.image_alt)}">`:''}<figcaption>${esc(t.image_alt)}<span class="ai">AI-skapad bild</span></figcaption></figure>
    <div><span class="label">${esc(t.eyebrow)}</span><h1 style="font-size:56px">${esc(t.name)}</h1><p style="font-size:21px"><i>${esc(t.mission)}</i></p>
+    <p><a class="chip" href="${document.documentElement.lang==='en'?'/en':''}/team/${esc(t.id)}">Teamets egen sida</a></p><!-- landningssida för delning och sök (tools/sajt-sidor/bygg.py) -->
     <div class="panel" style="display:flex;flex-direction:column;gap:10px">
      ${lead?`<div class="row">${avatar(lead,'sm')}<div><span class="label">Teamlead och kontaktyta</span><br><a class="name" href="#p-${lead.id}" style="font-family:var(--f-display);font-size:20px;font-weight:600">${esc(lead.name)}</a></div></div>`:''}
      ${adm?`<div class="row">${avatar(adm,'sm')}<div><span class="label">Administratör och sekreterare</span><br><a href="#p-${adm.id}" style="font-family:var(--f-display);font-size:20px;font-weight:600">${esc(adm.name)}</a></div></div>`:''}
@@ -800,6 +801,7 @@ function viewProfile(id,tab){
   return `<div class="prof"><div class="portrait">
     <div class="arch big">${p.photo?`<img src="${esc(p.photo)}" alt="Fotoporträtt av ${esc(p.name)}">`:`<span class="ini">${esc(initials(p.name))}</span>`}</div>
     ${p.photo?(p.id==='mattias-seger'?'':'<span class="hint">AI-skapat porträtt</span>'):'<span class="hint">Porträtt målas senare.</span>'}
+    <p><a class="chip" href="${document.documentElement.lang==='en'?'/en':''}/medlem/${esc(p.id)}">Profilens egen sida</a></p><!-- landningssida för delning och sök (tools/sajt-sidor/bygg.py) -->
     ${p.watercolor?`<div class="wc"><img src="${esc(p.watercolor)}" alt="Akvarellporträtt av ${esc(p.name)}"><span class="hint">Akvarell</span></div>`:''}
     ${p.prov?`<figure class="wc prov"><a href="${esc(p.prov)}" target="_blank" rel="noopener"><img src="${esc(p.prov)}" alt="Arbetsprov av ${esc(p.name)}: ${esc(p.provtext||'')}" loading="lazy"></a><figcaption class="hint"><span>Arbetsprov för Vreta, AI-skapat</span>${p.provtext?`<br><span>${esc(p.provtext)}</span>`:''}</figcaption></figure>`:''}
    </div><div style="min-width:0">
