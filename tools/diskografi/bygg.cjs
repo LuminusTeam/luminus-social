@@ -53,13 +53,14 @@ SV.ALBUMS.forEach((a, n) => {
   if (!a.tracks.length) return;
   const b = EN.ALBUMS[n]; if (b.k !== a.k) throw new Error('skivorna har olika ordning');
   skivor.push({ k: a.k, id: 'skiva-' + a.k, namn: [a.name, b.name], kat: a.cat, status: [a.status, b.status], band: a.band || 'Solvarv', farg: a.ac, bild: '/img/skivor/' + a.k + '-v1.svg', spar: a.tracks.map(i => latId[i]) });
-  a.tracks.forEach((i, m) => { const s = SV.SONGS[i], e = EN.SONGS[i]; latar[latId[i]] = { t: s[0], te: e[0], v: s[2], bpm: s[1], ver: [s[3], e[3]], fil: '/audio/' + SV.FILES[i], s: a.k, nr: m + 1, till: vem(SV.DEDI[i][0]) }; });
+  a.tracks.forEach((i, m) => { const s = SV.SONGS[i], e = EN.SONGS[i]; latar[latId[i]] = { t: s[0], te: e[0], v: s[2], bpm: s[1], ver: [s[3], e[3]], fil: '/audio/' + SV.FILES[i], s: a.k, nr: m + 1, till: vem(SV.DEDI[i][0]), ...((a.leds || (a.egna || []).includes(i)) ? { led: 1 } : {}) }; });
 });
 
 const pers = {}; TEAM.people.forEach(p => { pers[p.id] = { sk: [], kor: [], till: [], vag: [] }; });
 skivor.forEach(a => { skivroller[a.k].forEach(n => roller[n].vem.forEach(p => { const l = pers[p].sk; let x = l.find(y => y[0] === a.k); if (!x) l.push(x = [a.k, []]); x[1].push(n); })); });
 for (const [id, l] of Object.entries(latar)) {
-  if (!l.till.startsWith('team-')) { pers[l.till].till.push(id); continue; }
+  // en sång som personen leder (julskivan, bandets egen sång) syns under skivan, inte som en sång till personen
+  if (!l.till.startsWith('team-')) { if (!l.led) pers[l.till].till.push(id); continue; }
   const namn = TEAM.teams.find(t => 'team-' + t.id === l.till).name;
   l.kor = TEAM.people.filter(p => p.teams.includes(namn) && p.id !== MS && !p.special && !EFTER_TEAMSANGERNA.includes(p.id)).map(p => p.id);
   l.kor.forEach(p => pers[p].kor.push(id));

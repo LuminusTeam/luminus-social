@@ -645,7 +645,8 @@
   "bpm": 76,
   "langd": "4:01",
   "version": "Unplugged",
-  "utgivning": "2026-12-22T22:00:00+01:00"
+  "utgivning": "2026-12-22T22:00:00+01:00",
+  "leder": true
  },
  {
   "person": "elsa-ryden",
@@ -654,7 +655,8 @@
   "bpm": 81,
   "langd": "3:02",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "micke-strand",
@@ -663,7 +665,8 @@
   "bpm": 62,
   "langd": "2:22",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "elsa-ryden",
@@ -672,7 +675,8 @@
   "bpm": 68,
   "langd": "3:52",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "micke-strand",
@@ -681,7 +685,8 @@
   "bpm": 72,
   "langd": "3:58",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "elsa-ryden",
@@ -690,7 +695,8 @@
   "bpm": 68,
   "langd": "3:09",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "micke-strand",
@@ -699,7 +705,8 @@
   "bpm": 96,
   "langd": "3:07",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "elsa-ryden",
@@ -708,7 +715,8 @@
   "bpm": 72,
   "langd": "3:33",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "micke-strand",
@@ -717,7 +725,8 @@
   "bpm": 56,
   "langd": "3:03",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "elsa-ryden",
@@ -726,7 +735,8 @@
   "bpm": 92,
   "langd": "3:40",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "micke-strand",
@@ -735,7 +745,8 @@
   "bpm": 96,
   "langd": "3:05",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "elsa-ryden",
@@ -744,7 +755,8 @@
   "bpm": 96,
   "langd": "3:06",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "micke-strand",
@@ -753,7 +765,8 @@
   "bpm": 56,
   "langd": "3:42",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "elsa-ryden",
@@ -762,7 +775,8 @@
   "bpm": 86,
   "langd": "3:45",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  },
  {
   "person": "micke-strand",
@@ -771,6 +785,7 @@
   "bpm": 96,
   "langd": "2:48",
   "version": "Julsång",
-  "utgivning": "2026-12-23T01:00:00+01:00"
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
  }
 ]
