@@ -24,7 +24,9 @@ function kontroll(f) {
   r.menynHarAllt = ['navigator.share', 'clipboard', '"Escape"', 'contextmenu', 'pointerdown', 'hall-knapp', 'aria-pressed', 'role", "dialog"'].every((x) => f.js.includes(x));
   // ett kort tryck öppnar inte menyn, och trycket efter ett långt håll spelar inte låten
   r.langtHall = /setTimeout\(function\(\)\{ tid = 0; svalj = Date\.now\(\); oppna\(s, s\.el\); \}, (\d+)\)/.test(f.js) && +RegExp.$1 >= 400 && +RegExp.$1 <= 800
-    && f.js.includes('ev.stopImmediatePropagation()');
+    && f.js.includes('ev.stopImmediatePropagation()')
+    // menyn tar inte emot något tryck förrän fingret har släppts efter hållet (granskningen av PR 141)
+    && f.js.includes('vantaSlapp = nere') && /if\(vantaSlapp \|\| Date\.now\(\) - slappt < \d+\)\{ ev\.preventDefault\(\); ev\.stopImmediatePropagation\(\); return; \}/.test(f.js);
   // landningssidorna säger vad som hålls: varje låt, skivan och bandet, med rätt adress på rätt språk
   const hall = (h) => [...h.matchAll(/data-hall="((?:lat|skiva|band):[a-z0-9-]+)" data-hall-titel="[^"]+" data-hall-url="(https:\/\/vretasound\.com[^"]*)"/g)].map((m) => [m[1], m[2]]);
   const lat = (h) => hall(h).filter(([s]) => s.startsWith('lat:'));
@@ -38,13 +40,25 @@ function kontroll(f) {
   // tabellen nås bara genom funktionerna, och de prövar vad som skickas in
   r.databasenSkyddad = /enable row level security/.test(f.sql) && /revoke all on public\.vss_reaktioner from anon, authenticated/.test(f.sql)
     && !/create policy/i.test(f.sql) && /primary key \(sak, besokare\)/.test(f.sql) && (f.sql.match(/security definer set search_path = public/g) || []).length === 2
-    && /p_sak !~ '\^\(lat\|skiva\|band\):/.test(f.sql) && !/service_role|eyJ/.test(f.js);
+    && /p_sak !~ '\^\(lat\|skiva\|band\):/.test(f.sql) && !/service_role|eyJ/.test(f.js)
+    && (f.sql6.match(/enable row level security/g) || []).length === 3 && (f.sql6.match(/revoke all on public\.vss_(saker|takt|salt) from anon, authenticated/g) || []).length === 3
+    && !/create policy/i.test(f.sql6) && (f.sql6.match(/security definer set search_path = public/g) || []).length === 2;
+  // spärren gäller per källa, och att ta bort sin reaktion prövas före spärren (granskningen av PR 141)
+  r.sparrPerKalla = /t\.kalla = v_kalla/.test(f.sql6) && !/from public\.vss_reaktioner r where r\.skapad > now\(\)/.test(f.sql6)
+    && f.sql6.indexOf('delete from public.vss_reaktioner r where r.sak = p_sak and r.besokare = p_besokare') < f.sql6.indexOf('raise exception \'för många')
+    && /delete from public\.vss_takt t where t\.tid < now\(\) - interval '1 hour'/.test(f.sql6) && /vss_salt/.test(f.sql6);
+  // bara kända saker godtas, och varje låt, skiva och band på sajten står i listan
+  const kanda = new Set([...f.sql6.matchAll(/\('((?:lat|skiva|band):[a-z0-9-]+)'\)/g)].map((m) => m[1]));
+  const paSajten = [...JSON.parse(f.sv.match(/^const FILES = (\[.*\]);$/m)[1]).map((x) => 'lat:' + x.replace(/\.mp3$/, '')),
+    ...JSON.parse(f.sv.match(/^const ALBUMS = (\[.*\]);$/m)[1]).map((a) => 'skiva:' + a.k), ...Object.keys(JSON.parse(f.sv.match(/^const LANDNING = (\{.*\});$/m)[1]).band).map((k) => 'band:' + k)];
+  r.allaSakerKanda = paSajten.length > 100 && paSajten.every((s) => kanda.has(s)) && hall(f.hub).every(([s]) => kanda.has(s))
+    && /not exists \(select 1 from public\.vss_saker s where s\.sak = p_sak\)/.test(f.sql6);
   r.hjalptext = f.sv.includes('Håll kvar för att dela eller reagera.') && f.en.includes('Hold to share or react.');
-  r.aiMarkt = [f.js, f.css, f.sql].every((t) => t.includes(AI));
+  r.aiMarkt = [f.js, f.css, f.sql, f.sql6].every((t) => t.includes(AI));
   return r;
 }
 
-const f = { sv: las(VSS + '/index.html'), en: las(VSS + '/en/index.html'), js: las(VSS + '/hall.js'), css: las(VSS + '/hall.css'), sql: las('supabase/005_vss_reaktioner.sql'),
+const f = { sv: las(VSS + '/index.html'), en: las(VSS + '/en/index.html'), js: las(VSS + '/hall.js'), css: las(VSS + '/hall.css'), sql: las('supabase/005_vss_reaktioner.sql'), sql6: las('supabase/006_vss_reaktioner_sparr.sql'),
   skiva: las(VSS + '/skiva/manga-sjalar/index.html'), skivaEn: las(VSS + '/en/skiva/manga-sjalar/index.html'), lat: las(VSS + '/lat/manga-sjalar-heavy-vintage/index.html'),
   band: las(VSS + '/band/karavanen/index.html'), hub: las(VSS + '/skiva/index.html') };
 const ut = kontroll(f);
@@ -54,12 +68,16 @@ const fel = [
   { ...f, js: f.js.replace('["njuter", ', '["nojd", ') },
   { ...f, sql: f.sql.replace("'upphetsad','njuter')", "'upphetsad')") },
   { ...f, js: f.js.replace('}, 550);', '}, 50);') },
-  { ...f, js: f.js.replace('ev.stopImmediatePropagation()', '') },
+  { ...f, js: f.js.replace(/ev\.stopImmediatePropagation\(\)/g, '') },
+  { ...f, js: f.js.replace('vantaSlapp = nere', 'vantaSlapp = false') },
   { ...f, skiva: f.skiva.replace(/ data-hall="lat:[^"]+" data-hall-titel="[^"]+" data-hall-url="[^"]+"/, '') },
   { ...f, skivaEn: f.skivaEn.replace(/data-hall-url="https:\/\/vretasound\.com\/en\//, 'data-hall-url="https://vretasound.com/') },
   { ...f, sql: f.sql.replace('alter table public.vss_reaktioner enable row level security;', '') },
   { ...f, sql: f.sql + "\ncreate policy alla on public.vss_reaktioner for select using (true);" },
   { ...f, sv: f.sv.replace('Håll kvar för att dela eller reagera.', '') },
+  { ...f, sql6: f.sql6.replace("('skiva:mangasjalar'),", '') },
+  { ...f, sql6: f.sql6.replace('t.kalla = v_kalla and t.tid >', 't.tid >') .replace('where t.kalla = v_kalla)', ')') },
+  { ...f, sql6: f.sql6.replace('alter table public.vss_takt enable row level security;', '') },
 ];
 ut.testetFangar = fel.every((x) => !Object.values(kontroll(x)).every(Boolean));
 ut.ok = Object.values(ut).every(Boolean);

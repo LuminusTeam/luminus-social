@@ -10,9 +10,9 @@
   var EMOJI = [["alskar", "❤️", "Älskar", "Love"], ["diggar", "🕺", "Diggar", "Dig it"], ["tacksam", "🙏", "Tacksam", "Grateful"],
                ["overvaldigad", "🥹", "Överväldigad", "Overwhelmed"], ["upphetsad", "🤩", "Upphetsad", "Excited"], ["njuter", "😌", "Njuter", "Enjoying"]];
   var T = en
-    ? {dela: "Share", kopierad: "The link is copied", stang: "Close", oppna: "Share or react: ", vald: "Your reaction: ", borta: "Your reaction is removed", fel: "The reactions could not be reached. Sharing still works.",
+    ? {dela: "Share", reagera: "React", kopierad: "The link is copied", stang: "Close", oppna: "Share or react: ", vald: "Your reaction: ", borta: "Your reaction is removed", fel: "The reactions could not be reached. Sharing still works.",
        typ: {lat: "Song", skiva: "Album", band: "Band"}, antal: function(n){ return n === 1 ? "1 reaction" : n + " reactions"; }, hjalp: "Hold a song, an album or a band to share it or react."}
-    : {dela: "Dela", kopierad: "Länken är kopierad", stang: "Stäng", oppna: "Dela eller reagera: ", vald: "Din reaktion: ", borta: "Din reaktion är borttagen", fel: "Reaktionerna gick inte att nå. Delningen fungerar ändå.",
+    : {dela: "Dela", reagera: "Reagera", kopierad: "Länken är kopierad", stang: "Stäng", oppna: "Dela eller reagera: ", vald: "Din reaktion: ", borta: "Din reaktion är borttagen", fel: "Reaktionerna gick inte att nå. Delningen fungerar ändå.",
        typ: {lat: "Sång", skiva: "Skiva", band: "Band"}, antal: function(n){ return n === 1 ? "1 reaktion" : n + " reaktioner"; }, hjalp: "Håll kvar på en sång, en skiva eller ett band för att dela eller reagera."};
   var BAS = "https://vretasound.com" + (en ? "/en" : "");
   var antal = {}, mina = {}, hamtat = false;
@@ -41,15 +41,17 @@
     if(lat && typeof FILES !== "undefined" && (!m || lat.contains(m) === false && m.contains(lat))){
       var i = +lat.dataset.i, a = ALBUMS.find(function(x){ return x.tracks.indexOf(i) > -1; });
       return {id: "lat:" + FILES[i].replace(/\.mp3$/, ""), titel: SONGS[i][0], el: lat,
-              url: BAS + (a && typeof LANDNING !== "undefined" && LANDNING.skiva[a.k] ? "/skiva/" + LANDNING.skiva[a.k] + "#lat-" + i : "/")};
+              url: BAS + (a && a.singel ? "/lat/" + slug((typeof SV_TITLES !== "undefined" && SV_TITLES[i]) || SONGS[i][0])
+                         : a && typeof LANDNING !== "undefined" && LANDNING.skiva[a.k] ? "/skiva/" + LANDNING.skiva[a.k] + "#lat-" + i : "/")};
     }
+    if(m && m.matches(".lp-grid, .wrap") && !el.closest(".cover, h1, .eyebrow")) return null;
     if(m) return {id: m.dataset.hall, titel: m.dataset.hallTitel, url: m.dataset.hallUrl, el: m};
     if(typeof ALBUMS === "undefined") return null;
     var kar = el.closest(".kar-skiva[data-skiva]"), rad = el.closest(".skivrad[data-album]");
-    var k = kar ? kar.dataset.skiva : (rad && el.closest(".rygg, .cover, .ainfo, .back-head") ? rad.dataset.album : null);
+    var k = kar ? kar.dataset.skiva : (rad && el.closest(".rygg, .cover, .back-head, .ainfo h2, .ainfo h3, .ainfo .eyebrow") ? rad.dataset.album : null);
     if(k){
       var al = ALBUMS.find(function(x){ return x.k === k; });
-      if(al) return {id: "skiva:" + k, titel: al.name, el: kar || el.closest(".rygg, .cover, .ainfo, .back-head"), url: BAS + (LANDNING.skiva[k] ? "/skiva/" + LANDNING.skiva[k] : "/")};
+      if(al) return {id: "skiva:" + k, titel: al.name, el: kar || el.closest(".rygg, .cover, .back-head, .ainfo h2, .ainfo h3, .ainfo .eyebrow"), url: BAS + (LANDNING.skiva[k] ? "/skiva/" + LANDNING.skiva[k] : "/")};
     }
     var b = el.closest(".bandrad[data-band]");
     if(b && typeof BANDS !== "undefined" && BANDS[b.dataset.band] && !el.closest(".people, .person, .skivrad, .panel a")){
@@ -65,7 +67,7 @@
   function bygg(){
     meny = document.createElement("div"); meny.className = "hall-meny"; meny.hidden = true; meny.setAttribute("role", "dialog"); meny.setAttribute("aria-modal", "true"); meny.setAttribute("aria-labelledby", "hall-titel");
     meny.innerHTML = '<div class="hall-ruta"><p class="hall-typ"></p><p class="hall-titel" id="hall-titel"></p>'
-      + '<div class="hall-emojier" role="group">' + EMOJI.map(function(e){ return '<button type="button" class="hall-e" data-e="' + e[0] + '" aria-pressed="false"><span class="hall-tecken" aria-hidden="true">' + e[1] + '</span><span class="hall-namn">' + e[en ? 3 : 2] + '</span><span class="hall-n"></span></button>'; }).join("") + '</div>'
+      + '<div class="hall-emojier" role="group" aria-label="' + T.reagera + '">' + EMOJI.map(function(e){ return '<button type="button" class="hall-e" data-e="' + e[0] + '" aria-pressed="false"><span class="hall-tecken" aria-hidden="true">' + e[1] + '</span><span class="hall-namn">' + e[en ? 3 : 2] + '</span><span class="hall-n"></span></button>'; }).join("") + '</div>'
       + '<p class="hall-besked" aria-live="polite"></p>'
       + '<div class="hall-rad"><button type="button" class="hall-dela">' + T.dela + '</button><button type="button" class="hall-stang">' + T.stang + '</button></div></div>';
     document.body.appendChild(meny);
@@ -91,7 +93,8 @@
   }
   function oppna(s, fran){
     if(!meny) bygg();
-    oppen = s; tillbaka = fran || document.activeElement;
+    oppen = s; tillbaka = fran || document.activeElement; vantaSlapp = nere;
+    document.documentElement.classList.add("hall-oppen");
     meny.querySelector(".hall-typ").textContent = T.typ[s.id.split(":")[0]] || "";
     meny.querySelector(".hall-titel").textContent = s.titel;
     meny.querySelector(".hall-besked").textContent = "";
@@ -100,7 +103,12 @@
     if(navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
     hamta();
   }
-  function stang(){ if(!meny || meny.hidden) return; meny.hidden = true; oppen = null; if(tillbaka && tillbaka.focus && document.contains(tillbaka)) tillbaka.focus({preventScroll: true}); }
+  function stang(){
+    if(!meny || meny.hidden) return; meny.hidden = true; oppen = null; document.documentElement.classList.remove("hall-oppen");
+    var t = tillbaka && document.contains(tillbaka) ? tillbaka : null;
+    if(t && !t.matches("a[href], button, [tabindex]")) t = (t.closest("li") || t).querySelector(".hall-knapp") || t.querySelector("a[href], button");
+    if(t && t.focus) t.focus({preventScroll: true});
+  }
   function reagera(e){
     var s = oppen; if(!s) return;
     rpc("vss_reagera", {p_sak: s.id, p_emoji: e, p_besokare: besokare()}).then(function(rader){
@@ -132,7 +140,7 @@
   }
   function marke(el){
     var s = sak(el); if(!s) return;
-    var fri = !el.closest("li"), li = fri ? (el.querySelector(".ainfo") || el) : el.closest("li"), k = li.querySelector(":scope > .hall-knapp");
+    var fri = !el.closest("li.lp-lat, .tracks li"), li = fri ? el.parentNode : el.closest("li"), k = li.querySelector(":scope > .hall-knapp");
     if(!k){
       k = document.createElement("button"); k.type = "button"; k.className = "hall-knapp";
       k.addEventListener("click", function(ev){ ev.stopPropagation(); var nu = sak(el); if(nu) oppna(nu, k); });
@@ -146,25 +154,32 @@
     k.setAttribute("aria-label", T.oppna + s.titel + (summa ? ", " + T.antal(summa) : ""));
   }
   var vantar = 0;
-  function marken(){ clearTimeout(vantar); vantar = setTimeout(function(){ [].forEach.call(document.querySelectorAll(".track.song[data-i], li.lp-lat[data-hall], .lp-grid[data-hall], .lp-hero .wrap[data-hall], .skivrad[data-album] .ainfo"), marke); }, 60); }
+  function marken(){ clearTimeout(vantar); vantar = setTimeout(function(){ [].forEach.call(document.querySelectorAll(".track.song[data-i], li.lp-lat[data-hall], .lp-grid[data-hall] h1, .lp-hero .wrap[data-hall] h1, .skivrad[data-album] .ainfo .eyebrow"), marke); }, 60); }
 
   /* ---- håll kvar, högerklick och tangent */
-  var tid = 0, x0 = 0, y0 = 0, svalj = 0;
+  var tid = 0, x0 = 0, y0 = 0, svalj = 0, nere = false, vantaSlapp = false, slappt = 0, finger = false;
   function slapp(){ clearTimeout(tid); tid = 0; }
   document.addEventListener("pointerdown", function(ev){
     if(ev.button) return;
+    nere = true; finger = ev.pointerType !== "mouse";
     var s = sak(ev.target); slapp(); if(!s) return;
     x0 = ev.clientX; y0 = ev.clientY;
     tid = setTimeout(function(){ tid = 0; svalj = Date.now(); oppna(s, s.el); }, 550);
   }, true);
   document.addEventListener("pointermove", function(ev){ if(tid && (Math.abs(ev.clientX - x0) > 10 || Math.abs(ev.clientY - y0) > 10)) slapp(); }, true);
   ["pointerup", "pointercancel", "dragstart"].forEach(function(n){ document.addEventListener(n, slapp, true); });
+  /* Menyn öppnas ofta under fingret. Den tar inte emot något tryck förrän fingret har släppts en gång (granskningen av PR 141). */
+  ["pointerup", "pointercancel"].forEach(function(n){ document.addEventListener(n, function(){ nere = false; if(vantaSlapp){ vantaSlapp = false; slappt = Date.now(); } }, true); });
   /* bara sidans egen rullning avbryter; karusellen glider av sig själv och ska inte göra det */
   addEventListener("scroll", slapp, {passive: true});
   /* trycket som följer på ett långt håll ska inte också spela låten eller följa länken */
-  document.addEventListener("click", function(ev){ if(Date.now() - svalj < 700 && !ev.target.closest(".hall-meny")){ svalj = 0; ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+  document.addEventListener("click", function(ev){
+    if(vantaSlapp || Date.now() - slappt < 400){ ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+    if(Date.now() - svalj < 700 && !ev.target.closest(".hall-meny")){ svalj = 0; ev.preventDefault(); ev.stopImmediatePropagation(); }
+  }, true);
   document.addEventListener("contextmenu", function(ev){
     var s = sak(ev.target); if(!s) return;
+    if(!finger && ev.target.closest("a[href]")) return;
     ev.preventDefault(); slapp();
     if(!meny || meny.hidden){ svalj = Date.now(); oppna(s, s.el); }
   });

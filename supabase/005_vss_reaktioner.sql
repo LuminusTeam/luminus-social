@@ -1,6 +1,6 @@
--- Barken: inte läst
+-- Barken: Fristående AI-granskare, 2026-12-23
 -- Körd: 2026-12-23
--- OBS: kördes i databasen 2026-12-23 kl. 23.45 innan Barken hade läst den. Det bryter ordningen i F57 och står här som det var.
+-- OBS: kördes i databasen 2026-12-23 kl. 23.45 innan Barken hade läst den, vilket bryter ordningen i F57. Barken läste den kl. 23.53 och godkände den inte: spärren och indatakontrollen räckte inte. 006 ersätter funktionerna.
 -- Vreta Sound System: reaktioner på låtar, skivor och band (Mattias 2026-12-23 kl. 23.38–23.40).
 -- Körd i databasen 2026-12-23 som migrationen vss_reaktioner. En reaktion per besökare och sak.
 -- Besökaren är ett slumpat id i webbläsaren, inget annat sparas. Tabellen nås bara genom de två funktionerna.
