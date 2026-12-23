@@ -37,8 +37,10 @@ function kontroll(sidor, alla) {
   r.inteVirelaiIMedverkande = rader.every((x) => x.medv.every(([k, v]) => !/Virelai/.test(v) || !/(text|musik|lyrics|music|kompos|compos|bearbet|adapt|arrang)/i.test(k)));
   // ingen berättande text säger att Virelai skrivit sångerna
   r.inteVirelaiSomSkriver = Object.values(alla).every((t) => !SKRIVER.test(t));
+  // tillåtlista: på vretasound.com får Virelai bara nämnas som den som beskriver en sång (granskningen av PR 139)
+  r.virelaiBaraBeskriver = Object.values(alla).every((t) => [...t.matchAll(/virelai/gi)].every((m) => /^Virelai (beskriver|describes) /.test(t.slice(m.index, m.index + 20))));
   // strukturdatan anger aldrig Virelai som textförfattare eller kompositör
-  r.inteVirelaiIStrukturdata = Object.values(alla).every((t) => !/"(lyricist|composer|author|creator)":(\[[^\]]*|\{[^}]*)"name":"Virelai"/.test(t));
+  r.inteVirelaiIStrukturdata = Object.values(alla).every((t) => !/"(lyricist|composer|author|creator)"\s*:\s*(\[[^\]]*|\{[^}]*)"name"\s*:\s*"Virelai"/.test(t));
   // svenska och engelska har samma namn på raderna
   r.sammaNamnPaBadaSprak = data[0].album.every((a, i) => {
     const b = data[1].album[i], m = (x, roller, d) => ((x.medv || d.perf).find(([k]) => roller.includes(k)) || [0, ''])[1].split(/, | och | and /).join('|');
@@ -57,6 +59,8 @@ const fel = [
   [[sidor[0].replace('["Musik", "Elsa Rydén och Micke Strand"]', '["Musik", "Elsa Rydén"]'), sidor[1]], alla],
   [sidor, { ...alla, [en]: alla[en] + 'Virelai skriver en sång till var och en i teamet.' }],
   [sidor, { ...alla, [en]: alla[en] + 'Text: Virelai' }],
+  [sidor, { ...alla, [en]: alla[en] + 'Virelais sånger' }],
+  [sidor, { ...alla, [en]: alla[en] + 'Låtskrivare: virelai' }],
   [sidor, { ...alla, [en]: alla[en] + '"composer":[{"@type":"Person","name":"Virelai"}]' }],
   [[sidor[0].replace('["Bearbetning för kall och kör", "Grace Achieng Otieno,', '["Bearbetning för kall och kör", "Virelai,'), sidor[1]], alla],
 ];
