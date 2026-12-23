@@ -264,6 +264,10 @@ footer .flow.inline{margin:calc(var(--s5)*-1) 0 var(--s4)}
 .track .wis{display:block;font:italic 400 14px/1.4 var(--f-display);color:var(--gold);margin-top:3px}
 .track .d{font:400 12px/1.5 var(--f-mono);color:var(--ink-muted);text-align:right;white-space:nowrap}
 .track[aria-pressed="true"] .tt{color:var(--ac)}
+.track.song{touch-action:manipulation}
+.track.song[data-ko]::after{content:attr(data-ko);grid-column:2/-1;font:500 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.ko-rost{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ko-hjalp{font-size:14px;line-height:1.5;color:var(--ink-muted);margin:0 0 var(--s2)}
 .track .bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--ac);transition:width .25s linear}
 .track[data-state="playing"] .art{outline:1px solid var(--ac);outline-offset:2px;animation:beatc var(--beat) cubic-bezier(.2,.7,.2,1) infinite}
 .track.soon{cursor:default;opacity:.55}
@@ -1069,7 +1073,7 @@ function albumHTML(a){
         <p class="atmo">${esc(a.atmo)}</p>
         <p class="atmo-tags">${esc(a.tags)}</p>
         <p class="egen"><a href="${LP("skiva", LANDNING.skiva[a.k])}">Skivans sida →</a></p>
-        <ul class="tracks">${rows}</ul>
+        <p class="ko-hjalp">Tryck en gång på en sång för att lägga den i kön. Tryck två gånger för att spela den direkt.</p><ul class="tracks">${rows}</ul>
       </div>
     </div>
     <div class="face back" aria-hidden="true" inert>
@@ -1151,8 +1155,25 @@ $("#albums").addEventListener("click", e => {
     return;
   }
   const b = e.target.closest(".track.song"); if(!b) return;
-  cancelAnimationFrame(fadeRaf); audio.muted = false; audio.volume = 1; play(+b.dataset.i);
+  // Ett tryck lägger sången i kön, två tryck spelar den direkt (Mattias 2026-12-23). Skift och Enter spelar också direkt.
+  const i = +b.dataset.i, direkt = () => { cancelAnimationFrame(fadeRaf); audio.muted = false; audio.volume = 1; if(i === cur && !audio.paused) return; play(i); };
+  if(e.shiftKey){ clearTimeout(tryckT); tryckT = 0; direkt(); return; }
+  if(tryckT && tryckI === i){ clearTimeout(tryckT); tryckT = 0; direkt(); return; }
+  if(tryckT){ clearTimeout(tryckT); ettTryck(tryckI); }
+  tryckI = i; tryckT = setTimeout(() => { tryckT = 0; ettTryck(i); }, 450);
 });
+// kön: sånger som väntar på sin tur, i den ordning de valdes
+let ko = [], tryckT = 0, tryckI = -1;
+const koRost = Object.assign(document.createElement("p"), {className: "ko-rost"}); koRost.setAttribute("role", "status"); document.body.appendChild(koRost);
+const koSag = t => { koRost.textContent = ""; setTimeout(() => koRost.textContent = t, 30); };
+function ettTryck(i){
+  cancelAnimationFrame(fadeRaf); audio.muted = false; audio.volume = 1;
+  // spelar inget just nu börjar sången direkt, och ett tryck på sången som spelas pausar den
+  if(cur < 0 || audio.paused || i === cur){ play(i); return; }
+  const n = ko.indexOf(i);
+  if(n >= 0){ ko.splice(n, 1); koSag(SONGS[i][0] + " är borttagen ur kön"); } else { ko.push(i); koSag(SONGS[i][0] + " ligger i kön"); }
+  mark();
+}
 
 // låtar och puls
 let bpm = 62;
@@ -1169,11 +1190,13 @@ const songEl = i => document.querySelector(`.song[data-i="${i}"]`);
 const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
 function mark(){
   songEls().forEach(x => { const i = +x.dataset.i; x.setAttribute("aria-pressed", i === cur); x.dataset.state = i === cur ? (audio.paused ? "paused" : "playing") : ""; });
+  songEls().forEach(x => { const n = ko.indexOf(+x.dataset.i); if(n >= 0) x.dataset.ko = "I kö · " + (n + 1); else delete x.dataset.ko; });
   $("#now").classList.toggle("playing", !audio.paused);
   $("#pp").setAttribute("aria-label", audio.paused ? "Spela" : "Pausa");
 }
 async function play(i){
   if(i === cur){ audio.paused ? await audio.play().catch(() => {}) : audio.pause(); mark(); return; }
+  { const n = ko.indexOf(i); if(n >= 0) ko.splice(n, 1); }
   cur = i; const s = SONGS[i];
   if(i !== 0 || audio.volume > 0 || !audio.muted){ cancelAnimationFrame(fadeRaf); }
   audio.src = "/audio/" + FILES[i];
@@ -1219,7 +1242,8 @@ let skipPP = false;
 $("#pp").addEventListener("click", () => { if(skipPP){ skipPP = false; return; } play(cur < 0 ? 0 : cur); });
 // nästa låt följer skivornas ordning, inte låtnumret
 const ORDER = ALBUMS.flatMap(a => a.tracks);
-const nasta = () => ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
+// kön går före: är den tom fortsätter skivorna i sin ordning
+const nasta = () => ko.length ? ko[0] : ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
 $("#nx").addEventListener("click", () => play(nasta()));
 audio.addEventListener("ended", () => play(nasta()));
 spelarenKlar = true;
@@ -1478,10 +1502,17 @@ function franAdress(){
   ram.addEventListener("touchstart", () => rord = Date.now(), {passive: true});
   spar.addEventListener("scroll", () => { if(Date.now() - rord < 1500) rord = Date.now(); }, {passive: true});
   knapp.addEventListener("click", () => { stoppad = !stoppad; knapp.setAttribute("aria-pressed", stoppad); });
+  // Vilar tre sekunder innan första steget, räknat från att sidan är laddad och karusellen syns (Mattias 2026-12-23:
+  // "annars så försvinner första skivan på en gång"). Kommer den ur bild börjar vilan om nästa gång den syns.
+  let nasta = 0;
+  const synlig = () => { const e = $("#entre"), r = ram.getBoundingClientRect();
+    return document.readyState === "complete" && !document.hidden && r.bottom > 0 && r.top < innerHeight && !(e && !e.classList.contains("gone")); };
   setInterval(() => {
+    if(!synlig()){ nasta = 0; return; }
+    if(!nasta) nasta = Date.now() + 3000;
     if(stoppad || document.hidden || ram.matches(":hover") || ram.contains(document.activeElement) || Date.now() - rord < 8000) return;
-    if(ram.getBoundingClientRect().bottom > 0) steg(1);
-  }, 3800);
+    if(Date.now() >= nasta){ steg(1); nasta = Date.now() + 3800; }
+  }, 250);
 })();
 addEventListener("hashchange", franAdress);
 addEventListener("load", franAdress);

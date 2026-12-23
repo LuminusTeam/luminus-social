@@ -84,10 +84,10 @@
     else if(nu >= 0 && nu + 1 < lat.length) spela(nu + 1);   // tom kö: skivan fortsätter med nästa spår
     else { ljud.pause(); rita(); }
   }
-  // ett tryck: i kön (eller ur den igen). Är inget valt än börjar sången spela. Ett tryck på sången som spelas pausar den.
+  // ett tryck: i kön (eller ur den igen). Spelar inget just nu börjar sången direkt. Ett tryck på sången som spelas pausar den.
   function ettTryck(n){
-    if(nu < 0) return spela(n);
     if(n === nu){ if(ljud.paused) ljud.play(); else ljud.pause(); return; }
+    if(nu < 0 || ljud.paused) return spela(n);   // spelar inget just nu börjar sången direkt
     var i = ko.indexOf(n);
     if(i >= 0){ ko.splice(i, 1); sag(lat[n].titel + T.bort); } else { ko.push(n); sag(lat[n].titel + T.lagd); }
     rita();
