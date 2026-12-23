@@ -28,6 +28,11 @@ function kontroll(mw, vercel) {
   for (const [vard, sokvag, till] of ska) r[vard + sokvag] = mw.vart(vard, sokvag) === till;
   // matchern måste släppa igenom alla korta adresser
   r.matcherTackerAllt = ska.filter((s) => s[2]).every((s) => mw.config.matcher.includes(s[1]));
+  // sångernas sidor (/lat/<namn>) nås på båda språken, med och utan snedstreck; /lat ensamt har ingen sida
+  r.latsidorNas = mw.vart('vretasound.com', '/lat/manga-sjalar-heavy-vintage') === '/vreta-sound-system/lat/manga-sjalar-heavy-vintage'
+    && mw.vart('vretasound.com', '/en/lat/det-langa-andetaget-heavy-vintage/') === '/vreta-sound-system/en/lat/det-langa-andetaget-heavy-vintage'
+    && mw.vart('vretasound.com', '/lat') === null && mw.vart('vretacollective.com', '/lat/manga-sjalar-heavy-vintage') === null
+    && ['/lat/:path*', '/en/lat/:path*'].every((m) => mw.config.matcher.includes(m));
   // målsidorna finns
   r.malenFinns = Object.values(mw.SIDOR).every((m) => fs.existsSync(path.join('public', m, 'index.html')));
   // inga omdirigeringar kvar för vretasound.com, men www och luminusloom.net skickas vidare som förut
@@ -54,6 +59,8 @@ function kontroll(mw, vercel) {
     [andrad({ vart: (h, p) => (p === '/en/' ? null : mw.vart(h, p)) }), vercel],
     [andrad({ vart: (h, p) => mw.vart('vretasound.com', p) }), vercel],
     [andrad({ config: { matcher: mw.config.matcher.filter((m) => m !== '/mixer/') } }), vercel],
+    [andrad({ config: { matcher: mw.config.matcher.filter((m) => m !== '/en/lat/:path*') } }), vercel],
+    [andrad({ vart: (h, p) => (/\/lat\//.test(p) ? null : mw.vart(h, p)) }), vercel],
     [mw, { ...vercel, redirects: [...vercel.redirects, { source: '/', has: [{ type: 'host', value: 'vretasound.com' }], destination: '/vreta-sound-system', permanent: false }] }],
     [mw, { ...vercel, redirects: vercel.redirects.filter((x) => !(x.has || []).some((h) => h.value === 'www.vretasound.com')) }],
   ];

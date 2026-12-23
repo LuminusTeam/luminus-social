@@ -134,3 +134,15 @@ html:not(.lp-spelare-pa) .lp-kohjalp{display:none}
 .lp-sp-text span{display:block;font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
 .lp-sp-tid{grid-column:1/-1;width:100%;height:20px;margin:0;accent-color:var(--gold)}
 body.lp-har-spelare{padding-bottom:120px}
+
+/* sångens egen sida (lat/<namn>): omslaget, spelaren, medverkande och texten på en sida */
+.lp-latsida{--ac:var(--gold)}
+.lp-latsida .lp-cover{display:block}
+.lp-latsida .lp-latspel{margin:var(--s4) 0 0;max-width:560px}
+.lp-latsida .lp-latspel .lp-ljud{margin-left:0}
+.lp-latkort{border:1px solid var(--hairline);border-radius:2px;background:var(--ground-raised);padding:var(--s4)}
+@media(min-width:800px){.lp-latkort{padding:var(--s5)}}
+.lp-latkort .tdetail{border-top:0}
+.lp-latkort .q{font:italic 500 22px/1.25 var(--f-display);color:var(--ac);margin:0 0 var(--s3)}
+.lp-latlank{margin:10px 0 4px 66px}
+@media(max-width:520px){.lp-latlank{margin-left:0}}
