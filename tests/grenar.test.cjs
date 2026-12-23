@@ -2,7 +2,8 @@
 // bara de länkar som finns i dag, ingen UTM, inga datum, och F34: interna länkar utan .html.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
-const html = fs.readFileSync('public/grenar.html', 'utf8');
+const utanSeo = require('./seo-block.cjs');
+const html = utanSeo(fs.readFileSync('public/grenar.html', 'utf8'));
 const utanKommentarer = html.replace(/<!--[\s\S]*?-->/g, '');
 const grenar = [...utanKommentarer.matchAll(/data-gren="([^"]+)"/g)].map((m) => m[1]);
 const externa = [...utanKommentarer.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]).sort();

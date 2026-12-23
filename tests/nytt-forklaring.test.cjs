@@ -1,6 +1,7 @@
 // Förklaring av "Förhandsgranskning" på /nytt (F81), 2026-12-02.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
+const utanSeo = require('./seo-block.cjs');
 const RAD = '<p class="forklaring"><span class="status forhandsgranskning">Förhandsgranskning</span> betyder att ändringen är byggd men inte granskad och godkänd än.</p>';
 function kontroll(html) {
   const r = {};
@@ -15,7 +16,7 @@ function kontroll(html) {
   r.ingetNyttHamtas = (html.match(/<script/g) || []).length === 1 && !/<link[^>]+https?:/.test(html);
   return r;
 }
-const html = fs.readFileSync('public/nytt.html', 'utf8');
+const html = utanSeo(fs.readFileSync('public/nytt.html', 'utf8'));
 const ut = kontroll(html);
 ut.aiMarkt = fs.readFileSync(__filename, 'utf8').includes('Direction, Ideas, text and design by MS, editing and generation by AI');
 const varianter = [

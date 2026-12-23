@@ -1,0 +1,7 @@
+# vretacollective.com och vretasound.com. AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
+User-agent: *
+Disallow: /seed/
+Disallow: /api/
+
+Sitemap: https://vretacollective.com/sitemap.xml
+Sitemap: https://vretasound.com/sitemap-vretasound.xml
