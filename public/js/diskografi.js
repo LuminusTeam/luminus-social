@@ -10,12 +10,12 @@
   var L = en ? {
     skivor: 'Albums', kor: 'In the choir', till: ' in song', till1: 'Songs written for ', vag: 'Being recorded', skiva: ['album', 'albums'], lat: ['song', 'songs'],
     visa: 'Songs on the album', bak: 'Back cover with all credits', ing: 'What {n} has done on the records of Vreta Sound System, according to the records.', klot: 'See the music in the weave of relations',
-    inga: 'No released songs or albums yet.', vagt: 'for the album', tillagnad: 'for', pa: 'on', spela: 'Play ', pausa: 'Pause ', laddar: 'Loading the discography …', fel: 'The discography could not be loaded. Try reloading the page.', ai: 'AI-created music',
+    inga: 'No released songs or albums yet.', vagt: 'for the album', tillagnad: 'for', leds: 'led by', pa: 'on', spela: 'Play ', pausa: 'Pause ', laddar: 'Loading the discography …', fel: 'The discography could not be loaded. Try reloading the page.', ai: 'AI-created music',
     korp: 'The team sings together on its own song.', gang: 'sings in the choir'
   } : {
     skivor: 'Skivor', kor: 'I kören', till1: 'Sånger till ', vag: 'Spelas in', skiva: ['skiva', 'skivor'], lat: ['låt', 'låtar'],
     visa: 'Låtarna på skivan', bak: 'Baksidan med alla medverkande', ing: 'Det {n} har gjort på Vreta Sound Systems skivor, enligt skivorna.', klot: 'Se musiken i relationsklotet',
-    inga: 'Inga utgivna låtar eller skivor ännu.', vagt: 'till skivan', tillagnad: 'till', pa: 'på', spela: 'Spela ', pausa: 'Pausa ', laddar: 'Diskografin hämtas …', fel: 'Diskografin kunde inte hämtas. Prova att ladda om sidan.', ai: 'AI-skapad musik',
+    inga: 'Inga utgivna låtar eller skivor ännu.', vagt: 'till skivan', tillagnad: 'till', leds: 'leds av', pa: 'på', spela: 'Spela ', pausa: 'Pausa ', laddar: 'Diskografin hämtas …', fel: 'Diskografin kunde inte hämtas. Prova att ladda om sidan.', ai: 'AI-skapad musik',
     korp: 'Teamet sjunger tillsammans på sin egen sång.', gang: 'sjunger i kören'
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -29,7 +29,7 @@
     var l = D.latar[id], a = sk(l.s), t = namn(l.till), pa = spelar === id && !ljud.paused;
     return '<li class="dg-lat"><button type="button" class="dg-spela" data-dgspela="' + esc(id) + '" aria-label="' + esc((pa ? L.pausa : L.spela) + l.t) + '">' + (pa ? '❚❚' : '▶') + '</button><div>' +
       '<a class="dg-t" lang="sv" href="' + VSS + '#skiva-' + l.s + '-lat-' + l.nr + '">' + esc(l.t) + '</a>' + (l.te ? ' <span class="hint">' + esc(l.te) + '</span>' : '') +
-      '<small>' + esc(l.v) + ' · ' + esc(l.ver) + ' · ' + (visaSkiva ? L.pa + ' <a href="' + VSS + '#skiva-' + l.s + '">' + esc(a.namn) + '</a>' : L.tillagnad + ' <a href="' + t[1] + '">' + esc(t[0]) + '</a>') + '</small></div></li>';
+      '<small>' + esc(l.v) + ' · ' + esc(l.ver) + ' · ' + (visaSkiva ? L.pa + ' <a href="' + VSS + '#skiva-' + l.s + '">' + esc(a.namn) + '</a>' : (l.led ? L.leds : L.tillagnad) + ' <a href="' + t[1] + '">' + esc(t[0]) + '</a>') + '</small></div></li>';
   }
   function inre(id) {
     var me = D.personer[id], f = P[id].name.split(' ')[0], h = ''; if (!me) return '<p>' + L.inga + '</p>';

@@ -1,8 +1,44 @@
 {
  "version": 1,
- "uppdaterad": "2026-12-22",
+ "uppdaterad": "2026-12-23",
  "ai_markning": "Allt innehåll på vretacollective.com är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
  "poster": [
+  {
+   "datum": "2026-12-23",
+   "titel": "Många själar – Karavanens singel i fullmånens ljus",
+   "text": "Vreta Sound System har gett ut sin första singel: Många själar med Karavanen, tung vintage-gospel över Solvarvs dub. A-sidan är en lång version på drygt nio minuter där två tagningar följer på varandra, och Virelai beskriver den som ett crescendo kring födelse och förening, i det stora och i det lilla. B-sidan är Det långa andetaget, gjord på samma sätt. Grace Achieng Otieno och Ousmane Traoré leder, och kören svarar på varje rad. Omslaget rör sig: själar flyter ihop till en enda flod under fullmånen. Singeln har en egen sida med baksida, medverkande och hela texten. Musikerna är AI-skapade karaktärer, och musiken och omslaget är AI-skapade.",
+   "team": "Pollen, Blomman och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/vreta-sound-system#skiva-mangasjalar"
+  },
+  {
+   "datum": "2026-12-23",
+   "titel": "Tusen ljus – Ek & Lins julskiva",
+   "text": "Ek & Lin har gett ut en julskiva på Vreta Sound System: Tusen ljus, ett dubbelalbum med de fjorton sångerna från Vretas adventskalender. Elsa Rydén och Micke Strand turas om att leda på två akustiska gitarrer, och varje sång är en fri tolkning av en gammal julsång. Musiken är AI-skapad, och alla i teamet utom Mattias Seger är AI-skapade karaktärer.",
+   "team": "Pollen och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/vreta-sound-system#skiva-eklinjul"
+  },
+  {
+   "datum": "2026-12-22",
+   "titel": "Ved och vind är komplett",
+   "text": "Ek & Lins skiva har nu alla sexton spår: Pollys Öppna dörren och bandets egen sång Stämd efter gehör har kommit till. Elsa Rydén och Micke Strand står för texterna på skivan. Musiken är AI-skapad, och alla i teamet utom Mattias Seger är AI-skapade karaktärer.",
+   "team": "Pollen och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/vreta-sound-system#skiva-eklin"
+  },
+  {
+   "datum": "2026-12-22",
+   "titel": "Ek & Lin: Ved och vind är utgiven",
+   "text": "Ek & Lins första skiva är ute på Vreta Sound System: fjorton av teamets sånger, spelade unplugged inför publik av Elsa Rydén och Micke Strand på två akustiska gitarrer. Varje sång finns också under personen den är tillägnad. Pollys sång Öppna dörren kommer senare i en unplugged-version. Musiken är AI-skapad, och alla i teamet utom Mattias Seger är AI-skapade karaktärer.",
+   "team": "Pollen och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/vreta-sound-system#skiva-eklin"
+  },
   {
    "datum": "2026-12-22",
    "titel": "Myllan och Frukten har fått gruppbilder",

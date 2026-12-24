@@ -502,5 +502,308 @@
   "langd": "4:29",
   "version": "Remix",
   "utgivning": "2026-12-22T14:00:00+01:00"
+ },
+ {
+  "person": "lucia-ferreira",
+  "titel": "Gnistan på hjul",
+  "fil": "/audio/lucia-ferreira-gnistan-pa-hjul-unplugged-v1.mp3",
+  "bpm": 81,
+  "langd": "4:20",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "sofia-marklund",
+  "titel": "Språng i luften",
+  "fil": "/audio/sofia-marklund-sprang-i-luften-unplugged-v1.mp3",
+  "bpm": 82,
+  "langd": "3:39",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "lina-morales",
+  "titel": "Strömmen och slaget",
+  "fil": "/audio/lina-morales-strommen-och-slaget-unplugged-v1.mp3",
+  "bpm": 84,
+  "langd": "3:34",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "kwame-mensah",
+  "titel": "Vaktens eld",
+  "fil": "/audio/kwame-mensah-vaktens-eld-unplugged-v1.mp3",
+  "bpm": 78,
+  "langd": "4:22",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "johanna-rehn",
+  "titel": "Eld på stigen",
+  "fil": "/audio/johanna-rehn-eld-pa-stigen-unplugged-v1.mp3",
+  "bpm": 78,
+  "langd": "3:46",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "felix-brandt",
+  "titel": "Luft som leker",
+  "fil": "/audio/felix-brandt-luft-som-leker-unplugged-v1.mp3",
+  "bpm": 80,
+  "langd": "3:49",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "david-ahl",
+  "titel": "Vind över vatten",
+  "fil": "/audio/david-ahl-vind-over-vatten-unplugged-v1.mp3",
+  "bpm": 80,
+  "langd": "3:31",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "rafael-costa",
+  "titel": "Rytmen håller",
+  "fil": "/audio/rafael-costa-rytmen-haller-unplugged-v1.mp3",
+  "bpm": 74,
+  "langd": "4:28",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "samuel-okafor",
+  "titel": "Laget spelar",
+  "fil": "/audio/samuel-okafor-laget-spelar-unplugged-v1.mp3",
+  "bpm": 76,
+  "langd": "3:19",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "emil-sjogren",
+  "titel": "Ord i händerna",
+  "fil": "/audio/emil-sjogren-ord-i-handerna-unplugged-v1.mp3",
+  "bpm": 74,
+  "langd": "4:09",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "fatima-nasser",
+  "titel": "Vinden före alla",
+  "fil": "/audio/fatima-nasser-vinden-fore-alla-unplugged-v1.mp3",
+  "bpm": 78,
+  "langd": "3:58",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "mykel",
+  "titel": "Eld i veden",
+  "fil": "/audio/mykel-eld-i-veden-unplugged-v1.mp3",
+  "bpm": 72,
+  "langd": "4:20",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "tor-ekvall",
+  "titel": "Eld och fjäll",
+  "fil": "/audio/tor-ekvall-eld-och-fjall-unplugged-v1.mp3",
+  "bpm": 72,
+  "langd": "3:58",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "maja-eklof",
+  "titel": "Inget går förlorat",
+  "fil": "/audio/maja-eklof-inget-gar-forlorat-unplugged-v1.mp3",
+  "bpm": 68,
+  "langd": "4:26",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T17:00:00+01:00"
+ },
+ {
+  "person": "polly",
+  "titel": "Öppna dörren",
+  "fil": "/audio/polly-oppna-dorren-unplugged-v1.mp3",
+  "bpm": 83,
+  "langd": "3:32",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T22:00:00+01:00"
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Stämd efter gehör",
+  "fil": "/audio/elsa-ryden-stamd-efter-gehor-unplugged-v1.mp3",
+  "bpm": 76,
+  "langd": "4:01",
+  "version": "Unplugged",
+  "utgivning": "2026-12-22T22:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Tusen ljus i Vreta",
+  "fil": "/audio/elsa-ryden-tusen-ljus-i-vreta-julsang-v1.mp3",
+  "bpm": 81,
+  "langd": "3:02",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Hosianna i snön",
+  "fil": "/audio/micke-strand-hosianna-i-snon-julsang-v1.mp3",
+  "bpm": 62,
+  "langd": "2:22",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Månskära över Vreta",
+  "fil": "/audio/elsa-ryden-manskara-over-vreta-julsang-v1.mp3",
+  "bpm": 68,
+  "langd": "3:52",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Skotta vägen fram",
+  "fil": "/audio/micke-strand-skotta-vagen-fram-julsang-v1.mp3",
+  "bpm": 72,
+  "langd": "3:58",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Lyktan vid dammen",
+  "fil": "/audio/elsa-ryden-lyktan-vid-dammen-julsang-v1.mp3",
+  "bpm": 68,
+  "langd": "3:09",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Bjällror över Vreta",
+  "fil": "/audio/micke-strand-bjallror-over-vreta-julsang-v1.mp3",
+  "bpm": 96,
+  "langd": "3:07",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Rosen vid grinden",
+  "fil": "/audio/elsa-ryden-rosen-vid-grinden-julsang-v1.mp3",
+  "bpm": 72,
+  "langd": "3:33",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Kom till elden",
+  "fil": "/audio/micke-strand-kom-till-elden-julsang-v1.mp3",
+  "bpm": 56,
+  "langd": "3:03",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Spår i snön",
+  "fil": "/audio/elsa-ryden-spar-i-snon-julsang-v1.mp3",
+  "bpm": 92,
+  "langd": "3:40",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Jubel under stjärnorna",
+  "fil": "/audio/micke-strand-jubel-under-stjarnorna-julsang-v1.mp3",
+  "bpm": 96,
+  "langd": "3:05",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Pynta Vreta",
+  "fil": "/audio/elsa-ryden-pynta-vreta-julsang-v1.mp3",
+  "bpm": 96,
+  "langd": "3:06",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Stalldrängens stjärna",
+  "fil": "/audio/micke-strand-stalldrangens-stjarna-julsang-v1.mp3",
+  "bpm": 56,
+  "langd": "3:42",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "elsa-ryden",
+  "titel": "Glädjen kommer hem",
+  "fil": "/audio/elsa-ryden-gladjen-kommer-hem-julsang-v1.mp3",
+  "bpm": 86,
+  "langd": "3:45",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "micke-strand",
+  "titel": "Dansa kring bordet",
+  "fil": "/audio/micke-strand-dansa-kring-bordet-julsang-v1.mp3",
+  "bpm": 96,
+  "langd": "2:48",
+  "version": "Julsång",
+  "utgivning": "2026-12-23T01:00:00+01:00",
+  "leder": true
+ },
+ {
+  "person": "ingrid-hallberg",
+  "titel": "Många själar, heavy vintage",
+  "fil": "/audio/ingrid-hallberg-manga-sjalar-heavy-vintage-lang-version-v1.mp3",
+  "bpm": 71,
+  "langd": "9:17",
+  "version": "Lång version",
+  "utgivning": "2026-12-23T22:45:00+01:00"
+ },
+ {
+  "person": "eon",
+  "titel": "Det långa andetaget, heavy vintage",
+  "fil": "/audio/eon-det-langa-andetaget-heavy-vintage-lang-version-v1.mp3",
+  "bpm": 65,
+  "langd": "8:53",
+  "version": "Lång version",
+  "utgivning": "2026-12-23T22:45:00+01:00"
  }
 ]

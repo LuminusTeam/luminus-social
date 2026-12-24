@@ -1,5 +1,7 @@
 {
  "cleanUrls": true,
+ "buildCommand": "node tools/seo/engelsk-start.mjs",
+ "outputDirectory": "public",
  "headers": [
   {
    "source": "/img/(.*)",
@@ -25,83 +27,6 @@
   }
  ],
  "redirects": [
-  {
-   "source": "/",
-   "has": [
-    {
-     "type": "host",
-     "value": "vretasound.com"
-    }
-   ],
-   "destination": "/vreta-sound-system",
-   "permanent": false
-  },
-  {
-   "source": "/en",
-   "has": [
-    {
-     "type": "host",
-     "value": "vretasound.com"
-    }
-   ],
-   "destination": "/vreta-sound-system/en",
-   "permanent": false
-  },
-  {
-   "source": "/en/",
-   "has": [
-    {
-     "type": "host",
-     "value": "vretasound.com"
-    }
-   ],
-   "destination": "/vreta-sound-system/en",
-   "permanent": false
-  },
-  {
-   "source": "/mixer",
-   "has": [
-    {
-     "type": "host",
-     "value": "vretasound.com"
-    }
-   ],
-   "destination": "/vreta-sound-system/mixer",
-   "permanent": false
-  },
-  {
-   "source": "/mixer/",
-   "has": [
-    {
-     "type": "host",
-     "value": "vretasound.com"
-    }
-   ],
-   "destination": "/vreta-sound-system/mixer",
-   "permanent": false
-  },
-  {
-   "source": "/en/mixer",
-   "has": [
-    {
-     "type": "host",
-     "value": "vretasound.com"
-    }
-   ],
-   "destination": "/vreta-sound-system/en/mixer",
-   "permanent": false
-  },
-  {
-   "source": "/en/mixer/",
-   "has": [
-    {
-     "type": "host",
-     "value": "vretasound.com"
-    }
-   ],
-   "destination": "/vreta-sound-system/en/mixer",
-   "permanent": false
-  },
   {
    "source": "/(.*)",
    "has": [

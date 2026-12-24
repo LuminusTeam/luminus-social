@@ -10,12 +10,17 @@ const lista = (s, n) => { const m = s.match(new RegExp('const ' + n + ' = (\\[[\
 const A = lista(vss[0], 'ALBUMS'), S = lista(vss[0], 'SONGS'), P = lista(vss[0], 'PERFORMERS'), ute = A.filter(a => a.tracks.length);
 const slug = n => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-');
 const utan = /const UTAN_PROFIL = (\[.*?\]);/.exec(vss[0]);
+// rollerna är alla baksidors rader, PERFORMERS först; en skiva med egen baksida (medv) får bara sina egna
+const U = [], uk = {}, ru = ([r, v]) => (uk[r + '|' + v] ??= U.push([r, v]) - 1); P.forEach(ru);
+const RIX = Object.fromEntries(A.map(a => [a.k, (a.medv || P).map(ru)]));
 function data(d) {
   return {
     allaPersoner: Object.keys(d.personer).length === ids.size && Object.keys(d.personer).every(x => ids.has(x)),
     baraUtgivna: d.skivor.map(a => a.k).join() === ute.map(a => a.k).join() && d.skivor.every((a, n) => a.spar.length === ute[n].tracks.length && a.spar.every((s, m) => d.latar[s].t === S[ute[n].tracks[m]][0])),
-    // varje rad på baksidan finns hos rätt person på varje utgiven skiva, och ingen har något som inte står där
-    rollerStammer: P.every(([r, v], n) => d.roller[n][2].length && d.roller[n][2].every(p => v.includes(TEAM.people.find(x => x.id === p).name)) && TEAM.people.every(p => d.skivor.every(a => { const x = d.personer[p.id].sk.find(y => y[0] === a.k); return !!(x && x[1].includes(n)) === v.includes(p.name); }))),
+    // varje rad på skivans baksida finns hos rätt person, och ingen har något som inte står där
+    rollerStammer: d.roller.length === U.length && U.every(([r, v], n) => d.roller[n][2].length && d.roller[n][2].every(p => v.includes(TEAM.people.find(x => x.id === p).name))) && TEAM.people.every(p => d.skivor.every(a => { const x = d.personer[p.id].sk.find(y => y[0] === a.k); return JSON.stringify(x ? x[1] : []) === JSON.stringify(RIX[a.k].filter(n => U[n][1].includes(p.name))); })),
+    // varje spår på en utgiven skiva är en egen låt, också när samma sång kommer i en ny version
+    unikaLatar: Object.keys(d.latar).length === ute.reduce((n, a) => n + a.tracks.length, 0),
     korenStammer: Object.values(d.latar).every(l => !l.kor || l.kor.every(p => TEAM.people.find(x => x.id === p).teams.includes(TEAM.teams.find(t => 'team-' + t.id === l.till).name))),
     mattiasSjungerInte: !d.personer['mattias-seger'].kor.length,
     filernaFinns: d.skivor.every(a => fs.existsSync('public' + a.bild)) && Object.values(d.latar).every(l => fs.existsSync('public' + l.fil)),

@@ -2,7 +2,8 @@
 // och F34: interna länkar utan .html (vercel.json har cleanUrls).
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
-const html = fs.readFileSync('public/sa-marker-vi-ai.html', 'utf8');
+const utanSeo = require('./seo-block.cjs');
+const html = utanSeo(fs.readFileSync('public/sa-marker-vi-ai.html', 'utf8'));
 const utanKommentarer = html.replace(/<!--[\s\S]*?-->/g, '');
 const krav = {
   svenska: /<html lang="sv">/.test(html),

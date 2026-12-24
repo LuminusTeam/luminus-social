@@ -58,8 +58,9 @@ function kontroller(t) {
   // omslaget har ett motiv för varje skiva (den sista grenen, utan namn, är Pollens)
   k.omslagFinns = [t.sv, t.en].every((src) => sv.ALBUMS.every((a) => a.motif === 'pollen' || src.includes('a.motif === "' + a.motif + '"')));
   // bandens egna skivor bär bandets namn på omslaget och i raden bredvid; övriga skivor är Solvarvs
-  const BAND = { leonid: 'Leonid', eklin: 'Ek & Lin', karavanen: 'Karavanen' };
-  k.bandetsNamnPaOmslaget = bada((d) => d.ALBUMS.every((a) => (a.band || '') === (BAND[a.k] || '') && (!a.band || a.band === a.name)))
+  // ett band kan ha fler skivor än sin första (Ek & Lins julskiva): bara bandets egen skiva heter som bandet
+  const BAND = { leonid: 'Leonid', eklin: 'Ek & Lin', karavanen: 'Karavanen', eklinjul: 'Ek & Lin', mangasjalar: 'Karavanen' }, EGEN = new Set(['leonid', 'eklin', 'karavanen']);
+  k.bandetsNamnPaOmslaget = bada((d) => d.ALBUMS.every((a) => (a.band || '') === (BAND[a.k] || '') && (!a.band || !EGEN.has(a.k) || a.band === a.name)))
     && [t.sv, t.en].every((src) => src.includes('fill="${ac}">${esc((a.band || "Solvarv").toUpperCase())}</text>') && !src.includes('>SOLVARV</text>')
       && src.includes('· ${esc(a.band || "Solvarv")} · Vreta Sound System') && src.split('(al && al.band ? "" : "Solvarv · ")').length === 3 && !src.includes('"Solvarv · " +'));
   k.texternaHarSammaForm = sv.LYR.every((l, i) => l.length > 0 && l.length === en.LYR[i].length && l.every((a, j) => a.l.length === en.LYR[i][j].l.length && !!a.d === !!en.LYR[i][j].d)
@@ -83,8 +84,15 @@ function kontroller(t) {
       && /<div class="tabs rev" id="tabs" role="tablist" aria-label="[^"]+"><\/div>/.test(src) && src.includes('role="tab" id="flik-${g}" aria-selected="${n === 0}" aria-controls="hylla-${g}"')
       && src.includes('role="tabpanel" id="hylla-${g}" aria-labelledby="flik-${g}"${n === 0 ? "" : " hidden"}'));
   k.ritasNarDenOppnas = [t.sv, t.en].every((src) => !src.includes('ALBUMS.map(albumHTML)') && src.includes('if(oppna && !p.dataset.ritad){')
-    && src.includes('p.innerHTML = albumHTML(ALBUMS.find(a => a.k === k));') && src.includes('${P.map((x, i) => x[1] === k ? personHTML(x, i) : "").join("")}')
-    && !src.includes('$("#people")') && !src.includes('setFilter'));
+    // en skiva med fältet under ritas inuti sitt bands skiva (Ek & Lins julskiva), inte fritt i hyllan
+    && src.includes('p.innerHTML = albumHTML(ab) + underHTML(ab);') && src.includes('ALBUMS.filter(a => a.band).filter(a => !a.under)') && src.includes('${P.map((x, i) => x[1] === k ? personHTML(x, i) : "").join("")}')
+    && !src.includes('$("#people")') && !src.includes('setFilter')
+    // en underskiva öppnar sin yttre skiva även när den yttre har stängts igen (granskningen av PR 128)
+    && src.includes('(oppna && !(yttre && yttre.classList.contains("open")))'))
+    // datan: julskivan (VSS-014) ligger under Ek & Lins skiva på båda språken
+    && bada((d) => d.ALBUMS.some((a) => a.cat === 'VSS-014' && a.under === 'eklin'))
+    // singeln Många själar (VSS-015) ligger under Karavanens skiva, och omslaget har sitt eget motiv
+    && bada((d) => d.ALBUMS.some((a) => a.cat === 'VSS-015' && a.under === 'karavanen' && a.motif === 'sjalar' && a.tracks.length === 2));
   // det som är stängt är helt dolt, och knappen säger om raden är öppen
   k.stangtArDolt = [t.sv, t.en].every((src) => src.includes('.hylla[hidden],.fall[hidden]{display:none}')
     && src.includes('<div class="fall" id="skiva-${a.k}" role="group" aria-labelledby="rygg-${a.k}" hidden></div>') && src.includes('<div class="fall" id="band-${k}" role="group" aria-labelledby="bandknapp-${k}" hidden></div>')
@@ -109,7 +117,8 @@ function kontroller(t) {
     && d.ingress.toLowerCase().includes(s === 'sv' ? `${ORD.sv[ute]} skivor är utgivna och ${ORD.sv[in_]} spelas in` : `${ORD.en[ute]} records are out and ${ORD.en[in_]} are being recorded`));
   k.entalIStatusraden = t.sv.includes('n === 1 ? "1 sång"') && t.en.includes('n === 1 ? "1 song"') && !/\$\{a\.(up|tracks)\.length\} (sånger|songs)/.test(t.sv + t.en);
   k.nastaFoljerSkivorna = [t.sv, t.en].every((src) => src.includes('const ORDER = ALBUMS.flatMap(a => a.tracks);') && !src.includes('% SONGS.length')
-    && src.includes('const nasta = () => ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];')
+    // kön går före (2026-12-23); är den tom följer nästa sång skivornas ordning
+    && src.includes('const nasta = () => ko.length ? ko[0] : ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];')
     && src.includes('$("#nx").addEventListener("click", () => play(nasta()));') && src.includes('audio.addEventListener("ended", () => play(nasta()));'));
   // mixern: samma låtar i samma ordning, med uppmätt takt för var och en
   const g = JSON.parse(t.grid.slice(t.grid.indexOf('['), t.grid.lastIndexOf(']') + 1));
@@ -148,11 +157,13 @@ const mutationer = [
   { ...t, en: bytRad(t.en, 'SONGS', (x) => { x[33][3] = 'Teamsång'; return x; }) },                       // svenskt versionsord på engelska sidan
   { ...t, sv: t.sv.replace('audio.addEventListener("ended", () => play(nasta()));', 'audio.addEventListener("ended", () => play(cur + 1));') }, // nästa låt efter nummer igen
   { ...t, grid: t.grid.replace(/\{"bpm":[^{]*$/, (m) => m.replace(/"b":\[([^\]]*)\]/, (_, b) => '"b":[' + b.split(',').map((v) => (+v + 30).toFixed(3)).join(',') + ']')) }, // sista låtens slag förskjutna 30 s
-  { ...t, mixer: [t.mixer[0].replace('grid.js?v=3', 'grid.js'), t.mixer[1]] },                            // taktfilen hämtas utan versionsnummer
+  { ...t, mixer: [t.mixer[0].replace('grid.js?v=7', 'grid.js'), t.mixer[1]] },                            // taktfilen hämtas utan versionsnummer
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { delete x[8].band; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { delete x[8].band; return x; }) }, // Leonids skiva har tappat bandets namn
   { ...t, en: t.en.replace('${esc((a.band || "Solvarv").toUpperCase())}</text>', 'SOLVARV</text>') },  // omslaget säger Solvarv på alla skivor igen
   { ...t, sv: bytRad(t.sv, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }), en: bytRad(t.en, 'ALBUMS', (x) => { x[3].band = 'Leonid'; return x; }) }, // en av Solvarvs skivor har fått ett annat bandnamn
-  { ...t, sv: t.sv.replace('p.innerHTML = albumHTML(ALBUMS.find(a => a.k === k));', '$("#albums").innerHTML = ALBUMS.map(albumHTML).join("");') },   // alla skivor ritas på en gång igen
+  { ...t, sv: t.sv.replace('p.innerHTML = albumHTML(ab) + underHTML(ab);', '$("#albums").innerHTML = ALBUMS.map(albumHTML).join("");') },   // alla skivor ritas på en gång igen
+  { ...t, en: t.en.replace('"under": "eklin"', '"x": "eklin"') },   // julskivan hamnar fritt i hyllan igen
+  { ...t, sv: t.sv.replace('(oppna && !(yttre && yttre.classList.contains("open")))', 'false') },   // underskivan öppnas i en stängd panel
   { ...t, en: t.en.replace('role="group" aria-labelledby="rygg-${a.k}" hidden></div>', 'role="group" aria-labelledby="rygg-${a.k}"></div>') },    // en stängd skiva är inte dold
   { ...t, sv: t.sv.replace('  leonid:{name:"Leonid",n:3,', '  leonid:{name:"Leonid",n:4,') },                    // bandets antal stämmer inte med korten
   { ...t, sv: t.sv.replace('<section id="ljudet">', '<section id="musikerna"></section><section id="ljudet">') },  // musikerna har fått ett eget avsnitt igen

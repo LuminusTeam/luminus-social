@@ -1,0 +1,515 @@
+/* Vreta Sound Systems stilmall, utlyft ur vreta-sound-system/index.html av tools/vss-sidor/bygg.py.
+   Ändra i huvudsidan och kör om skriptet. AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI */
+/* Vreta Sound System — eget designsystem: natt i orangeriet. Ringen är ornamentet, konvolutet är formen, skimret är magin. */
+:root{
+  --ground:#120E1C; --ground-raised:#1B1529; --ground-deep:#0B0812;
+  --ink:#F4EDE0; --ink-muted:#B5ABC4; --hairline:#3A3050; --gold:#D9B36A;
+  --husbandet:#F2A65A; --karavanen:#F28C9C; --eklin:#9DB8FF; --leonid:#6FE3CF; --orchid:#C58BE8; --aubergine:#3B1F52;
+  --f-display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+  --f-sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:104px;
+  --skimmer:linear-gradient(100deg,var(--husbandet),var(--karavanen) 28%,var(--orchid) 52%,var(--eklin) 76%,var(--leonid));
+  --beat:968ms;
+  color-scheme:dark;
+}
+:root[data-theme="gryning"]{
+  --ground:#F6F1E8; --ground-raised:#EDE5D6; --ground-deep:#E2D8C6;
+  --ink:#1A1326; --ink-muted:#5A5068; --hairline:#CFC3B0; --gold:#7A5A14;
+  --husbandet:#9A5208; --karavanen:#A8324A; --eklin:#2F4FA8; --leonid:#0F6E60; --orchid:#6B2E96;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.6 var(--f-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .8s,color .8s}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--s4)}
+@media(min-width:800px){.wrap{padding:0 var(--s6)}}
+.eyebrow{font:500 12px/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0}
+.eyebrow b{color:var(--gold);font-weight:500}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(40px,7vw,72px);line-height:.98}
+h2 i,h1 i{font-style:italic}
+.lead{font-size:clamp(17px,2.2vw,20px);line-height:1.5;color:var(--ink-muted);max-width:56ch}
+section{padding:var(--s7) 0 0}
+.sec-head{display:grid;gap:var(--s3);margin-bottom:var(--s5)}
+
+/* topp */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:14px var(--s4);background:color-mix(in srgb,var(--ground) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hairline)}
+.mark{font:500 17px/1 var(--f-display);white-space:nowrap}
+.mark i{font-style:italic}
+.nav{display:none;gap:var(--s4)}
+.nav button{font:500 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted);padding:8px 0;transition:color .6s}
+.nav button:hover{color:var(--ink)}
+@media(min-width:860px){.nav{display:flex}.top{padding:14px var(--s6)}}
+.menu-btn{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--hairline);border-radius:50%;transition:border-color .6s}
+.menu-btn:hover{border-color:var(--gold)}
+.menu-btn span{display:block;width:16px;height:1px;background:var(--ink);position:relative;transition:background .4s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:16px;height:1px;background:var(--ink);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.menu-btn span::before{top:-5px}.menu-btn span::after{top:5px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+.right{display:flex;gap:10px;align-items:center}
+@media(min-width:860px){.menu-btn{display:none}}
+.drawer{position:fixed;left:0;right:0;top:69px;z-index:19;background:color-mix(in srgb,var(--ground) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--hairline);padding:var(--s3) var(--s4) var(--s4);transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.drawer.open{opacity:1;transform:none;pointer-events:auto}
+.drawer button{display:flex;align-items:baseline;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--hairline);text-align:left}
+.drawer button:last-child{border-bottom:0}
+.drawer button i{font:400 12px/1 var(--f-mono);color:var(--gold);font-style:normal;width:22px}
+.drawer button b{font:italic 500 28px/1.1 var(--f-display)}
+.drawer button span{margin-left:auto;font:500 10.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)}
+@media(min-width:860px){.drawer{display:none}}
+.theme{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--hairline);border-radius:999px;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;transition:border-color .6s}
+.theme:hover{border-color:var(--gold)}
+.theme::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 var(--s6);overflow:hidden}
+#rings{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,var(--ground),transparent);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+h1{font-size:clamp(64px,15vw,188px);line-height:.86;margin:var(--s3) 0 var(--s4)}
+h1 i{display:block;background:var(--skimmer);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:drift 14s ease-in-out infinite alternate;padding-bottom:.08em}
+@keyframes drift{to{background-position:100% 0}}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--hairline);font:500 14px/1 var(--f-sans);transition:border-color .6s,background .6s,color .6s}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.pulse{display:inline-flex;align-items:center;gap:10px;font:400 13px/1 var(--f-mono);color:var(--ink-muted);letter-spacing:.08em}
+.pulse::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);animation:beat var(--beat) cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes beat{0%{transform:scale(1.9);opacity:1}100%{transform:scale(.7);opacity:.35}}
+
+/* genrer */
+.genres{border-block:1px solid var(--hairline);overflow:hidden;padding:18px 0;margin-top:var(--s5)}
+.genres div{display:flex;gap:var(--s5);width:max-content;animation:slide 46s linear infinite;font:italic 500 clamp(24px,4vw,40px)/1 var(--f-display);white-space:nowrap}
+.genres span::after{content:"";display:inline-block;width:12px;height:12px;border:1px solid var(--gold);border-radius:50%;margin-left:var(--s5);vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* banden */
+.ph{position:relative;margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--ground-deep)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 2.4s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--ground-raised) 85%,transparent),transparent 45%);pointer-events:none}
+.ai-tag{position:absolute;left:12px;top:12px;z-index:2;font:500 9.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#F4EDE0;background:rgba(18,14,28,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 9px;border-radius:999px}
+.band svg{display:block;aspect-ratio:1}
+.band .em *{fill:none;stroke:var(--c);stroke-width:1;vector-effect:non-scaling-stroke}
+.band .em .f{fill:var(--c);stroke:none}
+.band .spin{transform-origin:0 0;animation:spin 60s linear infinite}
+.band .spin.r{animation-direction:reverse;animation-duration:90s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.band .breathe{transform-origin:0 0;animation:breathe calc(var(--beat)*4) ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(.94)}to{transform:scale(1.04)}}
+
+/* musiker */
+.people{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.person{--c:var(--gold);border:1px solid var(--hairline);border-radius:2px;background:var(--ground-raised);padding:0;text-align:center;transition:border-color .8s;display:flex;flex-direction:column;overflow:hidden}
+.person .ph{aspect-ratio:4/5}
+.person .ph img{object-position:50% 22%;filter:saturate(.9)}
+.person:hover .ph img,.person.open .ph img{transform:scale(1.04);filter:saturate(1.05)}
+.pbody{position:relative;display:flex;flex-direction:column;flex:1;padding:58px var(--s4) var(--s4)}
+.pbody .sigil{position:absolute;left:50%;top:-50px;width:100px;height:100px;margin:0 0 0 -50px;padding:4px;border-radius:50%;background:var(--ground-raised);border:1px solid var(--hairline);z-index:2}
+.person:hover,.person.open{border-color:var(--c)}
+.person[hidden]{display:none}
+.sigil{display:block}
+.sigil *{fill:none;stroke:var(--c);stroke-width:1}
+.sigil .f{fill:var(--c);stroke:none}
+.sigil g{transform-origin:0 0}
+.sigil .rg{animation:ringwave calc(var(--beat)*4) ease-in-out infinite;animation-delay:calc(var(--beat)*var(--i)*-.5)}
+@keyframes ringwave{0%,100%{transform:scale(.93);opacity:.55}50%{transform:scale(1.05);opacity:1}}
+.sigil .rot{animation:turn var(--sp,40s) linear infinite}
+.sigil .rot.ccw{animation-direction:reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+.sigil .sw{animation:swing calc(var(--beat)*2) ease-in-out infinite alternate}
+.sigil .t{animation:raypulse var(--beat) cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes raypulse{0%{transform:scale(1.08)}100%{transform:scale(.98)}}
+.sigil .core{animation:corebeat var(--beat) cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes corebeat{0%{transform:scale(1.7)}100%{transform:scale(1)}}
+.sigil .orb{animation:turn var(--osp,12s) linear infinite}
+.person:hover .sigil .rot,.person.open .sigil .rot{animation-duration:calc(var(--sp,40s)/3)}
+.person.flip .sigil .rot,.person.flip .sigil .orb{animation-direction:reverse}
+.person.flip .sigil .rot.ccw{animation-direction:normal}
+.sigil.flash{animation:flash 1s cubic-bezier(.2,.7,.2,1)}
+@keyframes flash{
+  0%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent);filter:brightness(1)}
+  12%{transform:scale(1.22) rotate(-8deg);filter:brightness(2.2) drop-shadow(0 0 14px var(--c));background:color-mix(in srgb,var(--c) 22%,var(--ground-raised))}
+  30%{transform:scale(.94) rotate(4deg)}
+  55%{transform:scale(1.05);box-shadow:0 0 0 34px transparent;filter:brightness(1.2)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 transparent;filter:brightness(1)}}
+.sigil.flash *{stroke-width:1.6;transition:stroke-width .8s}
+.person:hover .sigil .orb,.person.open .sigil .orb{animation-duration:calc(var(--osp,12s)/3)}
+.person h4{font:italic 500 27px/1.1 var(--f-display);letter-spacing:-.01em;margin:0 0 var(--s2)}
+.person .inst{font:500 11.5px/1.45 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 var(--s2)}
+.person .from{font-size:14px;color:var(--ink-muted);margin:0 0 var(--s3)}
+.egen{margin:0 0 var(--s3);font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}.egen a{color:var(--c,var(--ac,var(--gold)));text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}.egen a:hover{color:var(--ink)}
+.person .more{display:none;text-align:left;border-top:1px solid var(--hairline);padding-top:var(--s3);margin-top:var(--s2);font-size:14.5px}
+.person.open .more{display:block}
+.more dt{font:500 10.5px/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin-top:var(--s3)}
+.more dt:first-child{margin-top:0}
+.more dd{margin:4px 0 0}
+.person .tog{margin-top:auto;align-self:center;height:36px;padding:0 16px;border:1px solid var(--hairline);border-radius:999px;font:500 12px/1 var(--f-sans);transition:border-color .6s}
+.person .tog:hover{border-color:var(--c)}
+
+/* flöden: myrstig och snigelspår mellan sektionerna */
+.flow{display:block;width:100%;height:110px;margin:calc(var(--s7)*-.5) 0 var(--s4);overflow:visible;transform-origin:50% 50%;animation:sway calc(var(--beat)*2) ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-4deg) translateX(-8px) scaleY(.85)}to{transform:skewX(4deg) translateX(8px) scaleY(1.15)}}
+.band .badge{animation:swing calc(var(--beat)*2) ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media(max-width:700px){.pano .rings{display:none}}
+.flow path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.flow.inline{margin:var(--s5) 0}
+footer .flow.inline{margin:calc(var(--s5)*-1) 0 var(--s4)}
+.pano{margin-top:0}
+.flow .ant{stroke:var(--gold);stroke-width:1.6;stroke-dasharray:.1 11;animation:march calc(var(--beat)*8) linear infinite}
+.flow .slime{stroke:var(--c,var(--orchid));stroke-width:1;opacity:.55;stroke-dasharray:240 1400;animation:slime calc(var(--beat)*16) ease-in-out infinite}
+@keyframes march{to{stroke-dashoffset:-220}}
+.flow .bed{fill:var(--c);opacity:.16}
+.flow .cur{fill:none;stroke:var(--c);stroke-linecap:round;animation:stream var(--d) linear infinite}
+.flow .cur.l{stroke:var(--ink);opacity:.35}
+@keyframes stream{to{stroke-dashoffset:-600}}
+.flow .trodden{fill:none;stroke:var(--c);stroke-width:7;opacity:.12;stroke-linecap:round}
+.flow .ants{fill:none;stroke:var(--gold);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:4.5 9.5;animation:march calc(var(--beat)*10) linear infinite}
+.flow .leaves{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;stroke-dasharray:8 205;animation:march calc(var(--beat)*10) linear infinite}
+.flow .hglow{fill:none;stroke:var(--gold);stroke-width:14;opacity:.14;stroke-linecap:round}
+.flow .hcore{fill:none;stroke:var(--gold);stroke-width:3.5;opacity:.7;stroke-linecap:round}
+.flow .drops{fill:none;stroke:var(--gold);stroke-width:10;stroke-linecap:round;stroke-dasharray:1 140;animation:stream calc(var(--beat)*30) linear infinite}
+.flow .cur.calm{animation-timing-function:linear}
+.flow .stone{fill:var(--ground-raised);stroke:var(--hairline);stroke-width:1}
+.flow .stone-hl{fill:none;stroke:var(--ink);stroke-width:1;opacity:.25;stroke-linecap:round}
+.flow .eddy{transform-box:fill-box;transform-origin:50% 50%;animation:turn var(--sp) linear infinite}
+.flow .eddy path{fill:none;stroke:var(--c);stroke-width:1.2;opacity:.6;stroke-linecap:round}
+.flow[data-kind="water"]{animation-duration:calc(var(--beat)*6)}
+.flow .seedline{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:.1 170;opacity:.75;animation:stream var(--d) linear infinite}
+.flow .seedline.s2{stroke:var(--c);stroke-width:3;stroke-dasharray:.1 230;opacity:.9}
+@keyframes slime{0%{stroke-dashoffset:240}100%{stroke-dashoffset:-1400}}
+
+/* konstellationen */
+.pano{position:relative;margin:var(--s6) 0 0}
+.pano .ph{aspect-ratio:3/2;border:1px solid var(--hairline);border-radius:2px}
+@media(min-width:900px){.pano .ph{aspect-ratio:16/9}}
+.pano .ph img{object-position:50% 40%}
+.pano .ph::after{background:radial-gradient(120% 90% at 50% 40%,transparent 55%,color-mix(in srgb,var(--ground) 70%,transparent))}
+.pano:hover .ph img{transform:scale(1.025)}
+.pano .rings{position:absolute;right:-60px;top:-60px;width:240px;height:240px;z-index:3;pointer-events:none}
+.pano .rings circle{fill:none;stroke:var(--gold);stroke-width:1;opacity:.7}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s4);margin-top:var(--s3);font:400 13px/1.5 var(--f-mono);color:var(--ink-muted)}
+.cap b{font:italic 500 22px/1.2 var(--f-display);color:var(--ink);letter-spacing:0}
+.fphoto{margin:0 0 var(--s5)}
+.fphoto[hidden]{display:none}
+.fphoto .ph{aspect-ratio:21/9;border:1px solid var(--hairline);border-radius:2px}
+.fphoto .ph img{animation:fadein 1.2s ease}
+@keyframes fadein{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+
+
+/* album */
+.albums{display:grid;gap:var(--s6)}
+.album{perspective:2200px}
+.flipper{display:grid;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.album.flipped .flipper{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--hairline);border-radius:2px;background:var(--ground-raised);padding:var(--s4)}
+@media(min-width:800px){.face{padding:var(--s5)}}
+.face.back{transform:rotateY(180deg)}
+.album:not(.flipped) .back,.album.flipped .front{pointer-events:none}
+/* Framsidan bestämmer höjden när den visas: baksidan (medverkande och texter) är ofta mycket längre, och drog annars isär
+   omslaget och texten på framsidan (Mattias 2026-12-23: "en stor lucka mellan skivan och texten"). */
+.flipper{position:relative}
+.album:not(.flipped):not(.lp-vand) .back{position:absolute;inset:0;overflow:hidden}
+.front{display:grid;gap:var(--s5);align-items:start;align-content:start}
+@media(min-width:900px){.front{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.cover{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:2px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cover:hover{transform:translateY(-4px) rotate(-.6deg)}
+.cover svg{display:block;width:100%;height:100%}
+.cover .hint{position:absolute;right:12px;bottom:12px;font:500 10px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#F4EDE0;background:rgba(11,8,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 10px;border-radius:999px;opacity:0;transition:opacity .6s}
+.cover:hover .hint,.cover:focus-visible .hint{opacity:1}
+@media(hover:none){.cover .hint{opacity:1}}
+.cover .spin,.mini .spin,.kar-omslag .spin{transform-origin:300px 300px;animation:turn calc(var(--beat)*64) linear infinite}
+.cover .breathe2,.mini .breathe2,.art .breathe2,.kar-omslag .breathe2{transform-origin:300px 300px;animation:ringwave calc(var(--beat)*4) ease-in-out infinite}
+/* singeln Många själar: månen andas kring sin egen mitt, och själarna flyter längs strömmarna in i floden */
+.cover .mane,.mini .mane,.art .mane,.kar-omslag .mane{transform-box:fill-box;transform-origin:center;animation:mane calc(var(--beat)*8) ease-in-out infinite}
+.cover .flyt,.mini .flyt,.art .flyt,.kar-omslag .flyt{animation:flyt calc(var(--beat)*24) linear infinite}
+@keyframes mane{0%,100%{transform:scale(.97);opacity:.86}50%{transform:scale(1.03);opacity:1}}
+@keyframes flyt{to{stroke-dashoffset:-240}}
+.art .spin{transform-origin:300px 300px;animation:turn calc(var(--beat)*48) linear infinite}
+.ainfo .eyebrow{margin-bottom:var(--s2)}
+.ainfo h3{font:italic 500 clamp(44px,7vw,72px)/.95 var(--f-display);color:var(--ac);margin:0 0 var(--s2)}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 var(--s4)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.status.soon::before{background:none;border:1px solid var(--ac)}
+.atmo{font-size:17px;line-height:1.65;color:var(--ink);max-width:62ch;margin:0 0 var(--s3)}
+.atmo-tags{font:400 12.5px/1.6 var(--f-mono);color:var(--ink-muted);margin:0 0 var(--s4)}
+.tracks{border-top:1px solid var(--hairline);margin:0;padding:0;list-style:none}
+.track{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 6px;border-bottom:1px solid var(--hairline);transition:background .6s,padding .6s;position:relative;overflow:hidden}
+.track:hover,.track[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 8%,transparent);padding-inline:12px}
+.track .art{width:52px;height:52px;border-radius:2px;overflow:hidden;display:block}
+.track .art svg{display:block;width:100%;height:100%}
+.track .tt{font:italic 500 clamp(19px,2.6vw,24px)/1.15 var(--f-display);display:block}
+.track .wis{display:block;font:italic 400 14px/1.4 var(--f-display);color:var(--gold);margin-top:3px}
+.track .d{font:400 12px/1.5 var(--f-mono);color:var(--ink-muted);text-align:right;white-space:nowrap}
+.track[aria-pressed="true"] .tt{color:var(--ac)}
+.track.song{touch-action:manipulation}
+.track.song[data-ko]::after{content:attr(data-ko);grid-column:2/-1;font:500 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.ko-rost{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ko-hjalp{font-size:14px;line-height:1.5;color:var(--ink-muted);margin:0 0 var(--s2)}
+.track .bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--ac);transition:width .25s linear}
+.track[data-state="playing"] .art{outline:1px solid var(--ac);outline-offset:2px;animation:beatc var(--beat) cubic-bezier(.2,.7,.2,1) infinite}
+.track.soon{cursor:default;opacity:.55}
+.track.soon .d{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.track.soon:hover{background:none;padding-inline:6px}
+.back-head{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4);flex-wrap:wrap}
+.back-head .mini{width:76px;height:76px;flex:none;border-radius:2px;overflow:hidden}
+.back-head .mini svg{width:100%;height:100%;display:block}
+.back-head h3{font:italic 500 38px/1 var(--f-display);color:var(--ac);margin:0}
+/* långa skivnamn i ett ord (Teamsångerna, Karavanen) krymper så att de ryms i sin kolumn; --k är namnets ungefärliga bredd i em */
+.ainfo h3.lang{font-size:min(clamp(44px,7vw,72px),calc((100vw - 104px)/var(--k)))}
+.back-head h3.lang{font-size:min(38px,calc((100vw - 104px)/var(--k)))}
+@media(min-width:900px){.ainfo h3.lang{font-size:min(clamp(44px,7vw,72px),calc((100vw - 656px)/var(--k)))}}
+.back-head .eyebrow{margin-top:6px}
+.back-head .turn{margin-left:auto;height:40px;padding:0 18px;border:1px solid var(--hairline);border-radius:999px;font:500 13px/1 var(--f-sans);transition:border-color .6s;white-space:nowrap}
+.back-head .turn:hover{border-color:var(--ac)}
+.liner{display:grid;gap:var(--s5)}
+@media(min-width:900px){.liner{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+.credits h4,.tdetail h4{font:500 11px/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 var(--s3)}
+.credits dl{margin:0}
+.credits dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--hairline);font-size:14.5px}
+.credits dt{font:500 10.5px/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.credits dd{margin:0}
+.skivrad{scroll-margin-top:76px}
+.back a.pl{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--gold)}.back a.pl:hover{color:var(--gold)}
+.credits .fine{font-size:13px;color:var(--ink-muted);margin-top:var(--s4);line-height:1.6}
+.tdetail{border-top:1px solid var(--hairline)}
+.tdetail h4{margin-top:var(--s3)}
+.tdetail details{border-bottom:1px solid var(--hairline)}
+.tdetail summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:baseline;padding:14px 0}
+.tdetail summary::-webkit-details-marker{display:none}
+.tdetail summary .no{font:400 12px/1 var(--f-mono);color:var(--ink-muted)}
+.tdetail summary b{font:italic 500 22px/1.15 var(--f-display)}
+.tdetail summary .open{font:500 10.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.tdetail details[open] summary .open::after{content:" ↑"}
+.tdetail details:not([open]) summary .open::after{content:" ↓"}
+.tinfo{padding:0 0 var(--s4) 40px;font-size:14.5px}
+@media(max-width:600px){.tinfo{padding-left:0}}
+.tinfo .meta{color:var(--ink-muted);margin:0 0 var(--s2)}
+.tinfo .q{font:italic 500 19px/1.4 var(--f-display);color:var(--gold);margin:var(--s3) 0}
+.lyr{margin-top:var(--s3);padding-left:var(--s3);border-left:1px solid var(--ac)}
+.lyr h5{font:500 10px/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:var(--s3) 0 6px}
+.lyr div:first-child h5{margin-top:0}
+.lyr .dir{font-style:italic;color:var(--ink-muted);font-size:13.5px;margin:0 0 4px}
+.lyr p{margin:0;line-height:1.6}
+.lyr .chorus p:not(.dir){font-weight:500}
+.lnote{font-size:12.5px;color:var(--ink-muted);margin-top:var(--s3)}
+@media(prefers-reduced-motion:reduce){.flipper{transition:none}}
+
+/* ljudet */
+.sound{display:grid;gap:var(--s5);align-items:center}
+@media(min-width:900px){.sound{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s6)}}
+.dial{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto;display:grid;place-items:center}
+.dial span{position:absolute;inset:0;border:1px solid var(--gold);border-radius:50%;opacity:0;animation:ripple calc(var(--beat)*4) linear infinite}
+.dial span:nth-child(2){animation-delay:calc(var(--beat)*1)}
+.dial span:nth-child(3){animation-delay:calc(var(--beat)*2)}
+.dial span:nth-child(4){animation-delay:calc(var(--beat)*3)}
+@keyframes ripple{0%{transform:scale(.28);opacity:.9}100%{transform:scale(1);opacity:0}}
+.dial .core{position:relative;width:46%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--aubergine);color:#F4EDE0;animation:beatc var(--beat) cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes beatc{0%{transform:scale(1.05)}100%{transform:scale(1)}}
+.dial .core b{display:block;font:500 clamp(44px,9vw,72px)/1 var(--f-display)}
+.dial .core small{font:500 11px/1 var(--f-mono);letter-spacing:.2em}
+.spec{margin:var(--s4) 0 0;display:grid;gap:0}
+.spec div{display:grid;grid-template-columns:110px 1fr;gap:var(--s3);padding:14px 0;border-top:1px solid var(--hairline)}
+.spec dt{font:500 11px/1.6 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.spec dd{margin:0}
+
+/* låtar */
+.songs{border-top:1px solid var(--hairline)}
+.song{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s3);align-items:center;width:100%;text-align:left;padding:18px 4px;border-bottom:1px solid var(--hairline);transition:background .6s,padding .6s}
+.song:hover,.song[aria-pressed="true"]{background:var(--ground-raised);padding-inline:14px}
+.song .no{font:400 13px/1 var(--f-mono);color:var(--ink-muted);width:2.2em}
+.song .t{font:italic 500 clamp(21px,3.2vw,30px)/1.15 var(--f-display)}
+.song .v{display:block;font:500 10.5px/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin-top:6px}
+.song .d{font:400 13px/1.5 var(--f-mono);color:var(--ink-muted);text-align:right;white-space:nowrap}
+.song[aria-pressed="true"] .d,.song[aria-pressed="true"] .t{color:var(--husbandet)}
+.note{font-size:14px;color:var(--ink-muted);max-width:62ch;margin-top:var(--s4)}
+
+/* spelare */
+.song{position:relative;overflow:hidden}
+.song .bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--skimmer);transition:width .25s linear}
+.song .no{position:relative}
+.song[data-state="playing"] .no{color:transparent}
+.song[data-state="playing"] .no::after{content:"";position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:1px solid var(--husbandet);animation:beat var(--beat) cubic-bezier(.2,.7,.2,1) infinite}
+.song[data-state="paused"] .no::before{content:"❚❚";position:absolute;left:0;color:var(--husbandet);font-size:10px;letter-spacing:1px}
+.song[data-state="paused"] .no{color:transparent}
+.now{position:fixed;left:50%;bottom:16px;z-index:30;transform:translate(-50%,140%);width:min(680px,calc(100% - 24px));display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:10px 12px 10px 10px;border:1px solid var(--hairline);border-radius:999px;background:color-mix(in srgb,var(--ground-raised) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .9s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.now.on{transform:translate(-50%,0)}
+.now.waiting .pp{animation:beat var(--beat) cubic-bezier(.2,.7,.2,1) infinite;box-shadow:0 0 0 0 var(--gold)}
+.now.waiting #ns::after{content:" · Tryck var som helst för ljud";color:var(--gold)}
+.now .pp,.now .nx{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hairline);transition:border-color .6s}
+.now .pp{background:var(--ink);border-color:var(--ink)}
+.now .pp:hover,.now .nx:hover{border-color:var(--gold)}
+.now .pp::before{content:"";margin-left:4px;border-left:13px solid var(--ground);border-block:8px solid transparent}
+.now.playing .pp::before{margin:0;width:12px;height:14px;border:0;background:linear-gradient(90deg,var(--ground) 0 4px,transparent 4px 8px,var(--ground) 8px 12px)}
+.now .nx::before{content:"";border-left:9px solid var(--ink);border-block:6px solid transparent;box-shadow:3px 0 0 -0px var(--ink)}
+.now .ti{min-width:0}
+.now .ti b{display:block;font:italic 500 19px/1.15 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now .ti span{font:500 10.5px/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)}
+.now .tm{font:400 12px/1 var(--f-mono);color:var(--ink-muted);white-space:nowrap}
+.now .pr{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--skimmer)}
+.now .seek{position:absolute;inset:auto 0 0 0;height:10px;cursor:pointer}
+@media(max-width:520px){.now .tm{display:none}.now{grid-template-columns:auto 1fr auto}}
+
+/* video */
+.vids{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.vid{--c:var(--gold);position:relative;aspect-ratio:9/13;border:1px solid var(--hairline);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--s4);background:var(--ground-raised)}
+.vid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.62)}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,8,18,.92),rgba(11,8,18,.1) 60%),radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
+.vid .play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2;width:64px;height:64px;border-radius:50%;border:1px solid rgba(244,237,224,.7);display:grid;place-items:center}
+.vid .play::before{content:"";margin-left:5px;border-left:16px solid #F4EDE0;border-block:10px solid transparent}
+.vid::before{z-index:1;opacity:.45;content:"";position:absolute;left:50%;top:26%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 13px,color-mix(in srgb,var(--c) 55%,transparent) 13px 14px);animation:vbreathe calc(var(--beat)*6) ease-in-out infinite alternate}
+@keyframes vbreathe{from{transform:translate(-50%,-50%) scale(.92)}to{transform:translate(-50%,-50%) scale(1.06)}}
+.vid h3{position:relative;z-index:2;font-size:26px;font-style:italic;line-height:1.1;color:#F4EDE0}
+.vid p{position:relative;z-index:2;margin:6px 0 0;font:500 11px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#D8CFE2}
+
+footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid var(--hairline);padding:var(--s6) 0 var(--s5)}
+.foot{display:grid;gap:var(--s5)}
+@media(min-width:800px){.foot{grid-template-columns:1.3fr 1fr}}
+.foot .big{font:500 clamp(34px,6vw,60px)/.95 var(--f-display)}
+.foot .big i{font-style:italic}
+.foot p{color:var(--ink-muted);font-size:14.5px;margin:var(--s3) 0 0;max-width:54ch}
+.ai{font:500 12px/1.5 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:var(--s4)}
+.links{display:grid;gap:10px;align-content:start;font-size:15px}
+.links a{text-decoration:none;border-bottom:1px solid var(--hairline);padding-bottom:10px;transition:border-color .6s}
+.links a:hover{border-color:var(--gold)}
+
+/* det som glider in är aldrig rullankare: Firefox följde annars glidningen med små skrollsteg och stängde av ankringen med en varning */
+.rev{opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1);overflow-anchor:none}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .flow{animation:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rev{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .dial span{opacity:.5}.dial span:nth-child(1){transform:scale(.4)}.dial span:nth-child(2){transform:scale(.6)}.dial span:nth-child(3){transform:scale(.8)}
+}
+
+/* ingång: webbläsare tillåter ljud först efter ett tryck, så första trycket öppnar sajten med Stigen */
+.theme.lang{text-decoration:none;color:inherit;padding:0 12px}.theme.lang::before{display:none}
+@media(max-width:420px){.top .mark{font-size:15px}.right{gap:6px}.theme{padding:0 10px}}
+/* strax över 860 px var menyraden bredare än skärmen, så att temaknappen klipptes */
+@media(min-width:860px) and (max-width:980px){.nav{gap:var(--s3)}.top{padding-inline:var(--s4)}}
+/* under 380 px rymdes inte menyknappen: raden dras ihop så att den alltid går att nå */
+@media(max-width:380px){.top{gap:8px;padding-inline:14px}.top .mark{font-size:14px}.right{gap:5px}.theme,.theme.lang{height:34px;padding:0 8px;gap:0;letter-spacing:.06em}.theme::before{display:none}.menu-btn{width:36px;height:36px;flex:none}}
+@media(max-width:340px){.top{padding-inline:10px}.top .mark{font-size:13px}.theme,.theme.lang{padding:0 7px;letter-spacing:.04em}}
+/* långa ord i spåren och i medverkande höll hela sidan bredare än en 320 px skärm: kedjan får krympa och orden bryts hellre */
+.albums,.album,.flipper,.face,.front,.ainfo,.liner,.credits,.tdetail{min-width:0}
+.track>span,.credits dd,.tdetail summary b{min-width:0}
+@media(max-width:380px){.track>span,.credits dd,.tdetail summary b{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}.track{grid-template-columns:40px 1fr auto;gap:10px}.track .art{width:40px;height:40px}.credits dl div{grid-template-columns:104px 1fr}}
+
+/* tempo: drag i reglaget för att ändra BPM på låten som spelas */
+.now{grid-template-columns:auto 1fr auto auto auto}
+.now .tb{height:36px;padding:0 12px;border:1px solid var(--hairline);border-radius:999px;font:500 11px/1 var(--f-mono);letter-spacing:.12em;color:var(--ink);white-space:nowrap;transition:border-color .6s}
+.now .tb:hover,.now .tb[aria-expanded="true"]{border-color:var(--gold)}
+.now .tb.changed{color:var(--gold)}
+.now .ti span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tempo{position:fixed;left:50%;bottom:88px;z-index:31;width:min(420px,calc(100% - 24px));transform:translate(-50%,12px);opacity:0;visibility:hidden;transition:opacity .4s,transform .4s,visibility .4s;padding:16px 18px 14px;border:1px solid var(--hairline);border-radius:22px;background:color-mix(in srgb,var(--ground-raised) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tempo.open{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.tempo .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tempo label{font:500 11px/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)}
+.tempo output{font:italic 500 28px/1 var(--f-display);color:var(--ink)}
+.tempo output small{font:500 11px/1 var(--f-mono);letter-spacing:.12em;margin-left:6px;color:var(--ink-muted);font-style:normal}
+.tempo input[type=range]{width:100%;margin:14px 0 6px;accent-color:var(--gold);height:28px}
+.tempo .ends{display:flex;justify-content:space-between;font:400 11px/1 var(--f-mono);color:var(--ink-muted)}
+.tempo .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.tempo .foot p{margin:0;font-size:13px;line-height:1.4;color:var(--ink-muted)}
+.tempo .rs{flex:none;height:32px;padding:0 14px;border:1px solid var(--hairline);border-radius:999px;font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.tempo .rs:hover{border-color:var(--gold)}
+@media(max-width:480px){.now .tm{display:none}.now{grid-template-columns:auto 1fr auto auto;gap:10px}.tempo{bottom:80px}}
+/* Flikar och fällning (7 dec 2026): skivorna ligger i två hyllor under flikar, och varje skiva och varje band är en rad som fälls ut.
+   Raden är en hårlinje, vredet en ring. Det som är stängt är helt dolt, och innehållet ritas först när raden öppnas. */
+.tabs{display:flex;gap:var(--s4);border-bottom:1px solid var(--hairline)}
+.tab{position:relative;display:inline-flex;align-items:baseline;gap:10px;min-height:48px;padding:14px 2px;font:500 12px/1.2 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap;transition:color .6s}
+.tab .n{font-size:11px;letter-spacing:.08em}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tab:hover,.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+@media(max-width:420px){.tabs{gap:var(--s3)}.tab{font-size:11px;letter-spacing:.1em;gap:7px}}
+.hylla{display:grid;min-width:0}
+.hylla[hidden],.fall[hidden]{display:none}
+.fall{display:flow-root;min-width:0}
+.skivrad,.bandrad{min-width:0;border-bottom:1px solid var(--hairline)}
+.sh,.bh{margin:0;font:inherit}
+.rygg,.band{position:relative;display:grid;column-gap:var(--s3);align-items:center;width:100%;text-align:left}
+.rygg{grid-template-columns:56px minmax(0,1fr) 28px;min-height:76px;padding:10px 4px}
+.rygg .mini{width:56px;height:56px;border-radius:2px;overflow:hidden}
+.rygg .mini svg{display:block;width:100%;height:100%}
+.rygg .mini .spin,.rygg .mini .breathe2,.rygg .mini .mane,.rygg .mini .flyt{animation:none}
+.rygg .t,.band .t{display:grid;gap:7px;min-width:0}
+.rygg .nm{font:italic 500 clamp(26px,4.4vw,36px)/1 var(--f-display);color:var(--ac);overflow-wrap:anywhere}
+/* i gryningen är skivans färg för blek mot den ljusa grunden: namnet på raden står i bläck */
+:root[data-theme="gryning"] .rygg .nm{color:var(--ink)}
+.rygg .meta,.band .n{font:500 11px/1.45 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)}
+.skivrad.open .rygg{grid-template-columns:minmax(0,1fr) 28px;min-height:52px}
+.skivrad.open .rygg :is(.mini,.st){display:none}
+.underskivor{margin:0 0 var(--s6);padding-left:var(--s3);border-left:1px solid var(--hairline)}.underskivor>.eyebrow{margin:0 0 var(--s2)}
+.skivrad.open .skivrad:not(.open) .rygg{grid-template-columns:56px minmax(0,1fr) 28px;min-height:76px}.skivrad.open .skivrad:not(.open) .rygg .mini{display:block}.skivrad.open .skivrad:not(.open) .rygg .st{display:inline}.skivrad.open .skivrad:not(.open) .rygg .nm{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+/* namnet står stort i skivans kort under raden: på raden göms det för ögat men finns kvar för skärmläsare */
+.skivrad.open .rygg .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skivrad .album{margin:var(--s3) 0 var(--s6)}
+.vred{position:relative;width:28px;height:28px;border:1px solid var(--hairline);border-radius:50%;justify-self:end;transition:border-color .6s}
+.vred::before,.vred::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.vred::after{transform:translate(-50%,-50%) rotate(90deg)}
+[aria-expanded="true"]>.vred::after{transform:translate(-50%,-50%)}
+.rygg:hover .vred,.rygg[aria-expanded="true"] .vred{border-color:var(--ac)}
+.band:hover .vred,.band[aria-expanded="true"] .vred{border-color:var(--c)}
+.bands{display:grid;border-top:1px solid var(--hairline)}
+.band{grid-template-columns:64px minmax(0,1fr) 28px;min-height:92px;padding:12px 4px}
+.band .badge{width:64px;height:64px;padding:5px;border-radius:50%;border:1px solid var(--hairline)}
+.band .nm{font:italic 500 clamp(32px,5.4vw,46px)/1 var(--f-display);color:var(--c);overflow-wrap:anywhere}
+.bandrad .fphoto{margin:var(--s2) 0 var(--s4)}
+.bdesc{font-size:clamp(17px,2.2vw,20px);line-height:1.5;max-width:56ch;margin:0 0 var(--s4)}
+.bandrad .people{margin-bottom:var(--s6)}
+@media(max-width:420px){.band{grid-template-columns:52px minmax(0,1fr) 28px}.band .badge{width:52px;height:52px}.rygg{grid-template-columns:48px minmax(0,1fr) 28px}.rygg .mini{width:48px;height:48px}.skivrad.open .skivrad:not(.open) .rygg{grid-template-columns:48px minmax(0,1fr) 28px}.rygg .meta,.band .n{letter-spacing:.1em}}
+.tracks .cdrubrik,.tdetail .cdrubrik{font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:var(--s4,1rem) 0 var(--s2,.4rem);list-style:none;font-weight:500}
+
+/* Frågor och svar och länkar till alla skivor och band, som vanlig HTML för sökmotorer och AI-sök (Mattias 2026-12-24).
+   Blocket skrivs av tools/vss-sidor/ai_sok.py. */
+.katalog{padding-bottom:var(--s6)}
+/* egen rubrikrad: sidans .sec-head visas först av skript, och det här ska synas även utan skript */
+.kat-huvud{display:grid;gap:var(--s3);margin-bottom:var(--s5)}
+.kat-fragor{display:grid;gap:var(--s4);margin:0 0 var(--s6);max-width:76ch}
+.kat-fragor dt{font:italic 500 clamp(22px,3vw,28px)/1.15 var(--f-display);color:var(--ink);margin:0 0 6px}
+.kat-fragor dd{margin:0;color:var(--ink-muted);font-size:17px;line-height:1.6}
+.kat-lankar{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid var(--hairline);padding-top:var(--s5)}
+.kat-lankar h3{font:500 12px/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 12px}
+.kat-lankar ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.kat-lankar li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:44px;padding:8px 0;border-bottom:1px solid var(--hairline)}
+.kat-lankar a{font:italic 500 20px/1.2 var(--f-display);color:var(--ink);text-decoration:none}
+.kat-lankar a:hover,.kat-lankar a:focus-visible{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.kat-lankar span{font:400 11px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+/* Skivkarusell ovanför hjälten (Mattias 2026-12-23): alla utgivna skivor, ett klick öppnar skivan med låtarna.
+   Glider långsamt framåt av sig själv, stannar vid pekare, fokus och beröring, och står still vid prefers-reduced-motion. */
+.karusell{position:relative;padding:84px 0 18px;background:var(--ground);border-bottom:1px solid var(--hairline)}
+.kar-topp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding-inline:24px}
+.kar-rubrik{font:500 12px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin:0;display:flex;align-items:center;gap:10px}
+.kar-rubrik::before{content:"";width:22px;height:2px;background:var(--gold)}
+.kar-paus{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--hairline);border-radius:999px;padding:7px 12px;cursor:pointer}
+.kar-paus:hover,.kar-paus:focus-visible{border-color:var(--gold)}
+.kar-paus[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ground)}
+.kar-ram{position:relative;display:flex;align-items:center}
+.kar-spar{list-style:none;margin:0;padding:6px 24px 10px;scroll-padding-inline:24px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.kar-spar::-webkit-scrollbar{display:none}
+.kar-spar li{flex:none;scroll-snap-align:start}
+.kar-skiva{display:flex;flex-direction:column;gap:8px;width:150px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.kar-skiva .kar-omslag{display:block;width:150px;height:150px;border-radius:6px;overflow:hidden;box-shadow:0 14px 30px -18px #000,0 0 0 1px var(--hairline);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.kar-skiva svg{display:block;width:100%;height:100%}
+/* omslagen rör sig som de stora omslagen (Mattias 2026-12-24). Pausknappen stannar även dem (WCAG 2.2.2) */
+.karusell:has(.kar-paus[aria-pressed="true"]) .kar-omslag *{animation-play-state:paused}
+.kar-skiva:hover .kar-omslag,.kar-skiva:focus-visible .kar-omslag{transform:translateY(-6px) rotate(-1.5deg) scale(1.03);box-shadow:0 24px 40px -20px #000,0 0 0 2px var(--gold)}
+.kar-skiva:focus-visible{outline:none}
+.kar-namn{font:italic 500 19px/1.1 var(--f-display);color:var(--ink)}
+.kar-info{font:500 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.kar-pil{flex:none;width:40px;height:40px;margin:0 6px;border-radius:50%;border:1px solid var(--hairline);background:color-mix(in srgb,var(--ground) 80%,transparent);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:none}
+.kar-pil:hover,.kar-pil:focus-visible{border-color:var(--gold);color:var(--gold)}
+@media(min-width:700px){.kar-pil{display:grid;place-items:center}.kar-topp{padding-inline:76px}}
+@media(min-width:860px){.karusell{padding-top:92px}.kar-skiva,.kar-skiva .kar-omslag{width:136px}.kar-skiva .kar-omslag{height:136px}}
+.karusell + .hero{min-height:0;padding-top:var(--s5)}
+/* rubriken får plats ovanför vecket även med karusellen ovanför */
+.karusell + .hero h1{font-size:clamp(56px,min(15vw,14svh),188px)}
+@media(prefers-reduced-motion:reduce){.kar-spar{scroll-behavior:auto}.kar-skiva .kar-omslag{transition:none}.kar-paus{display:none}}

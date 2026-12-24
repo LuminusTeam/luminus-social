@@ -11,7 +11,7 @@
 // Regler:
 //   Bara utgivna skivor ger bidrag. Sånger som spelas in redovisas för sig, under den person de är tillägnade.
 //   Teamsångerna: skivan säger att hela teamet sjunger med, så teamets medlemmar får rollen kör på sitt teams sång.
-//   Undantag: Mattias (verklig person), Virelai (står redan för texten) och de som kom till efter utgivningen.
+//   Undantag: Mattias (verklig person), Virelai (står inte för text eller musik, regel 23 dec 2026) och de som kom till efter utgivningen.
 //   I klotet får Mattias ingen båge, samma regel som i tools/relationer/bygg.py.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const PUB = path.join(__dirname, '..', '..', 'public'), las = f => fs.readFileSync(path.join(PUB, f), 'utf8');
@@ -33,26 +33,34 @@ const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const vem = n => { const x = pid[n] || tid[n]; if (!x) throw new Error('okänt namn på skivan: ' + n); return x; };
 
 /* roller på baksidan. lat: står också på varje låt. tek: gäller låtarna, men står bara på skivan. */
-const LAT = ['Text', 'Sång', 'Gästsång, baryton', 'Didgeridoo', 'Sitar', 'Bas och tabla', 'Harmonium', 'Producent'], TEK = ['Inspelning och mix', 'Redigering', 'Mastering'];
-const roller = SV.PERFORMERS.map(([r, v], n) => {
+const LAT = ['Text', 'Musik', 'Sång', 'Gästsång, baryton', 'Didgeridoo', 'Sitar', 'Bas och tabla', 'Harmonium', 'Gitarr och sång, alt', 'Gitarr och sång, baryton', 'Producent'], TEK = ['Inspelning och mix', 'Redigering', 'Mastering'];
+/* En skiva kan ha egen baksida (medv); annars gäller PERFORMERS. Rollerna är alla baksidors rader, PERFORMERS först, så att numren står still. */
+const roller = [], rnr = {};
+function roll([r, v], e) {
+  const k = r + '|' + v; if (rnr[k] != null) return rnr[k];
   const vilka = TEAM.people.filter(p => v.includes(p.name)).map(p => p.id); if (!vilka.length) throw new Error('ingen person för ' + r);
-  return { r: [r, EN.PERFORMERS[n][0]], vem: vilka, n: LAT.includes(r) ? 2 : TEK.includes(r) ? 1 : 0 };
-});
+  return (rnr[k] = roller.push({ r: [r, e[0]], vem: vilka, n: LAT.includes(r) ? 2 : TEK.includes(r) ? 1 : 0 }) - 1);
+}
+SV.PERFORMERS.forEach((p, n) => roll(p, EN.PERFORMERS[n]));
+const skivroller = {};
+SV.ALBUMS.forEach((a, n) => { const s = a.medv || SV.PERFORMERS, e = EN.ALBUMS[n].medv || EN.PERFORMERS; if (s.length !== e.length) throw new Error('baksidorna skiljer sig: ' + a.k); skivroller[a.k] = s.map((p, m) => roll(p, e[m])); });
 const KOR = ['Kör', 'Choir'];
 
 const latar = {}, skivor = [], latId = [];
-SV.SONGS.forEach((s, i) => { const v = vem(SV.DEDI[i][0]); latId[i] = 'lat-' + slug(s[0]) + '-' + v; });
+// samma sång i en ny version (Unplugged) får versionen i sitt id; de först utgivna behåller sina
+SV.SONGS.forEach((s, i) => { const v = vem(SV.DEDI[i][0]), id = 'lat-' + slug(s[0]) + '-' + v; latId[i] = latId.includes(id) ? id + '-' + slug(s[3]) : id; });
 SV.ALBUMS.forEach((a, n) => {
   if (!a.tracks.length) return;
   const b = EN.ALBUMS[n]; if (b.k !== a.k) throw new Error('skivorna har olika ordning');
   skivor.push({ k: a.k, id: 'skiva-' + a.k, namn: [a.name, b.name], kat: a.cat, status: [a.status, b.status], band: a.band || 'Solvarv', farg: a.ac, bild: '/img/skivor/' + a.k + '-v1.svg', spar: a.tracks.map(i => latId[i]) });
-  a.tracks.forEach((i, m) => { const s = SV.SONGS[i], e = EN.SONGS[i]; latar[latId[i]] = { t: s[0], te: e[0], v: s[2], bpm: s[1], ver: [s[3], e[3]], fil: '/audio/' + SV.FILES[i], s: a.k, nr: m + 1, till: vem(SV.DEDI[i][0]) }; });
+  a.tracks.forEach((i, m) => { const s = SV.SONGS[i], e = EN.SONGS[i]; latar[latId[i]] = { t: s[0], te: e[0], v: s[2], bpm: s[1], ver: [s[3], e[3]], fil: '/audio/' + SV.FILES[i], s: a.k, nr: m + 1, till: vem(SV.DEDI[i][0]), ...((a.leds || (a.egna || []).includes(i)) ? { led: 1 } : {}) }; });
 });
 
 const pers = {}; TEAM.people.forEach(p => { pers[p.id] = { sk: [], kor: [], till: [], vag: [] }; });
-skivor.forEach(a => { roller.forEach((r, n) => r.vem.forEach(p => { const l = pers[p].sk; let x = l.find(y => y[0] === a.k); if (!x) l.push(x = [a.k, []]); x[1].push(n); })); });
+skivor.forEach(a => { skivroller[a.k].forEach(n => roller[n].vem.forEach(p => { const l = pers[p].sk; let x = l.find(y => y[0] === a.k); if (!x) l.push(x = [a.k, []]); x[1].push(n); })); });
 for (const [id, l] of Object.entries(latar)) {
-  if (!l.till.startsWith('team-')) { pers[l.till].till.push(id); continue; }
+  // en sång som personen leder (julskivan, bandets egen sång) syns under skivan, inte som en sång till personen
+  if (!l.till.startsWith('team-')) { if (!l.led) pers[l.till].till.push(id); continue; }
   const namn = TEAM.teams.find(t => 'team-' + t.id === l.till).name;
   l.kor = TEAM.people.filter(p => p.teams.includes(namn) && p.id !== MS && !p.special && !EFTER_TEAMSANGERNA.includes(p.id)).map(p => p.id);
   l.kor.forEach(p => pers[p].kor.push(id));
@@ -82,14 +90,15 @@ function klot(f, L) {
   D.n = D.n.slice(0, kvar); D.e = D.e.filter(e => !slag.includes(e[3]) && e[0] < kvar && e[1] < kvar); D.grp = D.grp.filter(g => g[0] !== 'skiva');
   const N = D.n, ix = {}; N.forEach((n, i) => { ix[n.id] = i; }); const bas = N.length;
   const lagg = n => { ix[n.id] = N.push(n) - 1; };
-  skivor.forEach(a => lagg({ id: a.id, g: 'skiva', name: a.namn[L], p: null, kat: a.kat, st: a.status[L], band: a.band, img: a.bild, farg: a.farg, rol: roller.map(r => [r.r[L], r.vem.map(p => ix[p]), r.n]) }));
+  skivor.forEach(a => lagg({ id: a.id, g: 'skiva', name: a.namn[L], p: null, kat: a.kat, st: a.status[L], band: a.band, img: a.bild, farg: a.farg, rol: skivroller[a.k].map(n => roller[n]).map(r => [r.r[L], r.vem.map(p => ix[p]), r.n]) }));
   for (const [id, l] of Object.entries(latar)) {
     if (l.till.startsWith('team-')) lagg({ id, g: 'musik', name: l.t, p: null, ljud: l.fil, v: l.v });
     else if (ix[id] == null) { lagg({ id, g: 'musik', ny: 1, name: l.t, p: null, ljud: l.fil, v: l.v }); D.e.push([ix[l.till], ix[id], 1, 'lat', []]); } // utgiven efter att klotet byggdes
     N[ix[id]].nr = l.nr; if (L) N[ix[id]].te = l.te;
   }
   skivor.forEach(a => {
-    roller.flatMap(r => r.vem).filter((p, i, l) => l.indexOf(p) === i && p !== MS).forEach(p => D.e.push([ix[p], ix[a.id], 1, 'skiva', [], roller.filter(r => r.vem.includes(p)).map(r => r.r[L]).join(', ')]));
+    const R = skivroller[a.k].map(n => roller[n]);
+    R.flatMap(r => r.vem).filter((p, i, l) => l.indexOf(p) === i && p !== MS).forEach(p => D.e.push([ix[p], ix[a.id], 1, 'skiva', [], R.filter(r => r.vem.includes(p)).map(r => r.r[L]).join(', ')]));
     a.spar.forEach(s => D.e.push([ix[s], ix[a.id], 1, 'spar', []]));
   });
   for (const [id, l] of Object.entries(latar)) if (l.kor) { D.e.push([ix[l.till], ix[id], 1, 'teamlat', []]); l.kor.forEach(p => D.e.push([ix[p], ix[id], 1, 'kor', [], KOR[L]])); }

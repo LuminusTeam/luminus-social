@@ -1,0 +1,506 @@
+# Vreta Sound System
+
+> Vreta Sound System is a record label at Vreta in Uppland, Sweden, with 4 bands and 23 musicians: Solvarv, Karavanen, Ek & Lin and Leonid. The music is spiritual world, reggae and dub, gospel, acoustic, trance and techno. The label has 15 records in its catalogue, and 11 of them are released.
+
+Site: https://vretasound.com (Swedish) and https://vretasound.com/en (English).
+The bands, the musicians, the voices, the images and the recordings are AI-created, and the site labels them: Direction, Ideas, text and design by MS, editing and generation by AI. Vreta is a real place, and Mattias Seger, who is credited as executive producer, is a real person.
+The Swedish song and record titles are the official ones. English titles are translations.
+Song lyrics are on the page of each record that has songs (open "Lyrics" under a song). No lyrics are quoted in this file.
+
+## Questions and answers
+
+### What is Vreta Sound System?
+Vreta Sound System is a record label at Vreta in Uppland, Sweden, with 4 bands and 23 musicians: Solvarv, Karavanen, Ek & Lin and Leonid. The music is spiritual world, reggae and dub, gospel, acoustic, trance and techno. The label has 15 records in its catalogue, and 11 of them are released.
+
+### Is the music made with AI?
+Yes. The bands, the musicians, the voices, the images and the recordings are AI-created, and every page says so. The label reads: Direction, Ideas, text and design by MS, editing and generation by AI.
+
+### Which bands are on Vreta Sound System?
+Solvarv: Slow-pulse dub reggae. The signature sound that carries the evenings at Vreta. Called Husbandet until 22 December 2026. Karavanen: The world musicians who play with Solvarv in changing line-ups. Karavanen is Solvarv together with them. Ek & Lin: Acoustic guitar duo. Every acoustic guitar part in the music comes from here. Leonid: Melodic techno and trance. Teo mixes and records for all the bands.
+
+### Which records are released?
+Etern (VSS-001, Solvarv), Källan (VSS-002, Solvarv), Myceliet (VSS-003, Solvarv), Blomman (VSS-004, Solvarv), Lunden (VSS-005, Solvarv), Barken (VSS-006, Solvarv), Pollen (VSS-007, Solvarv), Teamsångerna (VSS-008, Solvarv), Ek & Lin (VSS-010, Ek & Lin), Tusen ljus (VSS-014, Ek & Lin) and Många själar (VSS-015, Karavanen).
+
+### Where can I listen?
+At vretasound.com. Every released record has its own page where its songs can be played, and the mixing desk lets you mix them yourself. It is free and needs no sign-in.
+
+## Bands
+
+- [Solvarv](https://vretasound.com/en/band/solvarv): Reggae and dub · Spiritual world. Slow-pulse dub reggae. The signature sound that carries the evenings at Vreta. Called Husbandet until 22 December 2026.
+  - [Callum Reid](https://vretasound.com/en/musiker/callum-reid): Didgeridoo. From Glasgow and Fremantle. Didgeridoo and circular breathing, but at home mostly Scottish folk and Australian rock.
+  - [Anjali Varma](https://vretasound.com/en/musiker/anjali-varma): Vocals and harmonium. From Västerås, roots in Kerala. Indian classical singing and Swedish jazz.
+  - [Arvid Lönn](https://vretasound.com/en/musiker/arvid-lonn): Sitar. From Sala, Västmanland. Hindustani classical music.
+  - [Lina Morales](https://vretasound.com/en/musiker/lina-morales): Bass and tabla. From Gävle, roots in Chile. Funk and Latin American rock.
+- [Karavanen](https://vretasound.com/en/band/karavanen): World music · Gospel · Spiritual world. The world musicians who play with Solvarv in changing line-ups. Karavanen is Solvarv together with them.
+  - [Ousmane Traoré](https://vretasound.com/en/musiker/ousmane-traore): Kora and vocals. From Ségou, Mali. Manding music, desert blues and the Swedish folk he hears in the tipi. Sings in a dark, storytelling register.
+  - [Grace Achieng Otieno](https://vretasound.com/en/musiker/grace-achieng-otieno): Nyatiti and vocals. From Kisumu, Kenya. Benga, ohangla and gospel. Sings with a warm, carrying alto-mezzo.
+  - [Shirin Rostami](https://vretasound.com/en/musiker/shirin-rostami): Kamancheh and daf. From Shiraz, Iran. Persian classical music, Sufi song and European baroque.
+  - [Raghav Iyer](https://vretasound.com/en/musiker/raghav-iyer): Bansuri and mridangam. From Chennai, India. Carnatic classical music, jazz and Bach.
+  - [Kenji Moriyama](https://vretasound.com/en/musiker/kenji-moriyama): Shakuhachi and taiko. From Kyoto, Japan. Honkyoku for shakuhachi, taiko and ambient. Plays solo or in ensemble.
+  - [Mere Tawhiri](https://vretasound.com/en/musiker/mere-tawhiri): Taonga pūoro and vocals. From Rotorua, Aotearoa. Waiata, taonga pūoro and Nordic ambient. Sings with a bright, clear voice.
+  - [Wilmer Huamán](https://vretasound.com/en/musiker/wilmer-huaman): Quena, zampoña and cajón. From Cusco, Peru. Andean music, huayno and cumbia.
+  - [Keola Kahananui](https://vretasound.com/en/musiker/keola-kahananui): Ukulele, pahu and vocals. From Hilo, Hawaii. Hawaiian music, reggae and Swedish pop. Sings with a bright, soft tenor.
+  - [Elle-Márjá Nutti](https://vretasound.com/en/musiker/elle-marja-nutti): Joik and goavddis. From Jokkmokk, Sápmi. Joik, Nordic folk and electronic ambient.
+  - [Zhou Yuting](https://vretasound.com/en/musiker/zhou-yuting): Guzheng and erhu. From Chengdu, China. Chinese classical music and Western classical music.
+  - [Nittaya Chaiyasit](https://vretasound.com/en/musiker/nittaya-chaiyasit): Ranat ek, khim and vocals. From Chiang Mai, Thailand. Lanna music from northern Thailand, Thai classical music and Swedish folk.
+  - [Thanakorn Saengthong](https://vretasound.com/en/musiker/thanakorn-saengthong): Khaen, phin and vocals. From Khon Kaen, Isan. Mor lam, luk thung and funk.
+  - [Batbayar Dorj](https://vretasound.com/en/musiker/batbayar-dorj): Khöömii, morin khuur and tovshuur. From Arkhangai, Mongolia. Throat singing, Mongolian folk and rock.
+  - [Oyunchimeg Tserendorj](https://vretasound.com/en/musiker/oyunchimeg-tserendorj): Polyphonic singing, urtyn duu and yatga. From Khovd, Mongolia. Urtyn duu, the long song, polyphonic singing and modern choral music.
+- [Ek & Lin](https://vretasound.com/en/band/ek-lin): Acoustic · Ballad · Blues. Acoustic guitar duo. Every acoustic guitar part in the music comes from here.
+  - [Elsa Rydén](https://vretasound.com/en/musiker/elsa-ryden): Guitar and vocals, alto. From Hudiksvall, Hälsingland. Hälsingland folk songs, American folk and fingerstyle blues. Sings in a husky, low alto.
+  - [Micke Strand](https://vretasound.com/en/musiker/micke-strand): Guitar and vocals, baritone. From Gothenburg, Majorna. Bossa nova, Swedish ballads, blues and americana. Sings in a soft, warm baritone close to the mic.
+- [Leonid](https://vretasound.com/en/band/leonid): Trance and techno. Melodic techno and trance. Teo mixes and records for all the bands.
+  - [Selma Ahmadi](https://vretasound.com/en/musiker/selma-ahmadi): Vocals and synths. From Örebro. Melodic techno, trance and experimental electronica. Sings in a bright, airy soprano over the synths.
+  - [Teo Lindberg](https://vretasound.com/en/musiker/teo-lindberg): DJ, producer and sound engineer. From Malmö. Techno, house and ambient. Rarely heard himself, but everywhere.
+  - [Marco Bautista](https://vretasound.com/en/musiker/marco-bautista): Vocals, baritone, and samplers. From The Philippines and Sweden. Trance, techno and soul. Sings in a deep, speaking baritone.
+
+## Records
+
+- [Etern](https://vretasound.com/en/skiva/etern): VSS-001, Solvarv, Released November 2026 · 6 songs. Air · patience · order as care · the red house · 65–72 BPM
+
+  Etern is the album about what holds things together. The team in the red house sets priorities, chooses direction and decides what is true about the method, and the songs move at the same slow pace: paths laid before anything else is built, breaths allowed to take their time and boundaries that protect what is still. The sound is air and depth, with long echoes and a bass that never hurries.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Stigen först (The Path First)](https://vretasound.com/en/lat/stigen-forst), 4:54, 66 BPM.
+    2. [Det långa andetaget (The Long Breath)](https://vretasound.com/en/lat/det-langa-andetaget), 5:14, 65 BPM.
+    3. [Lagens lugna ljus (The Calm Light of the Law)](https://vretasound.com/en/lat/lagens-lugna-ljus), 4:44, 65 BPM.
+    4. [Många själar (Many Souls)](https://vretasound.com/en/lat/manga-sjalar), 4:39, 72 BPM.
+    5. [Tråden som återvänder (The Thread That Returns)](https://vretasound.com/en/lat/traden-som-atervander), 4:31, 68 BPM.
+    6. [Den stilla kronan (The Quiet Crown)](https://vretasound.com/en/lat/den-stilla-kronan), 4:47, 65 BPM.
+
+- [Källan](https://vretasound.com/en/skiva/kallan): VSS-002, Solvarv, Released November 2026 · 6 songs. Earth and air · pattern · gentleness in truth · the studio · 62–73 BPM
+
+  Källan (The Spring) is the album about seeing what returns. The team in the studio measures, tests and looks for patterns, and Solvarv has given them songs about quiet moves, birds in formation and stars that answer the ground. It is the most listening album, clear as water rising from the rock, with words allowed to be air and a team that plays together towards the end.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Det tysta draget (The Quiet Move)](https://vretasound.com/en/lat/det-tysta-draget), 4:38, 62 BPM.
+    2. [Fåglarnas mönster (The Pattern of Birds)](https://vretasound.com/en/lat/faglarnas-monster), 4:51, 68 BPM.
+    3. [Mätt av stjärnor (Measured by Stars)](https://vretasound.com/en/lat/matt-av-stjarnor), 4:43, 65 BPM.
+    4. [Sannolikhetens trädgård (The Garden of Probability)](https://vretasound.com/en/lat/sannolikhetens-tradgard), 4:41, 70 BPM.
+    5. [Ordens luft (The Air of Words)](https://vretasound.com/en/lat/ordens-luft), 4:59, 66 BPM.
+    6. [Laget spelar (The Team Plays)](https://vretasound.com/en/lat/laget-spelar), 5:07, 73 BPM.
+
+- [Myceliet](https://vretasound.com/en/skiva/myceliet): VSS-003, Solvarv, Released November 2026 · 7 songs. Fire and earth · what carries · the kitchen · the limestone wall · 65–75 BPM
+
+  Myceliet (The Mycelium) is the album about what carries below the surface. The team by the limestone wall builds, stores, secures and ships, and they are also the ones who keep the kitchen warm. The songs have fire in them: guards who lay the table, sparks on wheels, dough rising in the dark and joints that hold in silence. It has the highest pulse of the three, yet it always lands in nothing being lost.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Vaktens eld (The Guard's Fire)](https://vretasound.com/en/lat/vaktens-eld), 4:24, 75 BPM.
+    2. [Gnistan på hjul (The Spark on Wheels)](https://vretasound.com/en/lat/gnistan-pa-hjul), 4:48, 72 BPM.
+    3. [Inget går förlorat (Nothing Is Lost)](https://vretasound.com/en/lat/inget-gar-forlorat), 4:59, 68 BPM.
+    4. [Det som jäser i mörkret (What Rises in the Dark)](https://vretasound.com/en/lat/det-som-jaser-i-morkret), 4:32, 71 BPM.
+    5. [Eld i veden (Fire in the Wood)](https://vretasound.com/en/lat/eld-i-veden), 4:47, 70 BPM.
+    6. [Sprickan där ljuset sover (The Crack Where the Light Sleeps)](https://vretasound.com/en/lat/sprickan-dar-ljuset-sover), 4:33, 65 BPM.
+    7. [Rytmen håller (The Rhythm Holds)](https://vretasound.com/en/lat/rytmen-haller), 4:54, 74 BPM.
+
+- [Blomman](https://vretasound.com/en/skiva/blomman): VSS-004, Solvarv, Released December 2026 · 11 songs. Water and air · form · the visible · the orangery · 65–75 BPM
+
+  Blomman (The Flower) is the album about what is seen. The team in the orangery designs flows, screens, reports and images, and the songs are about the handwriting of water, words in the hands and letters laid one at a time. The atmosphere is glass and grow-light, open and generous, with a harmonium that opens like a flower.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Vattnets handstil (The Handwriting of Water)](https://vretasound.com/en/lat/vattnets-handstil), 4:34, 71 BPM.
+    2. [Ord i händerna (Words in the Hands)](https://vretasound.com/en/lat/ord-i-handerna), 3:46, 72 BPM.
+    3. [Skålen och vinden (The Bowl and the Wind)](https://vretasound.com/en/lat/skalen-och-vinden), 3:56, 69 BPM.
+    4. [Bokstav för bokstav (Letter by Letter)](https://vretasound.com/en/lat/bokstav-for-bokstav), 4:49, 67 BPM.
+    5. [Öppen dörr (Open Door)](https://vretasound.com/en/lat/oppen-dorr), 3:53, 74 BPM.
+    6. [Nio rena former (Nine Pure Forms)](https://vretasound.com/en/lat/nio-rena-former), 3:54, 71 BPM.
+    7. [Gammalt virke, ny eld (Old Timber, New Fire)](https://vretasound.com/en/lat/gammalt-virke-ny-eld), 4:40, 65 BPM.
+    8. [Cirkeln utan stöd (The Circle Without Support)](https://vretasound.com/en/lat/cirkeln-utan-stod), 4:22, 75 BPM.
+    9. [Under isen (Under the Ice)](https://vretasound.com/en/lat/under-isen), 3:40, 66 BPM.
+    10. [Händerna vet (The Hands Know)](https://vretasound.com/en/lat/handerna-vet), 4:19, 68 BPM.
+    11. [Tidens baksida (The Back of Time)](https://vretasound.com/en/lat/tidens-baksida), 3:44, 68 BPM.
+
+- [Lunden](https://vretasound.com/en/skiva/lunden): VSS-005, Solvarv, Released December 2026 · 10 songs. Air and earth · learning · play · the tipi · 62–80 BPM
+
+  Lunden (The Grove) is the album about practising together. The team in the tipi works with learning, coaching and games, and the songs move like a walk: currents that carry, lanterns in the air and flocks that listen. It is the most playful album, with tabla as footsteps and choruses that invite more voices in.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Strömmen bär (The Current Carries)](https://vretasound.com/en/lat/strommen-bar), 3:44, 62 BPM.
+    2. [Den långa vandringen (The Long Walk)](https://vretasound.com/en/lat/den-langa-vandringen), 4:23, 72 BPM.
+    3. [Vinden före alla (The Wind Before Everyone)](https://vretasound.com/en/lat/vinden-fore-alla), 4:04, 78 BPM.
+    4. [Luft som leker (Air at Play)](https://vretasound.com/en/lat/luft-som-leker), 4:03, 80 BPM.
+    5. [Tråden i elden (The Thread in the Fire)](https://vretasound.com/en/lat/traden-i-elden), 3:50, 66 BPM.
+    6. [Jorden går i mål (The Earth Comes Home)](https://vretasound.com/en/lat/jorden-gar-i-mal), 4:00, 68 BPM.
+    7. [Samtal längs vattnet (Conversations by the Water)](https://vretasound.com/en/lat/samtal-langs-vattnet), 4:28, 68 BPM.
+    8. [Flocken lyssnar (The Flock Listens)](https://vretasound.com/en/lat/flocken-lyssnar), 4:56, 74 BPM.
+    9. [Lyktor i luften (Lanterns in the Air)](https://vretasound.com/en/lat/lyktor-i-luften), 4:48, 72 BPM.
+    10. [Himlen lyssnar (The Sky Listens)](https://vretasound.com/en/lat/himlen-lyssnar), 5:04, 70 BPM.
+
+- [Barken](https://vretasound.com/en/skiva/barken): VSS-006, Solvarv, Released December 2026 · 3 songs. Earth · review · care · the pond · 68–76 BPM
+
+  Barken (The Bark) is the album about protecting. The team by the pond reviews everything and lets nothing harmful through, and the songs are about fire keeping watch, many currents and cards turned face up. The sound is dense and grounded, like growth rings in oak: a short album with heavy bass and few words.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Många strömmar (Many Currents)](https://vretasound.com/en/lat/manga-strommar), 4:27, 72 BPM.
+    2. [Eld som håller vakt (Fire That Keeps Watch)](https://vretasound.com/en/lat/eld-som-haller-vakt), 4:00, 68 BPM.
+    3. [Vänd upp kortet (Turn Up the Card)](https://vretasound.com/en/lat/vand-upp-kortet), 4:28, 76 BPM.
+
+- [Pollen](https://vretasound.com/en/skiva/pollen): VSS-007, Solvarv, Released December 2026 · 13 songs. Fire and air · the story · the music · the gardens · 62–83 BPM
+
+  Pollen is the album about spreading. The team in the gardens meets the users, tells the story and makes the music, and this is where Solvarv's own songs live: a temple of air, the string that remembers, the spirit's ship and the current and the beat. It is the warmest album, with sunlight, bread and embers, and the highest pulse on the whole label.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Tempel av luft (Temple of Air)](https://vretasound.com/en/lat/tempel-av-luft), 4:25, 70 BPM.
+    2. [Strängen som minns (The String That Remembers)](https://vretasound.com/en/lat/strangen-som-minns), 5:10, 62 BPM.
+    3. [Andens skepp (The Spirit's Ship)](https://vretasound.com/en/lat/andens-skepp), 5:00, 80 BPM.
+    4. [Vind över vatten (Wind over Water)](https://vretasound.com/en/lat/vind-over-vatten), 4:49, 80 BPM.
+    5. [Cirkeln rymmer (The Circle Holds)](https://vretasound.com/en/lat/cirkeln-rymmer), 4:33, 66 BPM.
+    6. [Ljus i mörkrummet (Light in the Darkroom)](https://vretasound.com/en/lat/ljus-i-morkrummet), 4:05, 68 BPM.
+    7. [Eld på stigen (Fire on the Path)](https://vretasound.com/en/lat/eld-pa-stigen), 4:33, 78 BPM.
+    8. [Strömmen och slaget (The Current and the Beat)](https://vretasound.com/en/lat/strommen-och-slaget), 4:16, 83 BPM.
+    9. [Ordens jord (The Soil of Words)](https://vretasound.com/en/lat/ordens-jord), 3:59, 65 BPM.
+    10. [Bröd och glöd (Bread and Embers)](https://vretasound.com/en/lat/brod-och-glod), 4:49, 70 BPM.
+    11. [Öppna dörren (Open the Door)](https://vretasound.com/en/lat/oppna-dorren), 4:48, 83 BPM.
+    12. [Språng i luften (A Leap into the Air)](https://vretasound.com/en/lat/sprang-i-luften), 3:42, 82 BPM.
+    13. [Eld och fjäll (Fire and Fell)](https://vretasound.com/en/lat/eld-och-fjall), 4:29, 72 BPM.
+
+- [Teamsångerna](https://vretasound.com/en/skiva/teamsangerna): VSS-008, Solvarv, Released December 2026 · 7 songs. Seven teams · choir · full voice · 65–72 BPM
+
+  Teamsångerna (The Team Songs) is the album where every team has been given a song of its own. Here the whole team sings along: full voice in the choruses and a choir that grows towards the end. The songs travel from frost on the path to gold in the wind over the meadow, and each one carries traces of the team's own songs.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Himlen har tid (The Sky Has Time)](https://vretasound.com/en/lat/himlen-har-tid), 5:29, 65 BPM.
+    2. [Där vattnet kommer upp (Where the Water Comes Up)](https://vretasound.com/en/lat/dar-vattnet-kommer-upp), 4:50, 67 BPM.
+    3. [Det som växer under bordet (What Grows Under the Table)](https://vretasound.com/en/lat/det-som-vaxer-under-bordet), 4:41, 69 BPM.
+    4. [Allt slår ut (Everything Blooms)](https://vretasound.com/en/lat/allt-slar-ut), 5:00, 69 BPM.
+    5. [Träden som går (The Trees That Walk)](https://vretasound.com/en/lat/traden-som-gar), 5:03, 69 BPM.
+    6. [Under skalet glöder det (Under the Shell It Glows)](https://vretasound.com/en/lat/under-skalet-gloder-det), 4:44, 71 BPM.
+    7. [Guld i vinden (Gold in the Wind)](https://vretasound.com/en/lat/guld-i-vinden), 4:45, 72 BPM.
+
+- [Leonid](https://vretasound.com/en/skiva/leonid): VSS-009, Leonid, Recording now · 3 songs on the way. Leonid · the recording corner · the dance floor
+
+  Leonid will be the album about the three in the recording corner. Selma, Teo and Marco make melodic techno and trance, and Teo mixes for all the bands. Now each of them gets a song: about hearing the difference, about movement that carries and about who gets a place.
+
+  - Lyrics: Selma Ahmadi and Marco Bautista
+  - Music: Teo Lindberg, Selma Ahmadi and Marco Bautista
+  - Vocals and synths: Selma Ahmadi
+  - DJ, producer and sound engineer: Teo Lindberg
+  - Vocals, baritone, and samplers: Marco Bautista
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+
+- [Ek & Lin](https://vretasound.com/en/skiva/ek-lin): VSS-010, Ek & Lin, Released December 2026 · 16 songs. Ek & Lin · two guitars · the studio · 68–84 BPM
+
+  Ek & Lin is the album about the guitar duo in the studio. Elsa and Micke play acoustic, close to the microphone and facing each other. Ved och vind (Firewood and Wind) gathers fifteen of the team's songs, played unplugged before an audience on two guitars, and the band's own song, Tuned by Ear.
+
+  - Lyrics: Elsa Rydén and Micke Strand
+  - Music: Elsa Rydén and Micke Strand
+  - Guitar and vocals, alto: Elsa Rydén
+  - Guitar and vocals, baritone: Micke Strand
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Gnistan på hjul (The Spark on Wheels)](https://vretasound.com/en/lat/gnistan-pa-hjul-ek-lin), 4:20, 81 BPM.
+    2. [Språng i luften (A Leap into the Air)](https://vretasound.com/en/lat/sprang-i-luften-ek-lin), 3:39, 82 BPM.
+    3. [Strömmen och slaget (The Current and the Beat)](https://vretasound.com/en/lat/strommen-och-slaget-ek-lin), 3:34, 84 BPM.
+    4. [Vaktens eld (The Guard's Fire)](https://vretasound.com/en/lat/vaktens-eld-ek-lin), 4:22, 78 BPM.
+    5. [Eld på stigen (Fire on the Path)](https://vretasound.com/en/lat/eld-pa-stigen-ek-lin), 3:46, 78 BPM.
+    6. [Luft som leker (Air at Play)](https://vretasound.com/en/lat/luft-som-leker-ek-lin), 3:49, 80 BPM.
+    7. [Vind över vatten (Wind over Water)](https://vretasound.com/en/lat/vind-over-vatten-ek-lin), 3:31, 80 BPM.
+    8. [Rytmen håller (The Rhythm Holds)](https://vretasound.com/en/lat/rytmen-haller-ek-lin), 4:28, 74 BPM.
+    9. [Laget spelar (The Team Plays)](https://vretasound.com/en/lat/laget-spelar-ek-lin), 3:19, 76 BPM.
+    10. [Ord i händerna (Words in the Hands)](https://vretasound.com/en/lat/ord-i-handerna-ek-lin), 4:09, 74 BPM.
+    11. [Vinden före alla (The Wind Before Everyone)](https://vretasound.com/en/lat/vinden-fore-alla-ek-lin), 3:58, 78 BPM.
+    12. [Eld i veden (Fire in the Wood)](https://vretasound.com/en/lat/eld-i-veden-ek-lin), 4:20, 72 BPM.
+    13. [Eld och fjäll (Fire and Fell)](https://vretasound.com/en/lat/eld-och-fjall-ek-lin), 3:58, 72 BPM.
+    14. [Inget går förlorat (Nothing Is Lost)](https://vretasound.com/en/lat/inget-gar-forlorat-ek-lin), 4:26, 68 BPM.
+    15. [Öppna dörren (Open the Door)](https://vretasound.com/en/lat/oppna-dorren-ek-lin), 3:32, 83 BPM.
+    16. [Stämd efter gehör (Tuned by Ear)](https://vretasound.com/en/lat/stamd-efter-gehor), 4:01, 76 BPM.
+
+- [Karavanen](https://vretasound.com/en/skiva/karavanen): VSS-011, Karavanen, Recording now · 1 song on the way. Karavanen · fourteen musicians · the choir
+
+  Karavanen (The Caravan) will be the album about the fourteen world musicians who play with Solvarv. The first song is on its way, about how many voices become a single sound.
+
+  - Lyrics: Grace Achieng Otieno and Ousmane Traoré
+  - Music: Grace Achieng Otieno, Ousmane Traoré and Oyunchimeg Tserendorj
+  - Kora and vocals: Ousmane Traoré
+  - Nyatiti and vocals: Grace Achieng Otieno
+  - Kamancheh and daf: Shirin Rostami
+  - Bansuri and mridangam: Raghav Iyer
+  - Shakuhachi and taiko: Kenji Moriyama
+  - Taonga pūoro and vocals: Mere Tawhiri
+  - Quena, zampoña and cajón: Wilmer Huamán
+  - Ukulele, pahu and vocals: Keola Kahananui
+  - Joik and goavddis: Elle-Márjá Nutti
+  - Guzheng and erhu: Zhou Yuting
+  - Ranat ek, khim and vocals: Nittaya Chaiyasit
+  - Khaen, phin and vocals: Thanakorn Saengthong
+  - Khöömii, morin khuur and tovshuur: Batbayar Dorj
+  - Polyphonic singing, urtyn duu and yatga: Oyunchimeg Tserendorj
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+
+- [Myllan](https://vretasound.com/en/skiva/myllan): VSS-012, Solvarv, Recording now · 14 songs on the way. Earth · wood and stone · building slowly · the plot · 70–84 BPM
+
+  Myllan (The Soil) is the record about the place taking shape. Sixteen voices design, build and grow, and the songs move like a work crew on a plot: a hammer keeping time, water finding its way between the ponds and windows set in place one at a time. The sound is earth and wood, with acoustic guitar, nyckelharpa and a calm bass.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+
+- [Frukten](https://vretasound.com/en/skiva/frukten): VSS-013, Solvarv, Recording now · 20 songs on the way. Fire and air · clay, wool and oak · pictures that tell · the workshops · 76–96 BPM
+
+  Frukten (The Fruit) is the record about hands. Eighteen voices throw, weave, carve, paint and draw, and the songs sound like workshops: a lathe humming, a loom beating, brushes on lime and ink on paper. The sound is warm and close, with kalimba, cello, hand drums and plenty of room.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Vocals: Anjali Varma
+  - Guest vocals, baritone: Marco Bautista
+  - Didgeridoo: Callum Reid
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Harmonium: Anjali Varma
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg, in the recording corner of the studio
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+
+- [Tusen ljus](https://vretasound.com/en/skiva/tusen-ljus): VSS-014, Ek & Lin, Released December 2026 · double album · 14 songs. Ek & Lin · Christmas songs · two guitars · the Advent calendar · 56–96 BPM
+
+  A Thousand Lights (Tusen ljus) is Ek & Lin's Christmas album, a double album with the fourteen songs from Vreta's Advent calendar. Elsa and Micke take turns leading, on two acoustic guitars, and each song is a free interpretation of an old Christmas song. The first disc runs from the first light in the window to the rose by the gate, the second from the fire in the tipi to the dance around the table.
+
+  - Lyrics: Elsa Rydén and Micke Strand
+  - Music: Elsa Rydén and Micke Strand
+  - Guitar and vocals, alto: Elsa Rydén
+  - Guitar and vocals, baritone: Micke Strand
+  - Producer: Teo Lindberg
+  - Recording and mix: Teo Lindberg
+  - Editing: Teo Lindberg and Selma Ahmadi
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Illustration: Juno Takala
+  - Art direction: Vera Lindahl
+  - Photography: Ines Navarro
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Tusen ljus i Vreta (A Thousand Lights in Vreta)](https://vretasound.com/en/lat/tusen-ljus-i-vreta), 3:02, 81 BPM.
+    2. [Hosianna i snön (Hosanna in the Snow)](https://vretasound.com/en/lat/hosianna-i-snon), 2:22, 62 BPM.
+    3. [Månskära över Vreta (Crescent Moon over Vreta)](https://vretasound.com/en/lat/manskara-over-vreta), 3:52, 68 BPM.
+    4. [Skotta vägen fram (Shovel the Road Ahead)](https://vretasound.com/en/lat/skotta-vagen-fram), 3:58, 72 BPM.
+    5. [Lyktan vid dammen (The Lantern by the Pond)](https://vretasound.com/en/lat/lyktan-vid-dammen), 3:09, 68 BPM.
+    6. [Bjällror över Vreta (Sleigh Bells over Vreta)](https://vretasound.com/en/lat/bjallror-over-vreta), 3:07, 96 BPM.
+    7. [Rosen vid grinden (The Rose by the Gate)](https://vretasound.com/en/lat/rosen-vid-grinden), 3:33, 72 BPM.
+    8. [Kom till elden (Come to the Fire)](https://vretasound.com/en/lat/kom-till-elden), 3:03, 56 BPM.
+    9. [Spår i snön (Tracks in the Snow)](https://vretasound.com/en/lat/spar-i-snon), 3:40, 92 BPM.
+    10. [Jubel under stjärnorna (Jubilation under the Stars)](https://vretasound.com/en/lat/jubel-under-stjarnorna), 3:05, 96 BPM.
+    11. [Pynta Vreta (Deck Out Vreta)](https://vretasound.com/en/lat/pynta-vreta), 3:06, 96 BPM.
+    12. [Stalldrängens stjärna (The Stable Boy's Star)](https://vretasound.com/en/lat/stalldrangens-stjarna), 3:42, 56 BPM.
+    13. [Glädjen kommer hem (Joy Is Coming Home)](https://vretasound.com/en/lat/gladjen-kommer-hem), 3:45, 86 BPM.
+    14. [Dansa kring bordet (Dance Around the Table)](https://vretasound.com/en/lat/dansa-kring-bordet), 2:48, 96 BPM.
+
+- [Många själar](https://vretasound.com/en/skiva/manga-sjalar): VSS-015, Karavanen, Released December 2026 · 2 songs. Karavanen · single · A-side and B-side · heavy vintage gospel · call and choir · 65–71 BPM
+
+  Många själar (Many Souls) is the first single from Vreta Sound System: two songs from Etern in Karavanen's version, heavy vintage gospel over Solvarv's dub. Each song is a long version where two takes follow one another. The A-side is Many Souls, which Virelai describes as a crescendo around birth and union, in the great and in the small. The full moon lights up Vreta, the pond and life itself. The B-side is The Long Breath. Grace Achieng Otieno and Ousmane Traoré lead, the choir answers every line, and many souls become a single river.
+
+  - Lyrics: Anjali Varma and Marco Bautista
+  - Music: Callum Reid, Anjali Varma, Arvid Lönn and Lina Morales
+  - Adaptation for call and choir: Grace Achieng Otieno, Ousmane Traoré and Oyunchimeg Tserendorj
+  - Lead vocals, alto: Grace Achieng Otieno
+  - Lead vocals, baritone: Ousmane Traoré
+  - Choir leader and vocal arrangement: Oyunchimeg Tserendorj
+  - Choir: Mere Tawhiri, Keola Kahananui, Elle-Márjá Nutti, Nittaya Chaiyasit, Thanakorn Saengthong, Batbayar Dorj and Anjali Varma
+  - Handclaps, tambourine and stomps: Raghav Iyer, Wilmer Huamán and Kenji Moriyama
+  - Hammond organ and piano: Selma Ahmadi
+  - Sitar: Arvid Lönn
+  - Bass and tabla: Lina Morales
+  - Didgeridoo: Callum Reid
+  - Harmonium: Anjali Varma
+  - Producer, recording and mix: Teo Lindberg
+  - Mastering: Teo Lindberg
+  - Cover and graphic design: Henrik Nyman
+  - Art direction: Vera Lindahl
+  - Executive producer: Mattias Seger
+  - Songs:
+    1. [Många själar, heavy vintage (Many Souls, Heavy Vintage)](https://vretasound.com/en/lat/manga-sjalar-heavy-vintage), 9:17, 71 BPM.
+    2. [Det långa andetaget, heavy vintage (The Long Breath, Heavy Vintage)](https://vretasound.com/en/lat/det-langa-andetaget-heavy-vintage), 8:53, 65 BPM.
+
+## More
+
+- [All records](https://vretasound.com/en/skiva)
+- [All bands](https://vretasound.com/en/band)
+- [All musicians](https://vretasound.com/en/musiker)
+- [The mixing desk](https://vretasound.com/en/mixer): mix the songs yourself
+- [Sitemap](https://vretasound.com/sitemap-vretasound.xml)
+- [Swedish version](https://vretasound.com/)
+
+Direction, Ideas, text and design by MS, editing and generation by AI

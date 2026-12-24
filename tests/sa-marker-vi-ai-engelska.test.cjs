@@ -1,6 +1,7 @@
 // F94: engelsk sammanfattning på "Så märker vi AI" (Produktrytm 2026-12-04 avsnitt 4, överförd 2026-12-07).
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
 const fs = require('fs');
+const utanSeo = require('./seo-block.cjs');
 const SIG = 'Direction, Ideas, text and design by MS, editing and generation by AI';
 const OPEN = '<section lang="en" aria-labelledby="in-english">';
 const LANK = '<a href="#in-english" hreflang="en" lang="en">Summary in English</a>';
@@ -24,7 +25,7 @@ function kontroll(html) {
   r.datum = html.includes('datetime="2026-12-07"') && html.includes('7 december 2026');
   return r;
 }
-const html = fs.readFileSync('public/sa-marker-vi-ai.html', 'utf8');
+const html = utanSeo(fs.readFileSync('public/sa-marker-vi-ai.html', 'utf8'));
 const ut = kontroll(html);
 const a = html.indexOf(OPEN), b = html.indexOf('</section>', a) + '</section>'.length;
 const varianter = [
