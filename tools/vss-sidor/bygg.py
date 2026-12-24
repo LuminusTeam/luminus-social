@@ -590,7 +590,16 @@ class Bygge:
         vag, skivvag = sida(sp, 'lat', s), sida(sp, 'skiva', ss)
         manad = (lambda d: f"{int(d[2])} {T['manader'][int(d[1]) - 1]} {d[0]}")(a['utdatum'].split('-')) if a['utdatum'] else ''
         credits = ''.join(f'<div><dt>{e(c["roll"])}</dt><dd>{self.lanka(sp, c["namn"])}</dd></div>' for c in a['credits'])
-        vem = f'{e(T["tillagnad"])} {t["vemHTML"]}' if t['vem'] else ''
+        # samma rad som på skivsidan: den som leder sången är inte den som den är tillägnad, och julsångerna säger
+        # vilken sång de tolkar (Barken 2026-12-24)
+        vem = (f'{t["vemHTML"]} {e(T["leds_av"])}' if t['leder'] else f'{e(T["tillagnad"])} {t["vemHTML"]}') if t['vem'] else ''
+        if t['efter']:
+            vem += f' · {e(T["efter"])} {e(t["efter"])}'
+        # noten om textversionen står i skivans detaljer, en <details> per sång i samma ordning som spåren
+        delar = re.findall(r'<details>.*?</details>', a['detaljer'], re.S)
+        assert len(delar) == len(a['tracks']), a['name']
+        not_ = re.search(r'<p class="lnote">.*?</p>', delar[n], re.S)
+        not_html = not_.group(0) if not_ else ''
         andra = a['tracks'][1 - n] if singel and len(a['tracks']) == 2 else None
         andra_html = ''
         if andra:
@@ -616,7 +625,7 @@ class Bygge:
     <p class="eyebrow"><b>{e(sidnamn)} · {e(a['cat'])}</b> · <a href="{sida(sp, 'band', bs)}">{e(bandnamn)}</a> · Vreta Sound System</p>
     <h1 class="lp-albumnamn">{e(t['titel'])}</h1>
     <p class="status">{fakta}</p>
-    <p class="atmo">{e(om)}</p>
+    {f'<p class="atmo">{e(om)}</p>' if om else ''}
     <p class="atmo-tags">{vem}</p>
     <div class="lp-latspel"><audio class="lp-ljud" controls preload="none" src="/audio/{e(t['fil'])}" aria-label="{e(T['lyssna'])}: {e(t['titel'])}"><a href="/audio/{e(t['fil'])}">{e(t['titel'])}</a> – {e(T['ingen_ljud'])}</audio></div>
     <p class="lp-mer"><a href="{skivvag}">{e(skivlank)}</a></p>
@@ -624,7 +633,7 @@ class Bygge:
 </div></div></section>
 <section class="wrap lp-sek"><div class="lp-latkort"><div class="liner lp-liner lp-album">
   <div class="credits"><h2 class="lp-h2">{e(T['medverkande'])}</h2><dl>{credits}</dl>{samma}<p class="fine">{a['fine']}</p></div>
-  <div class="tdetail"><h2 class="lp-h2">{e(T['texten'])}</h2><p class="q">”{e(t['wis'])}”</p><div class="lyr">{t['lyr']}</div></div>
+  <div class="tdetail"><h2 class="lp-h2">{e(T['texten'])}</h2><p class="q">”{e(t['wis'])}”</p><div class="lyr">{t['lyr']}</div>{not_html}</div>
 </div></div></section>
 </article>
 {andra_html}

@@ -64,6 +64,23 @@ function kontroll(sidor0, huvud) {
       && h.includes('href="' + skiva + '"') && h.includes('class="lyr"') && /property="og:type" content="music\.song"/.test(h)
       && (sidor[skiva.replace('/vreta-sound-system', '')] || '').includes('href="/vreta-sound-system' + v + '"');
   });
+  // sångens sida säger samma sak som skivsidan om vem som leder eller tillägnas, vilken sång som tolkas och om texten
+  // är en tidigare version (Barken 2026-12-24: 30 sidor sa "Tillägnad" om den som leder)
+  let jamforda = 0, noter = 0;
+  r.sammaSomSkivsidan = Object.entries(sidor).filter(([v]) => /\/skiva\/./.test(v)).every(([, h]) => {
+    const li = [...h.matchAll(/<li class="lp-lat" id="lat-\d+"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    const det = [...h.matchAll(/<details>[\s\S]*?<\/details>/g)].map((m) => m[0]);
+    if (li.length !== det.length) return false;
+    return li.every((x, n) => {
+      const vem = (x.match(/<span class="lp-vem">([\s\S]*?)<\/span><\/span><span class="d">/) || [])[1];
+      const till = (x.match(/<p class="lp-mer lp-latlank"><a href="\/vreta-sound-system((?:\/en)?\/lat\/[a-z0-9-]+)"/) || [])[1];
+      const sang = sidor[till];
+      if (vem === undefined || !sang) return false;
+      const note = (det[n].match(/<p class="lnote">[\s\S]*?<\/p>/) || [''])[0];
+      jamforda++; if (note) noter++;
+      return sang.includes('<p class="atmo-tags">' + vem + '</p>') && (note ? sang.includes(note) : !sang.includes('class="lnote"'));
+    });
+  }) && jamforda >= 190 && noter >= 16;
   r.latarnaGarAttSpela = Object.entries(sidor).filter(([v]) => /\/(skiva|lat)\/./.test(v)).every(([, h]) => {
     const src = [...h.matchAll(/<audio[^>]+src="(\/audio\/[^"]+)"/g)].map((m) => m[1]);
     return src.every((s) => fs.existsSync(path.join(PUB, decodeURIComponent(s))));
@@ -111,6 +128,9 @@ function kontroll(sidor0, huvud) {
   const med = (v, fn) => ({ ...sidor, [v]: fn(sidor[v]) });
   const fel = [
     [{ ...sidor, '/en/band/leonid': null }, huvud],
+    [med('/lat/tusen-ljus-i-vreta', (h) => h.replace(/(<p class="atmo-tags">)[\s\S]*?<\/p>/, '$1Tillägnad Elsa Rydén</p>')), huvud],
+    [med('/en/lat/ordens-luft', (h) => h.replace(/<p class="lnote">[\s\S]*?<\/p>/, '')), huvud],
+    [med('/lat/stigen-forst', (h) => h.replace('<div class="lyr">', '<p class="lnote">x</p><div class="lyr">')), huvud],
     [med('/skiva/etern', (h) => h.replace('<link rel="canonical" href="https://vretasound.com/skiva/etern">', '<link rel="canonical" href="https://vretasound.com/vreta-sound-system/skiva/etern">')), huvud],
     [med('/en/musiker/callum-reid', (h) => h.replace('hreflang="sv" href="https://vretasound.com/musiker/callum-reid"', 'hreflang="sv" href="https://vretasound.com/"')), huvud],
     [med('/skiva/barken', (h) => h.replace(/src="\/audio\/[^"]+"/, 'src="/audio/finns-inte.mp3"')), huvud],
