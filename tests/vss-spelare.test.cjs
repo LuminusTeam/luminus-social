@@ -27,7 +27,7 @@ function kontroll(f) {
     .every((x) => f.js.includes(x)) && /\.spanel\[hidden\]\{display:none\}/.test(f.css);
   // 4. spelsymbolen: ritas på låtens bild, och ett tryck på den spelar direkt utan att raden också lägger låten i kön
   r.spelsymbol = /\.spelare-pa \.track\.song \.art::after\{/.test(f.css) && /\.track\.song\[data-state="playing"\] \.art::after/.test(f.css)
-    && /closest\("\.track\.song\[data-i\] \.art"\)[\s\S]{0,120}e\.preventDefault\(\); e\.stopPropagation\(\);/.test(f.js)
+    && f.js.includes('closest(".track.song[data-i] .art"); if(!a) return;\n    e.preventDefault(); e.stopPropagation();')
     && /\.lp-spelare-pa \.lp-lat \.lp-track \.art::after\{/.test(f.lcss) && f.ljs.includes('if(e.target.closest(".art")){');
   // två snabba tryck på symbolen pausar inte, och på smal skärm stängs panelen innan tempot öppnas (Barken 2026-12-24)
   r.tvaTryckPaSymbolen = f.js.includes('if(Date.now() < sparr) return;') && f.js.includes('sparr = Date.now() + 500; direkt(i);')
@@ -58,7 +58,7 @@ const fel = [
   { ...f, sv: f.sv.replace('<script src="/vreta-sound-system/spelare.js" defer></script>', '') },
   { ...f, en: f.en.replace('  document.dispatchEvent(new CustomEvent("vss-spelare"));\n', '') },
   { ...f, js: f.js.replace(/data-bort/g, 'data-x') },
-  { ...f, js: f.js.replace('e.preventDefault(); e.stopPropagation();', '') },
+  { ...f, js: f.js.replace('if(!a) return;\n    e.preventDefault(); e.stopPropagation();', 'if(!a) return;') },
   { ...f, lcss: f.lcss.replace(/\.radspelare\{display:grid/, '.x{display:grid') },
   { ...f, ljs: f.ljs.replace('if(lat[nu].k.nextElementSibling !== rs) lat[nu].k.after(rs);', '') },
   { ...f, sv: f.sv.replace('audio.preload = "metadata"', 'audio.preload = "auto"') },
