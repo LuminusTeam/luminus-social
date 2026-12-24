@@ -149,3 +149,17 @@ body.lp-har-spelare{padding-bottom:120px}
 
 /* framsidan bestämmer höjden när den visas (samma rättning som på huvudsidan); utan skript står båda sidorna under varandra */
 .lp-vand.kan-vandas:not(.flipped) .back{position:absolute;inset:0;overflow:hidden}
+
+/* spelsymbol på sångens bild och kontroller under sången som spelas (Mattias 2026-12-24); utan skript har varje sång sin egen spelare */
+.lp-spelare-pa .lp-lat .lp-track .art{position:relative}
+.lp-spelare-pa .lp-lat .lp-track .art::after{content:"";position:absolute;inset:0;margin:auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(244,237,224,.7);
+  background:rgba(13,10,24,.66) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F4EDE0' d='M9 6v12l10-6z'/%3E%3C/svg%3E") center/16px no-repeat}
+.lp-spelare-pa .lp-lat.spelar .lp-track .art::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F4EDE0' d='M7 6h4v12H7zM13 6h4v12h-4z'/%3E%3C/svg%3E")}
+.radspelare{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 6px 10px;border-bottom:1px solid var(--hairline);background:color-mix(in srgb,var(--ac,var(--gold)) 6%,transparent)}
+.radspelare button{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--hairline);border-radius:50%;color:var(--ink);background:none;cursor:pointer}
+.radspelare button:hover,.radspelare button:focus-visible{border-color:var(--gold)}
+.radspelare svg{width:18px;height:18px;fill:currentColor;display:block}
+.radspelare .rs-pp{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.radspelare input{width:100%;min-width:0;height:24px;margin:0;accent-color:var(--ac,var(--gold))}
+.radspelare .rs-tid{font:400 12px/1 var(--f-mono);color:var(--ink-muted);white-space:nowrap}
+@media(max-width:520px){.radspelare{grid-template-columns:auto auto auto minmax(0,1fr)}.radspelare input{grid-column:1/-1;grid-row:2}.radspelare .rs-tid{justify-self:end}}

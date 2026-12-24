@@ -37,9 +37,9 @@
   if(!rader.length) return;
   var en = /^en/i.test(document.documentElement.lang || "");
   var T = en
-    ? {hjalp: "Tap a song once to add it to the queue. Tap twice to play it right away. Hold to share or react.", nu: "Playing now", paus: "Paused", ko: "In queue", spela: "Play", pausa: "Pause", nasta: "Next song", spelare: "Player", tid: "Position in the song",
+    ? {forra: "Previous song", kontroller: "Playback: ", hjalp: "Tap the play symbol to play a song right away. Tap a song once to add it to the queue. Tap twice to play it right away. Hold to share or react.", nu: "Playing now", paus: "Paused", ko: "In queue", spela: "Play", pausa: "Pause", nasta: "Next song", spelare: "Player", tid: "Position in the song",
        lagd: " added to the queue", bort: " removed from the queue", spelas: "Playing ", tom: "Nothing in the queue", iko: function(n){ return n === 1 ? "1 song in the queue" : n + " songs in the queue"; }, tang: " Shift and Enter plays it right away."}
-    : {hjalp: "Tryck en gång på en sång för att lägga den i kön. Tryck två gånger för att spela den direkt. Håll kvar för att dela eller reagera.", nu: "Spelas nu", paus: "Pausad", ko: "I kö", spela: "Spela", pausa: "Pausa", nasta: "Nästa sång", spelare: "Spelare", tid: "Plats i sången",
+    : {forra: "Föregående sång", kontroller: "Uppspelning: ", hjalp: "Tryck på spelsymbolen för att spela en sång direkt. Tryck en gång på en sång för att lägga den i kön. Tryck två gånger för att spela den direkt. Håll kvar för att dela eller reagera.", nu: "Spelas nu", paus: "Pausad", ko: "I kö", spela: "Spela", pausa: "Pausa", nasta: "Nästa sång", spelare: "Spelare", tid: "Plats i sången",
        lagd: " ligger i kön", bort: " är borttagen ur kön", spelas: "Spelar ", tom: "Inget i kön", iko: function(n){ return n === 1 ? "1 sång i kön" : n + " sånger i kön"; }, tang: " Skift och Enter spelar den direkt."};
   var ljud = new Audio(); ljud.preload = "none";
   var lat = rader.map(function(li, n){
@@ -60,15 +60,33 @@
   document.body.appendChild(bar);
   var bSpela = bar.querySelector('[data-sp="spela"]'), bTitel = bar.querySelector("b"), bInfo = bar.querySelector("span"), bTid = bar.querySelector(".lp-sp-tid");
   function sag(t){ rost.textContent = ""; setTimeout(function(){ rost.textContent = t; }, 30); }
+  /* Kontroller under sången som spelas (Mattias 2026-12-24): föregående, spela eller pausa, nästa, plats i sången och tid. */
+  var IK = {spela: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', pausa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+            forra: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>', nasta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>'};
+  var rs = document.createElement("div"); rs.className = "radspelare lp-radspelare"; rs.setAttribute("role", "group");
+  rs.innerHTML = '<button type="button" data-rs="forra" aria-label="' + T.forra + '">' + IK.forra + '</button><button type="button" class="rs-pp" data-rs="pp"></button>'
+    + '<button type="button" data-rs="nasta" aria-label="' + T.nasta + '">' + IK.nasta + '</button>'
+    + '<input type="range" min="0" max="1000" step="1" value="0" aria-label="' + T.tid + '"><span class="rs-tid">0:00 / 0:00</span>';
+  var rsTid = rs.querySelector("input"), rsText = rs.querySelector(".rs-tid"), rsPp = rs.querySelector(".rs-pp");
+  var klocka = function(x){ return isFinite(x) ? Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0") : "0:00"; };
+  function forra(){ if(nu < 0) return; if(ljud.currentTime > 3 || nu === 0){ ljud.currentTime = 0; return; } spela(nu - 1); }
+  rs.addEventListener("click", function(e){
+    var b = e.target.closest("[data-rs]"); if(!b) return;
+    if(b.dataset.rs === "nasta") nasta(); else if(b.dataset.rs === "forra") forra(); else if(ljud.paused) ljud.play(); else ljud.pause();
+  });
+  rsTid.addEventListener("input", function(){ if(ljud.duration) ljud.currentTime = ljud.duration * rsTid.value / 1000; });
   function rita(){
     lat.forEach(function(l, n){
       var p = ko.indexOf(n), t = n === nu ? (ljud.paused ? T.paus : T.nu) : p >= 0 ? T.ko + " · " + (p + 1) : "";
       l.m.textContent = t; l.m.hidden = !t;
-      l.li.classList.toggle("spelas", n === nu); l.li.classList.toggle("iko", p >= 0);
+      l.li.classList.toggle("spelas", n === nu); l.li.classList.toggle("iko", p >= 0); l.li.classList.toggle("spelar", n === nu && !ljud.paused);
       if(n === nu) l.k.setAttribute("aria-current", "true"); else l.k.removeAttribute("aria-current");
     });
     bar.hidden = nu < 0; document.body.classList.toggle("lp-har-spelare", nu >= 0);
     if(nu >= 0){
+      if(lat[nu].k.nextElementSibling !== rs) lat[nu].k.after(rs);
+      rs.setAttribute("aria-label", T.kontroller + lat[nu].titel);
+      rsPp.innerHTML = ljud.paused ? IK.spela : IK.pausa; rsPp.setAttribute("aria-label", ljud.paused ? T.spela : T.pausa);
       bTitel.textContent = lat[nu].titel; bInfo.textContent = ko.length ? T.iko(ko.length) : T.tom;
       bSpela.textContent = ljud.paused ? "▶" : "❚❚"; bSpela.setAttribute("aria-label", ljud.paused ? T.spela : T.pausa);
     }
@@ -95,6 +113,8 @@
   lat.forEach(function(l, n){
     l.k.addEventListener("click", function(e){
       if(e.target.closest("a")) return;
+      // spelsymbolen på sångens bild spelar direkt, eller pausar sången som spelas (Mattias 2026-12-24)
+      if(e.target.closest(".art")){ if(vantar){ clearTimeout(vantar); vantar = null; } if(n === nu){ if(ljud.paused) ljud.play(); else ljud.pause(); } else spela(n); return; }
       if(vantar && vantarPa === n){ clearTimeout(vantar); vantar = null; spela(n); return; }   // andra trycket: spela direkt
       if(vantar){ clearTimeout(vantar); ettTryck(vantarPa); }
       vantarPa = n; vantar = setTimeout(function(){ vantar = null; ettTryck(n); }, 450);
@@ -110,7 +130,11 @@
     if(b.dataset.sp === "nasta") nasta(); else if(ljud.paused) ljud.play(); else ljud.pause();
   });
   bTid.addEventListener("input", function(){ if(ljud.duration) ljud.currentTime = ljud.duration * bTid.value / 1000; });
-  ljud.addEventListener("timeupdate", function(){ if(ljud.duration && document.activeElement !== bTid) bTid.value = Math.round(1000 * ljud.currentTime / ljud.duration); });
+  ljud.addEventListener("timeupdate", function(){
+    if(!ljud.duration) return; var v = Math.round(1000 * ljud.currentTime / ljud.duration);
+    if(document.activeElement !== bTid) bTid.value = v; if(document.activeElement !== rsTid) rsTid.value = v;
+    rsText.textContent = klocka(ljud.currentTime) + " / " + klocka(ljud.duration);
+  });
   ["play", "pause"].forEach(function(h){ ljud.addEventListener(h, rita); });
   ljud.addEventListener("ended", nasta);
 })();
