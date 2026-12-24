@@ -29,6 +29,10 @@ function kontroll(f) {
   r.spelsymbol = /\.spelare-pa \.track\.song \.art::after\{/.test(f.css) && /\.track\.song\[data-state="playing"\] \.art::after/.test(f.css)
     && /closest\("\.track\.song\[data-i\] \.art"\)[\s\S]{0,120}e\.preventDefault\(\); e\.stopPropagation\(\);/.test(f.js)
     && /\.lp-spelare-pa \.lp-lat \.lp-track \.art::after\{/.test(f.lcss) && f.ljs.includes('if(e.target.closest(".art")){');
+  // två snabba tryck på symbolen pausar inte, och på smal skärm stängs panelen innan tempot öppnas (Barken 2026-12-24)
+  r.tvaTryckPaSymbolen = f.js.includes('if(Date.now() < sparr) return;') && f.js.includes('sparr = Date.now() + 500; direkt(i);')
+    && (f.ljs.match(/if\(Date\.now\(\) < sparr\) return;/g) || []).length === 2 && f.ljs.includes('sparr = Date.now() + 500; spela(n);');
+  r.tempoBakomPanelen = /if\(matchMedia\("\(max-width:700px\)"\)\.matches\) oppna\(false\);\s*setTimeout\(function\(\)\{ \$\("#tb"\)\.click\(\); \}, 0\);/.test(f.js);
   // 5. kontroller under låten som spelas, på huvudsidan och på landningssidorna
   r.kontrollerUnderLaten = f.js.includes('if(el.nextElementSibling !== rad) el.after(rad);') && f.ljs.includes('if(lat[nu].k.nextElementSibling !== rs) lat[nu].k.after(rs);')
     && [f.css, f.lcss].every((c) => /\.radspelare\{display:grid/.test(c));
@@ -61,6 +65,9 @@ const fel = [
   { ...f, vercel: { ...f.vercel, headers: f.vercel.headers.filter((h) => h.source !== '/audio/(.*)') } },
   { ...f, sv: f.sv.replace('tryckI = i; tryckT = setTimeout(() => { tryckT = 0; ettTryck(i); }, 450);', 'play(i);') },
   { ...f, en: f.en.replace('Tap the play symbol to play a song right away.', '') },
+  { ...f, js: f.js.replace('sparr = Date.now() + 500; direkt(i);', 'direkt(i);') },
+  { ...f, ljs: f.ljs.replace('sparr = Date.now() + 500; spela(n);', 'spela(n);') },
+  { ...f, js: f.js.replace('if(matchMedia("(max-width:700px)").matches) oppna(false);', '') },
 ];
 ut.testetFangar = fel.every((x) => !Object.values(kontroll(x)).every(Boolean));
 ut.ok = Object.values(ut).every(Boolean);

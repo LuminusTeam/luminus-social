@@ -34,7 +34,8 @@
   var spelaPaus = function(){ cancelAnimationFrame(fadeRaf); audio.muted = false; audio.volume = 1; $("#pp").click(); };
   var gaNasta = function(){ $("#nx").click(); };
   /* föregående: börjar om sången om den har gått mer än tre sekunder, annars den som spelades före */
-  var historia = [], senast = -1, bakat = false;
+  var historia = [], senast = -1, bakat = false, hordes = false;   // hordes: sången har faktiskt spelat, inte bara legat redo
+  audio.addEventListener("playing", function(){ hordes = true; });
   function gaForra(){
     if(cur < 0) return;
     if(audio.currentTime > 3 || !historia.length){ audio.currentTime = 0; return; }
@@ -45,8 +46,17 @@
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest(".track.song[data-i] .art"); if(!a) return;
     e.preventDefault(); e.stopPropagation();
+    if(Date.now() < sparr) return;
     var i = +a.closest(".track.song").dataset.i;
-    if(i === cur) spelaPaus(); else direkt(i);
+    if(i === cur) spelaPaus(); else { sparr = Date.now() + 500; direkt(i); }
+  }, true);
+  /* två snabba tryck på symbolen ska spela, inte spela och sedan pausa. Kontrollerna flyttar sig dessutom när låten
+     byts, så det andra trycket kan hamna på en annan rad eller på kontrollerna: en halv sekund tas inget sådant tryck emot */
+  var sparr = 0;
+  document.addEventListener("click", function(e){
+    if(Date.now() >= sparr || !e.target.closest) return;
+    if(e.target.closest(".track.song[data-i] .art")) return;   // sköts ovan
+    if(e.target.closest(".track.song[data-i], .radspelare")){ e.preventDefault(); e.stopPropagation(); }
   }, true);
 
   /* ---- 5. kontroller under låten som spelas */
@@ -124,7 +134,11 @@
     var v = b.dataset.rs;
     if(v === "pp") spelaPaus(); else if(v === "nasta") gaNasta(); else if(v === "forra") gaForra();
     else if(v === "tom"){ ko.length = 0; mark(); if(typeof koSag === "function") koSag(T.tomd); $(".sp-stang", panel).focus({preventScroll: true}); }
-    else if(v === "tempo") setTimeout(function(){ $("#tb").click(); }, 0);
+    else if(v === "tempo"){
+      /* på smal skärm fyller panelen bredden och skulle täcka tempot: panelen stängs först */
+      if(matchMedia("(max-width:700px)").matches) oppna(false);
+      setTimeout(function(){ $("#tb").click(); }, 0);
+    }
   }
   rad.addEventListener("click", function(e){ e.stopPropagation(); knappar(e); });
   panel.addEventListener("click", function(e){ if(e.target.closest(".sp-stang")) return oppna(false); knappar(e); });
@@ -136,7 +150,7 @@
   });
   /* huvudsidan säger till när något ändras (mark); historiken för föregående förs här */
   document.addEventListener("vss-spelare", function(){
-    if(cur !== senast){ if(senast >= 0 && !bakat) historia.push(senast); if(historia.length > 50) historia.shift(); bakat = false; senast = cur; }
+    if(cur !== senast){ if(senast >= 0 && !bakat && hordes) historia.push(senast); if(historia.length > 50) historia.shift(); bakat = false; senast = cur; hordes = !audio.paused; }
     rita();
   });
   /* skivor som slås upp ritar om sina rader: då ska kontrollerna följa med */

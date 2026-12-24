@@ -70,7 +70,9 @@
   var rsTid = rs.querySelector("input"), rsText = rs.querySelector(".rs-tid"), rsPp = rs.querySelector(".rs-pp");
   var klocka = function(x){ return isFinite(x) ? Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0") : "0:00"; };
   function forra(){ if(nu < 0) return; if(ljud.currentTime > 3 || nu === 0){ ljud.currentTime = 0; return; } spela(nu - 1); }
+  var sparr = 0;
   rs.addEventListener("click", function(e){
+    if(Date.now() < sparr) return;
     var b = e.target.closest("[data-rs]"); if(!b) return;
     if(b.dataset.rs === "nasta") nasta(); else if(b.dataset.rs === "forra") forra(); else if(ljud.paused) ljud.play(); else ljud.pause();
   });
@@ -114,7 +116,9 @@
     l.k.addEventListener("click", function(e){
       if(e.target.closest("a")) return;
       // spelsymbolen på sångens bild spelar direkt, eller pausar sången som spelas (Mattias 2026-12-24)
-      if(e.target.closest(".art")){ if(vantar){ clearTimeout(vantar); vantar = null; } if(n === nu){ if(ljud.paused) ljud.play(); else ljud.pause(); } else spela(n); return; }
+      // två snabba tryck på symbolen ska spela, inte spela och sedan pausa: en halv sekund efter ett låtbyte tas inget nytt tryck emot
+      if(Date.now() < sparr) return;
+      if(e.target.closest(".art")){ if(vantar){ clearTimeout(vantar); vantar = null; } if(n === nu){ if(ljud.paused) ljud.play(); else ljud.pause(); } else { sparr = Date.now() + 500; spela(n); } return; }
       if(vantar && vantarPa === n){ clearTimeout(vantar); vantar = null; spela(n); return; }   // andra trycket: spela direkt
       if(vantar){ clearTimeout(vantar); ettTryck(vantarPa); }
       vantarPa = n; vantar = setTimeout(function(){ vantar = null; ettTryck(n); }, 450);
