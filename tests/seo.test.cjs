@@ -94,7 +94,7 @@ function kontroll(filer, sprak, karta, kartaVss, robots) {
     /AI/.test(attr(filer[f], /og:description" content="([^"]*)"/) || ''));
   const loc = (x) => [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   r.kartorPekarPaSidor = loc(karta).length >= 10 && loc(karta).every((u) => u.startsWith(SITE) && finnsFil(u))
-    && loc(kartaVss).length === 4 + 2 * LANDNING.length && loc(kartaVss).every((u) => u.startsWith(VSS + '/') && !u.includes('/vreta-sound-system') && finnsFil(u));
+    && loc(kartaVss).length === 5 + 2 * LANDNING.length   // start och mixer på två språk, Patchwerk-redigeraren (en sida), landningssidorna && loc(kartaVss).every((u) => u.startsWith(VSS + '/') && !u.includes('/vreta-sound-system') && finnsFil(u));
   r.kartorUtanStangdaSidor = !/nyhetsbrev-(tack|fel)|marknad|relationskarta|404/.test(karta);
   r.robotsVisarKartorna = robots.includes('Sitemap: ' + SITE + '/sitemap.xml') && robots.includes('Sitemap: ' + VSS + '/sitemap-vretasound.xml')
     && !/^Disallow: \/\s*$/m.test(robots);

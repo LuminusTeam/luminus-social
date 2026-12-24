@@ -12,10 +12,10 @@ export default async function handler(req, res) {
     if (!questions || typeof questions !== 'object' || JSON.stringify(req.body).length > 1e5) return res.status(400).json({ error: 'bad request', status: 400 });
     const r = await anthropic({
       model: (process.env.PATCHWERK_DJ_MODEL || 'claude-haiku-5-5').trim(),
-      max_tokens: 700,
+      max_tokens: 220,   // svaret är kort: ett drag eller en nivå per fråga
       system: DJ_SYSTEM,
       messages: [{ role: 'user', content: djFraga(state, questions) }],
-    }, 6000);
+    }, 5000);
     if (r.status !== 200) return res.status(502).json({ error: String(r.json.error?.message ?? `The model answered ${r.status}`).slice(0, 300), status: r.status });
     const answers = djSvar((r.json.content ?? []).filter((b) => b.type === 'text').map((b) => b.text).join(''), questions);
     if (!answers) return res.status(502).json({ error: 'The model gave no usable answer', status: 502 });

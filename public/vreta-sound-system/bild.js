@@ -34,14 +34,16 @@
        Sångens uppgifter (text, tempo, färger) läses ur huvudsidans tabeller, som hämtas först när bilden öppnas. */
     var senast = null, tabeller = null;
     var tabell = function(html, namn){
-      var js = html.slice(html.lastIndexOf("<script>")), start = js.indexOf("const " + namn + " = ") + namn.length + 9, djup = 0, i = start;
-      for(;; i++){
+      var js = html.slice(html.lastIndexOf("<script>")), m = js.indexOf("const " + namn + " = ");
+      if(m < 0) throw new Error(namn + " saknas");
+      var start = m + namn.length + 9, djup = 0, i = start, slut = js.length;
+      for(; i < slut; i++){
         var c = js[i];
-        if(c === undefined) throw new Error(namn);
-        if(c === '"'){ i++; while(js[i] !== '"'){ if(js[i] === "\\") i++; i++; } }
+        if(c === '"'){ i++; while(i < slut && js[i] !== '"'){ if(js[i] === "\\") i++; i++; } }
         else if(c === "[" || c === "{") djup++;
         else if(c === "]" || c === "}"){ djup--; if(!djup) break; }
       }
+      if(i >= slut) throw new Error(namn + " är avbruten");   // sidan kom inte hel: hellre ett fel än en slinga utan slut
       return JSON.parse(js.slice(start, i + 1));
     };
     var hamtaTabeller = function(){
@@ -135,7 +137,13 @@
         var t = $(".bp-titel", panel); t.classList.remove("visa"); if(l){ void t.offsetWidth; t.classList.add("visa"); }
         if(!egen.hidden) ritaReglage();
         skriv();
-      }).catch(function(){ if(visad === nyckel){ spelas = ""; motor.laddaLat(null); skriv(); } });
+      }).catch(function(e){
+        /* sångens uppgifter gick inte att hämta: säg det, och försök igen nästa gång något händer i spelaren */
+        if(visad !== nyckel) return;
+        visad = null; spelas = ""; motor.laddaLat(null);
+        besked.textContent = T.fel + (e && e.message || e); besked.hidden = false; las.textContent = "";
+      });
+      return;
     }
     skriv();
   }

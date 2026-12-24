@@ -160,6 +160,8 @@ export function skapa({ canvas, audio, lugn = false, vidAndring = () => {} }) {
       for (const k of [...sparade.keys()]) if (!st.lat || k !== st.lat.url) sparade.delete(k);
     },
     storlek(b, h) { st.bildrutor = 0; storlek(b, h); },
+    /* en ruta vid klockslaget nu (ms), utan att starta slingan: för prov och för att filma bilden ruta för ruta */
+    ruta(nu) { const var_ = st.igang; st.igang = false; ruta(nu); st.igang = var_; },
     /* lat = { titel, fil, url, bpm, version, band, album, lyr, sprak, grid } eller null när inget spelas */
     async laddaLat(lat) {
       if (avbrytare) { avbrytare.abort(); avbrytare = null; }

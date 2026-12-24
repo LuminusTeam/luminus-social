@@ -26,9 +26,22 @@ ljudingång och helskärm går som vanligt, i webbläsare som har dem.
 I Patchwerk talar de med Patchwerks egen server, som frågar OpenRouter. Här svarar `api/chat.js` och `api/decide.js` på samma
 adresser (`/api/chat`, `/api/decide`) och frågar Anthropic med sajtens befintliga nyckel `ANTHROPIC_API_KEY`. Klienten i `ai/`
 och `dj/` är orörd. Assistenten får Patchwerks egen instruktion och katalog (`ai/catalog.js`), så den känner Elements och
-Epic Waters. Bara sajtens ägare får använda dem: varje anrop måste bära koden som står i `PATCHWERK_KOD` hos Vercel
-(minst 12 tecken). Utan kod eller nyckel svarar funktionerna 503, och redigeraren visar inte knapparna ✦ AI och ◉ DJ.
-Modellerna går att byta med `PATCHWERK_MODEL` och `PATCHWERK_DJ_MODEL`.
+Epic Waters. Bara sajtens ägare får använda dem: varje anrop måste bära koden som står i `PATCHWERK_KOD` hos Vercel. Utan kod eller
+nyckel svarar funktionerna 503. Knapparna ✦ AI och ◉ DJ visas bara i en webbläsare där koden är sparad (♪ Vreta → Owner: unlock
+AI), men det är servern som avgör.
+
+Så slås det på, hos Vercel (Settings → Environment Variables), och sedan en ny deploy:
+
+1. `PATCHWERK_KOD`: en slumpad kod på minst 24 tecken, till exempel ur en lösenordshanterare. Inte en mening eller ett ord:
+   kodens slump är det som skyddar.
+2. `PATCHWERK_ANTHROPIC_KEY` (rekommenderas): en egen Anthropic-nyckel i en arbetsyta med månadsgräns. Det är det enda riktiga
+   kostnadstaket. Sätts den inte används sajtens `ANTHROPIC_API_KEY`, som också driver svaren på vretacollective.com.
+3. Valfritt: `PATCHWERK_MODEL` (förvalt `claude-sonnet-5-6`) och `PATCHWERK_DJ_MODEL` (förvalt `claude-haiku-5-5`).
+
+Spärrarna i funktionerna (fem felaktiga koder per nätadress och tio minuter, trettio frågor i minuten, tak för samtalets
+storlek) ligger i minnet hos varje instans och är broms, inte tak. Inte provat: modellerna har aldrig anropats från sajten,
+så svarstiden för Live DJ (svaret måste hinna inom en takt), tidsgränsen 120 s för assistenten och modellnamnen är oprövade.
+Live DJ visar alltid kostnaden $0, eftersom Anthropic inte svarar med en kostnad.
 
 ## Tillägg till redigeraren
 

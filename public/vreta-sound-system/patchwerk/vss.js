@@ -3,8 +3,9 @@
    1. Stänger av det som kräver Patchwerks egen server (Soundwerk, Syphon/Spout/NDI, Quest), så att sidan inte ringer i onödan.
    2. Lägger till knappen Vreta: sajtens sånger att spela bilden till, och regissörens patch för sången (den som Automatisera
       använder i bilden till musiken), öppen att skruva på.
-   3. Visar AI-assistenten och Live DJ bara för sajtens ägare (Mattias 2026-12-24: "Alla, utan AI"). Koden ligger i den här
-      webbläsaren och skickas med frågorna; servern (api/chat.js, api/decide.js) avgör.
+   3. Visar AI-assistenten och Live DJ bara i en webbläsare där sajtens ägare har sparat sin kod (Mattias 2026-12-24: "Alla,
+      utan AI"). Koden skickas med frågorna, och det är servern (api/chat.js, api/decide.js) som avgör: knapparna är en
+      bekvämlighet, inget lås. En felaktig kod visar knapparna men ger "for the owner" vid första frågan.
    4. Länkar hem och säger vems Patchwerk är.
    AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI */
 (function(){
@@ -32,19 +33,27 @@
     return hamta(u, o);
   };
 
+  /* knapparna ✦ AI och ◉ DJ är dolda i vss.css tills klassen vss-agare sitter på sidan, alltså redan innan main.js har startat.
+     Utan kod öppnar inte heller Patchwerks genväg ⌘K assistenten (webbläsarens egen Ctrl+K får vara ifred). */
+  function agare(){ document.documentElement.classList.toggle("vss-agare", !!las(KOD)); }
+  agare();
+  document.addEventListener("keydown", function(e){ if(!las(KOD) && (e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === "k") e.stopImmediatePropagation(); }, true);
+
   var $ = function(s, r){ return (r || document).querySelector(s); };
   function el(tag, attr, text){ var e = document.createElement(tag); for(var k in attr || {}) e.setAttribute(k, attr[k]); if(text) e.textContent = text; return e; }
 
   /* en JSON-tabell ur huvudsidans skript: const NAMN = [...] */
   function tabell(html, namn){
-    var js = html.slice(html.lastIndexOf("<script>")), start = js.indexOf("const " + namn + " = ") + namn.length + 9, djup = 0, i = start;
-    for(;; i++){
+    var js = html.slice(html.lastIndexOf("<script>")), m = js.indexOf("const " + namn + " = ");
+    if(m < 0) throw new Error(namn + " saknas");
+    var start = m + namn.length + 9, djup = 0, i = start, slut = js.length;
+    for(; i < slut; i++){
       var c = js[i];
-      if(c === undefined) throw new Error(namn);
-      if(c === '"'){ i++; while(js[i] !== '"'){ if(js[i] === "\\") i++; i++; } }
+      if(c === '"'){ i++; while(i < slut && js[i] !== '"'){ if(js[i] === "\\") i++; i++; } }
       else if(c === "[" || c === "{") djup++;
       else if(c === "]" || c === "}"){ djup--; if(!djup) break; }
     }
+    if(i >= slut) throw new Error(namn + " är avbruten");   // sidan kom inte hel: hellre ett fel än en slinga utan slut
     return JSON.parse(js.slice(start, i + 1));
   }
   var katalog = null;
@@ -96,9 +105,9 @@
           if(!a.tracks.length) return;
           lista.appendChild(el("h3", {}, a.name + (a.band ? " · " + a.band : " · Solvarv")));
           a.tracks.forEach(function(i){
-            var b = el("button", {type: "button", class: "vss-lat", "data-i": i, role: "listitem"});
+            var rad = el("div", {role: "listitem"}), b = el("button", {type: "button", class: "vss-lat", "data-i": i});
             b.appendChild(el("span", {}, K.SONGS[i][0])); b.appendChild(el("small", {}, K.SONGS[i][1] + " BPM · " + K.SONGS[i][2]));
-            lista.appendChild(b);
+            rad.appendChild(b); lista.appendChild(rad);
           });
         });
       }).catch(function(e){ fylld = false; lista.textContent = "The songs could not be loaded (" + (e && e.message || e) + ")."; });
@@ -128,17 +137,17 @@
     function visaAI(){
       var har = !!las(KOD);
       ["ai-btn", "dj-btn"].forEach(function(id){ var b = document.getElementById(id); if(b) b.hidden = !har; });
-      document.documentElement.classList.toggle("vss-agare", har);
+      agare();
       kodknapp.textContent = har ? "Owner: forget the AI code" : "Owner: unlock AI";
     }
     var dialog = el("dialog", {class: "vss-kod"});
-    dialog.innerHTML = '<form method="dialog"><b>Owner code</b><label for="vss-kodfalt">The assistant and the Live DJ spend the site\'s AI credit, so they are for the owner. Enter the code set as PATCHWERK_KOD at Vercel. It is kept in this browser only.</label>'
-      + '<input id="vss-kodfalt" type="password" autocomplete="off" required minlength="12"><div><button value="ok" class="btn accent">Save</button><button value="x" class="btn" formnovalidate>Cancel</button></div></form>';
+    dialog.innerHTML = '<form method="dialog"><b>Owner code</b><label for="vss-kodfalt">The assistant and the Live DJ spend the site\'s AI credit, so they are for the owner. Enter the code set as PATCHWERK_KOD at Vercel (24 characters or more). It is kept in this browser only; the server checks it on every question.</label>'
+      + '<input id="vss-kodfalt" type="password" autocomplete="off" required minlength="24"><div><button value="ok" class="btn accent">Save</button><button value="x" class="btn" formnovalidate>Cancel</button></div></form>';
     document.body.appendChild(dialog);
     dialog.addEventListener("close", function(){
       var falt = $("#vss-kodfalt", dialog);
-      if(dialog.returnValue === "ok" && falt.value.trim()){ try { localStorage.setItem(KOD, falt.value.trim()); } catch(e){} }
-      falt.value = ""; visaAI();
+      if(dialog.returnValue === "ok" && falt.value.trim().length >= 24){ try { localStorage.setItem(KOD, falt.value.trim()); } catch(e){} }
+      falt.value = ""; dialog.returnValue = ""; visaAI();
     });
     ruta.addEventListener("click", function(e){
       var b = e.target.closest("[data-v]"); if(!b) return;
@@ -146,12 +155,10 @@
       else if(b.dataset.v === "regi") regipatch();
       else if(b.dataset.v === "kod"){
         if(las(KOD)){ try { localStorage.removeItem(KOD); } catch(e){} visaAI(); }
-        else if(dialog.showModal) dialog.showModal();
+        else if(dialog.showModal){ dialog.returnValue = ""; dialog.showModal(); }   // Escape ska aldrig spara
       }
     });
     visaAI();
-    /* utan kod finns inga genvägar in heller (⌘K öppnar annars assistenten) */
-    document.addEventListener("keydown", function(e){ if(!las(KOD) && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   }
   /* main.js är en modul och har satt window.patchwerk.loadTrackUrl när den är klar */
   var forsok = 0;

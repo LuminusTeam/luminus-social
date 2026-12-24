@@ -9,9 +9,14 @@ export const config = { maxDuration: 120 };
 const SYSTEM = systemPrompt();
 
 export default async function handler(req, res) {
-  if (sparr(req, res, { perMinut: 12 })) return;
+  if (sparr(req, res, { perMinut: 30 })) return;   // en fråga kan ta upp till fjorton turer hos klienten
   try {
-    const messages = tillAnthropic(req.body?.messages);
+    /* tak för en fråga: samtalets längd och storlek, och högst fyra bilder (de senaste) */
+    const ra = Array.isArray(req.body?.messages) ? req.body.messages : [];
+    if (ra.length > 120 || JSON.stringify(ra).length > 2.5e6) return res.status(413).json({ error: 'The conversation has grown too long. Start a new chat.' });
+    const messages = tillAnthropic(ra);
+    let bilder = 0;
+    for (let i = messages.length - 1; i >= 0; i--) messages[i].content = messages[i].content.map((b) => (b.type === 'image' && ++bilder > 4 ? { type: 'text', text: '[an earlier snapshot of the output]' } : b));
     if (!messages.length || messages[0].role !== 'user') return res.status(400).json({ error: 'no messages' });
     const r = await anthropic({
       model: (process.env.PATCHWERK_MODEL || 'claude-sonnet-5-6').trim(),

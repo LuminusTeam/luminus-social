@@ -2,7 +2,9 @@
    AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI */
 .vss-hem{margin-right:10px;color:#d9b36a;font-size:12px;text-decoration:none;white-space:nowrap}
 .vss-hem:hover,.vss-hem:focus-visible{text-decoration:underline}
-#ai-btn[hidden],#dj-btn[hidden]{display:none}
+/* AI-assistenten och Live DJ syns bara där ägarens kod är sparad (vss.js sätter klassen före main.js) */
+html:not(.vss-agare) #ai-btn,html:not(.vss-agare) #dj-btn,#ai-btn[hidden],#dj-btn[hidden]{display:none !important}
+.vss-lista [role="listitem"]{display:flex}.vss-lista .vss-lat{flex:1}
 .vss-ruta{position:fixed;top:52px;left:12px;z-index:60;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 70px);display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #3a3a48;border-radius:10px;background:#16161d;color:#e8e8ee;box-shadow:0 20px 60px -10px #000}
 .vss-ruta[hidden]{display:none}
 .vss-huvud{display:flex;align-items:center;justify-content:space-between;gap:8px}
