@@ -30,8 +30,11 @@ export function sparr(req, res, { perMinut }) {
   /* fel kod räknas före jämförelsen, per nätadress och sammanlagt: den som gissar får vänta */
   const adress = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'okand';
   const mina = inom(fel.get(adress), nu, FEL_FONSTER), alla = inom(fel.get('*'), nu, FEL_FONSTER);
-  if (mina.length >= FEL_PER_ADRESS || alla.length >= FEL_TOTALT) { res.status(429).json({ error: 'Too many wrong codes. Wait ten minutes.', status: 429 }); return true; }
+  const for_manga = () => { res.status(429).json({ error: 'Too many wrong codes. Wait ten minutes.', status: 429 }); return true; };
+  if (mina.length >= FEL_PER_ADRESS) return for_manga();
   if (!given || !timingSafeEqual(sha(given), sha(kod))) {
+    /* det sammanlagda taket bromsar den som byter nätadress, men stänger aldrig ute rätt kod: annars kunde vem som helst låsa ägaren ute */
+    if (alla.length >= FEL_TOTALT) return for_manga();
     mina.push(nu); alla.push(nu); fel.set(adress, mina); fel.set('*', alla);
     if (fel.size > 5000) for (const a of fel.keys()) { if (a !== '*' && !inom(fel.get(a), nu, FEL_FONSTER).length) fel.delete(a); }
     res.status(401).json({ error: 'The assistant is for the owner of the site. Enter the owner code to use it.', status: 401 }); return true;

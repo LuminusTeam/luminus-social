@@ -56,10 +56,14 @@ const svar = () => ({ kod: 0, body: null, status(c) { this.kod = c; return this;
   const gissa = async (kod) => { process.env.PATCHWERK_KOD = KOD; process.env.ANTHROPIC_API_KEY = 'x'; const s = svar(); await chat({ method: 'POST', headers: { 'x-forwarded-for': '10.9.9.9', 'x-patchwerk-kod': kod }, url: '/api/gissning', body: {} }, s); process.env.PATCHWERK_KOD = ''; process.env.ANTHROPIC_API_KEY = ''; return s.kod; };
   const gissningar = []; for (let n = 0; n < 6; n++) gissningar.push(await gissa('fel-kod-nummer-' + n + '-som-ar-lang-nog'));
   r.gissningarBromsas = gissningar.join() === '401,401,401,401,401,429' && await gissa(KOD) === 429;
+  // många gissningar från många adresser stänger inte ute rätt kod från en annan adress
+  const fran = async (adr, kod) => { process.env.PATCHWERK_KOD = KOD; process.env.ANTHROPIC_API_KEY = 'x'; const s = svar(); await chat({ method: 'POST', headers: { 'x-forwarded-for': adr, 'x-patchwerk-kod': kod }, url: '/api/spridd' + Math.random(), body: {} }, s); process.env.PATCHWERK_KOD = ''; process.env.ANTHROPIC_API_KEY = ''; return s.kod; };
+  const spridda = []; for (let n = 0; n < 60; n++) spridda.push(await fran('10.7.' + n + '.1', 'fel-kod-fran-manga-hall-' + n + '-lang'));
+  r.agarenStangsInteUte = spridda.includes(429) && await fran('10.6.6.6', KOD) === 400;
   // taken: ett för långt samtal avvisas innan modellen frågas, och frågorna i minuten är begränsade
   const stort = async (body, vag) => { process.env.PATCHWERK_KOD = KOD; process.env.ANTHROPIC_API_KEY = 'x'; const s = svar(); await chat({ method: 'POST', headers: { 'x-forwarded-for': '10.8.8.8', 'x-patchwerk-kod': KOD }, url: vag, body }, s); process.env.PATCHWERK_KOD = ''; process.env.ANTHROPIC_API_KEY = ''; return s.kod; };
   const minut = []; for (let n = 0; n < 31; n++) minut.push(await stort({ messages: [] }, '/api/minut'));
-  r.taken = await stort({ messages: [{ role: 'user', content: 'x'.repeat(2.6e6) }] }, '/api/stort') === 413 && await stort({ messages: Array.from({ length: 121 }, () => ({ role: 'user', content: 'x' })) }, '/api/manga') === 413
+  r.taken = await stort({ messages: [{ role: 'user', content: 'x'.repeat(2.6e6) }] }, '/api/stort') === 413 && await stort({ messages: Array.from({ length: 301 }, () => ({ role: 'user', content: 'x' })) }, '/api/manga') === 413
     && minut.slice(0, 30).every((k) => k === 400) && minut[30] === 429;
   // nyckeln står aldrig i koden, och tillägget i webbläsaren läser ingen miljövariabel
   r.ingaHemligheterIKoden = ['api/_patchwerk.js', 'api/chat.js', 'api/decide.js', PW + '/vss.js'].every((f) => !/sk-ant-|sk-or-/.test(las(f))) && !/ANTHROPIC_API_KEY|process\.env/.test(vss);
