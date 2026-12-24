@@ -5,7 +5,12 @@
 //
 // colorA is the element's body and colorB its light, so a patch can dress them in its own
 // palette. Fire, and nothing else here, is a layer (alpha 0 where there is no flame).
-// Nothing in this file flashes: the three triggers (flare, drop, quake, gust) swell and fade.
+// Nothing in this file flashes: flare and the three triggers (drop, quake, gust) swell and fade.
+
+const SS = `
+// smoothstep is undefined when its edges come in falling order; this one takes them either way
+float el_ss(float a, float b, float x) { return a < b ? smoothstep(a, b, x) : 1.0 - smoothstep(b, a, x); }
+`;
 
 // F1, the distance to the nearest cell edge, and a number per cell
 const VORONOI = `
@@ -48,7 +53,7 @@ export default [
       { name: 'colorA', label: 'Core', type: 'color', default: '#ffd27a' },
       { name: 'colorB', label: 'Flame', type: 'color', default: '#e0531c' },
     ],
-    glsl: `
+    glsl: `${SS}
 vec4 render(vec2 uv) {
   vec2 p = centered(uv);
   float y = uv.y;
@@ -61,15 +66,15 @@ vec4 render(vec2 uv) {
   float n = mix(n1, n1 * 0.55 + n2 * 0.45, p_turbulence);
   float h = max(0.03, p_height + p_flare * 0.3);
   float half_w = mix(0.12, 0.62 * u_aspect, p_spread);
-  float side = 1.0 - smoothstep(half_w * 0.55, half_w + 0.08, abs(x) + y * 0.12 * (1.0 - p_spread));
+  float side = 1.0 - el_ss(half_w * 0.55, half_w + 0.08, abs(x) + y * 0.12 * (1.0 - p_spread));
   float f = clamp((n * 1.3 + 0.22 - y / h) * side, 0.0, 1.0);
-  f = smoothstep(0.0, 0.62, f);
+  f = el_ss(0.0, 0.62, f);
   vec3 white = mix(p_colorA, vec3(1.0), 0.65);
-  vec3 col = mix(p_colorB * 0.45, p_colorB, smoothstep(0.0, 0.35, f));
-  col = mix(col, p_colorA, smoothstep(0.3, 0.75, f));
+  vec3 col = mix(p_colorB * 0.45, p_colorB, el_ss(0.0, 0.35, f));
+  col = mix(col, p_colorA, el_ss(0.3, 0.75, f));
   // the core only whitens where the flame is deep, and the noise keeps tongues in it
   float deep = clamp((n * 1.3 + 0.22 - y / h) * side - 0.62, 0.0, 1.0);
-  col = mix(col, white, smoothstep(0.1, 0.9, deep) * (0.15 + 0.6 * p_heat));
+  col = mix(col, white, el_ss(0.1, 0.9, deep) * (0.15 + 0.6 * p_heat));
   col *= (0.6 + 0.55 * p_heat) * (0.72 + 0.4 * n2);
 
   // embers: three sheets of sparks, each cell holds one or none
@@ -82,7 +87,7 @@ vec4 render(vec2 uv) {
     if (r.x < p_embers * 0.8) {
       vec2 c = fract(g) - 0.5 - (r - 0.5) * 0.6;
       c.x += sin(t * 2.0 + r.y * TAU) * 0.12;
-      em += smoothstep(0.035 + r.y * 0.05, 0.0, length(c)) * (1.0 - smoothstep(h * 0.4, h * 1.6 + 0.3, y));
+      em += el_ss(0.035 + r.y * 0.05, 0.0, length(c)) * (1.0 - el_ss(h * 0.4, h * 1.6 + 0.3, y));
     }
   }
   float bed = exp(-y * 9.0) * p_coals * (0.75 + 0.25 * n2);
@@ -110,11 +115,11 @@ vec4 render(vec2 uv) {
       { name: 'colorA', label: 'Deep', type: 'color', default: '#0b3a4a' },
       { name: 'colorB', label: 'Light', type: 'color', default: '#9fe8dc' },
     ],
-    glsl: `
+    glsl: `${SS}
 float el_ring(float d, float age, float reach) {
   float r = age * reach;
   float w = 0.02 + age * 0.03;
-  return sin((d - r) * 60.0) * smoothstep(w * 2.5, 0.0, abs(d - r)) * exp(-age * 2.2);
+  return sin((d - r) * 60.0) * el_ss(w * 2.5, 0.0, abs(d - r)) * exp(-age * 2.2);
 }
 vec4 render(vec2 uv) {
   vec2 p0 = centered(uv);
@@ -144,7 +149,7 @@ vec4 render(vec2 uv) {
   p += w * (0.15 + p_waves * 0.55) + dir * swell * p_waves * 0.12 + rip * 0.25;
   float c1 = 1.0 - abs(snoise(vec3(p * 1.6, t * 1.3)));
   float c2 = 1.0 - abs(snoise(vec3(p * 2.7 + 3.7, t * 1.7)));
-  float caust = pow(c1 * c2, 3.0 - p_waves * 1.2);
+  float caust = pow(max(0.0, c1 * c2), 3.0 - p_waves * 1.2);
 
   float shade = 0.5 + 0.5 * swell * p_waves;
   vec3 body = mix(p_colorB * 0.42, p_colorA, 0.35 + p_depth * 0.65);
@@ -174,7 +179,7 @@ vec4 render(vec2 uv) {
       { name: 'colorA', label: 'Rock', type: 'color', default: '#8a6a4a' },
       { name: 'colorB', label: 'Growth', type: 'color', default: '#a6d17f' },
     ],
-    glsl: `${VORONOI}
+    glsl: `${SS}${VORONOI}
 vec4 render(vec2 uv) {
   vec2 p = centered(uv);
   float shake = p_quake_count > 0.5 ? exp(-p_quake_since * 3.5) : 0.0;
@@ -184,7 +189,7 @@ vec4 render(vec2 uv) {
   float bend = n * p_fold * 0.9 + sin(p.x * 1.3 + n * 2.0) * p_fold * 0.25;
   float band = (p.y + bend) * p_layers;
   float tone = 0.5 + 0.5 * sin(band * PI);
-  float seam = smoothstep(0.92, 1.0, abs(cos(band * PI * 0.5)));
+  float seam = el_ss(0.92, 1.0, abs(cos(band * PI * 0.5)));
   float grain = snoise(vec3(p * 22.0, 4.0)) * 0.5 + 0.5;
   float layerHue = hash11(floor(band * 0.5) + 2.0);
   vec3 rock = p_colorA * (0.22 + 0.5 * tone) * (0.8 + 0.4 * layerHue) * (0.85 + 0.3 * grain);
@@ -192,19 +197,19 @@ vec4 render(vec2 uv) {
 
   vec3 v = el_voronoi(p * p_scale + n * 0.6);
   float w = 0.004 + p_cracks * 0.09 + shake * 0.03;
-  float crack = (1.0 - smoothstep(0.0, w, v.y)) * step(0.01, p_cracks + shake);
+  float crack = (1.0 - el_ss(0.0, w, v.y)) * step(0.01, p_cracks + shake);
   rock *= 1.0 - crack * 0.8;
 
   // growth creeps out from the cracks, further where the noise lets it
   float reach = p_growth * (0.28 + 0.22 * (snoise(vec3(p * 3.0, 9.0)) * 0.5 + 0.5));
-  float moss = (1.0 - smoothstep(reach * 0.4, reach + 0.001, v.y)) * smoothstep(0.0, 0.05, p_growth);
+  float moss = (1.0 - el_ss(reach * 0.4, reach + 0.001, v.y)) * el_ss(0.0, 0.05, p_growth);
   float leaf = 0.55 + 0.45 * snoise(vec3(p * 30.0, 2.0));
   vec3 col = mix(rock, p_colorB * (0.25 + 0.45 * leaf), moss * 0.85);
   col += p_colorB * crack * (0.12 + shake * 0.5) * (1.0 - moss);
 
   vec2 gp = p * 60.0, cell = floor(gp);
   float glint = pow(hash12(cell), 30.0) * (0.5 + 0.5 * sin(u_time * 1.3 + hash12(cell + 7.0) * TAU));
-  glint *= smoothstep(0.32, 0.0, length(fract(gp) - 0.5 - (hash22(cell + 3.0) - 0.5) * 0.4));
+  glint *= el_ss(0.32, 0.0, length(fract(gp) - 0.5 - (hash22(cell + 3.0) - 0.5) * 0.4));
   col += mix(p_colorA, vec3(1.0), 0.7) * glint * p_minerals * 2.2 * (1.0 - moss);
   return vec4(max(col, 0.0), 1.0);
 }`,
@@ -228,21 +233,21 @@ vec4 render(vec2 uv) {
       { name: 'colorA', label: 'Sky', type: 'color', default: '#1c2a5a' },
       { name: 'colorB', label: 'Light', type: 'color', default: '#dfe8ff' },
     ],
-    glsl: `
+    glsl: `${SS}
 vec4 render(vec2 uv) {
   vec2 p = centered(uv) * p_scale;
   float a = radians(p_direction);
   vec2 dir = vec2(cos(a), sin(a));
   vec2 across = vec2(-dir.y, dir.x);
-  float gust = p_gust_count > 0.5 ? exp(-p_gust_since * 1.4) * smoothstep(0.0, 0.25, p_gust_since) : 0.0;
+  float gust = p_gust_count > 0.5 ? exp(-p_gust_since * 1.4) * el_ss(0.0, 0.25, p_gust_since) : 0.0;
   float tt = u_time * 0.04;
   vec2 adv = dir * p_wind_t;
   vec2 w = vec2(snoise(vec3(p * 0.8 - adv * 0.3, tt)), snoise(vec3(p * 0.8 + 9.0 - adv * 0.3, tt))) * p_swirl * 0.7;
   vec2 q = p + w;
 
   float c = fbm(vec3(q * 1.1 - adv * 0.5, tt), 5) * 0.5 + 0.5;
-  float cover = smoothstep(1.0 - p_clouds, 1.45 - p_clouds, c + 0.18);
-  float soft = smoothstep(0.75 - p_clouds * 0.6, 1.3 - p_clouds * 0.6, c + 0.18);
+  float cover = el_ss(1.0 - p_clouds, 1.45 - p_clouds, c + 0.18);
+  float soft = el_ss(0.75 - p_clouds * 0.6, 1.3 - p_clouds * 0.6, c + 0.18);
 
   float along = dot(q, dir), side = dot(q, across);
   float s1 = snoise(vec3(along * 0.8 - p_wind_t * 2.2, side * 13.0, 3.0));

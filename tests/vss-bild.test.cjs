@@ -2,7 +2,7 @@
 // följer sången, med helskärm, Automatisera, modulerna Elements (eld, vatten, jord, luft) och Epic Waters (elva havsscener).
 // Prövar att delarna finns och hänger ihop, att licensen och källan följer med, och kör regissören på varje sång på sajten:
 // varje patch ska gå att läsa in i Patchwerks graf och varje värde ligga inom modulens gränser. Shadrarna kompileras inte här
-// (det kräver en webbläsare). Inget nätverk, inga beroenden. Körs även av tests/kor-alla.cjs.
+// och panelens beteende (Escape, helskärm, laddning) provas inte här: båda kräver en webbläsare. Inget nätverk, inga beroenden. Körs även av tests/kor-alla.cjs.
 // Direction, Ideas, text and design by MS, editing and generation by AI
 const fs = require('fs');
 const path = require('path');
@@ -11,6 +11,14 @@ const VSS = 'public/vreta-sound-system';
 const AI = 'Direction, Ideas, text and design by MS, editing and generation by AI';
 const las = (f) => fs.readFileSync(f, 'utf8');
 const mod = (f) => import(pathToFileURL(path.resolve(f)).href);
+
+// en analys som Patchwerks, utan ljud: energi som stiger och faller, och några sektioner med etiketter
+function konstgjord(langd, i) {
+  const frameRate = 62.5, frames = Math.floor(langd * frameRate), energy = new Float32Array(frames);
+  for (let n = 0; n < frames; n++) energy[n] = Math.max(0, Math.min(1, 0.5 + 0.5 * Math.sin(n / frames * 9 + i)));
+  const delar = ['intro', 'groove', 'drop', 'breakdown', 'build', 'drop', 'outro'];
+  return { duration: langd, frameRate, frames, energy, beats: [], sections: delar.map((label, n) => ({ start: n * langd / 7, end: (n + 1) * langd / 7, label, energy: 0.5 })) };
+}
 
 // en JSON-tabell ur sidans skript: const NAMN = [...]
 function tabell(html, namn) {
@@ -42,7 +50,14 @@ function tabell(html, namn) {
   r.ljudetRorsInte = f.motor.includes('audio.currentTime') && !/audio\.(play|pause)\(|createMediaElementSource|audio\.src\s*=/.test(f.motor + f.js);
   // minskad rörelse ger en lugn bild, och inget i bilden blinkar: inga strobe- eller glitchmoduler i regissörens patchar
   r.minskadRorelse = f.js.includes('prefers-reduced-motion: reduce') && f.motor.includes('lugn') && /@media\(prefers-reduced-motion:reduce\)/.test(f.css);
-  r.ingetBlinkar = !/'(strobe|glitch|datamosh|vhs|lightning)'/.test(f.regi);
+  // inget i bilden blinkar, så långt det går att se i texten: regissören använder inga strobe- eller glitchmoduler, och de nya
+  // modulernas klockor gångras aldrig med ett reglage (då hoppar bilden när reglaget rör sig, se CONTRACT.md)
+  const nya = ['elements.js', 'epic-waters.js'].map((n) => las(VSS + '/patchwerk/nodes/' + n));
+  r.ingetBlinkar = !/'(strobe|glitch|datamosh|vhs|lightning)'/.test(f.regi) && nya.every((t) => !t.split('\n').some((rad) => /u_time\s*\*[^;]*\bp_[a-z]/.test(rad)));
+  // smoothstep med fallande kanter och pow med negativ bas är odefinierade i GLSL ES 3.00: de nya modulerna går genom sin egen hjälpare
+  r.shadrarnaArDefinierade = nya.every((t) => (t.match(/smoothstep\(/g) || []).length === 2 && /float e[lw]_ss\(float a, float b, float x\) \{ return a < b \? smoothstep/.test(t)) && !/pow\(\(/.test(nya.join(''));
+  // Escape stänger ett lager i taget, och panelen ligger under spellistan och tempot
+  r.ettLagerITaget = /annatOppet = !!\(\$\("\.hall-meny:not\(\[hidden\]\)"\) \|\| \$\("#tempo\.open"\) \|\| \(\$\("#spanel"\)[^\n]*\}, true\);/.test(f.js) && /\.bildpanel\{[^}]*z-index:30;/.test(f.css) && /\.spanel\{[^}]*z-index:32;/.test(las(VSS + '/spelare.css'));
   // Patchwerk: licensen, upphovet och källan följer med, och det som är tillägg sägs vara tillägg
   const licens = las(VSS + '/patchwerk/LICENSE');
   r.licens = licens.includes('MIT License') && licens.includes('Anders Bjarby') && f.kalla.includes('https://github.com/fltman/patchwerk') && /commit `[0-9a-f]{40}`/.test(f.kalla)
@@ -71,7 +86,8 @@ function tabell(html, namn) {
     if (g.GRID.length !== SONGS.length) fel.push(sprak + ': mixerns mätningar har ' + g.GRID.length + ' låtar, sidan ' + SONGS.length);
     SONGS.forEach((s, i) => {
       const al = ALBUMS.find((a) => a.tracks.includes(i)) || {};
-      const lat = { titel: s[0], fil: FILES[i], bpm: s[1], version: s[3], band: al.band || 'Solvarv', album: al, lyr: LYR[i], grid: g.GRID[i] };
+      const lat = { titel: s[0], fil: FILES[i], bpm: s[1], version: s[3], band: al.band || 'Solvarv', album: al, lyr: LYR[i], sprak, grid: g.GRID[i] };
+      const langd = 60 * +s[2].split(':')[0] + +s[2].split(':')[1];
       for (const variant of [0, 1]) {
         const p = R.profil(lat, variant);
         if (!variant && sprak === 'sv') elementAntal[p.ordning[0]] = (elementAntal[p.ordning[0]] || 0) + 1;
@@ -82,7 +98,9 @@ function tabell(html, namn) {
           if (!graf.outputNode() || !graf.upstream([graf.outputNode().id]).has('e0')) fel.push(s[0] + ': bilden når inte utgången');
           const kolla = (nod, namn, v) => { const q = noder.getDef(nod.type).params.find((x) => x.name === namn); if (!q || (typeof v === 'number' && q.min !== undefined && !(v >= q.min - 1e-9 && v <= q.max + 1e-9))) fel.push(s[0] + ': ' + nod.type + '.' + namn + ' = ' + v); };
           for (const n of b.patch.nodes) for (const [k, v] of Object.entries(n.params)) kolla(n, k, v);
-          for (const h of R.partitur(p, b, null)) for (const [id, satt] of Object.entries(h.satt)) { const n = b.patch.nodes.find((x) => x.id === id); if (!n) fel.push(s[0] + ': partituret pekar på ' + id); else for (const [k, v] of Object.entries(satt)) kolla(n, k, v); }
+          for (const n of b.patch.nodes) for (const [k, v] of Object.entries(n.depth)) if (!(Math.abs(v) <= 1) || !noder.getDef(n.type).params.some((x) => x.name === k)) fel.push(s[0] + ': djup ' + n.type + '.' + k + ' = ' + v);
+          // med och utan analys av ljudet, vid lägsta och högsta styrka
+          for (const [analys, styrka] of [[null, 1], [konstgjord(langd, i), 0.3], [konstgjord(langd, i), 1.5]]) for (const h of R.partitur(p, b, analys, { styrka })) for (const [id, satt] of Object.entries(h.satt)) { const n = b.patch.nodes.find((x) => x.id === id); if (!n) fel.push(s[0] + ': partituret pekar på ' + id); else for (const [k, v] of Object.entries(satt)) kolla(n, k, v); }
         }
       }
     });
@@ -97,6 +115,14 @@ function tabell(html, namn) {
   // texten styr: en sång om eld blir eld, och arrangemanget ger delarna i ordning
   const prov = R.lasText([{ h: 'Vers 1', d: 'tabla glest', l: ['Elden brinner, gnistor i natten'] }, { h: 'Refräng', d: '', l: ['Glöden håller oss varma'] }, { h: 'Instrumental Dub Break', d: 'sitar ekar', l: [] }]);
   r.textenStyr = prov.teman.eld >= 4 && prov.teman.eld > prov.teman.vatten && prov.delar.map((d) => d.typ).join() === 'vers,refrang,dub' && prov.instrument.tabla === 1 && prov.instrument.sitar === 1;
+  // språken hålls isär: engelskans "have" är inte hav, och en engelsk text läses med engelska ord
+  const eng = [{ h: 'Verse 1', d: '', l: ['We have to have what we have'] }, { h: 'Chorus', d: '', l: ['The fire burns'] }];
+  r.sprakenHallsIsar = R.lasText(eng, 'en').teman.vatten === 0 && R.lasText(eng, 'en').teman.eld >= 2 && R.lasText(eng, 'sv').teman.vatten > 0;
+  // partituret följer arrangemanget: en dubpaus mitt i sången ger den särskilda scenen och långa ekon
+  const dubsang = { ...forsta, lyr: [{ h: 'Vers 1', d: '', l: ['a', 'b', 'c', 'd'] }, { h: 'Instrumental Dub Break', d: '', l: [] }, { h: 'Vers 2', d: '', l: ['a', 'b', 'c', 'd'] }] };
+  const dp = R.profil(dubsang, 0), dh = R.partitur(dp, R.byggPatch(dp), null);
+  const mitt = dh[Math.floor(dh.length / 2)];
+  r.arrangemangetStyr = mitt.del === 'dub' && mitt.roll === 'sarskild' && mitt.satt.f.decay > 0.8 && dh[0].del === 'vers' && dh[0].satt.f.decay < 0.5;
 
   r.ok = Object.values(r).every(Boolean);
   if (!r.ok) console.error('FEL: ' + Object.keys(r).filter((k) => r[k] === false).join(', ') + (fel.length ? '\n' + fel.slice(0, 10).join('\n') : ''));

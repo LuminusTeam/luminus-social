@@ -1,7 +1,7 @@
 /* Vreta Sound System – regissören för bilden till musiken (Mattias 2026-12-24 kl. 14.10–14.15).
    Läser en sång (text, arrangemang, tonart, tempo, band, version) och det Patchwerk hör i ljudet, och gör av det
-   en patch med de fyra elementen och ett partitur som säger vad som händer när. Samma sång ger samma bild varje
-   gång; "Ny tolkning" byter frö. Rena funktioner utan webbläsare, så att de går att prova i Node.
+   en patch med de fyra elementen och ett partitur som säger vad som händer när. Samma sång på samma språk ger samma
+   bild varje gång (den engelska texten kan ge ett annat element än den svenska); "Ny tolkning" byter frö. Rena funktioner utan webbläsare, så att de går att prova i Node.
    Bildmotorn är Patchwerk av Anders Bjarby (MIT), se patchwerk/KALLA.md.
    AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI */
 
@@ -10,8 +10,10 @@ const NOD = { eld: 'fire', vatten: 'water', jord: 'earth', luft: 'air', hav: 'ep
 /* Epic Waters: scenerna i den ordning modulen har dem, och orden i en sångtext som pekar på var och en */
 export const HAV = ['Fiskstim', 'Delfiner', 'Val', 'Brottsjöar', 'Dykande fåglar', 'Sälar', 'Korallrev', 'Maneter', 'Djuphav', 'Mantor', 'Lagun'];
 export const SEA = ['Shoal', 'Dolphins', 'Whale', 'Breakers', 'Diving birds', 'Seals', 'Reef', 'Jellyfish', 'The deep', 'Mantas', 'Lagoon'];
-const HAVSORD = [['fisk', 'stim', 'fish', 'shoal'], ['delfin', 'dolphin'], ['val ', 'valar', 'valen', 'whale'], ['bränning', 'brottsjö', 'storm', 'dyning', 'breaker', 'surf'], ['mås', 'tärn', 'dyk', 'gull', 'dive'],
-  ['säl', 'seal'], ['korall', 'rev ', 'revet', 'coral', 'reef'], ['manet', 'jellyfish'], ['haj', 'avgrund', 'djuphav', 'shark', 'abyss'], ['manta', 'rocka', 'ray '], ['vattenfall', 'lagun', 'fors', 'waterfall', 'lagoon']];
+const HAVSORD = {
+  sv: [['fisk', 'stim'], ['delfin'], ['val ', 'valar', 'valen'], ['bränning', 'brottsjö', 'storm', 'dyning'], ['mås', 'tärn', 'dyk'], ['säl ', 'sälar', 'sälen'], ['korall', 'rev ', 'revet'], ['manet'], ['haj', 'avgrund', 'djuphav'], ['manta', 'rocka'], ['vattenfall', 'lagun', 'fors']],
+  en: [['fish', 'shoal'], ['dolphin'], ['whale'], ['breaker', 'surf', 'storm'], ['gull', 'dive', 'diving'], ['seal ', 'seals'], ['coral', 'reef'], ['jellyfish'], ['shark', 'abyss'], ['manta', 'ray '], ['waterfall', 'lagoon']],
+};
 
 /* ---- frö och slump ---- */
 export function fro(text) {
@@ -31,26 +33,26 @@ export function slump(seed) {
 }
 const kl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
-/* ---- ordlistor: ordets början räknas, på svenska och engelska ---- */
+/* ---- ordlistor: ordets början räknas. Svenska och engelska hålls isär, annars läses engelskans "have" som hav. ---- */
 const ORD = {
-  eld: ['eld', 'låga', 'lågor', 'gnist', 'glöd', 'brinn', 'brand', 'bränn', 'sol', 'värm', 'het', 'flamm', 'aska', 'fackl', 'tänd', 'ljus', 'härd', 'blixt',
-    'fire', 'flame', 'spark', 'ember', 'burn', 'sun', 'heat', 'warm', 'blaze', 'ash', 'torch', 'candle', 'light', 'glow', 'hearth'],
-  vatten: ['vatt', 'hav', 'sjö', 'flod', 'regn', 'våg', 'ström', 'käll', 'dropp', 'tår', 'snö', 'flyt', 'djup', 'strand', 'bäck', 'dagg', 'brunn', 'älv', 'isen', 'tö',
-    'water', 'sea', 'ocean', 'river', 'rain', 'wave', 'stream', 'spring', 'drop', 'tear', 'ice', 'snow', 'flow', 'deep', 'shore', 'tide', 'well', 'dew', 'lake'],
-  jord: ['jord', 'mark', 'sten', 'berg', 'rötter', 'roten', 'rot ', 'skog', 'träd', 'löv', 'frö', 'mull', 'gräs', 'stig', 'väg', 'kart', 'åker', 'mycel', 'svamp', 'bark', 'lund', 'blom', 'väx', 'gren', 'stam',
-    'earth', 'ground', 'stone', 'rock', 'mountain', 'root', 'forest', 'tree', 'leaf', 'leaves', 'seed', 'soil', 'grass', 'path', 'road', 'map', 'field', 'moss', 'grove', 'bloom', 'grow', 'branch', 'garden'],
-  luft: ['luft', 'vind', 'anda', 'ande', 'himmel', 'himl', 'moln', 'fågel', 'fågl', 'ving', 'flyg', 'storm', 'bris', 'dis', 'eter', 'rymd', 'stjärn', 'fjäd', 'sväv', 'viss',
-    'air', 'wind', 'breath', 'sky', 'cloud', 'bird', 'wing', 'fly', 'breeze', 'mist', 'ether', 'space', 'star', 'heaven', 'feather', 'float', 'whisper'],
+  eld: { sv: ['eld', 'låga', 'lågor', 'gnist', 'glöd', 'brinn', 'brand', 'bränn', 'sol', 'värm', 'het', 'flamm', 'aska', 'fackl', 'tänd', 'ljus', 'härd', 'blixt'],
+    en: ['fire', 'flame', 'spark', 'ember', 'burn', 'sun', 'heat', 'warm', 'blaze', 'ash', 'torch', 'candle', 'light', 'glow', 'hearth'] },
+  vatten: { sv: ['vatt', 'hav', 'sjö', 'flod', 'regn', 'våg', 'ström', 'käll', 'dropp', 'tår', 'snö', 'flyt', 'djup', 'strand', 'bäck', 'dagg', 'brunn', 'älv', 'isen', 'tö'],
+    en: ['water', 'sea', 'ocean', 'river', 'rain', 'wave', 'stream', 'spring', 'drop', 'tear', 'ice', 'snow', 'flow', 'deep', 'shore', 'tide', 'well', 'dew', 'lake'] },
+  jord: { sv: ['jord', 'mark', 'sten', 'berg', 'rötter', 'roten', 'rot ', 'skog', 'träd', 'löv', 'frö', 'mull', 'gräs', 'stig', 'väg', 'kart', 'åker', 'mycel', 'svamp', 'bark', 'lund', 'blom', 'väx', 'gren', 'stam'],
+    en: ['earth', 'ground', 'stone', 'rock', 'mountain', 'root', 'forest', 'tree', 'leaf', 'leaves', 'seed', 'soil', 'grass', 'path', 'road', 'map', 'field', 'moss', 'grove', 'bloom', 'grow', 'branch', 'garden'] },
+  luft: { sv: ['luft', 'vind', 'anda', 'ande', 'himmel', 'himl', 'moln', 'fågel', 'fågl', 'ving', 'flyg', 'storm', 'bris', 'dis', 'eter', 'rymd', 'stjärn', 'fjäd', 'sväv', 'viss'],
+    en: ['air', 'wind', 'breath', 'sky', 'cloud', 'bird', 'wing', 'fly', 'breeze', 'mist', 'ether', 'space', 'star', 'heaven', 'feather', 'float', 'whisper'] },
 };
 const KANSLA = {
-  ljus: ['ljus', 'gläd', 'glad', 'kärlek', 'älsk', 'hopp', 'skratt', 'dans', 'fri', 'värm', 'hem', 'tillsamman', 'gryning', 'lek', 'tack', 'frid', 'ler',
-    'light', 'joy', 'love', 'hope', 'laugh', 'danc', 'free', 'warm', 'home', 'together', 'dawn', 'play', 'thank', 'peace', 'smil'],
-  mork: ['mörk', 'natt', 'sorg', 'ensam', 'kall', 'skugg', 'rädd', 'förlor', 'grå', 'död', 'tung', 'sår', 'saknad',
-    'dark', 'night', 'sorrow', 'alone', 'cold', 'shadow', 'fear', 'afraid', 'lost', 'grey', 'gray', 'dead', 'heavy', 'wound'],
-  stilla: ['still', 'tyst', 'vila', 'lugn', 'långsam', 'vänta', 'sov', 'andas', 'sakta', 'ro ', 'varsam', 'paus',
-    'quiet', 'silen', 'rest', 'calm', 'slow', 'wait', 'sleep', 'breath', 'gentl', 'pause'],
-  driv: ['spring', 'dansa', 'slå', 'rus', 'snabb', 'storm', 'ropa', 'hopp', 'kraft', 'puls', 'rörelse', 'fram',
-    'run', 'dance', 'beat', 'rush', 'fast', 'shout', 'jump', 'power', 'pulse', 'move', 'forward'],
+  ljus: { sv: ['ljus', 'gläd', 'glad', 'kärlek', 'älsk', 'hopp', 'skratt', 'dans', 'fri', 'värm', 'hem', 'tillsamman', 'gryning', 'lek', 'tack', 'frid', 'ler'],
+    en: ['light', 'joy', 'love', 'hope', 'laugh', 'danc', 'free', 'warm', 'home', 'together', 'dawn', 'play', 'thank', 'peace', 'smil'] },
+  mork: { sv: ['mörk', 'natt', 'sorg', 'ensam', 'kall', 'skugg', 'rädd', 'förlor', 'grå', 'död', 'tung', 'sår', 'saknad'],
+    en: ['dark', 'night', 'sorrow', 'alone', 'cold', 'shadow', 'fear', 'afraid', 'lost', 'grey', 'gray', 'dead', 'heavy', 'wound'] },
+  stilla: { sv: ['still', 'tyst', 'vila', 'lugn', 'långsam', 'vänta', 'sov', 'andas', 'sakta', 'ro ', 'varsam', 'paus'],
+    en: ['quiet', 'silen', 'rest', 'calm', 'slow', 'wait', 'sleep', 'breath', 'gentl', 'pause'] },
+  driv: { sv: ['spring', 'dansa', 'slå', 'rus', 'snabb', 'storm', 'ropa', 'hopp', 'kraft', 'puls', 'rörelse', 'fram'],
+    en: ['run', 'dance', 'beat', 'rush', 'fast', 'shout', 'jump', 'power', 'pulse', 'move', 'forward'] },
 };
 const INSTRUMENT = {
   didgeridoo: ['didgeridoo'], harmonium: ['harmoni'], tabla: ['tabla'], sitar: ['sitar'], bas: ['bas ', 'bas,', 'bass'], gitarr: ['gitarr', 'guitar'],
@@ -77,22 +79,23 @@ function rakna(text, lista) {
 }
 
 /* Sångtexten och arrangemanget: vilka element och känslor orden bär, vilka delar sången har och vilka instrument som nämns. */
-export function lasText(lyr) {
+export function lasText(lyr, sprak = 'sv') {
+  const sp = sprak === 'en' ? 'en' : 'sv';
   const teman = { eld: 0, vatten: 0, jord: 0, luft: 0 };
   const kansla = { ljus: 0, mork: 0, stilla: 0, driv: 0 };
   const instrument = {};
   const delar = [];
-  const hav = HAVSORD.map(() => 0);
+  const hav = HAVSORD[sp].map(() => 0);
   let ord = 0;
   for (const d of lyr || []) {
     const typ = delTyp(d.h);
     const rader = (d.l || []).join(' ');
     const vikt = typ === 'refrang' ? 2 : 1;   // det som upprepas väger tyngst
-    for (const e of ELEMENT) teman[e] += rakna(rader, ORD[e]) * vikt + rakna(d.d || '', ORD[e]);
-    for (const k of Object.keys(kansla)) kansla[k] += rakna(rader, KANSLA[k]) * vikt + rakna(d.d || '', KANSLA[k]);
+    for (const e of ELEMENT) teman[e] += rakna(rader, ORD[e][sp]) * vikt + rakna(d.d || '', ORD[e][sp]);
+    for (const k of Object.keys(kansla)) kansla[k] += rakna(rader, KANSLA[k][sp]) * vikt + rakna(d.d || '', KANSLA[k][sp]);
     const anv = ' ' + (d.d || '').toLowerCase() + ' ' + (d.h || '').toLowerCase() + ' ';
     for (const [namn, stammar] of Object.entries(INSTRUMENT)) if (stammar.some((s) => anv.includes(s))) instrument[namn] = (instrument[namn] || 0) + 1;
-    HAVSORD.forEach((lista, n) => { hav[n] += rakna(rader + ' ' + (d.d || ''), lista); });
+    HAVSORD[sp].forEach((lista, n) => { hav[n] += rakna(rader + ' ' + (d.d || ''), lista); });
     ord += rader.split(/\s+/).filter(Boolean).length;
     delar.push({ typ, rubrik: d.h || '', rader: (d.l || []).length, vikt: Math.max(2, (d.l || []).length) });
   }
@@ -115,9 +118,9 @@ VERSION['Christmas Song'] = VERSION['Julsång']; VERSION['Team Song'] = VERSION[
 const TONER = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
 /* Profilen: allt regissören vet om sången innan ljudet är analyserat.
-   lat = { titel, fil, bpm, version, band, album: { ac, bg, bg2 }, lyr, grid: { root, minor } | null }, variant = 0 för grundtolkningen. */
+   lat = { titel, fil, bpm, version, band, album: { ac, bg, bg2 }, lyr, sprak: 'sv' | 'en', grid: { root, minor } | null }, variant = 0 för grundtolkningen. */
 export function profil(lat, variant = 0) {
-  const text = lasText(lat.lyr);
+  const text = lasText(lat.lyr, lat.sprak);
   const band = BAND[lat.band] || BAND.Solvarv;
   const ver = VERSION[lat.version] || {};
   const rnd = slump(fro(lat.fil + '#' + variant));
@@ -197,7 +200,8 @@ export function byggPatch(p, { manuell = false, lugn = false, havsscen = null } 
   const i = p.text.instrument;
   const puls = p.mjuk || !(i.tabla || i.bas || i.trummor || p.driv > 0.5) ? 'beat' : 'kick';
   const glitter = i.tabla ? 'snare' : 'hat';
-  nod('T', 'track', { gain: 1, smooth: 0.4, decay: p.mjuk ? 0.45 : 0.3 });
+  /* slagets efterklang måste hinna under 0,2 före nästa slag, annars laddas elementens avtryckare (droppe, skalv, vindpust) aldrig om */
+  nod('T', 'track', { gain: 1, smooth: 0.4, decay: kl(Math.min(p.mjuk ? 0.42 : 0.3, 0.5 * 60 / (p.bpm || 66)), 0.05, 1) });
 
   /* är sången en vattensång får lyftet en havsscen ur Epic Waters: den texten nämner, annars den stämningen pekar på */
   const havScen = typeof havsscen === 'number' ? havsscen : valjHav(p, rnd);
@@ -213,7 +217,13 @@ export function byggPatch(p, { manuell = false, lugn = false, havsscen = null } 
     const kab = kablar(pl.el, m * (pl.roll === 'stilla' ? 0.5 : 1), puls, glitter);
     for (const [, port, d] of kab) depth[port] = d;
     nod(id, NOD[pl.el], { ...elementLage(pl.el, pl.q, p, egna[pl.el]), ...farger(pl.el, p.farg), ...(pl.el === 'hav' ? { scene: havScen } : {}) }, depth);
-    for (const [fran, port] of kab) kabel('T', fran, id, port);
+    for (const [fran, port] of kab) {
+      /* manuellt: avtryckarna tar bara emot kabeln, så besökarens knapp går in genom en max-nod bredvid musikens slag */
+      if (manuell && REGLAGE[pl.el].sla[0] === port && ['drop', 'quake', 'gust'].includes(port)) {
+        nod('h', 'math', { a: 0, b: 0, op: 5 }, { a: 0.25 });
+        kabel('T', fran, 'h', 'a'); kabel('h', 'out', id, port);
+      } else kabel('T', fran, id, port);
+    }
     let ut = id;
     if (pl.el === 'eld') {   // elden är ett lager: natten bakom den kommer från skivans färger
       nod('g' + n, 'gradient', { mode: 1, colorA: p.farg.bg2, colorB: blanda(p.farg.bg, '#000000', 0.4) });
@@ -236,7 +246,7 @@ export function byggPatch(p, { manuell = false, lugn = false, havsscen = null } 
   });
   nod('s', 'switch', { index: manuell ? 0 : 1, mode: 1, count: 2 });
   nod('k', 'kaleidoscope', { segments: 6 + 2 * Math.floor(rnd() * 3), spin: (rnd() - 0.5) * 0.06, zoom: 1, offset: 0.1, amount: 0, mode: 0 });
-  nod('f', 'feedback', { decay: 0, zoom: 1 + 0.008 * rnd(), rotate: (rnd() - 0.5) * 0.01, hue: 0, mode: 0 });
+  nod('f', 'feedback', { decay: 0.02, zoom: 1 + 0.008 * rnd(), rotate: (rnd() - 0.5) * 0.01, hue: 0, mode: 0 });
   nod('c', 'color-adjust', { brightness: 1, contrast: 1.05, saturation: 1, hue: 0, gamma: 1 });
   nod('v', 'vignette', { amount: 0.55, radius: 0.8, softness: 0.5, mode: 0, color: blanda(p.farg.bg, '#000000', 0.5) });
   nod('o', 'output', { brightness: 1, fade: 0 });
@@ -291,7 +301,7 @@ export function partitur(p, bygge, analys, { styrka = 1 } = {}) {
       c: { brightness: 0.82 + 0.26 * q + p.valens * 0.07, saturation: 0.88 + 0.3 * q, hue: (rnd() - 0.5) * 0.05 },
       v: { amount: 0.68 - 0.28 * q },
       k: { amount: !bygge.lugn && roll === 'sarskild' && (p.band === 'Karavanen' || p.band === 'Leonid' || rnd() < 0.4) ? 1 : 0 },
-      f: { decay: bygge.lugn ? 0 : del.typ === 'dub' ? 0.86 : roll === 'stilla' ? 0.5 : 0.25 * q },   // dubpausen får långa ekon, som i ljudet
+      f: { decay: bygge.lugn ? 0.02 : del.typ === 'dub' ? 0.86 : roll === 'stilla' ? 0.5 : 0.02 + 0.25 * q },   // dubpausen får långa ekon, som i ljudet
     };
     if (plats) {
       const u = bygge.egna[plats.el].map((x) => kl(x + (nyans ? (rnd() - 0.5) * 0.25 : 0)));
