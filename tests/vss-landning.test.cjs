@@ -25,7 +25,7 @@ function kontroll(sidor0, huvud) {
   r.allaSidorFinns = Object.values(sidor0).every(Boolean);
   const sidor = Object.fromEntries(Object.entries(sidor0).map(([k, v]) => [k, v || '']));
   const typ = (t) => lista.filter((v) => v.startsWith('/' + t + '/'));
-  r.allaTyper = typ('band').length === 4 && typ('musiker').length === 23 && typ('skiva').length === 15 && typ('lat').length === 2 && !lista.includes('/lat')
+  r.allaTyper = typ('band').length === 4 && typ('musiker').length === 23 && typ('skiva').length === 15 && typ('lat').length >= 95 && !lista.includes('/lat')
     && ['/band', '/musiker', '/skiva'].every((v) => lista.includes(v));
   r.bådaSpråken = lista.every((v) => sidor[v] && sidor['/en' + v]);
   r.kortCanonical = Object.entries(sidor).every(([v, h]) => h && attr(h, /<link rel="canonical" href="([^"]+)">/) === VSS + v);
@@ -50,11 +50,13 @@ function kontroll(sidor0, huvud) {
   });
   // sångernas egna sidor: en spelare, strukturdata för inspelningen med samma upphov som originalet, länk till singeln och tillbaka
   const latsidor = Object.entries(sidor).filter(([v]) => /\/lat\/./.test(v));
-  r.latsidorna = latsidor.length === 4 && latsidor.every(([v, h]) => {
+  // varje sång har en egen sida (Mattias 2026-12-24); singelns fyra sidor finns bland dem
+  r.latsidorna = latsidor.length >= 190 && latsidor.filter(([, h]) => h.includes('/skiva/manga-sjalar"')).length === 4 && latsidor.every(([v, h]) => {
     const m = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     let g = []; try { g = JSON.parse(m[1])['@graph']; } catch (e) { return false; }
     const rec = g.find((x) => x['@type'] === 'MusicRecording');
-    const skiva = '/vreta-sound-system' + (v.startsWith('/en') ? '/en' : '') + '/skiva/manga-sjalar';
+    const skiva = '/vreta-sound-system' + (((JSON.parse(m[1])['@graph'].find((x) => x['@type'] === 'MusicRecording') || {}).inAlbum || {}).url || '').replace(VSS, '');
+    if (!/^\/vreta-sound-system(\/en)?\/skiva\/[a-z0-9-]+$/.test(skiva) || skiva.startsWith('/vreta-sound-system/en/') !== v.startsWith('/en')) return false;
     return rec && rec.url === VSS + v && rec.inAlbum && rec.inAlbum.url === VSS + skiva.replace('/vreta-sound-system', '')
       && rec.recordingOf && ['lyricist', 'composer'].every((k) => Array.isArray(rec.recordingOf[k]) && rec.recordingOf[k].length >= 1
         && rec.recordingOf[k].every((p) => p['@type'] === 'Person' && p.name && p.name !== 'Virelai' && h.includes('>' + p.name + '</a>')))
