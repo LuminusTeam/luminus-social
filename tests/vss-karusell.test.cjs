@@ -26,6 +26,9 @@ function kontroll(html, sp) {
   if (!/<button class="kar-pil" data-kar="-1" aria-label="[^"]+">/.test(html) || !/<button class="kar-pil" data-kar="1" aria-label="[^"]+">/.test(html)) fel.push('pilarna saknar etiketter');
   if (!html.includes(`aria-label="${sp === 'en' ? 'Open the album' : 'Öppna skivan'} \${esc(a.name)}`)) fel.push('skivknapparna saknar etikett');
   if (!html.includes('.kar-skiva .kar-omslag{transition:none}')) fel.push('rörelsen stängs inte av vid prefers-reduced-motion');
+  // omslagen i karusellen rör sig som de stora omslagen (Mattias 2026-12-24), och pausknappen stannar även dem
+  if (!['.spin', '.breathe2', '.mane', '.flyt'].every((k) => html.includes(',.kar-omslag ' + k + '{'))) fel.push('omslagen i karusellen står still');
+  if (!html.includes('.karusell:has(.kar-paus[aria-pressed="true"]) .kar-omslag *{animation-play-state:paused}')) fel.push('pausknappen stannar inte omslagens rörelse');
   return fel;
 }
 
@@ -43,6 +46,8 @@ if (ute.length < 8) { ok = false; console.log('FEL bara ' + ute.length + ' utgiv
 
 const sv = sidor.sv;
 const mut = [
+  ['omslagen står still', sv.replace(',.kar-omslag .flyt{', '{')],
+  ['paus stannar inte omslagen', sv.replace('.kar-omslag *{animation-play-state:paused}', '')],
   ['ingen karusell', sv.replace('<section class="karusell"', '<section class="x"')],
   ['under hjälten', sv.replace(/<section class="karusell"[\s\S]*?<\/section>\n/, '').replace('</main>', '<section class="karusell"></section></main>')],
   ['alla skivor', sv.replace('ALBUMS.filter(a => /^Utgiven/.test(a.status || ""))', 'ALBUMS')],
