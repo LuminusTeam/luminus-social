@@ -32,6 +32,7 @@ function finnsFil(url) {
     if (Object.entries(SIDOR).some(([f, u]) => u === url && fs.existsSync(path.join(PUB, f)))) return true;
     // landningssidorna /band/…, /musiker/…, /skiva/… (middleware.js skriver om dem till vreta-sound-system/)
     const v = url.slice(VSS.length);
+    if (v === '/patchwerk') return fs.existsSync(path.join(PUB, 'vreta-sound-system', 'patchwerk', 'index.html'));   // Patchwerk-redigeraren (2026-12-24)
     return /^(\/en)?\/((band|musiker|skiva)(\/[a-z0-9-]+)?|lat\/[a-z0-9-]+)$/.test(v) && fs.existsSync(path.join(PUB, 'vreta-sound-system', v, 'index.html'));
   }
   const v = url.replace(/^https:\/\/(vretacollective|vretasound)\.com/, '').replace(/\/$/, '');
