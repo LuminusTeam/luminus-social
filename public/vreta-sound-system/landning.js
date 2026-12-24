@@ -42,6 +42,7 @@
     : {forra: "Föregående sång", kontroller: "Uppspelning: ", hjalp: "Tryck på spelsymbolen för att spela en sång direkt. Tryck en gång på en sång för att lägga den i kön. Tryck två gånger för att spela den direkt. Håll kvar för att dela eller reagera.", nu: "Spelas nu", paus: "Pausad", ko: "I kö", spela: "Spela", pausa: "Pausa", nasta: "Nästa sång", spelare: "Spelare", tid: "Plats i sången",
        lagd: " ligger i kön", bort: " är borttagen ur kön", spelas: "Spelar ", tom: "Inget i kön", iko: function(n){ return n === 1 ? "1 sång i kön" : n + " sånger i kön"; }, tang: " Skift och Enter spelar den direkt."};
   var ljud = new Audio(); ljud.preload = "none";
+  window.vssLjud = ljud;   // bilden till musiken (bild.js) läser var i sången spelaren är
   var lat = rader.map(function(li, n){
     var k = li.querySelector(".lp-track"), a = li.querySelector(".lp-ljud"), m = document.createElement("span");
     m.className = "lp-ko"; m.hidden = true; (li.querySelector(".lp-vem") || k.children[1]).after(m);

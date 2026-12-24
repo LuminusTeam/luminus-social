@@ -1,0 +1,66 @@
+/* Vreta Sound System – bilden till musiken (bild.js): knappen i spelaren, panelen, helskärm.
+   Panelen ligger under spellistan och tempot (z-index 30), så att de alltid går att nå.
+   AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI */
+.bild-pa .now{grid-template-columns:auto 1fr auto auto auto auto auto}
+.now .bildknapp{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hairline);color:var(--ink);background:none;cursor:pointer;transition:border-color .6s}
+.now .bildknapp svg{width:20px;height:20px;fill:currentColor;display:block}
+.now .bildknapp:hover,.now .bildknapp[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
+@media(max-width:520px){.bild-pa .now{grid-template-columns:auto 1fr auto auto auto;gap:8px}}
+.bildpanel{position:fixed;left:16px;bottom:88px;z-index:30;width:min(520px,calc(100% - 24px));max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid var(--hairline);border-radius:16px;background:var(--ground-raised);color:var(--ink);box-shadow:0 30px 80px -20px #000}
+.bildpanel[hidden]{display:none}
+@media(max-width:700px){.bildpanel{left:12px;right:12px;width:auto}}
+.bp-scen{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0d0a18}
+.bp-scen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bp-titel{position:absolute;left:5%;bottom:9%;right:5%;opacity:0;pointer-events:none;color:#F4EDE0;text-shadow:0 1px 18px rgba(0,0,0,.7)}
+.bp-titel b{display:block;font:italic 500 clamp(20px,4.6cqw,64px)/1.05 var(--f-display)}
+.bp-titel span{display:block;margin-top:.5em;font:500 clamp(9px,1.3cqw,16px)/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:#D9B36A}
+.bp-scen{container-type:inline-size}
+.bp-titel.visa{animation:bp-titel 9s ease both}
+@keyframes bp-titel{0%{opacity:0}12%{opacity:1}78%{opacity:1}100%{opacity:0}}
+.bp-besked{position:absolute;inset:auto 0 44% 0;margin:0;padding:0 8%;text-align:center;font:400 14px/1.5 var(--f-sans);color:#F4EDE0;text-shadow:0 1px 12px #000}
+.bp-besked[hidden]{display:none}
+.bp-ai{position:absolute;right:8px;bottom:6px;font:400 10px/1.2 var(--f-mono);letter-spacing:.04em;color:rgba(244,237,224,.78);text-shadow:0 0 6px #000;pointer-events:none}
+.bp-ut{display:none;position:absolute;top:16px;right:16px;width:44px;height:44px;border:1px solid rgba(244,237,224,.5);border-radius:50%;background:rgba(13,10,24,.5);color:#F4EDE0;font:400 22px/1 var(--f-sans);cursor:pointer;opacity:0;transition:opacity .6s}
+.bp-scen.hel .bp-ut{display:block}
+.bp-scen.hel.ror .bp-ut,.bp-scen.hel .bp-ut:focus-visible{opacity:1}
+.bp-scen.hel{border-radius:0;aspect-ratio:auto;cursor:none}
+.bp-scen.hel.ror{cursor:auto}
+.bp-scen:fullscreen{width:100vw;height:100vh}
+.bp-scen:-webkit-full-screen{width:100vw;height:100vh}
+/* utan riktig helskärm (iPhone) fyller bilden fönstret */
+.bild-fyll .bildpanel{inset:0;width:auto;max-height:none;padding:0;border:0;border-radius:0;z-index:200;overflow:hidden;background:#000}
+.bild-fyll .bp-scen{position:fixed;inset:0;aspect-ratio:auto;border-radius:0}
+.bild-fyll .bildpanel > :not(.bp-scen){display:none}
+/* utan tangentbord och utan Escape: krysset står kvar hela tiden */
+.bild-fyll .bp-scen .bp-ut{display:block;opacity:1}
+.bp-besked.bp-kort{inset:auto 0 6% 0;font-size:12px;opacity:.85}
+.bp-rad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.bp-rad button,.bp-val button,.bp-sla{height:40px;padding:0 14px;border:1px solid var(--hairline);border-radius:999px;font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:none;cursor:pointer;transition:border-color .6s,background .6s,color .6s}
+.bp-rad button:hover,.bp-rad button:focus-visible,.bp-val button:hover,.bp-val button:focus-visible,.bp-sla:hover{border-color:var(--gold)}
+.bp-rad button[aria-pressed="true"],.bp-val button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.bp-rad button:disabled{opacity:.4;cursor:default}
+.bp-rad .bp-stang{margin-left:auto;width:40px;padding:0;font:400 22px/1 var(--f-sans)}
+.bp-las{margin:12px 2px 0;min-height:1.4em;font:500 10.5px/1.6 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.bp-egen{margin-top:12px;padding-top:12px;border-top:1px solid var(--hairline)}
+.bp-egen[hidden],.bp-hav[hidden]{display:none}
+.bp-val{display:flex;flex-wrap:wrap;gap:6px}
+.bp-reglage{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:12px;align-items:end}
+.bp-reglage label,.bp-styrka,.bp-hav{display:grid;gap:4px;font:500 10.5px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.bp-reglage input,.bp-styrka input{width:100%;min-width:0;height:24px;margin:0;accent-color:var(--gold)}
+.bp-hav{margin-top:12px}
+.bp-hav select{height:40px;padding:0 10px;border:1px solid var(--hairline);border-radius:8px;background:var(--ground);color:var(--ink);font:400 15px/1 var(--f-sans)}
+.bp-sla{grid-column:1/-1;justify-self:start}
+.bp-styrka{margin-top:12px}
+.bp-not,.bp-kalla,.bp-tv p{margin:10px 2px 0;font-size:13px;line-height:1.5;color:var(--ink-muted)}
+.bp-tv{margin-top:12px;padding-top:10px;border-top:1px solid var(--hairline)}
+.bp-tv summary{cursor:pointer;font:500 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.bp-kalla a{color:var(--ink);text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.bp-titel.visa{animation:none;opacity:1}.bp-ut{transition:none}}
+@media(max-width:520px){.bp-rad{gap:6px}.bp-rad button,.bp-val button{padding:0 10px;letter-spacing:.08em}.bp-ai{left:8px;right:8px;text-align:right;font-size:9px}}
+/* skivornas och sångernas sidor har ingen spelarrad att sitta i: knappen ligger fritt nere till vänster, över skivsidans spelare */
+.bildknapp.fri{position:fixed;left:16px;bottom:16px;z-index:61;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hairline);color:var(--ink);background:var(--ground-raised);cursor:pointer;transition:border-color .6s,bottom .6s}
+.bildknapp.fri svg{width:22px;height:22px;fill:currentColor;display:block}
+.bildknapp.fri:hover,.bildknapp.fri[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
+.lp-har-spelare .bildknapp.fri{bottom:calc(92px + env(safe-area-inset-bottom))}
+.bild-fri .bildpanel{bottom:76px;z-index:62}
+.bild-fri .lp-har-spelare .bildpanel{bottom:calc(152px + env(safe-area-inset-bottom));max-height:calc(100vh - 170px)}
