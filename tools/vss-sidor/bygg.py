@@ -82,7 +82,8 @@ L = {
         'sk_desc': '%s (%s) från Vreta Sound System. %s AI-skapad musik.',
         'ai_bild': 'AI-skapad bild',
         'sigill': 'Sigillet är ritat ur instrumentet och elementet.',
-        'sida': ['A-sida', 'B-sida'], 'singeln': 'Singeln %s', 'pa_singeln': '%s på singeln %s', 'texten': 'Texten', 'om_sangen': 'Om sången',
+        'sida': ['A-sida', 'B-sida'], 'spar': 'Spår %d', 'pa_skivan': '%s på skivan %s', 'skivan': 'Skivan %s', 'fler': 'Fler sånger på skivan',
+        'lat_desc_skiva': '%s med %s: %s på skivan %s (%s), %s, %s BPM. Lyssna och läs texten. AI-skapad musik.', 'singeln': 'Singeln %s', 'pa_singeln': '%s på singeln %s', 'texten': 'Texten', 'om_sangen': 'Om sången',
         'sangens_sida': 'Sångens sida: text och medverkande', 'andra_sidan': 'Andra sidan av singeln', 'samma_verk': 'Samma upphov som i första inspelningen med %s på skivan %s. Här är texten kortad och bearbetad för kall och kör.',
         'singel_t': '%s – singel med %s (%s) · Vreta Sound System', 'singel_desc': '%s (%s), singel med %s: %s. AI-skapad musik.', 'och': 'och', 'pa_a': '%s på A-sidan', 'pa_b': '%s på B-sidan',
         'lat_t': '%s – %s · Vreta Sound System', 'lat_desc': '%s med %s: %s på singeln %s (%s), %s, %s BPM. Lyssna och läs texten. AI-skapad musik.',
@@ -113,7 +114,8 @@ L = {
         'sk_desc': '%s (%s) from Vreta Sound System. %s AI-generated music.',
         'ai_bild': 'AI-created image',
         'sigill': 'The sigil is drawn from the instrument and the element.',
-        'sida': ['A-side', 'B-side'], 'singeln': 'The single %s', 'pa_singeln': '%s of the single %s', 'texten': 'The lyrics', 'om_sangen': 'About the song',
+        'sida': ['A-side', 'B-side'], 'spar': 'Track %d', 'pa_skivan': '%s on the album %s', 'skivan': 'The album %s', 'fler': 'More songs on the album',
+        'lat_desc_skiva': '%s by %s: %s on the album %s (%s), %s, %s BPM. Listen, with lyrics. AI-generated music.', 'singeln': 'The single %s', 'pa_singeln': '%s of the single %s', 'texten': 'The lyrics', 'om_sangen': 'About the song',
         'sangens_sida': "The song's page: lyrics and credits", 'andra_sidan': 'The other side of the single', 'samma_verk': 'Same writer as in the first recording by %s on the album %s. Here the lyrics are shortened and reworked for call and choir.',
         'singel_t': '%s – single by %s (%s) · Vreta Sound System', 'singel_desc': '%s (%s), a single by %s: %s. AI-generated music.', 'och': 'and', 'pa_a': '%s on the A-side', 'pa_b': '%s on the B-side',
         'lat_t': '%s – %s · Vreta Sound System', 'lat_desc': '%s by %s: %s of the single %s (%s), %s, %s BPM. Listen, with lyrics. AI-generated music.',
@@ -249,7 +251,16 @@ class Bygge:
         self.band_k_av_namn = {b['name']: b['k'] for b in sv['bands']}
         self.mus_namn = {m['namn'] for m in sv['musiker']}
         # sångerna på en singel har egna sidor (lat/<namn>); namnet är detsamma på båda språken
-        self.lat_slug = {t['i']: slug(t['titel']) for a in sv['albums'] if a['singel'] for t in a['tracks']}
+        # Varje sång har en egen sida (Mattias 2026-12-24). Delar två sånger titel, som remixen på en teamskiva och den
+        # akustiska versionen på Ek & Lin, behåller den första i katalogordning namnet och den senare får skivans namn efter.
+        self.lat_slug, tagna = {}, set()
+        for a in sv['albums']:
+            for t in a['tracks']:
+                s = slug(t['titel'])
+                if s in tagna:
+                    s = f"{s}-{self.album_slug[a['k']]}"
+                assert s not in tagna, s
+                tagna.add(s); self.lat_slug[t['i']] = s
         self.sidor = []  # (typ, slug) – samma på båda språken
 
     # ---- länka namn som på huvudsidan, men musikerna får sin egen sida
@@ -402,7 +413,7 @@ class Bygge:
                 f'<span class="lp-vem">{vem}</span></span><span class="d">{t["bpm"]} BPM<br>{e(t["langd"])}</span></div>'
                 f'<audio class="lp-ljud" controls preload="none" src="/audio/{e(t["fil"])}" aria-label="{e(T["lyssna"])}: {e(t["titel"])}">'
                 f'<a href="/audio/{e(t["fil"])}">{e(t["titel"])}</a> – {e(T["ingen_ljud"])}</audio>'
-                + (f'<p class="lp-mer lp-latlank"><a href="{sida(sp, "lat", self.lat_slug[t["i"]])}">{e(T["sida"][n] if n < 2 else t["titel"])} · {e(T["sangens_sida"])}</a></p>' if t['i'] in self.lat_slug else '')
+                + (f'<p class="lp-mer lp-latlank"><a href="{sida(sp, "lat", self.lat_slug[t["i"]])}">{e(T["sida"][n] if a["singel"] and n < 2 else t["titel"])} · {e(T["sangens_sida"])}</a></p>' if t['i'] in self.lat_slug else '')
                 + '</li>')
         for u in a['up']:
             rader.append(f'<li><div class="track soon"><span class="art" style="opacity:.5">{a["mini"]}</span>'
@@ -567,27 +578,46 @@ class Bygge:
         T, D = L[sp], self.d[sp]
         t = a['tracks'][n]
         s, ss = self.lat_slug[t['i']], self.album_slug[a['k']]
-        bandnamn = a['band']
+        singel = a['singel']
+        bandnamn = a['band'] or 'Solvarv'
         bs = self.band_slug[self.band_k_av_namn.get(bandnamn) or next(b['k'] for b in self.d['sv']['bands'] if b['name'] == bandnamn)]
         text, musik = self.upphov(a)
-        assert text and musik, f"{a['name']}: singelns medverkande saknar text eller musik"
-        verk = t['titel'].split(',')[0]
-        sidnamn = T['sida'][n]
+        assert text and musik, f"{a['name']}: skivans medverkande saknar text eller musik"
+        verk = t['titel'].split(',')[0] if singel else t['titel']
+        sidnamn = T['sida'][n] if singel else T['spar'] % (n + 1)
+        skivlank = (T['singeln'] if singel else T['skivan']) % a['name']
+        om = (a['latom'] or ['', ''])[n] if singel else ''
         vag, skivvag = sida(sp, 'lat', s), sida(sp, 'skiva', ss)
         manad = (lambda d: f"{int(d[2])} {T['manader'][int(d[1]) - 1]} {d[0]}")(a['utdatum'].split('-')) if a['utdatum'] else ''
         credits = ''.join(f'<div><dt>{e(c["roll"])}</dt><dd>{self.lanka(sp, c["namn"])}</dd></div>' for c in a['credits'])
-        vem = f'{e(T["tillagnad"])} {t["vemHTML"]}' if t['vem'] else ''
-        andra = a['tracks'][1 - n] if len(a['tracks']) == 2 else None
+        # samma rad som på skivsidan: den som leder sången är inte den som den är tillägnad, och julsångerna säger
+        # vilken sång de tolkar (Barken 2026-12-24)
+        vem = (f'{t["vemHTML"]} {e(T["leds_av"])}' if t['leder'] else f'{e(T["tillagnad"])} {t["vemHTML"]}') if t['vem'] else ''
+        if t['efter']:
+            vem += f' · {e(T["efter"])} {e(t["efter"])}'
+        # noten om textversionen står i skivans detaljer, en <details> per sång i samma ordning som spåren
+        delar = re.findall(r'<details>.*?</details>', a['detaljer'], re.S)
+        assert len(delar) == len(a['tracks']), a['name']
+        not_ = re.search(r'<p class="lnote">.*?</p>', delar[n], re.S)
+        not_html = not_.group(0) if not_ else ''
+        andra = a['tracks'][1 - n] if singel and len(a['tracks']) == 2 else None
         andra_html = ''
         if andra:
             andra_html = (f'<section class="wrap lp-sek"><p class="eyebrow">{e(T["andra_sidan"])}</p><ul class="tracks lp-tracks"><li class="lp-lat">'
                           f'<a class="track lp-track" href="{sida(sp, "lat", self.lat_slug[andra["i"]])}"><span class="art">{andra["art"]}</span>'
                           f'<span><span class="tt">{e(andra["titel"])}</span><span class="wis">{e(andra["wis"])}</span>'
                           f'<span class="lp-vem">{e(T["sida"][1 - n])}</span></span><span class="d">{andra["bpm"]} BPM<br>{e(andra["langd"])}</span></a></li></ul></section>')
-        etern = next((x for x in D['albums'] if x['k'] == 'etern'), None)
+        if not singel and len(a['tracks']) > 1:
+            # de andra sångerna på skivan, som länkar till sina sidor
+            # utan sångernas bilder: med dem vägde varje sida upp till 300 kB
+            rader = ''.join(f'<li><a href="{sida(sp, "lat", self.lat_slug[x["i"]])}"><span class="lp-fn">{i + 1:02d}</span>'
+                            f'<span class="tt">{e(x["titel"])}</span><span class="d">{x["bpm"]} BPM · {e(x["langd"])}</span></a></li>'
+                            for i, x in enumerate(a['tracks']) if i != n)
+            andra_html = f'<section class="wrap lp-sek"><h2 class="eyebrow lp-flerh">{e(T["fler"])}</h2><ol class="lp-fler">{rader}</ol></section>'
+        etern = next((x for x in D['albums'] if x['k'] == 'etern'), None) if singel else None
         samma = (f'<p class="fine">{e(T["samma_verk"] % ("Solvarv", etern["name"])).replace(e(etern["name"]), f"""<a class="pl" href="{sida(sp, "skiva", self.album_slug["etern"])}">{e(etern["name"])}</a>""")}</p>'
                  if etern else '')
-        fakta = ' · '.join(x for x in (T['pa_singeln'] % (sidnamn, a['name']), t['langd'], f"{t['bpm']} BPM", e(t['version']), T['utgiven'] % manad if manad else '') if x)
+        fakta = ' · '.join(x for x in ((T['pa_singeln'] if singel else T['pa_skivan']) % (sidnamn, a['name']), t['langd'], f"{t['bpm']} BPM", e(t['version']), T['utgiven'] % manad if manad else '') if x)
         inneh = f"""<article class="lp-latsida" style="--ac:{a['ac']}">
 <section class="lp-hero lp-skiva"><div class="wrap"><div class="lp-grid"{self.hall_lat(sp, a, t)}>
   <div class="cover lp-cover" role="img" aria-label="{e(T['skiva'])}: {e(a['name'])}, {e(a['cat'])}. {e(T['ai_bild'])}.">{a['cover']}</div>
@@ -595,28 +625,29 @@ class Bygge:
     <p class="eyebrow"><b>{e(sidnamn)} · {e(a['cat'])}</b> · <a href="{sida(sp, 'band', bs)}">{e(bandnamn)}</a> · Vreta Sound System</p>
     <h1 class="lp-albumnamn">{e(t['titel'])}</h1>
     <p class="status">{fakta}</p>
-    <p class="atmo">{e((a['latom'] or ['', ''])[n])}</p>
+    {f'<p class="atmo">{e(om)}</p>' if om else ''}
     <p class="atmo-tags">{vem}</p>
     <div class="lp-latspel"><audio class="lp-ljud" controls preload="none" src="/audio/{e(t['fil'])}" aria-label="{e(T['lyssna'])}: {e(t['titel'])}"><a href="/audio/{e(t['fil'])}">{e(t['titel'])}</a> – {e(T['ingen_ljud'])}</audio></div>
-    <p class="lp-mer"><a href="{skivvag}">{e(T['singeln'] % a['name'])}</a></p>
+    <p class="lp-mer"><a href="{skivvag}">{e(skivlank)}</a></p>
   </div>
 </div></div></section>
 <section class="wrap lp-sek"><div class="lp-latkort"><div class="liner lp-liner lp-album">
   <div class="credits"><h2 class="lp-h2">{e(T['medverkande'])}</h2><dl>{credits}</dl>{samma}<p class="fine">{a['fine']}</p></div>
-  <div class="tdetail"><h2 class="lp-h2">{e(T['texten'])}</h2><p class="q">”{e(t['wis'])}”</p><div class="lyr">{t['lyr']}</div></div>
+  <div class="tdetail"><h2 class="lp-h2">{e(T['texten'])}</h2><p class="q">”{e(t['wis'])}”</p><div class="lyr">{t['lyr']}</div>{not_html}</div>
 </div></div></section>
 </article>
 {andra_html}
-{self.vidare(sp, [(T['singeln'] % a['name'], skivvag), (bandnamn, sida(sp, 'band', bs)), (T['till_skivor'], sida(sp, 'skiva')), (T['mixa'], bas(sp) + '/mixer')])}"""
+{self.vidare(sp, [(skivlank, skivvag), (bandnamn, sida(sp, 'band', bs)), (T['till_skivor'], sida(sp, 'skiva')), (T['mixa'], bas(sp) + '/mixer')])}"""
         m, sek = (int(x) for x in t['langd'].split(':'))
-        besk = T['lat_desc'] % (verk, bandnamn, sidnamn, a['name'], a['cat'], t['langd'], t['bpm'])
-        bild = dela(sp, f'lat-{s}')
+        besk = (T['lat_desc'] if singel else T['lat_desc_skiva']) % (verk, bandnamn, sidnamn, a['name'], a['cat'], t['langd'], t['bpm'])
+        # singelns sånger har egna delningsbilder; skivornas sånger delar skivans bild
+        bild = dela(sp, f'lat-{s}' if singel else f'skiva-{ss}')
         # flera upphovspersoner står var för sig; Virelai får aldrig stå för text eller musik (regel 23 dec 2026, tests/vss-upphov.test.cjs)
         person = lambda namn: [{'@type': 'Person', 'name': x} for x in re.split(r', | och | and ', namn)]
         assert 'Virelai' not in text + musik
         ld = [{'@type': 'MusicRecording', '@id': kort(vag) + '#inspelning', 'name': t['titel'], 'url': kort(vag), 'duration': f'PT{m}M{sek}S',
-               'inLanguage': 'sv', 'genre': 'Gospel', 'image': VSS + bild, 'isAccessibleForFree': True,
-               'description': (a['latom'] or ['', ''])[n] + (' AI-skapad musik. ' if sp == 'sv' else ' AI-generated music. ') + AI + '.',
+               'inLanguage': 'sv', **({'genre': 'Gospel'} if singel else {}), 'image': VSS + bild, 'isAccessibleForFree': True,
+               'description': (om + ' ' if om else '') + besk + ' ' + AI + '.',
                'byArtist': {'@type': 'MusicGroup', 'name': bandnamn, 'url': kort(sida(sp, 'band', bs))},
                'inAlbum': {'@type': 'MusicAlbum', '@id': kort(skivvag) + '#skiva', 'name': a['name'], 'url': kort(skivvag), 'identifier': a['cat']},
                'recordingOf': {'@type': 'MusicComposition', 'name': verk, 'inLanguage': 'sv', 'lyricist': person(text), 'composer': person(musik)},
@@ -627,7 +658,7 @@ class Bygge:
                 f'<meta property="music:album:track" content="{n + 1}">\n'
                 + (f'<meta property="music:release_date" content="{a["utdatum"]}">\n' if a['utdatum'] else ''))
         return self.skal(sp, 'lat', s, T['lat_t'] % (t['titel'], bandnamn), besk, bild,
-                         f"{sidnamn}: {t['titel']}, {a['cat']}. {T['ai_bild']}.",
+                         f"{sidnamn}: {t['titel']}, {a['cat']}. {T['ai_bild']}." if singel else f"{T['skiva']}: {a['name']}, {a['cat']}. {T['ai_bild']}.",
                          [(T['albumen'], sida(sp, 'skiva')), (a['name'], skivvag), (t['titel'], None)], inneh, ld, og='music.song', head=head)
 
     def vidare(self, sp, lankar):
@@ -670,7 +701,7 @@ class Bygge:
             jobb += [('band', self.band_slug[b['k']], self.band(sp, b)) for b in D['bands']]
             jobb += [('musiker', m['slug'], self.musiker(sp, m)) for m in D['musiker']]
             jobb += [('skiva', self.album_slug[a['k']], self.skiva(sp, a)) for a in D['albums']]
-            jobb += [('lat', self.lat_slug[t['i']], self.lat(sp, a, n)) for a in D['albums'] if a['singel'] for n, t in enumerate(a['tracks'])]
+            jobb += [('lat', self.lat_slug[t['i']], self.lat(sp, a, n)) for a in D['albums'] for n, t in enumerate(a['tracks'])]
             for typ, s, text in jobb:
                 p = PUB / sida(sp, typ, s).lstrip('/') / 'index.html'
                 p.parent.mkdir(parents=True, exist_ok=True)

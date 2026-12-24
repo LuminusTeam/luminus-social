@@ -100,14 +100,31 @@ def utan_block(s):
     return re.sub(re.escape(START) + '.*?' + re.escape(SLUT) + r'\n?', '', s, flags=re.S)
 
 
+_DATUM = None
+
+
 def ändrad(fil):
-    """Datum för senaste commit som rörde filen, så att sajtkartan inte ändras bara för att skriptet körs."""
+    """Datum för senaste commit som rörde filen, så att sajtkartan inte ändras bara för att skriptet körs.
+    Hela historiken läses en gång: en git-körning per fil tog över en halv minut när sångerna fick egna sidor."""
+    global _DATUM
+    if _DATUM is None:
+        _DATUM = {}
+        try:
+            ut = subprocess.run(['git', '-c', 'core.quotepath=off', 'log', '--format=#%cs', '--name-only', '--', 'public'], cwd=ROT,
+                                capture_output=True, text=True).stdout
+        except OSError:
+            ut = ''
+        dag = ''
+        for rad in ut.splitlines():
+            if rad.startswith('#'):
+                dag = rad[1:]
+            elif rad:
+                _DATUM.setdefault(rad, dag)   # nyaste först, så första träffen är senaste ändringen
     try:
-        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', str(fil)], cwd=ROT,
-                           capture_output=True, text=True).stdout.strip()
-    except OSError:
-        d = ''
-    return d or date.today().isoformat()
+        nyckel = str(Path(fil).resolve().relative_to(Path(ROT).resolve()))
+    except ValueError:
+        nyckel = str(fil)
+    return _DATUM.get(nyckel) or date.today().isoformat()
 
 
 SKRIVNA = {}
