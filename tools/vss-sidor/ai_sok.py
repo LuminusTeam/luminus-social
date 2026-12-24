@@ -111,9 +111,12 @@ def llms(by, full):
     sv, en, t = by.d['sv'], by.d['en'], T['en']
     R = ['# Vreta Sound System', '',
          '> ' + fragor(by, 'en')[0][1], '',
-         'Site: ' + VSS + ' (Swedish) and ' + VSS + '/en (English). Everything on the site is AI-created and labelled: ' + AI + '.',
+         'Site: ' + VSS + ' (Swedish) and ' + VSS + '/en (English).',
+         # Mattias Seger märks aldrig som AI, och platsen är verklig (Barken 2026-12-24)
+         'The bands, the musicians, the voices, the images and the recordings are AI-created, and the site labels them: ' + AI + '. '
+         'Vreta is a real place, and Mattias Seger, who is credited as executive producer, is a real person.',
          'The Swedish song and record titles are the official ones. English titles are translations.',
-         'Song lyrics are on each record page (open "Lyrics" under a song). They are not repeated in this file.', '']
+         'Song lyrics are on the page of each record that has songs (open "Lyrics" under a song). No lyrics are quoted in this file.', '']
     if not full:
         R += ['The complete catalogue as plain text: ' + VSS + '/llms-full.txt', '']
     R += ['## Questions and answers', '']
@@ -138,7 +141,7 @@ def llms(by, full):
                 tit = ts['titel'] if ts['titel'] == te['titel'] else f"{ts['titel']} ({te['titel']})"
                 lank = by.lat_slug.get(ts['i'])
                 tit = f"[{tit}]({adress('en', 'lat', lank)})" if lank else tit
-                R.append(f"    {n}. {tit}, {te['langd']}, {te['bpm']} BPM. {te['wis']}")
+                R.append(f"    {n}. {tit}, {te['langd']}, {te['bpm']} BPM.")   # sångens rad (wis) är en textrad och skrivs inte ut
             R.append('')
     R += ['', '## More', '',
           f"- [All records]({adress('en', 'skiva')})", f"- [All bands]({adress('en', 'band')})", f"- [All musicians]({adress('en', 'musiker')})",

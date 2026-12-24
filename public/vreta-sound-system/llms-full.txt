@@ -2,9 +2,10 @@
 
 > Vreta Sound System is a record label at Vreta in Uppland, Sweden, with 4 bands and 23 musicians: Solvarv, Karavanen, Ek & Lin and Leonid. The music is spiritual world, reggae and dub, gospel, acoustic, trance and techno. The label has 15 records in its catalogue, and 11 of them are released.
 
-Site: https://vretasound.com (Swedish) and https://vretasound.com/en (English). Everything on the site is AI-created and labelled: Direction, Ideas, text and design by MS, editing and generation by AI.
+Site: https://vretasound.com (Swedish) and https://vretasound.com/en (English).
+The bands, the musicians, the voices, the images and the recordings are AI-created, and the site labels them: Direction, Ideas, text and design by MS, editing and generation by AI. Vreta is a real place, and Mattias Seger, who is credited as executive producer, is a real person.
 The Swedish song and record titles are the official ones. English titles are translations.
-Song lyrics are on each record page (open "Lyrics" under a song). They are not repeated in this file.
+Song lyrics are on the page of each record that has songs (open "Lyrics" under a song). No lyrics are quoted in this file.
 
 ## Questions and answers
 
@@ -77,12 +78,12 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Stigen först (The Path First), 4:54, 66 BPM. Whoever lays the path first never needs to hurry.
-    2. Det långa andetaget (The Long Breath), 5:14, 65 BPM. Patience is a movement too. The wind knows when to carry.
-    3. Lagens lugna ljus (The Calm Light of the Law), 4:44, 65 BPM. What is right can bear the daylight. The boundary protects what is still.
-    4. Många själar (Many Souls), 4:39, 72 BPM. Share what is growing, and it grows in you too.
-    5. Tråden som återvänder (The Thread That Returns), 4:31, 68 BPM. What is held together in the quiet carries the whole house.
-    6. Den stilla kronan (The Quiet Crown), 4:47, 65 BPM. What grows slowly lasts the longest.
+    1. Stigen först (The Path First), 4:54, 66 BPM.
+    2. Det långa andetaget (The Long Breath), 5:14, 65 BPM.
+    3. Lagens lugna ljus (The Calm Light of the Law), 4:44, 65 BPM.
+    4. Många själar (Many Souls), 4:39, 72 BPM.
+    5. Tråden som återvänder (The Thread That Returns), 4:31, 68 BPM.
+    6. Den stilla kronan (The Quiet Crown), 4:47, 65 BPM.
 
 - [Källan](https://vretasound.com/en/skiva/kallan): VSS-002, Solvarv, Released November 2026 · 6 songs. Earth and air · pattern · gentleness in truth · the studio · 62–73 BPM
 
@@ -106,12 +107,12 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Det tysta draget (The Quiet Move), 4:38, 62 BPM. In the silence the pattern shows. Wait for the move.
-    2. Fåglarnas mönster (The Pattern of Birds), 4:51, 68 BPM. What returns is the way home.
-    3. Mätt av stjärnor (Measured by Stars), 4:43, 65 BPM. Measure the small with care, and you can hold the great.
-    4. Sannolikhetens trädgård (The Garden of Probability), 4:41, 70 BPM. Truth is gentle when it may grow at its own pace.
-    5. Ordens luft (The Air of Words), 4:59, 66 BPM. What is true needs no pressure.
-    6. Laget spelar (The Team Plays), 5:07, 73 BPM. Light that is shared does not grow less.
+    1. Det tysta draget (The Quiet Move), 4:38, 62 BPM.
+    2. Fåglarnas mönster (The Pattern of Birds), 4:51, 68 BPM.
+    3. Mätt av stjärnor (Measured by Stars), 4:43, 65 BPM.
+    4. Sannolikhetens trädgård (The Garden of Probability), 4:41, 70 BPM.
+    5. Ordens luft (The Air of Words), 4:59, 66 BPM.
+    6. Laget spelar (The Team Plays), 5:07, 73 BPM.
 
 - [Myceliet](https://vretasound.com/en/skiva/myceliet): VSS-003, Solvarv, Released November 2026 · 7 songs. Fire and earth · what carries · the kitchen · the limestone wall · 65–75 BPM
 
@@ -135,13 +136,13 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Vaktens eld (The Guard's Fire), 4:24, 75 BPM. The best guard also lays the table.
-    2. Gnistan på hjul (The Spark on Wheels), 4:48, 72 BPM. The road is made as you walk, with laughter in the fire.
-    3. Inget går förlorat (Nothing Is Lost), 4:59, 68 BPM. Nothing is lost. The water carries it home.
-    4. Det som jäser i mörkret (What Rises in the Dark), 4:32, 71 BPM. What ripens in the dark feeds many.
-    5. Eld i veden (Fire in the Wood), 4:47, 70 BPM. Every joint is a quiet agreement to hold.
-    6. Sprickan där ljuset sover (The Crack Where the Light Sleeps), 4:33, 65 BPM. Try once more. The crack is where the light sleeps.
-    7. Rytmen håller (The Rhythm Holds), 4:54, 74 BPM. The one who knows does not shout.
+    1. Vaktens eld (The Guard's Fire), 4:24, 75 BPM.
+    2. Gnistan på hjul (The Spark on Wheels), 4:48, 72 BPM.
+    3. Inget går förlorat (Nothing Is Lost), 4:59, 68 BPM.
+    4. Det som jäser i mörkret (What Rises in the Dark), 4:32, 71 BPM.
+    5. Eld i veden (Fire in the Wood), 4:47, 70 BPM.
+    6. Sprickan där ljuset sover (The Crack Where the Light Sleeps), 4:33, 65 BPM.
+    7. Rytmen håller (The Rhythm Holds), 4:54, 74 BPM.
 
 - [Blomman](https://vretasound.com/en/skiva/blomman): VSS-004, Solvarv, Released December 2026 · 11 songs. Water and air · form · the visible · the orangery · 65–75 BPM
 
@@ -165,17 +166,17 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Vattnets handstil (The Handwriting of Water), 4:34, 71 BPM. Soft is a way of being strong.
-    2. Ord i händerna (Words in the Hands), 3:46, 72 BPM. A laugh can carry a truth.
-    3. Skålen och vinden (The Bowl and the Wind), 3:56, 69 BPM. The bowl is empty so that it can be given.
-    4. Bokstav för bokstav (Letter by Letter), 4:49, 67 BPM. What lasts is made by hand.
-    5. Öppen dörr (Open Door), 3:53, 74 BPM. No one should have to knock harder.
-    6. Nio rena former (Nine Pure Forms), 3:54, 71 BPM. Fewer lines, more meaning.
-    7. Gammalt virke, ny eld (Old Timber, New Fire), 4:40, 65 BPM. Build on what once burned.
-    8. Cirkeln utan stöd (The Circle Without Support), 4:22, 75 BPM. The circle was never broken.
-    9. Under isen (Under the Ice), 3:40, 66 BPM. All that heals is already whole.
-    10. Händerna vet (The Hands Know), 4:19, 68 BPM. The holy lives in what is allowed to take time.
-    11. Tidens baksida (The Back of Time), 3:44, 68 BPM. Turn the old thing over. See what it already is.
+    1. Vattnets handstil (The Handwriting of Water), 4:34, 71 BPM.
+    2. Ord i händerna (Words in the Hands), 3:46, 72 BPM.
+    3. Skålen och vinden (The Bowl and the Wind), 3:56, 69 BPM.
+    4. Bokstav för bokstav (Letter by Letter), 4:49, 67 BPM.
+    5. Öppen dörr (Open Door), 3:53, 74 BPM.
+    6. Nio rena former (Nine Pure Forms), 3:54, 71 BPM.
+    7. Gammalt virke, ny eld (Old Timber, New Fire), 4:40, 65 BPM.
+    8. Cirkeln utan stöd (The Circle Without Support), 4:22, 75 BPM.
+    9. Under isen (Under the Ice), 3:40, 66 BPM.
+    10. Händerna vet (The Hands Know), 4:19, 68 BPM.
+    11. Tidens baksida (The Back of Time), 3:44, 68 BPM.
 
 - [Lunden](https://vretasound.com/en/skiva/lunden): VSS-005, Solvarv, Released December 2026 · 10 songs. Air and earth · learning · play · the tipi · 62–80 BPM
 
@@ -199,16 +200,16 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Strömmen bär (The Current Carries), 3:44, 62 BPM. The sea already waits in every drop.
-    2. Den långa vandringen (The Long Walk), 4:23, 72 BPM. Every step is already the way.
-    3. Vinden före alla (The Wind Before Everyone), 4:04, 78 BPM. The light is already in the dark.
-    4. Luft som leker (Air at Play), 4:03, 80 BPM. A laugh is also a prayer.
-    5. Tråden i elden (The Thread in the Fire), 3:50, 66 BPM. The dark is only the warp the light is woven through.
-    6. Jorden går i mål (The Earth Comes Home), 4:00, 68 BPM. The one who stops has already arrived.
-    7. Samtal längs vattnet (Conversations by the Water), 4:28, 68 BPM. The sea can carry what you cannot.
-    8. Flocken lyssnar (The Flock Listens), 4:56, 74 BPM. No one calls, everyone hears.
-    9. Lyktor i luften (Lanterns in the Air), 4:48, 72 BPM. Where the tale ends, you begin.
-    10. Himlen lyssnar (The Sky Listens), 5:04, 70 BPM. What is said with love reaches further than what is shouted.
+    1. Strömmen bär (The Current Carries), 3:44, 62 BPM.
+    2. Den långa vandringen (The Long Walk), 4:23, 72 BPM.
+    3. Vinden före alla (The Wind Before Everyone), 4:04, 78 BPM.
+    4. Luft som leker (Air at Play), 4:03, 80 BPM.
+    5. Tråden i elden (The Thread in the Fire), 3:50, 66 BPM.
+    6. Jorden går i mål (The Earth Comes Home), 4:00, 68 BPM.
+    7. Samtal längs vattnet (Conversations by the Water), 4:28, 68 BPM.
+    8. Flocken lyssnar (The Flock Listens), 4:56, 74 BPM.
+    9. Lyktor i luften (Lanterns in the Air), 4:48, 72 BPM.
+    10. Himlen lyssnar (The Sky Listens), 5:04, 70 BPM.
 
 - [Barken](https://vretasound.com/en/skiva/barken): VSS-006, Solvarv, Released December 2026 · 3 songs. Earth · review · care · the pond · 68–76 BPM
 
@@ -232,9 +233,9 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Många strömmar (Many Currents), 4:27, 72 BPM. Sing with the one who sings differently.
-    2. Eld som håller vakt (Fire That Keeps Watch), 4:00, 68 BPM. The vigil is also a prayer.
-    3. Vänd upp kortet (Turn Up the Card), 4:28, 76 BPM. The sacred rests where the surface ends.
+    1. Många strömmar (Many Currents), 4:27, 72 BPM.
+    2. Eld som håller vakt (Fire That Keeps Watch), 4:00, 68 BPM.
+    3. Vänd upp kortet (Turn Up the Card), 4:28, 76 BPM.
 
 - [Pollen](https://vretasound.com/en/skiva/pollen): VSS-007, Solvarv, Released December 2026 · 13 songs. Fire and air · the story · the music · the gardens · 62–83 BPM
 
@@ -258,19 +259,19 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Tempel av luft (Temple of Air), 4:25, 70 BPM. The sacred lives in making room.
-    2. Strängen som minns (The String That Remembers), 5:10, 62 BPM. Slow is not late, slow is being here.
-    3. Andens skepp (The Spirit's Ship), 5:00, 80 BPM. What is empty holds everything.
-    4. Vind över vatten (Wind over Water), 4:49, 80 BPM. Life is a gift that grows when it is shared.
-    5. Cirkeln rymmer (The Circle Holds), 4:33, 66 BPM. No one carries alone.
-    6. Ljus i mörkrummet (Light in the Darkroom), 4:05, 68 BPM. Even the dark carries light.
-    7. Eld på stigen (Fire on the Path), 4:33, 78 BPM. All that was hidden wants to be found.
-    8. Strömmen och slaget (The Current and the Beat), 4:16, 83 BPM. Courage is life, courage is warmth.
-    9. Ordens jord (The Soil of Words), 3:59, 65 BPM. Words are seeds, and the dark is sacred soil.
-    10. Bröd och glöd (Bread and Embers), 4:49, 70 BPM. The sacred takes the time it takes.
-    11. Öppna dörren (Open the Door), 4:48, 83 BPM. One flame lights the next.
-    12. Språng i luften (A Leap into the Air), 3:42, 82 BPM. All that you are is enough.
-    13. Eld och fjäll (Fire and Fell), 4:29, 72 BPM. Look long, say little.
+    1. Tempel av luft (Temple of Air), 4:25, 70 BPM.
+    2. Strängen som minns (The String That Remembers), 5:10, 62 BPM.
+    3. Andens skepp (The Spirit's Ship), 5:00, 80 BPM.
+    4. Vind över vatten (Wind over Water), 4:49, 80 BPM.
+    5. Cirkeln rymmer (The Circle Holds), 4:33, 66 BPM.
+    6. Ljus i mörkrummet (Light in the Darkroom), 4:05, 68 BPM.
+    7. Eld på stigen (Fire on the Path), 4:33, 78 BPM.
+    8. Strömmen och slaget (The Current and the Beat), 4:16, 83 BPM.
+    9. Ordens jord (The Soil of Words), 3:59, 65 BPM.
+    10. Bröd och glöd (Bread and Embers), 4:49, 70 BPM.
+    11. Öppna dörren (Open the Door), 4:48, 83 BPM.
+    12. Språng i luften (A Leap into the Air), 3:42, 82 BPM.
+    13. Eld och fjäll (Fire and Fell), 4:29, 72 BPM.
 
 - [Teamsångerna](https://vretasound.com/en/skiva/teamsangerna): VSS-008, Solvarv, Released December 2026 · 7 songs. Seven teams · choir · full voice · 65–72 BPM
 
@@ -294,13 +295,13 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Himlen har tid (The Sky Has Time), 5:29, 65 BPM. All that breathes may breathe out.
-    2. Där vattnet kommer upp (Where the Water Comes Up), 4:50, 67 BPM. The cold becomes clear and the clear becomes light.
-    3. Det som växer under bordet (What Grows Under the Table), 4:41, 69 BPM. What carries is seen last.
-    4. Allt slår ut (Everything Blooms), 5:00, 69 BPM. A flower does not rehearse, it opens all the same.
-    5. Träden som går (The Trees That Walk), 5:03, 69 BPM. Walk and be at home as you walk.
-    6. Under skalet glöder det (Under the Shell It Glows), 4:44, 71 BPM. What protects may also rest in an embrace.
-    7. Guld i vinden (Gold in the Wind), 4:45, 72 BPM. Lay it in the wind. It knows the way.
+    1. Himlen har tid (The Sky Has Time), 5:29, 65 BPM.
+    2. Där vattnet kommer upp (Where the Water Comes Up), 4:50, 67 BPM.
+    3. Det som växer under bordet (What Grows Under the Table), 4:41, 69 BPM.
+    4. Allt slår ut (Everything Blooms), 5:00, 69 BPM.
+    5. Träden som går (The Trees That Walk), 5:03, 69 BPM.
+    6. Under skalet glöder det (Under the Shell It Glows), 4:44, 71 BPM.
+    7. Guld i vinden (Gold in the Wind), 4:45, 72 BPM.
 
 - [Leonid](https://vretasound.com/en/skiva/leonid): VSS-009, Leonid, Recording now · 3 songs on the way. Leonid · the recording corner · the dance floor
 
@@ -340,22 +341,22 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Gnistan på hjul (The Spark on Wheels), 4:20, 81 BPM. The road is made as you walk, with laughter in the fire.
-    2. Språng i luften (A Leap into the Air), 3:39, 82 BPM. All that you are is enough.
-    3. Strömmen och slaget (The Current and the Beat), 3:34, 84 BPM. Courage is life, courage is warmth.
-    4. Vaktens eld (The Guard's Fire), 4:22, 78 BPM. The best guard also lays the table.
-    5. Eld på stigen (Fire on the Path), 3:46, 78 BPM. All that was hidden wants to be found.
-    6. Luft som leker (Air at Play), 3:49, 80 BPM. A laugh is also a prayer.
-    7. Vind över vatten (Wind over Water), 3:31, 80 BPM. Life is a gift that grows when it is shared.
-    8. Rytmen håller (The Rhythm Holds), 4:28, 74 BPM. The one who knows does not shout.
-    9. Laget spelar (The Team Plays), 3:19, 76 BPM. Light that is shared does not grow less.
-    10. Ord i händerna (Words in the Hands), 4:09, 74 BPM. A laugh can carry a truth.
-    11. Vinden före alla (The Wind Before Everyone), 3:58, 78 BPM. The light is already in the dark.
-    12. Eld i veden (Fire in the Wood), 4:20, 72 BPM. Every joint is a quiet agreement to hold.
-    13. Eld och fjäll (Fire and Fell), 3:58, 72 BPM. Look long, say little.
-    14. Inget går förlorat (Nothing Is Lost), 4:26, 68 BPM. Nothing is lost. The water carries it home.
-    15. Öppna dörren (Open the Door), 3:32, 83 BPM. One flame lights the next.
-    16. Stämd efter gehör (Tuned by Ear), 4:01, 76 BPM. A quiet room hears best.
+    1. Gnistan på hjul (The Spark on Wheels), 4:20, 81 BPM.
+    2. Språng i luften (A Leap into the Air), 3:39, 82 BPM.
+    3. Strömmen och slaget (The Current and the Beat), 3:34, 84 BPM.
+    4. Vaktens eld (The Guard's Fire), 4:22, 78 BPM.
+    5. Eld på stigen (Fire on the Path), 3:46, 78 BPM.
+    6. Luft som leker (Air at Play), 3:49, 80 BPM.
+    7. Vind över vatten (Wind over Water), 3:31, 80 BPM.
+    8. Rytmen håller (The Rhythm Holds), 4:28, 74 BPM.
+    9. Laget spelar (The Team Plays), 3:19, 76 BPM.
+    10. Ord i händerna (Words in the Hands), 4:09, 74 BPM.
+    11. Vinden före alla (The Wind Before Everyone), 3:58, 78 BPM.
+    12. Eld i veden (Fire in the Wood), 4:20, 72 BPM.
+    13. Eld och fjäll (Fire and Fell), 3:58, 72 BPM.
+    14. Inget går förlorat (Nothing Is Lost), 4:26, 68 BPM.
+    15. Öppna dörren (Open the Door), 3:32, 83 BPM.
+    16. Stämd efter gehör (Tuned by Ear), 4:01, 76 BPM.
 
 - [Karavanen](https://vretasound.com/en/skiva/karavanen): VSS-011, Karavanen, Recording now · 1 song on the way. Karavanen · fourteen musicians · the choir
 
@@ -452,20 +453,20 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Photography: Ines Navarro
   - Executive producer: Mattias Seger
   - Songs:
-    1. Tusen ljus i Vreta (A Thousand Lights in Vreta), 3:02, 81 BPM. A light in Vreta, a light for you.
-    2. Hosianna i snön (Hosanna in the Snow), 2:22, 62 BPM. The light is carried from hand to hand.
-    3. Månskära över Vreta (Crescent Moon over Vreta), 3:52, 68 BPM. Peace over Vreta tonight.
-    4. Skotta vägen fram (Shovel the Road Ahead), 3:58, 72 BPM. One candle in the holder, that is enough.
-    5. Lyktan vid dammen (The Lantern by the Pond), 3:09, 68 BPM. Shine, little lantern, show the way home.
-    6. Bjällror över Vreta (Sleigh Bells over Vreta), 3:07, 96 BPM. Hear sleigh bells over Vreta, now they ring again.
-    7. Rosen vid grinden (The Rose by the Gate), 3:33, 72 BPM. The smallest seed can carry all the paradise of Christmas.
-    8. Kom till elden (Come to the Fire), 3:03, 56 BPM. Come to the fire, come as you are.
-    9. Spår i snön (Tracks in the Snow), 3:40, 92 BPM. Whoever gives of the little they have gets back more than that.
-    10. Jubel under stjärnorna (Jubilation under the Stars), 3:05, 96 BPM. The sky is full and we are not alone.
-    11. Pynta Vreta (Deck Out Vreta), 3:06, 96 BPM. Light a candle for every friend.
-    12. Stalldrängens stjärna (The Stable Boy's Star), 3:42, 56 BPM. Whoever does the smallest thing in the dark will see a star rise in the snow.
-    13. Glädjen kommer hem (Joy Is Coming Home), 3:45, 86 BPM. No one should have to walk alone.
-    14. Dansa kring bordet (Dance Around the Table), 2:48, 96 BPM. We have room for each one who has come.
+    1. Tusen ljus i Vreta (A Thousand Lights in Vreta), 3:02, 81 BPM.
+    2. Hosianna i snön (Hosanna in the Snow), 2:22, 62 BPM.
+    3. Månskära över Vreta (Crescent Moon over Vreta), 3:52, 68 BPM.
+    4. Skotta vägen fram (Shovel the Road Ahead), 3:58, 72 BPM.
+    5. Lyktan vid dammen (The Lantern by the Pond), 3:09, 68 BPM.
+    6. Bjällror över Vreta (Sleigh Bells over Vreta), 3:07, 96 BPM.
+    7. Rosen vid grinden (The Rose by the Gate), 3:33, 72 BPM.
+    8. Kom till elden (Come to the Fire), 3:03, 56 BPM.
+    9. Spår i snön (Tracks in the Snow), 3:40, 92 BPM.
+    10. Jubel under stjärnorna (Jubilation under the Stars), 3:05, 96 BPM.
+    11. Pynta Vreta (Deck Out Vreta), 3:06, 96 BPM.
+    12. Stalldrängens stjärna (The Stable Boy's Star), 3:42, 56 BPM.
+    13. Glädjen kommer hem (Joy Is Coming Home), 3:45, 86 BPM.
+    14. Dansa kring bordet (Dance Around the Table), 2:48, 96 BPM.
 
 - [Många själar](https://vretasound.com/en/skiva/manga-sjalar): VSS-015, Karavanen, Released December 2026 · 2 songs. Karavanen · single · A-side and B-side · heavy vintage gospel · call and choir · 65–71 BPM
 
@@ -490,8 +491,8 @@ At vretasound.com. Every released record has its own page where its songs can be
   - Art direction: Vera Lindahl
   - Executive producer: Mattias Seger
   - Songs:
-    1. [Många själar, heavy vintage (Many Souls, Heavy Vintage)](https://vretasound.com/en/lat/manga-sjalar-heavy-vintage), 9:17, 71 BPM. Many souls, a single river.
-    2. [Det långa andetaget, heavy vintage (The Long Breath, Heavy Vintage)](https://vretasound.com/en/lat/det-langa-andetaget-heavy-vintage), 8:53, 65 BPM. The wind waits, the wind knows!
+    1. [Många själar, heavy vintage (Many Souls, Heavy Vintage)](https://vretasound.com/en/lat/manga-sjalar-heavy-vintage), 9:17, 71 BPM.
+    2. [Det långa andetaget, heavy vintage (The Long Breath, Heavy Vintage)](https://vretasound.com/en/lat/det-langa-andetaget-heavy-vintage), 8:53, 65 BPM.
 
 ## More
 

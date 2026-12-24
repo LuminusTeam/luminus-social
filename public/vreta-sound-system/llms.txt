@@ -2,9 +2,10 @@
 
 > Vreta Sound System is a record label at Vreta in Uppland, Sweden, with 4 bands and 23 musicians: Solvarv, Karavanen, Ek & Lin and Leonid. The music is spiritual world, reggae and dub, gospel, acoustic, trance and techno. The label has 15 records in its catalogue, and 11 of them are released.
 
-Site: https://vretasound.com (Swedish) and https://vretasound.com/en (English). Everything on the site is AI-created and labelled: Direction, Ideas, text and design by MS, editing and generation by AI.
+Site: https://vretasound.com (Swedish) and https://vretasound.com/en (English).
+The bands, the musicians, the voices, the images and the recordings are AI-created, and the site labels them: Direction, Ideas, text and design by MS, editing and generation by AI. Vreta is a real place, and Mattias Seger, who is credited as executive producer, is a real person.
 The Swedish song and record titles are the official ones. English titles are translations.
-Song lyrics are on each record page (open "Lyrics" under a song). They are not repeated in this file.
+Song lyrics are on the page of each record that has songs (open "Lyrics" under a song). No lyrics are quoted in this file.
 
 The complete catalogue as plain text: https://vretasound.com/llms-full.txt
 

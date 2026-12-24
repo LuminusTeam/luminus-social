@@ -43,6 +43,12 @@ function kontroll(f) {
       && ld.mainEntity.every((q, i) => dd[i] && q.name === av(dd[i][0]) && q.acceptedAnswer.text === av(dd[i][1]));
     r['aiSagsRakt_' + sp] = b.includes(AI);
   }
+  // Mattias Seger märks aldrig som AI: ingen fil säger att allt är AI-skapat, och båda säger att han är en verklig person
+  r.mattiasInteAi = [f.llms, f.full].every((t) => !/Everything[^\n]*AI-created/i.test(t) && /Mattias Seger[^\n]*is a real person/.test(t)
+    && !t.split('\n').some((l) => /Mattias Seger/.test(l) && /AI-created/.test(l) && !/is a real person/.test(l)));
+  // inga sångtexter: ingen av sångernas rader (wis i sidans data) står i klartextfilerna
+  const wis = [...new Set(JSON.parse(f.en.match(/^const WIS = (.*);$/m)[1]).concat(JSON.parse(f.sv.match(/^const WIS = (.*);$/m)[1])).filter((x) => x && x.length > 12))];
+  r.ingaSangtexter = wis.length > 50 && ![f.llms, f.full].some((t) => wis.some((w) => t.includes(w)));
   // Virelai står inte som upphov någonstans i det nya (regeln vss-upphov-v1)
   r.virelaiInteUpphov = ![f.llms, f.full].some((t) => /(Lyrics|Music|Text|Musik): [^\n]*Virelai/.test(t));
   return r;
@@ -59,6 +65,9 @@ const fel = [
   { ...f, llms: f.llms.split(AI).join('') },
   { ...f, full: f.full.replace(/\(https:\/\/vretasound\.com\/en\/musiker\/callum-reid\)/, '') },
   { ...f, full: f.full.replace(/- Lyrics: /, '- Lyrics: Virelai and ') },
+  { ...f, llms: f.llms.replace('Vreta is a real place', 'Everything on the site is AI-created. Vreta is a real place') },
+  { ...f, full: f.full.replace(' is a real person', '') },
+  { ...f, full: f.full.replace(' BPM.\n', ' BPM. ' + JSON.parse(f.en.match(/^const WIS = (.*);$/m)[1]).find((x) => x && x.length > 12) + '\n') },
   { ...f, sv: f.sv.replace(/<!-- katalog:start -->[\s\S]*?<!-- katalog:end -->\n/, '') },
   { ...f, en: f.en.replace('<a href="https://vretasound.com/en/band/karavanen">', '<a href="#">') },
   { ...f, sv: f.sv.replace(/(<!-- katalog:start -->[\s\S]*?<dd>)/, '$1Något annat. ') },
