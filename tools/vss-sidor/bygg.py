@@ -19,6 +19,9 @@ Går att köra om; delningsbilder som redan finns görs inte om (ta bort dem fö
 AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 """
 import html
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).parent))
+import ai_sok
 import json
 import re
 import socket
@@ -753,6 +756,7 @@ def main():
         stilmall()
         by = Bygge(data)
         skrivna = by.skriv()
+        ai_sok.skriv(by, VSSDIR)   # llms.txt, llms-full.txt och katalogblocket i huvudsidorna (Mattias 2026-12-24)
         delningsbilder(by, port)
     finally:
         srv.terminate()

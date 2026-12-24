@@ -3,5 +3,31 @@ User-agent: *
 Disallow: /seed/
 Disallow: /api/
 
+# AI-sök och AI-assistenter är välkomna: ChatGPT, Claude, Perplexity, Gemini, Copilot, Meta AI med flera.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: bingbot
+User-agent: meta-webindexer
+User-agent: meta-externalfetcher
+User-agent: meta-externalagent
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: CCBot
+Allow: /
+Disallow: /seed/
+Disallow: /api/
+
+# Vägvisare för språkmodeller: https://vretasound.com/llms.txt och https://vretasound.com/llms-full.txt
 Sitemap: https://vretacollective.com/sitemap.xml
 Sitemap: https://vretasound.com/sitemap-vretasound.xml

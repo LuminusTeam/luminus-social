@@ -9,7 +9,7 @@ export const config = {
   matcher: ['/', '/en', '/en/', '/mixer', '/mixer/', '/en/mixer', '/en/mixer/',
     '/band', '/band/:path*', '/musiker', '/musiker/:path*', '/skiva', '/skiva/:path*',
     '/en/band', '/en/band/:path*', '/en/musiker', '/en/musiker/:path*', '/en/skiva', '/en/skiva/:path*',
-    '/lat/:path*', '/en/lat/:path*'],
+    '/lat/:path*', '/en/lat/:path*', '/llms.txt', '/llms-full.txt'],
 };
 
 // Landningssidorna för band, musiker och skivor (tools/vss-sidor/bygg.py), t.ex. /band/solvarv och /en/skiva/etern.
@@ -21,6 +21,9 @@ export const SIDOR = {
   '/en': '/vreta-sound-system/en',
   '/mixer': '/vreta-sound-system/mixer',
   '/en/mixer': '/vreta-sound-system/en/mixer',
+  // vägvisare för språkmodeller och AI-sök (tools/vss-sidor/ai_sok.py, Mattias 2026-12-24)
+  '/llms.txt': '/vreta-sound-system/llms.txt',
+  '/llms-full.txt': '/vreta-sound-system/llms-full.txt',
 };
 
 // Samma svar som rewrite() i @vercel/functions ger, utan beroendet.

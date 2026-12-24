@@ -34,7 +34,10 @@ function kontroll(mw, vercel) {
     && mw.vart('vretasound.com', '/lat') === null && mw.vart('vretacollective.com', '/lat/manga-sjalar-heavy-vintage') === null
     && ['/lat/:path*', '/en/lat/:path*'].every((m) => mw.config.matcher.includes(m));
   // målsidorna finns
-  r.malenFinns = Object.values(mw.SIDOR).every((m) => fs.existsSync(path.join('public', m, 'index.html')));
+  r.malenFinns = Object.values(mw.SIDOR).every((m) => fs.existsSync(/\.txt$/.test(m) ? path.join('public', m) : path.join('public', m, 'index.html')));
+  // vägvisarna för språkmodeller (Mattias 2026-12-24) nås på vretasound.com, inte på vretacollective.com
+  r.llmsNas = mw.vart('vretasound.com', '/llms.txt') === '/vreta-sound-system/llms.txt' && mw.vart('vretasound.com', '/llms-full.txt') === '/vreta-sound-system/llms-full.txt'
+    && mw.vart('vretacollective.com', '/llms.txt') === null && ['/llms.txt', '/llms-full.txt'].every((m) => mw.config.matcher.includes(m));
   // inga omdirigeringar kvar för vretasound.com, men www och luminusloom.net skickas vidare som förut
   const omd = vercel.redirects || [];
   const vardar = (x) => (x.has || []).filter((h) => h.type === 'host').map((h) => h.value);
