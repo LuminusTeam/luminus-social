@@ -1,0 +1,62 @@
+# Vreta Sound System
+
+> Vreta Sound System is a record label at Vreta in Uppland, Sweden, with 4 bands and 23 musicians: Solvarv, Karavanen, Ek & Lin and Leonid. The music is spiritual world, reggae and dub, gospel, acoustic, trance and techno. The label has 15 records in its catalogue, and 11 of them are released.
+
+Site: https://vretasound.com (Swedish) and https://vretasound.com/en (English). Everything on the site is AI-created and labelled: Direction, Ideas, text and design by MS, editing and generation by AI.
+The Swedish song and record titles are the official ones. English titles are translations.
+Song lyrics are on each record page (open "Lyrics" under a song). They are not repeated in this file.
+
+The complete catalogue as plain text: https://vretasound.com/llms-full.txt
+
+## Questions and answers
+
+### What is Vreta Sound System?
+Vreta Sound System is a record label at Vreta in Uppland, Sweden, with 4 bands and 23 musicians: Solvarv, Karavanen, Ek & Lin and Leonid. The music is spiritual world, reggae and dub, gospel, acoustic, trance and techno. The label has 15 records in its catalogue, and 11 of them are released.
+
+### Is the music made with AI?
+Yes. The bands, the musicians, the voices, the images and the recordings are AI-created, and every page says so. The label reads: Direction, Ideas, text and design by MS, editing and generation by AI.
+
+### Which bands are on Vreta Sound System?
+Solvarv: Slow-pulse dub reggae. The signature sound that carries the evenings at Vreta. Called Husbandet until 22 December 2026. Karavanen: The world musicians who play with Solvarv in changing line-ups. Karavanen is Solvarv together with them. Ek & Lin: Acoustic guitar duo. Every acoustic guitar part in the music comes from here. Leonid: Melodic techno and trance. Teo mixes and records for all the bands.
+
+### Which records are released?
+Etern (VSS-001, Solvarv), Källan (VSS-002, Solvarv), Myceliet (VSS-003, Solvarv), Blomman (VSS-004, Solvarv), Lunden (VSS-005, Solvarv), Barken (VSS-006, Solvarv), Pollen (VSS-007, Solvarv), Teamsångerna (VSS-008, Solvarv), Ek & Lin (VSS-010, Ek & Lin), Tusen ljus (VSS-014, Ek & Lin) and Många själar (VSS-015, Karavanen).
+
+### Where can I listen?
+At vretasound.com. Every released record has its own page where its songs can be played, and the mixing desk lets you mix them yourself. It is free and needs no sign-in.
+
+## Bands
+
+- [Solvarv](https://vretasound.com/en/band/solvarv): Reggae and dub · Spiritual world. Slow-pulse dub reggae. The signature sound that carries the evenings at Vreta. Called Husbandet until 22 December 2026.
+- [Karavanen](https://vretasound.com/en/band/karavanen): World music · Gospel · Spiritual world. The world musicians who play with Solvarv in changing line-ups. Karavanen is Solvarv together with them.
+- [Ek & Lin](https://vretasound.com/en/band/ek-lin): Acoustic · Ballad · Blues. Acoustic guitar duo. Every acoustic guitar part in the music comes from here.
+- [Leonid](https://vretasound.com/en/band/leonid): Trance and techno. Melodic techno and trance. Teo mixes and records for all the bands.
+
+## Records
+
+- [Etern](https://vretasound.com/en/skiva/etern): VSS-001, Solvarv, Released November 2026 · 6 songs. Air · patience · order as care · the red house · 65–72 BPM
+- [Källan](https://vretasound.com/en/skiva/kallan): VSS-002, Solvarv, Released November 2026 · 6 songs. Earth and air · pattern · gentleness in truth · the studio · 62–73 BPM
+- [Myceliet](https://vretasound.com/en/skiva/myceliet): VSS-003, Solvarv, Released November 2026 · 7 songs. Fire and earth · what carries · the kitchen · the limestone wall · 65–75 BPM
+- [Blomman](https://vretasound.com/en/skiva/blomman): VSS-004, Solvarv, Released December 2026 · 11 songs. Water and air · form · the visible · the orangery · 65–75 BPM
+- [Lunden](https://vretasound.com/en/skiva/lunden): VSS-005, Solvarv, Released December 2026 · 10 songs. Air and earth · learning · play · the tipi · 62–80 BPM
+- [Barken](https://vretasound.com/en/skiva/barken): VSS-006, Solvarv, Released December 2026 · 3 songs. Earth · review · care · the pond · 68–76 BPM
+- [Pollen](https://vretasound.com/en/skiva/pollen): VSS-007, Solvarv, Released December 2026 · 13 songs. Fire and air · the story · the music · the gardens · 62–83 BPM
+- [Teamsångerna](https://vretasound.com/en/skiva/teamsangerna): VSS-008, Solvarv, Released December 2026 · 7 songs. Seven teams · choir · full voice · 65–72 BPM
+- [Leonid](https://vretasound.com/en/skiva/leonid): VSS-009, Leonid, Recording now · 3 songs on the way. Leonid · the recording corner · the dance floor
+- [Ek & Lin](https://vretasound.com/en/skiva/ek-lin): VSS-010, Ek & Lin, Released December 2026 · 16 songs. Ek & Lin · two guitars · the studio · 68–84 BPM
+- [Karavanen](https://vretasound.com/en/skiva/karavanen): VSS-011, Karavanen, Recording now · 1 song on the way. Karavanen · fourteen musicians · the choir
+- [Myllan](https://vretasound.com/en/skiva/myllan): VSS-012, Solvarv, Recording now · 14 songs on the way. Earth · wood and stone · building slowly · the plot · 70–84 BPM
+- [Frukten](https://vretasound.com/en/skiva/frukten): VSS-013, Solvarv, Recording now · 20 songs on the way. Fire and air · clay, wool and oak · pictures that tell · the workshops · 76–96 BPM
+- [Tusen ljus](https://vretasound.com/en/skiva/tusen-ljus): VSS-014, Ek & Lin, Released December 2026 · double album · 14 songs. Ek & Lin · Christmas songs · two guitars · the Advent calendar · 56–96 BPM
+- [Många själar](https://vretasound.com/en/skiva/manga-sjalar): VSS-015, Karavanen, Released December 2026 · 2 songs. Karavanen · single · A-side and B-side · heavy vintage gospel · call and choir · 65–71 BPM
+
+## More
+
+- [All records](https://vretasound.com/en/skiva)
+- [All bands](https://vretasound.com/en/band)
+- [All musicians](https://vretasound.com/en/musiker)
+- [The mixing desk](https://vretasound.com/en/mixer): mix the songs yourself
+- [Sitemap](https://vretasound.com/sitemap-vretasound.xml)
+- [Swedish version](https://vretasound.com/)
+
+Direction, Ideas, text and design by MS, editing and generation by AI

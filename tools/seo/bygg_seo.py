@@ -26,6 +26,11 @@ ROT = Path(__file__).resolve().parents[2]
 PUB = ROT / 'public'
 SITE = 'https://vretacollective.com'
 VSS = 'https://vretasound.com'
+# Robotar för AI-sök, för hämtning åt en användare och för träning, hos OpenAI, Anthropic, Perplexity, Google, Microsoft,
+# Meta, Apple, Amazon, Mistral, DuckDuckGo, You.com och Common Crawl. Namnen kontrollerade 2026-12-24.
+AI_ROBOTAR = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot',
+              'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'bingbot', 'meta-webindexer', 'meta-externalfetcher',
+              'meta-externalagent', 'Applebot', 'Applebot-Extended', 'Amazonbot', 'MistralAI-User', 'DuckAssistBot', 'YouBot', 'CCBot']
 BILD_SITE = SITE + '/img/dela/vretacollective.jpg'
 BILD_SITE_EN = SITE + '/img/dela/en/vretacollective.jpg'   # tools/seo/delningsbild_site.py
 START_EN = ROT / 'tools/seo/start-en.html'   # engelska huvudet för /en; tools/seo/engelsk-start.mjs lägger in det vid bygget
@@ -315,6 +320,15 @@ def kartor():
         'Disallow: /seed/\n'
         'Disallow: /api/\n'
         '\n'
+        # AI-sök (Mattias 2026-12-24): robotarna var redan välkomna genom regeln ovan. Här står de vid namn, med
+        # samma regler, så att det inte går att missförstå. En egen grupp ersätter gruppen *, därför upprepas förbuden.
+        '# AI-sök och AI-assistenter är välkomna: ChatGPT, Claude, Perplexity, Gemini, Copilot, Meta AI med flera.\n'
+        + ''.join(f'User-agent: {r}\n' for r in AI_ROBOTAR) +
+        'Allow: /\n'
+        'Disallow: /seed/\n'
+        'Disallow: /api/\n'
+        '\n'
+        f'# Vägvisare för språkmodeller: {VSS}/llms.txt och {VSS}/llms-full.txt\n'
         f'Sitemap: {SITE}/sitemap.xml\n'
         f'Sitemap: {VSS}/sitemap-vretasound.xml\n')
 

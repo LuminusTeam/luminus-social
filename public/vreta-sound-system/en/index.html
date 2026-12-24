@@ -494,6 +494,21 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
 @media(max-width:420px){.band{grid-template-columns:52px minmax(0,1fr) 28px}.band .badge{width:52px;height:52px}.rygg{grid-template-columns:48px minmax(0,1fr) 28px}.rygg .mini{width:48px;height:48px}.skivrad.open .skivrad:not(.open) .rygg{grid-template-columns:48px minmax(0,1fr) 28px}.rygg .meta,.band .n{letter-spacing:.1em}}
 .tracks .cdrubrik,.tdetail .cdrubrik{font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:var(--s4,1rem) 0 var(--s2,.4rem);list-style:none;font-weight:500}
 
+/* Frågor och svar och länkar till alla skivor och band, som vanlig HTML för sökmotorer och AI-sök (Mattias 2026-12-24).
+   Blocket skrivs av tools/vss-sidor/ai_sok.py. */
+.katalog{padding-bottom:var(--s6)}
+/* egen rubrikrad: sidans .sec-head visas först av skript, och det här ska synas även utan skript */
+.kat-huvud{display:grid;gap:var(--s3);margin-bottom:var(--s5)}
+.kat-fragor{display:grid;gap:var(--s4);margin:0 0 var(--s6);max-width:76ch}
+.kat-fragor dt{font:italic 500 clamp(22px,3vw,28px)/1.15 var(--f-display);color:var(--ink);margin:0 0 6px}
+.kat-fragor dd{margin:0;color:var(--ink-muted);font-size:17px;line-height:1.6}
+.kat-lankar{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid var(--hairline);padding-top:var(--s5)}
+.kat-lankar h3{font:500 12px/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 12px}
+.kat-lankar ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.kat-lankar li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:44px;padding:8px 0;border-bottom:1px solid var(--hairline)}
+.kat-lankar a{font:italic 500 20px/1.2 var(--f-display);color:var(--ink);text-decoration:none}
+.kat-lankar a:hover,.kat-lankar a:focus-visible{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.kat-lankar span{font:400 11px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
 /* Skivkarusell ovanför hjälten (Mattias 2026-12-23): alla utgivna skivor, ett klick öppnar skivan med låtarna.
    Glider långsamt framåt av sig själv, stannar vid pekare, fokus och beröring, och står still vid prefers-reduced-motion. */
 .karusell{position:relative;padding:84px 0 18px;background:var(--ground);border-bottom:1px solid var(--hairline)}
@@ -641,6 +656,51 @@ footer{margin-top:var(--s7);background:var(--ground-deep);border-top:1px solid v
   </div>
   <div class="vids rev" id="vids"></div>
 </div></section>
+<!-- katalog:start -->
+<section class="katalog" id="om" aria-labelledby="om-rubrik"><div class="wrap">
+<div class="kat-huvud"><p class="eyebrow">Questions and answers</p><h2 id="om-rubrik">About Vreta Sound System</h2></div>
+<dl class="kat-fragor">
+<div><dt>What is Vreta Sound System?</dt><dd>Vreta Sound System is a record label at Vreta in Uppland, Sweden, with 4 bands and 23 musicians: Solvarv, Karavanen, Ek &amp; Lin and Leonid. The music is spiritual world, reggae and dub, gospel, acoustic, trance and techno. The label has 15 records in its catalogue, and 11 of them are released.</dd></div>
+<div><dt>Is the music made with AI?</dt><dd>Yes. The bands, the musicians, the voices, the images and the recordings are AI-created, and every page says so. The label reads: Direction, Ideas, text and design by MS, editing and generation by AI.</dd></div>
+<div><dt>Which bands are on Vreta Sound System?</dt><dd>Solvarv: Slow-pulse dub reggae. The signature sound that carries the evenings at Vreta. Called Husbandet until 22 December 2026. Karavanen: The world musicians who play with Solvarv in changing line-ups. Karavanen is Solvarv together with them. Ek &amp; Lin: Acoustic guitar duo. Every acoustic guitar part in the music comes from here. Leonid: Melodic techno and trance. Teo mixes and records for all the bands.</dd></div>
+<div><dt>Which records are released?</dt><dd>Etern (VSS-001, Solvarv), Källan (VSS-002, Solvarv), Myceliet (VSS-003, Solvarv), Blomman (VSS-004, Solvarv), Lunden (VSS-005, Solvarv), Barken (VSS-006, Solvarv), Pollen (VSS-007, Solvarv), Teamsångerna (VSS-008, Solvarv), Ek &amp; Lin (VSS-010, Ek &amp; Lin), Tusen ljus (VSS-014, Ek &amp; Lin) and Många själar (VSS-015, Karavanen).</dd></div>
+<div><dt>Where can I listen?</dt><dd>At vretasound.com. Every released record has its own page where its songs can be played, and the mixing desk lets you mix them yourself. It is free and needs no sign-in.</dd></div>
+</dl>
+<div class="kat-lankar">
+<nav aria-label="All records"><h3>All records</h3><ul>
+<li><a href="https://vretasound.com/en/skiva/etern">Etern</a> <span>VSS-001 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/kallan">Källan</a> <span>VSS-002 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/myceliet">Myceliet</a> <span>VSS-003 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/blomman">Blomman</a> <span>VSS-004 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/lunden">Lunden</a> <span>VSS-005 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/barken">Barken</a> <span>VSS-006 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/pollen">Pollen</a> <span>VSS-007 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/teamsangerna">Teamsångerna</a> <span>VSS-008 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/leonid">Leonid</a> <span>VSS-009 · Leonid</span></li>
+<li><a href="https://vretasound.com/en/skiva/ek-lin">Ek &amp; Lin</a> <span>VSS-010 · Ek &amp; Lin</span></li>
+<li><a href="https://vretasound.com/en/skiva/karavanen">Karavanen</a> <span>VSS-011 · Karavanen</span></li>
+<li><a href="https://vretasound.com/en/skiva/myllan">Myllan</a> <span>VSS-012 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/frukten">Frukten</a> <span>VSS-013 · Solvarv</span></li>
+<li><a href="https://vretasound.com/en/skiva/tusen-ljus">Tusen ljus</a> <span>VSS-014 · Ek &amp; Lin</span></li>
+<li><a href="https://vretasound.com/en/skiva/manga-sjalar">Många själar</a> <span>VSS-015 · Karavanen</span></li>
+</ul></nav>
+<nav aria-label="The bands"><h3>The bands</h3><ul>
+<li><a href="https://vretasound.com/en/band/solvarv">Solvarv</a> <span>Reggae and dub · Spiritual world</span></li>
+<li><a href="https://vretasound.com/en/band/karavanen">Karavanen</a> <span>World music · Gospel · Spiritual world</span></li>
+<li><a href="https://vretasound.com/en/band/ek-lin">Ek &amp; Lin</a> <span>Acoustic · Ballad · Blues</span></li>
+<li><a href="https://vretasound.com/en/band/leonid">Leonid</a> <span>Trance and techno</span></li>
+</ul></nav>
+<nav aria-label="More"><h3>More</h3><ul>
+<li><a href="https://vretasound.com/en/skiva">All records, overview</a></li>
+<li><a href="https://vretasound.com/en/band">All bands</a></li>
+<li><a href="https://vretasound.com/en/musiker">All musicians</a></li>
+<li><a href="https://vretasound.com/en/mixer">The mixing desk</a></li>
+<li><a href="https://vretasound.com/" hreflang="sv">På svenska</a></li>
+</ul></nav>
+</div>
+</div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is Vreta Sound System?","acceptedAnswer":{"@type":"Answer","text":"Vreta Sound System is a record label at Vreta in Uppland, Sweden, with 4 bands and 23 musicians: Solvarv, Karavanen, Ek & Lin and Leonid. The music is spiritual world, reggae and dub, gospel, acoustic, trance and techno. The label has 15 records in its catalogue, and 11 of them are released."}},{"@type":"Question","name":"Is the music made with AI?","acceptedAnswer":{"@type":"Answer","text":"Yes. The bands, the musicians, the voices, the images and the recordings are AI-created, and every page says so. The label reads: Direction, Ideas, text and design by MS, editing and generation by AI."}},{"@type":"Question","name":"Which bands are on Vreta Sound System?","acceptedAnswer":{"@type":"Answer","text":"Solvarv: Slow-pulse dub reggae. The signature sound that carries the evenings at Vreta. Called Husbandet until 22 December 2026. Karavanen: The world musicians who play with Solvarv in changing line-ups. Karavanen is Solvarv together with them. Ek & Lin: Acoustic guitar duo. Every acoustic guitar part in the music comes from here. Leonid: Melodic techno and trance. Teo mixes and records for all the bands."}},{"@type":"Question","name":"Which records are released?","acceptedAnswer":{"@type":"Answer","text":"Etern (VSS-001, Solvarv), Källan (VSS-002, Solvarv), Myceliet (VSS-003, Solvarv), Blomman (VSS-004, Solvarv), Lunden (VSS-005, Solvarv), Barken (VSS-006, Solvarv), Pollen (VSS-007, Solvarv), Teamsångerna (VSS-008, Solvarv), Ek & Lin (VSS-010, Ek & Lin), Tusen ljus (VSS-014, Ek & Lin) and Många själar (VSS-015, Karavanen)."}},{"@type":"Question","name":"Where can I listen?","acceptedAnswer":{"@type":"Answer","text":"At vretasound.com. Every released record has its own page where its songs can be played, and the mixing desk lets you mix them yourself. It is free and needs no sign-in."}}]}</script>
+<!-- katalog:end -->
 </main>
 
 <div class="now" id="now" role="region" aria-label="Player">
