@@ -9,17 +9,31 @@ Bildmotorn i den här mappen är **Patchwerk**, en modulär visuell synt för mu
 
 ## Vad som ligger här
 
-Bara det som körs i webbläsaren och behövs för att rita en patch till en sång:
+Hela `src/` ur Patchwerk, fil för fil och orört (utom `nodes/index.js`, se nedan), lagt direkt i den här mappen:
+`main.js`, `style.css`, `presets.js`, `engine/`, `graph/`, `audio/`, `nodes/`, `ai/`, `ui/`, `dj/`, `midi/`, `dmx/`, `quest/`.
 
-| Mapp | Ur Patchwerk | Ändrat här |
-|---|---|---|
-| `engine/` | `src/engine/` | nej |
-| `graph/graph.js` | `src/graph/graph.js` | nej |
-| `audio/` | `analysis.js`, `features.js`, `fft.js`, `tempo.js`, `worker.js` ur `src/audio/` | nej |
-| `nodes/` | `src/nodes/` | `index.js` (se nedan), plus två nya filer |
+- **Redigeraren** ligger på vretasound.com/patchwerk. `index.html` här är Patchwerks egen `index.html` med tre ändringar:
+  titel och beskrivning, sajtens adresser till `style.css` och `main.js`, och en rad som läser in `vss.js` före `main.js`.
+- **Bilden till musiken** på huvudsidan och på skivornas och sångernas sidor använder bara motorn (`engine/`, `graph/graph.js`,
+  `audio/`, `nodes/`) genom `bild-motor.js`.
 
-Inte med: redigeraren, AI-assistenten, Live DJ, MIDI, DMX, Syphon/Spout/NDI, Quest och servern. De behöver Patchwerks
-egen server eller hör till redigeraren.
+Inte med: Patchwerks server (`server.mjs`, `server/`), verktyg och prov. Därför finns inte Soundwerk (Live), Syphon/Spout/NDI
+och Quest på sajten; `vss.js` stänger de tre uttagen och `vss.css` gömmer knapparna. MIDI, DMX (Web Serial), inspelning,
+ljudingång och helskärm går som vanligt, i webbläsare som har dem.
+
+## AI-assistenten och Live DJ
+
+I Patchwerk talar de med Patchwerks egen server, som frågar OpenRouter. Här svarar `api/chat.js` och `api/decide.js` på samma
+adresser (`/api/chat`, `/api/decide`) och frågar Anthropic med sajtens befintliga nyckel `ANTHROPIC_API_KEY`. Klienten i `ai/`
+och `dj/` är orörd. Assistenten får Patchwerks egen instruktion och katalog (`ai/catalog.js`), så den känner Elements och
+Epic Waters. Bara sajtens ägare får använda dem: varje anrop måste bära koden som står i `PATCHWERK_KOD` hos Vercel
+(minst 12 tecken). Utan kod eller nyckel svarar funktionerna 503, och redigeraren visar inte knapparna ✦ AI och ◉ DJ.
+Modellerna går att byta med `PATCHWERK_MODEL` och `PATCHWERK_DJ_MODEL`.
+
+## Tillägg till redigeraren
+
+`vss.js` och `vss.css` (inte Anders Bjarbys): knappen ♪ Vreta med sajtens sånger, "Director's patch" som öppnar den patch
+regissören (`bild-regi.js`) gör för sången, ägarens AI-kod, länken hem och raden om upphov.
 
 ## Tillägg som inte är Anders Bjarbys
 
@@ -28,19 +42,24 @@ Gjorda för Vreta Sound System den 24 december 2026 och skrivna efter Patchwerks
 - `nodes/elements.js` – **Elements**: Fire, Water, Earth, Air (eld, vatten, jord, luft), med reglage som hör till varje element.
 - `nodes/epic-waters.js` – **Epic Waters**: elva havsscener (fiskstim, delfiner, val, brottsjöar, dykande fåglar, sälar,
   korallrev, maneter, djuphav med hajar, mantor, lagun med vattenfall). Djuren är silhuetter som ritas av koden.
-- `nodes/index.js` – fyra rader: de två filerna läses in, läggs i `imageNodes` och `allNodes`, och kategorin `element`
+- `nodes/index.js` – sex rader: de två filerna läses in, läggs i `imageNodes` och `allNodes`, och kategorin `element`
   ("Elements") finns i `CATEGORIES`.
 
-Filerna går att lägga i ett vanligt Patchwerk (`src/nodes/`) med samma fyra rader i `index.js`. Patchwerks eget shaderprov
+Filerna går att lägga i ett vanligt Patchwerk (`src/nodes/`) med samma rader i `index.js`. Patchwerks eget shaderprov
 (`test/compile.html`) godkänner då kategorin först när `'element'` står i listan `CATS` där.
 
-## Så används den på sajten
+## Så används motorn i bilden till musiken
 
 `bild.js` (knapp och panel) hämtar `bild-motor.js` först när besökaren öppnar bilden. `bild-regi.js` gör patchen och
 partituret för sången. Sidans vanliga spelare spelar ljudet; motorn läser bara var i sången den är.
 
 ## Uppdatera Patchwerk
 
-Kopiera mapparna ovan ur en nyare version, lägg tillbaka de fyra raderna i `nodes/index.js`, och kör `node tests/vss-bild.test.cjs`.
+Kopiera hela `src/` ur en nyare version hit, lägg tillbaka raderna i `nodes/index.js`, gör om `index.html` ur Patchwerks egen
+(de tre ändringarna ovan), och kör `node tests/vss-bild.test.cjs` och `node tests/vss-patchwerk.test.cjs`. Det senare jämför inte
+mot Patchwerk på nätet; jämför filerna mot källan för hand.
+
+`KALLA.sha256` har kontrollsumman för varje fil som ska vara densamma som i Patchwerk (alla utom `nodes/index.js`). Provet
+`tests/vss-patchwerk.test.cjs` larmar om någon av dem har ändrats här.
 
 Direction, Ideas, text and design by MS, editing and generation by AI

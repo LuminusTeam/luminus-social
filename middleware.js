@@ -6,7 +6,7 @@
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 
 export const config = {
-  matcher: ['/', '/en', '/en/', '/mixer', '/mixer/', '/en/mixer', '/en/mixer/',
+  matcher: ['/', '/en', '/en/', '/mixer', '/mixer/', '/en/mixer', '/en/mixer/', '/patchwerk', '/patchwerk/',
     '/band', '/band/:path*', '/musiker', '/musiker/:path*', '/skiva', '/skiva/:path*',
     '/en/band', '/en/band/:path*', '/en/musiker', '/en/musiker/:path*', '/en/skiva', '/en/skiva/:path*',
     '/lat/:path*', '/en/lat/:path*', '/llms.txt', '/llms-full.txt'],
@@ -21,6 +21,8 @@ export const SIDOR = {
   '/en': '/vreta-sound-system/en',
   '/mixer': '/vreta-sound-system/mixer',
   '/en/mixer': '/vreta-sound-system/en/mixer',
+  // Patchwerk, hela redigeraren (Mattias 2026-12-24). Sidan har ingen engelsk tvilling: den är på engelska som Patchwerk självt.
+  '/patchwerk': '/vreta-sound-system/patchwerk',
   // vägvisare för språkmodeller och AI-sök (tools/vss-sidor/ai_sok.py, Mattias 2026-12-24)
   '/llms.txt': '/vreta-sound-system/llms.txt',
   '/llms-full.txt': '/vreta-sound-system/llms-full.txt',

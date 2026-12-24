@@ -1,0 +1,25 @@
+/* Vreta Sound System – tillägget till Patchwerk på vretasound.com/patchwerk (vss.js). Patchwerks egen stil är style.css.
+   AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI */
+.vss-hem{margin-right:10px;color:#d9b36a;font-size:12px;text-decoration:none;white-space:nowrap}
+.vss-hem:hover,.vss-hem:focus-visible{text-decoration:underline}
+#ai-btn[hidden],#dj-btn[hidden]{display:none}
+.vss-ruta{position:fixed;top:52px;left:12px;z-index:60;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 70px);display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #3a3a48;border-radius:10px;background:#16161d;color:#e8e8ee;box-shadow:0 20px 60px -10px #000}
+.vss-ruta[hidden]{display:none}
+.vss-huvud{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vss-not{margin:0;font-size:12px;line-height:1.45;color:#9a9aab}
+.vss-not a{color:#d9b36a}
+.vss-lista{overflow:auto;min-height:120px;display:flex;flex-direction:column;gap:2px;padding-right:4px}
+.vss-lista h3{margin:10px 0 4px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#d9b36a}
+.vss-lat{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 8px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.vss-lat:hover,.vss-lat:focus-visible{background:#24242f}
+.vss-lat.vald{background:#2c2a20;color:#f4ede0}
+.vss-lat small{flex:none;font-size:11px;color:#9a9aab}
+.vss-fot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.vss-kod{border:1px solid #3a3a48;border-radius:10px;background:#16161d;color:#e8e8ee;max-width:min(380px,calc(100vw - 32px))}
+.vss-kod::backdrop{background:rgba(0,0,0,.6)}
+.vss-kod form{display:flex;flex-direction:column;gap:10px}
+.vss-kod label{font-size:13px;line-height:1.45;color:#b5b5c4}
+.vss-kod input{padding:8px;border:1px solid #3a3a48;border-radius:6px;background:#0f0f14;color:inherit;font:inherit}
+.vss-kod div{display:flex;gap:8px}
+/* det här kräver Patchwerks egen server och finns inte på sajten: Soundwerk (Live), Syphon/Spout/NDI och Quest */
+#live-btn,#outputs,label:has(#quest-on),#quest{display:none !important}

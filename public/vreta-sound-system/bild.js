@@ -3,35 +3,95 @@
    Automatisera låter regissören (bild-regi.js) styra allt efter sångens stämning, stil, typ, styrka, text och arrangemang.
    Avstängt väljer besökaren modul själv: Elements (Eld, Vatten, Jord, Luft) eller Epic Waters med elva havsscener.
    Bildmotorn hämtas först när panelen öppnas. Patchwerk är gjort av Anders Bjarby (MIT), se patchwerk/KALLA.md.
+   Samma skript går på huvudsidan och på skivornas och sångernas egna sidor (Mattias 2026-12-24 kl. 15.31): en källa (K)
+   säger vilket ljud som spelar och vilken sång det är. Hela redigeraren ligger på /patchwerk.
    AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI */
 (function(){
   "use strict";
-  if(typeof audio === "undefined" || typeof SONGS === "undefined" || typeof FILES === "undefined") return;
   var en = /^en/i.test(document.documentElement.lang || "");
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+
+  /* ---- källan: var ljudet finns och vilken sång som spelar ----
+     ljud() → det ljudelement som spelar (eller null), nyckel() → sångens filnamn ("" när inget är valt),
+     lat() → löfte om sångens uppgifter, faste(knapp) → sätter knappen på sidan. */
+  var K = null;
+  function uppgifter(T, i, grid){
+    var a = T.ALBUMS.find(function(x){ return x.tracks.indexOf(i) > -1; }) || {};
+    return {titel: T.SONGS[i][0], fil: T.FILES[i], url: "/audio/" + T.FILES[i], bpm: T.SONGS[i][1], version: T.SONGS[i][3], band: a.band || "Solvarv", album: a,
+      lyr: (T.LYR && T.LYR[i]) || [], sprak: en ? "en" : "sv", grid: (grid || [])[i] || null};
+  }
+  if(typeof audio !== "undefined" && typeof SONGS !== "undefined" && typeof FILES !== "undefined" && $("#now")){
+    /* huvudsidan: sidans egen spelare och dess tabeller */
+    K = {
+      ljud: function(){ return audio; },
+      nyckel: function(){ return cur >= 0 && FILES[cur] ? FILES[cur] : ""; },
+      lat: function(){ return Promise.resolve(cur >= 0 && SONGS[cur] ? uppgifter({SONGS: SONGS, FILES: FILES, ALBUMS: ALBUMS, LYR: typeof LYR !== "undefined" ? LYR : null}, cur, window.GRID) : null); },
+      faste: function(knapp){ var nu = $("#now"); nu.insertBefore(knapp, $("#pl", nu) || $("#nx", nu)); },
+      lyssna: function(f){ document.addEventListener("vss-spelare", f); }
+    };
+  } else if($(".lp-ljud")){
+    /* skivornas och sångernas sidor: ljudet är skivsidans spelare (landning.js, window.vssLjud) eller sidans egen <audio>.
+       Sångens uppgifter (text, tempo, färger) läses ur huvudsidans tabeller, som hämtas först när bilden öppnas. */
+    var senast = null, tabeller = null;
+    var tabell = function(html, namn){
+      var js = html.slice(html.lastIndexOf("<script>")), start = js.indexOf("const " + namn + " = ") + namn.length + 9, djup = 0, i = start;
+      for(;; i++){
+        var c = js[i];
+        if(c === undefined) throw new Error(namn);
+        if(c === '"'){ i++; while(js[i] !== '"'){ if(js[i] === "\\") i++; i++; } }
+        else if(c === "[" || c === "{") djup++;
+        else if(c === "]" || c === "}"){ djup--; if(!djup) break; }
+      }
+      return JSON.parse(js.slice(start, i + 1));
+    };
+    var hamtaTabeller = function(){
+      if(!tabeller) tabeller = fetch("/vreta-sound-system/" + (en ? "en/" : "")).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function(h){
+        return {SONGS: tabell(h, "SONGS"), FILES: tabell(h, "FILES"), ALBUMS: tabell(h, "ALBUMS"), LYR: tabell(h, "LYR")};
+      }).catch(function(e){ tabeller = null; throw e; });
+      return tabeller;
+    };
+    K = {
+      ljud: function(){ return window.vssLjud || senast || $("audio.lp-ljud"); },
+      nyckel: function(){ var l = K.ljud(), src = l && (l.currentSrc || l.getAttribute("src")) || ""; var m = /\/audio\/([^/?#]+\.mp3)/.exec(src); return m ? decodeURIComponent(m[1]) : ""; },
+      lat: function(){ var fil = K.nyckel(); if(!fil) return Promise.resolve(null); return hamtaTabeller().then(function(T){ var i = T.FILES.indexOf(fil); return i < 0 ? null : uppgifter(T, i, window.GRID); }); },
+      faste: function(knapp){ knapp.classList.add("fri"); document.body.appendChild(knapp); document.documentElement.classList.add("bild-fri"); },
+      lyssna: function(f){
+        ["play", "pause", "loadstart", "emptied"].forEach(function(h){
+          document.addEventListener(h, function(e){ if(e.target && e.target.matches && e.target.matches("audio.lp-ljud")){ if(h === "play") senast = e.target; f(); } }, true);
+          if(window.vssLjud) window.vssLjud.addEventListener(h, f);
+        });
+      }
+    };
+  }
+  if(!K) return;
   var AI = "Direction, Ideas, text and design by MS, editing and generation by AI";
   var T = en
     ? {knapp: "Show the picture to the music", stang: "Close the picture", panel: "The picture to the music", auto: "Automate", ny: "New take", hel: "Full screen", lamna: "Leave full screen",
        spela: "Play a song and the picture wakes.", laddar: "Listening through the song …", utanljud: "Could not listen through the song, so the picture runs without its details.", webgl: "The picture needs WebGL 2, which this browser does not offer.", fel: "The picture stopped: ",
        stamning: "Mood", stil: "Style", element: "Module", del: "Part", styrka: "Intensity", modul: "Module", scen: "Scene", lugn: "A calm picture, since your device asks for less motion.",
        tv: "Show on Apple TV", tvtext: "Apple TV has no web browser, so the picture is sent there by screen mirroring. Open full screen here, then choose Screen Mirroring in Control Centre (iPhone, iPad) or in the menu bar (Mac) and pick your Apple TV. The sound follows along.",
-       kalla: "Picture: ", av: " by Anders Bjarby (MIT). Elements and Epic Waters are additions made for Vreta Sound System.",
+       red: "Open the whole Patchwerk editor", kalla: "Picture: ", av: " by Anders Bjarby (MIT). Elements and Epic Waters are additions made for Vreta Sound System.",
        delar: {intro: "Intro", vers: "Verse", refrang: "Chorus", bro: "Bridge", dub: "Dub break", solo: "Solo", kor: "Choir", outro: "Outro"}, solvarv: "Solvarv"}
     : {knapp: "Visa bilden till musiken", stang: "Stäng bilden", panel: "Bilden till musiken", auto: "Automatisera", ny: "Ny tolkning", hel: "Helskärm", lamna: "Lämna helskärm",
        spela: "Spela en sång så vaknar bilden.", laddar: "Lyssnar igenom sången …", utanljud: "Sången gick inte att lyssna igenom, så bilden går utan dess detaljer.", webgl: "Bilden behöver WebGL 2, som den här webbläsaren inte har.", fel: "Bilden stannade: ",
        stamning: "Stämning", stil: "Stil", element: "Modul", del: "Del", styrka: "Styrka", modul: "Modul", scen: "Scen", lugn: "Lugn bild, eftersom din enhet ber om mindre rörelse.",
        tv: "Visa på Apple TV", tvtext: "Apple TV har ingen webbläsare, så bilden skickas dit med skärmdubblering. Öppna helskärm här och välj sedan Skärmdubblering i Kontrollcenter (iPhone, iPad) eller i menyraden (Mac) och din Apple TV. Ljudet följer med.",
-       kalla: "Bild: ", av: " av Anders Bjarby (MIT). Elements och Epic Waters är tillägg gjorda för Vreta Sound System.",
+       red: "Öppna hela Patchwerk-redigeraren", kalla: "Bild: ", av: " av Anders Bjarby (MIT). Elements och Epic Waters är tillägg gjorda för Vreta Sound System.",
        delar: {intro: "Intro", vers: "Vers", refrang: "Refräng", bro: "Brygga", dub: "Dubpaus", solo: "Solo", kor: "Kör", outro: "Outro"}, solvarv: "Solvarv"};
-  var $ = function(s, r){ return (r || document).querySelector(s); };
   var IKON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
   var lugn = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   /* ---- knappen i spelaren och panelen ---- */
-  var nu = $("#now"); if(!nu) return;
+  /* motorn läser ljudets klocka genom källan, så att den följer med när sidan byter ljudelement */
+  var klocka = {
+    get currentTime(){ var l = K.ljud(); return l ? l.currentTime : 0; },
+    get paused(){ var l = K.ljud(); return !l || l.paused; },
+    get playbackRate(){ var l = K.ljud(); return l ? l.playbackRate : 1; }
+  };
   var knapp = document.createElement("button");
   knapp.type = "button"; knapp.className = "bildknapp"; knapp.id = "bildknapp"; knapp.innerHTML = IKON;
   knapp.setAttribute("aria-label", T.knapp); knapp.setAttribute("aria-expanded", "false"); knapp.setAttribute("aria-controls", "bildpanel");
-  nu.insertBefore(knapp, $("#pl", nu) || $("#nx", nu));
+  K.faste(knapp);
   var panel = document.createElement("aside"); panel.className = "bildpanel"; panel.id = "bildpanel"; panel.hidden = true; panel.setAttribute("aria-label", T.panel);
   panel.innerHTML = '<div class="bp-scen"><canvas aria-hidden="true"></canvas><div class="bp-titel" aria-hidden="true"><b></b><span></span></div>'
     + '<p class="bp-besked" role="status"></p><button type="button" class="bp-ut" data-bp="hel" aria-label="' + T.lamna + '">×</button><small class="bp-ai">' + AI + '</small></div>'
@@ -44,37 +104,38 @@
     + '<label class="bp-styrka"><span>' + T.styrka + '</span><input type="range" min="0" max="100" value="60"></label>'
     + (lugn ? '<p class="bp-not">' + T.lugn + '</p>' : '')
     + '<details class="bp-tv"><summary>' + T.tv + '</summary><p>' + T.tvtext + '</p></details>'
-    + '<p class="bp-kalla">' + T.kalla + '<a href="https://github.com/fltman/patchwerk" rel="noopener" target="_blank">Patchwerk</a>' + T.av + '</p>';
+    + '<p class="bp-kalla">' + T.kalla + '<a href="https://github.com/fltman/patchwerk" rel="noopener" target="_blank">Patchwerk</a>' + T.av + ' <a class="bp-red" href="' + (location.hostname === "vretasound.com" ? "/patchwerk" : "/vreta-sound-system/patchwerk") + '">' + T.red + '</a></p>';
   document.body.appendChild(panel);
   var scen = $(".bp-scen", panel), canvas = $("canvas", panel), besked = $(".bp-besked", panel), las = $(".bp-las", panel);
   var egen = $(".bp-egen", panel), val = $(".bp-val", panel), havVal = $(".bp-hav", panel), reglage = $(".bp-reglage", panel);
 
-  var motor = null, modul = null, laddas = null, visad = -2, startfel = "";
+  var motor = null, modul = null, laddas = null, visad = null, startfel = "", spelas = "";
   function hamtaMotor(){
     if(laddas) return laddas;
     /* tonarten ligger i mixerns mätningar; saknas de går bilden ändå */
     var grid = window.GRID ? Promise.resolve() : new Promise(function(ok){ var s = document.createElement("script"); s.src = "/vreta-sound-system/mixer/grid.js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
     laddas = Promise.all([import("/vreta-sound-system/bild-motor.js"), grid]).then(function(r){
       modul = r[0];
-      try { motor = modul.skapa({canvas: canvas, audio: audio, lugn: lugn, vidAndring: skriv}); }
+      try { motor = modul.skapa({canvas: canvas, audio: klocka, lugn: lugn, vidAndring: skriv}); }
       catch(e){ startfel = T.webgl; besked.textContent = startfel; besked.hidden = false; motor = null; return null; }   // utan WebGL 2 är det ingen idé att försöka igen
       byggVal(); matt(); return motor;
     }).catch(function(e){ laddas = null; besked.textContent = T.fel + (e && e.message || e); besked.hidden = false; return null; });   // hämtningen får försökas igen nästa gång
     return laddas;
   }
-  function lat(i){
-    if(i < 0 || !SONGS[i]) return null;
-    var a = ALBUMS.find(function(x){ return x.tracks.indexOf(i) > -1; }) || {};
-    return {titel: SONGS[i][0], fil: FILES[i], url: "/audio/" + FILES[i], bpm: SONGS[i][1], version: SONGS[i][3], band: a.band || T.solvarv, album: a,
-      lyr: (typeof LYR !== "undefined" && LYR[i]) || [], sprak: en ? "en" : "sv", grid: (window.GRID || [])[i] || null};
-  }
   function folj(){
     if(!motor || panel.hidden) return;
-    if(cur !== visad){
-      visad = cur; var l = lat(cur); motor.laddaLat(l);
-      $(".bp-titel b", panel).textContent = l ? l.titel : ""; $(".bp-titel span", panel).textContent = l ? l.band : "";
-      var t = $(".bp-titel", panel); t.classList.remove("visa"); if(l){ void t.offsetWidth; t.classList.add("visa"); }
-      if(!egen.hidden) ritaReglage();
+    var nyckel = K.nyckel();
+    if(nyckel !== visad){
+      visad = nyckel; spelas = nyckel;
+      K.lat().then(function(l){
+        if(visad !== nyckel) return;   // sången hann bytas medan uppgifterna hämtades
+        if(!l) spelas = "";
+        motor.laddaLat(l);
+        $(".bp-titel b", panel).textContent = l ? l.titel : ""; $(".bp-titel span", panel).textContent = l ? l.band : "";
+        var t = $(".bp-titel", panel); t.classList.remove("visa"); if(l){ void t.offsetWidth; t.classList.add("visa"); }
+        if(!egen.hidden) ritaReglage();
+        skriv();
+      }).catch(function(){ if(visad === nyckel){ spelas = ""; motor.laddaLat(null); skriv(); } });
     }
     skriv();
   }
@@ -83,9 +144,9 @@
     if(!motor) return;
     var L = motor.lage(), p = L.profil;
     if(L.fel){ besked.textContent = T.fel + L.fel; besked.hidden = false; return; }
-    besked.textContent = cur < 0 ? T.spela : L.laddar ? T.laddar : L.analysfel ? T.utanljud : ""; besked.hidden = !besked.textContent;
-    besked.classList.toggle("bp-kort", !!L.analysfel && !L.laddar && cur >= 0);
-    if(!p || cur < 0){ las.textContent = ""; return; }
+    besked.textContent = !spelas ? T.spela : L.laddar ? T.laddar : L.analysfel ? T.utanljud : ""; besked.hidden = !besked.textContent;
+    besked.classList.toggle("bp-kort", !!L.analysfel && !L.laddar && !!spelas);
+    if(!p || !spelas){ las.textContent = ""; return; }
     var R = modul.regi, namn = L.element ? R.NAMN[L.element][en ? 1 : 0] + (L.element === "hav" ? ": " + (en ? R.SEA : R.HAV)[L.havScen] : "") : "";
     var delar = [T.stamning + ": " + R.stamning(p, en), T.stil + ": " + (en ? p.style : p.stil) + (p.tonart ? ", " + (en ? p.key : p.tonart) : ""), T.element + ": " + namn];
     if(L.auto && L.handelse && L.analyserad) delar.push(T.del + ": " + (T.delar[L.handelse.del] || L.handelse.del));
@@ -127,7 +188,7 @@
     document.documentElement.classList.toggle("bild-oppen", pa);
     if(pa){
       besked.textContent = startfel || T.laddar; besked.hidden = false;
-      hamtaMotor().then(function(m){ if(!m || panel.hidden) return; visad = -2; folj(); m.start(); });
+      hamtaMotor().then(function(m){ if(!m || panel.hidden) return; visad = null; folj(); m.start(); });
       $(".bp-auto", panel).focus({preventScroll: true});
     } else { if(helt()) lamnaHel(); if(motor) motor.stopp(); knapp.focus({preventScroll: true}); }
   }
@@ -205,6 +266,6 @@
     motor.storlek(Math.round(b * k), Math.round(h * k));
   }
   if(window.ResizeObserver) new ResizeObserver(matt).observe(scen); else window.addEventListener("resize", matt);
-  document.addEventListener("vss-spelare", folj);
+  K.lyssna(folj);
   document.documentElement.classList.add("bild-pa");
 })();

@@ -306,6 +306,9 @@ class Bygge:
         vag = sida(sp, typ, s)
         # skivornas egna sidor går att vända och har en spelare med kö; skriptet behövs bara där
         skript = '<script src="/vreta-sound-system/landning.js" defer></script>' if typ == 'skiva' and s else ''
+        # bilden till musiken (Patchwerk) på skivornas och sångernas sidor (Mattias 2026-12-24); efter landning.js, vars spelare den läser
+        if typ in ('skiva', 'lat') and s:
+            skript += '\n<link rel="stylesheet" href="/vreta-sound-system/bild.css"><script src="/vreta-sound-system/bild.js" defer></script>'
         annan = sida(T['annat'], typ, s)
         svv, env = (vag, annan) if sp == 'sv' else (annan, vag)
         D = self.d[sp]

@@ -324,6 +324,8 @@ def kartor():
     mix = [('sv', '/mixer'), ('en', '/en/mixer')]
     vf = lambda v: 'vreta-sound-system' + v.rstrip('/') + '/index.html'
     poster = [(v, par, vf(v)) for _, v in par] + [(v, mix, vf(v)) for _, v in mix]
+    # Patchwerk-redigeraren (2026-12-24): en sida utan språktvilling, med eget huvud (Patchwerks index.html med sajtens adresser)
+    poster.append(('/patchwerk', None, vf('/patchwerk')))
     # landningssidorna för band, musiker och skivor (tools/vss-sidor/bygg.py skriver förteckningen)
     lp = PUB / 'vreta-sound-system' / 'sidor.json'
     if lp.exists():
