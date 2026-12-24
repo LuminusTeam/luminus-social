@@ -300,7 +300,8 @@ export function partitur(p, bygge, analys, { styrka = 1 } = {}) {
       T: { gain: kl(0.55 + 0.9 * q * bygge.m, 0, 2) },
       c: { brightness: 0.82 + 0.26 * q + p.valens * 0.07, saturation: 0.88 + 0.3 * q, hue: (rnd() - 0.5) * 0.05 },
       v: { amount: 0.68 - 0.28 * q },
-      k: { amount: !bygge.lugn && roll === 'sarskild' && (p.band === 'Karavanen' || p.band === 'Leonid' || rnd() < 0.4) ? 1 : 0 },
+      /* kalejdoskopet i bryggor och dubpauser, men aldrig över elden: den brinner längs bildens nederkant, och speglad runt mitten blir det bara mörker kvar */
+      k: { amount: !bygge.lugn && roll === 'sarskild' && plats && plats.el !== 'eld' && (p.band === 'Karavanen' || p.band === 'Leonid' || rnd() < 0.4) ? 1 : 0 },
       f: { decay: bygge.lugn ? 0.02 : del.typ === 'dub' ? 0.86 : roll === 'stilla' ? 0.5 : 0.02 + 0.25 * q },   // dubpausen får långa ekon, som i ljudet
     };
     if (plats) {
