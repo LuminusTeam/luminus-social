@@ -21,11 +21,13 @@ function kontroll(html, js, data, sym, plan) {
   r.verkligPerson = /Mattias Seger[^<]*verklig person/.test(html);
   const namn = data.team.map((t) => t.namn);
   r.nioTeam = namn.length === 9 && namn.every((t) => sym.personer.some((p) => (p.teams || []).includes(t)));
-  r.antalStammer = data.team.every((t) => t.antal === sym.personer.filter((p) => (p.teams || []).includes(t.namn)).length) && data.personer.length === sym.personer.length;
+  r.antalStammer = data.team.every((t) => t.antal === sym.personer.filter((p) => (p.teams || []).includes(t.namn)).length) && data.personer.length >= sym.personer.length && data.direktkanaler === data.personer.length;
   r.kanalerOchPrinciper = data.team.every((t) => t.samordnare && /^#[0-9A-Fa-f]{6}$/.test(t.farg)) && data.principer.length === 21 && data.principer.every((p) => p.namn && p.fraga) && !!data.hive.purpose;
   r.kedjanFinns = data.kedja.length === 7 && data.kedja.every((k) => namn.includes(k.team) && html.includes(k.team + ' ' + k.gor));
   r.planRummenKvar = ['motesplatsen', 'orangeriet', 'verkstaderna', 'cafeet', 'koken', 'odlingen', 'dammen', 'andligheten', 'boendet'].every((k) => new RegExp(k + ': \\{ namn: ').test(plan)) &&
     ['Mötesplatsen', 'Orangeriet', 'Verkstäderna', 'Caféet', 'Köket', 'Boendet', 'Odlingen', 'Dammen', 'Andligheten'].every((n) => plan.includes(n));
+  r.planGarAttPausa = plan.includes('pauseAnimations()') && plan.includes('Pausa rörelsen i bilden');
+  r.fonsterandringIStilla = kod.includes('karna.x = cx; karna.y = cy;') && kod.includes('f.x += f.T.x - g[0]');
   r.planStillaUtanRorelse = plan.includes("return stilla ? '' : '<animate attributeName") && plan.includes("s += stilla ? '' : stigar.map");
   return r;
 }

@@ -286,3 +286,4 @@ footer{border-top:0;color:var(--ink-soft)}
 /* Vretas plan som skymningsbild (Mattias 2026-12-29): bildens egna färger i båda lägena. Direction, Ideas, text and design by MS, editing and generation by AI */
 .km-plan{background:#0b1b1b}
 .km-plan .km-etikett{fill:#F4EEE6;stroke:#0b1b1b;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.km-pausrad{margin:10px 0 0}.km-paus{font:500 12px var(--f-label);letter-spacing:.06em;color:var(--ink);background:var(--paper-2);border:1px solid var(--rule);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}

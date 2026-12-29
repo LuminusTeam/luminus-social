@@ -48,13 +48,15 @@
   @media (min-width:980px) { .golv { grid-template-columns:minmax(0,1fr) 360px; } }
   .yta { position:relative; background:radial-gradient(ellipse at 50% 45%, #1B2040 0%, var(--sunk) 75%); border:1px solid var(--hair); border-radius:20px; overflow:hidden; }
   #hiven-duk { display:block; width:100%; height:min(78vh, 720px); min-height:420px; cursor:pointer; touch-action:manipulation; }
-  @media (max-width:700px) { #hiven-duk { height:118vw; min-height:400px; max-height:76vh; } }
+  @media (max-width:700px) { #hiven-duk { height:118vw; min-height:min(400px, 76vh); max-height:76vh; } }
+  @media (max-height:520px) { #hiven-duk { height:86vh; min-height:260px; } }
   .rad { display:flex; flex-wrap:wrap; gap:8px; padding:12px; border-top:1px solid var(--hair); background:#0C0F20cc; }
   button { font:500 13px/1 "DM Mono", ui-monospace, monospace; color:var(--ink); background:var(--raised); border:1px solid var(--hair); border-radius:999px; min-height:44px; padding:0 16px; cursor:pointer; }
   button:hover { border-color:var(--weft); }
   .stor { background:var(--weft); color:#12152A; border-color:var(--weft); font-weight:500; }
   #hiven-logg { flex:1 1 220px; align-self:center; margin:0; color:var(--weft-text); font:500 13px/18px "DM Mono", ui-monospace, monospace; min-height:18px; }
   #hiven-princip { margin:0; padding:12px 16px; border-top:1px solid var(--hair); color:var(--muted); font-size:15px; line-height:22px; min-height:68px; }
+  @media (max-width:500px) { #hiven-princip { min-height:112px; } }
   #hiven-princip b { color:var(--ink); font-weight:600; display:block; font:500 12px/18px "DM Mono", ui-monospace, monospace; letter-spacing:.08em; }
   .val { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; padding:0; list-style:none; }
   .val button { display:inline-flex; align-items:center; gap:8px; }
@@ -111,7 +113,7 @@
 <main id="innehall">
   <p class="label">Navet · Team Etern</p>
   <h1>Hiven</h1>
-  <p class="lead">Hiven är navet som håller ihop Vreta Collective. Varje team har en teamkanal hit, och varje medarbetare har en egen direktkanal. Välj ett team för att se vilka som ingår, eller skicka in ett uppdrag och följ det genom kedjan.</p>
+  <p class="lead">Hiven är navet som håller ihop Vreta Collective, och den är under etablering. Varje team har en teamkanal hit, och varje medarbetare har en egen direktkanal. Välj ett team för att se vilka som ingår, eller skicka in ett uppdrag och följ det genom kedjan.</p>
   <ul class="tal" id="hiven-tal" aria-label="Hiven i siffror"></ul>
   <div class="golv">
     <div>
@@ -120,13 +122,13 @@
         <p id="hiven-princip" aria-live="off"></p>
         <div class="rad">
           <button type="button" class="stor" id="hiven-uppdrag">Skicka ett uppdrag</button>
-          <button type="button" id="hiven-paus" aria-pressed="false">Pausa rörelsen</button>
+          <button type="button" id="hiven-paus">Pausa rörelsen</button>
           <p id="hiven-logg" role="status" aria-live="polite"></p>
         </div>
       </div>
       <ul class="val" id="hiven-val" aria-label="Välj Hiven eller ett team"></ul>
     </div>
-    <aside id="hiven-panel" aria-live="polite"><p>Hiven ritas …</p></aside>
+    <aside id="hiven-panel" tabindex="0" aria-label="Om det som är valt"><p>Hiven ritas …</p></aside>
   </div>
 
   <section class="del" aria-labelledby="las-rubrik">
@@ -134,10 +136,10 @@
     <h2 id="las-rubrik">Fem saker att titta efter</h2>
     <ul class="kort">
       <li><b>Nav och ring</b>Sexkanten i mitten är Hiven. De nio sexkanterna runt om är teamen, och siffran visar hur många som ingår.</li>
-      <li><b>Svärmen</b>Varje punkt är en medarbetare. Punkten håller sig nära sitt team och har elementets färg: Eld, Luft, Vatten eller Jord.</li>
+      <li><b>Svärmen</b>Varje punkt är en medarbetare. Punkten håller sig nära sitt team och har elementets färg: Eld, Luft, Vatten eller Jord. Den som ingår i två team visas vid sitt första, och den som saknar element har teamets färg.</li>
       <li><b>Ljuspunkterna</b>De går längs kanalerna: från medarbetare till Hiven, från Hiven till teamen och från teamen till Etern. De visar vilka kanaler som finns, inte enskilda meddelanden i realtid.</li>
-      <li><b>Skölden</b>Säkerhetsstaben sitter mellan ringen och kärnan och har en egen streckad linje till Hiven.</li>
-      <li><b>Kedjan</b>Ett uppdrag går genom teamen i tur och ordning: Etern styr, Källan mäter, Myceliet bygger, Blomman formger, Lunden övar, Barken granskar och Pollen möter användarna.</li>
+      <li><b>Skölden</b>Säkerhetsstaben sitter mellan ringen och kärnan och har en egen streckad linje till Hiven. De två som bara ingår i staben visas vid skölden.</li>
+      <li><b>Kedjan</b>Ett uppdrag går genom teamen i tur och ordning: Etern styr, Källan mäter, Myceliet bygger, Blomman formger, Lunden övar, Barken granskar och Pollen möter användarna. Myllan och Frukten arbetar med platsen och hantverket och ingår inte i kedjan.</li>
     </ul>
   </section>
 

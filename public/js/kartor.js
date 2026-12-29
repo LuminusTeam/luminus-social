@@ -93,8 +93,6 @@
     }).join('') + '</g>';
     /* Eldflugor */
     s += '<g fill="#fff6b0">'; for (var e = 0; e < 16; e++) { var ex = 20 + sl() * 560, ey = 20 + sl() * 360; s += '<circle cx="' + f(ex) + '" cy="' + f(ey) + '" r="1.3" opacity="' + (stilla ? '.5' : '0') + '">' + liv('opacity', '0;1;0', f(2.5 + sl() * 4), f(sl() * 5)) + liv('cy', f(ey) + ';' + f(ey - 6) + ';' + f(ey), f(5 + sl() * 4), 0) + '</circle>'; } s += '</g>';
-    /* Kompass */
-    s += '<g transform="translate(574 22)" opacity=".8"><circle r="10" fill="#0b1b1b" stroke="#d9c9a0" stroke-opacity=".6"/><path d="M0 -8 L3 0 L0 8 L-3 0Z" fill="#d9c9a0"/><path d="M0 -8 L3 0 H-3Z" fill="#e4572e"/></g>';
     return s + '</g></svg>';
   }
   /* Grupperar markörer kring en punkt i en spiral så att ingen hamnar helt bakom någon annan */
@@ -148,7 +146,8 @@
     var g = {}; lista.forEach(function (p) { var r = p.lage.rum || 'motesplatsen'; (g[r] = g[r] || []).push(p); });
     var html = '';
     Object.keys(g).forEach(function (r) { var c = RUM[r] || RUM.motesplatsen; g[r].forEach(function (p, i) { var d = sprid(g[r].length, i, 11); html += markor(p, c.x + d[0], c.y + d[1], 600, 400); }); });
-    return '<div class="km-yta" style="aspect-ratio:600/400">' + vretaPlan() + html + '</div>';
+    var paus = stilla ? '' : '<p class="km-pausrad"><button type="button" class="km-paus" onclick="var s=this.parentNode.previousElementSibling.querySelector(\'svg\'),p=s.animationsPaused();p?s.unpauseAnimations():s.pauseAnimations();this.textContent=p?\'Pausa rörelsen i bilden\':\'Starta rörelsen i bilden\'">Pausa rörelsen i bilden</button></p>';
+    return '<div class="km-yta" style="aspect-ratio:600/400">' + vretaPlan() + html + '</div>' + paus;
   }
   /* lista: [{id, namn, foto, ini, tk, lage:{rum, ortNamn, ortText, rorelse, fran, till, frac, vad, tillg, tillgText, arbeteText, paVreta}}] */
   function rita(el, lista, vy) {
