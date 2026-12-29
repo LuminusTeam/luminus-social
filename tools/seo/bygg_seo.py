@@ -53,6 +53,7 @@ SIDOR = {
     'adventskalender.html': ('/adventskalender', None, True),
     'besok-vreta.html': ('/besok-vreta', 'Besök Vreta i Uppland: bokning, mat och café, året runt och byggnaderna. Vreta Collective, med AI-skapade karaktärer.', True),
     'grenar.html': ('/grenar', None, True),
+    'hiven.html': ('/hiven', None, True),
     'nytt.html': ('/nytt', None, True),
     'nyhetsbrev.html': ('/nyhetsbrev', 'Prenumerera på nyhetsbrevet från Vreta Collective: nya sånger, reportage och vad som händer på Vreta. AI-skapat innehåll.', True),
     'sa-marker-vi-ai.html': ('/sa-marker-vi-ai', None, True),

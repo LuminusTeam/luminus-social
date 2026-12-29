@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://vretacollective.com/</loc><lastmod>2026-12-24</lastmod>
+  <url><loc>https://vretacollective.com/</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en"/>
   </url>
-  <url><loc>https://vretacollective.com/en</loc><lastmod>2026-12-24</lastmod>
+  <url><loc>https://vretacollective.com/en</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en"/>
   </url>
@@ -13,6 +13,8 @@
   <url><loc>https://vretacollective.com/besok-vreta</loc><lastmod>2026-12-23</lastmod>
   </url>
   <url><loc>https://vretacollective.com/grenar</loc><lastmod>2026-12-23</lastmod>
+  </url>
+  <url><loc>https://vretacollective.com/hiven</loc><lastmod>2026-12-29</lastmod>
   </url>
   <url><loc>https://vretacollective.com/nytt</loc><lastmod>2026-12-23</lastmod>
   </url>
@@ -26,11 +28,11 @@
   </url>
   <url><loc>https://vretacollective.com/tillganglighet</loc><lastmod>2026-12-23</lastmod>
   </url>
-  <url><loc>https://vretacollective.com/team</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/team</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team"/>
   </url>
-  <url><loc>https://vretacollective.com/en/team</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/en/team</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team"/>
   </url>
@@ -46,7 +48,7 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team/etern"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team/etern"/>
   </url>
-  <url><loc>https://vretacollective.com/en/team/etern</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/en/team/etern</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team/etern"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team/etern"/>
   </url>
@@ -54,7 +56,7 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team/kallan"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team/kallan"/>
   </url>
-  <url><loc>https://vretacollective.com/en/team/kallan</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/en/team/kallan</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team/kallan"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team/kallan"/>
   </url>
@@ -98,19 +100,19 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team/pollen"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team/pollen"/>
   </url>
-  <url><loc>https://vretacollective.com/team/tradgard-fastighet</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/team/tradgard-fastighet</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team/tradgard-fastighet"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team/tradgard-fastighet"/>
   </url>
-  <url><loc>https://vretacollective.com/en/team/tradgard-fastighet</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/en/team/tradgard-fastighet</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team/tradgard-fastighet"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team/tradgard-fastighet"/>
   </url>
-  <url><loc>https://vretacollective.com/team/hantverk-konst</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/team/hantverk-konst</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team/hantverk-konst"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team/hantverk-konst"/>
   </url>
-  <url><loc>https://vretacollective.com/en/team/hantverk-konst</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/en/team/hantverk-konst</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/team/hantverk-konst"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/team/hantverk-konst"/>
   </url>
@@ -1002,19 +1004,19 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/medlem/rafael-mendoza-ek"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/medlem/rafael-mendoza-ek"/>
   </url>
-  <url><loc>https://vretacollective.com/medlem/liv-noren</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/medlem/liv-noren</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/medlem/liv-noren"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/medlem/liv-noren"/>
   </url>
-  <url><loc>https://vretacollective.com/en/medlem/liv-noren</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/en/medlem/liv-noren</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/medlem/liv-noren"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/medlem/liv-noren"/>
   </url>
-  <url><loc>https://vretacollective.com/medlem/samira-haddad</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/medlem/samira-haddad</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/medlem/samira-haddad"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/medlem/samira-haddad"/>
   </url>
-  <url><loc>https://vretacollective.com/en/medlem/samira-haddad</loc><lastmod>2026-12-23</lastmod>
+  <url><loc>https://vretacollective.com/en/medlem/samira-haddad</loc><lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://vretacollective.com/medlem/samira-haddad"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vretacollective.com/en/medlem/samira-haddad"/>
   </url>
