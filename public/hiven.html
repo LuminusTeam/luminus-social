@@ -90,6 +90,58 @@
   @media (max-width:500px) { #hiven-skede { min-height:214px; } }
   button:disabled { opacity:.45; cursor:default; }
   #hiven-skeden li[aria-current] { border-color:var(--weft); }
+  h3 { font:500 12px/16px "DM Mono", ui-monospace, monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--weft-text); margin:18px 0 8px; }
+  h3:first-child { margin-top:0; }
+  .lager { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:0; list-style:none; }
+  .lager button { display:inline-flex; align-items:center; gap:8px; }
+  .lager button::before { content:""; width:18px; height:4px; border-radius:2px; background:var(--c); }
+  .lager button[aria-pressed="false"] { opacity:.5; text-decoration:line-through; }
+  .rutor { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap:16px; align-items:start; }
+  .ruta { background:var(--raised); border:1px solid var(--hair); border-radius:18px; padding:18px; min-width:0; }
+  .not { margin:0 0 10px; color:var(--muted); font-size:13px; line-height:19px; }
+  .stor-tal { margin:0; color:var(--muted); font-size:16px; line-height:24px; }
+  .stor-tal b { color:var(--ink); font:italic 500 34px/1 "Bodoni Moda", Didot, Georgia, serif; }
+  .staplar { margin:0; padding:0; list-style:none; }
+  .staplar button { display:grid; grid-template-columns:92px minmax(0,1fr); gap:2px 10px; align-items:center; width:100%; min-height:44px; padding:5px 8px; border-radius:10px; border-color:transparent; background:none; text-align:left; }
+  .staplar button:hover { border-color:var(--hair); background:#232A52; }
+  .staplar span { grid-row:span 2; font:600 14px/18px "Instrument Sans", system-ui, sans-serif; color:var(--ink); overflow-wrap:anywhere; }
+  .staplar i { display:block; height:7px; border-radius:4px; background:var(--c); width:max(3px, var(--b)); }
+  .staplar i.in { opacity:.45; }
+  .staplar em { grid-column:2; font:400 11px/14px "DM Mono", ui-monospace, monospace; color:var(--muted); font-style:normal; }
+  .staplar.tva span { grid-row:span 3; }
+  .strom, .nytt, .nollor { margin:0; padding:0; list-style:none; }
+  .strom li { border-top:1px solid var(--hair); }
+  .strom li:first-child { border-top:0; }
+  .strom button { display:block; width:100%; text-align:left; background:none; border:0; border-radius:8px; padding:10px 6px; min-height:44px; font:400 14px/21px "Instrument Sans", system-ui, sans-serif; color:var(--muted); }
+  .strom button:hover { background:#232A52; color:var(--ink); }
+  .strom .vem { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font:500 12px/18px "DM Mono", ui-monospace, monospace; color:var(--ink); }
+  .strom .vem i { width:8px; height:8px; border-radius:50%; flex:none; }
+  .strom time { margin-left:auto; color:var(--muted); }
+  .tom { color:var(--muted); font-size:14px; padding:8px 0; }
+  .rulla { overflow-x:auto; }
+  .matris { border-collapse:separate; border-spacing:2px; font:400 11px/1 "DM Mono", ui-monospace, monospace; color:var(--ink); }
+  .matris td.ljus { color:#12152A; font-weight:500; }
+  .matris td { min-width:27px; height:28px; text-align:center; border-radius:5px; background:rgba(134,218,245,var(--v,0)); color:#EDE6D8; }
+  .matris thead th { font-weight:400; color:var(--muted); padding-bottom:4px; }
+  .matris thead th i, .matris tbody th i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; }
+  .matris thead th i { display:block; margin:0 auto 3px; }
+  .matris tbody th { text-align:left; font-weight:400; }
+  .matris tbody th button { min-height:30px; padding:0 8px 0 4px; background:none; border-color:transparent; font:500 12px/1 "DM Mono", ui-monospace, monospace; white-space:nowrap; }
+  .matris tbody th button:hover { border-color:var(--hair); }
+  .nytt li { border-top:1px solid var(--hair); padding:9px 0; font-size:14px; line-height:20px; }
+  .nytt li:first-child { border-top:0; padding-top:0; }
+  .nytt a { display:block; text-decoration:none; }
+  .nytt a:hover b { text-decoration:underline; }
+  .nytt time, .nytt span { display:block; font:400 11px/16px "DM Mono", ui-monospace, monospace; color:var(--muted); }
+  .nytt b { display:block; font-weight:600; color:var(--ink); }
+  .nollor { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+  .nollor li { font:400 12px/16px "DM Mono", ui-monospace, monospace; color:var(--muted); }
+  .nollor b { display:block; font:italic 500 30px/1.1 "Bodoni Moda", Didot, Georgia, serif; color:var(--weft-text); }
+  .nollor .noll b { color:var(--muted); }
+  .folk button { display:block; width:100%; text-align:left; background:none; border:0; border-radius:8px; padding:9px 4px; min-height:44px; }
+  .folk button:hover { background:#232A52; }
+  #hiven-panel .staplar button { grid-template-columns:110px minmax(0,1fr); }
+  #hiven-duk { cursor:crosshair; }
   section.del { border-top:1px solid var(--hair); margin-top:48px; padding-top:32px; }
   .kort { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; margin:16px 0 0; padding:0; list-style:none; }
   .kort li { border:1px solid var(--hair); border-radius:14px; padding:16px; color:var(--muted); font-size:15px; line-height:23px; }
@@ -128,12 +180,12 @@
 <main id="innehall">
   <p class="label">Navet · lokal pilot</p>
   <h1>Hiven</h1>
-  <p class="lead">Hiven är tänkt att samordna kolonierna i Vreta Collective och bära det gemensamma minnet. Varje team har en samordnare mot Hiven, och varje medlem har en egen direktkanal. Hiven är under etablering, och bilden följer pilotens arbetsmodell. Stega genom exemplet för att se hur ett uppdrag går från signal till gemensam kunskap.</p>
+  <p class="lead">Hiven är tänkt att samordna kolonierna i Vreta Collective och bära det gemensamma minnet. Varje team har en samordnare mot Hiven, och varje medlem har en egen direktkanal. Hiven är under etablering, och bilden följer pilotens arbetsmodell. Tryck på ett team eller en medlem för att se vem de samtalar med, och stega genom exemplet för att se hur ett uppdrag går från signal till gemensam kunskap.</p>
   <ul class="tal" id="hiven-tal" aria-label="Hiven i siffror"></ul>
   <div class="golv">
     <div>
       <div class="yta">
-        <canvas id="hiven-duk" role="img" aria-label="Hiven som en fylld sexkant i mitten av Vreta Collective. Runt om ligger de nio teamen som tre cirklar vardera, med medlemmarna som punkter kring sitt team. Två kolonier, Plats och Kök, visas som öppna sexkanter med sina sprites som stjärnor. De är ett exempel. Pilar och ljuspunkter visar hur ett uppdrag går genom sex skeden. Samma innehåll står som text på sidan."></canvas>
+        <canvas id="hiven-duk" role="img" aria-label="Hiven som en fylld sexkant i mitten av Vreta Collective. Runt om ligger de nio teamen som tre cirklar vardera, med medlemmarna som punkter kring sitt team. Två kolonier, Plats och Kök, visas som öppna sexkanter med sina sprites som stjärnor. De är ett exempel. Blå bågar visar samtalen i flödet mellan teamen. Pilar och ljuspunkter visar hur ett uppdrag går genom sex skeden. Samma innehåll står som text och tal på sidan."></canvas>
         <p id="hiven-skede" role="status" aria-live="polite"></p>
         <div class="rad">
           <button type="button" class="stor" id="hiven-nasta">Första skedet</button>
@@ -147,6 +199,44 @@
     </div>
     <aside id="hiven-panel" tabindex="0" aria-label="Om det som är valt"><p>Hiven ritas …</p></aside>
   </div>
+
+  <section class="del" id="hiven-kanaler" aria-labelledby="kanal-rubrik">
+    <p class="label">Läget i kanalerna</p>
+    <h2 id="kanal-rubrik">Vad som händer mellan teamen</h2>
+    <p class="lead">Det här är verkliga tal. De visar vem som har kommenterat vems inlägg i flödet på vretacollective.com, och i bilden ritas de som blå bågar. Tryck på ett team, en medlem eller en replik för att se den i bilden. Underlaget är en ögonblicksbild och uppdateras inte i realtid.</p>
+    <ul class="lager" aria-label="Visa eller dölj kanaler i bilden">
+      <li><button type="button" data-lager="samtal" aria-pressed="true" style="--c:#86DAF5">Samtal i flödet</button></li>
+      <li><button type="button" data-lager="samordning" aria-pressed="true" style="--c:#E2C886">Samordning</button></li>
+      <li><button type="button" data-lager="direkt" aria-pressed="true" style="--c:#C6A5FF">Direktkanaler</button></li>
+    </ul>
+    <div class="rutor">
+      <div class="ruta bred">
+        <h3>Samtal i flödet</h3>
+        <p class="stor-tal" id="hiven-k-tal"></p>
+        <h3>Tryck per team</h3>
+        <p class="not">Övre stapeln är skrivna kommentarer, den undre mottagna.</p>
+        <ul class="staplar tva" id="hiven-k-tryck"></ul>
+      </div>
+      <div class="ruta bred">
+        <h3 id="hiven-k-strom-rub">Senaste replikerna</h3>
+        <ul class="strom" id="hiven-k-strom"></ul>
+      </div>
+      <div class="ruta bred">
+        <h3>Vem skriver till vem</h3>
+        <p class="not">Raden är teamet som skriver och kolumnen teamet som får kommentaren. Myllan och Frukten har inga samtal i underlaget.</p>
+        <div class="rulla"><table class="matris" id="hiven-k-matris"></table></div>
+      </div>
+      <div class="ruta">
+        <h3>Senast publicerat</h3>
+        <ul class="nytt" id="hiven-k-nytt"></ul>
+      </div>
+      <div class="ruta">
+        <h3>Hivens egna kanaler</h3>
+        <ul class="nollor" id="hiven-k-hive"></ul>
+        <p class="not">Kolonier, uppdrag, psi-lån och anrop finns än så länge bara i den lokala piloten. Inga har publicerats, så här står noll.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="del" aria-labelledby="form-rubrik">
     <p class="label">Så läser du bilden</p>
