@@ -24,6 +24,15 @@ function kontroll(html, js, data, sym, plan, samtal, klot) {
   r.formspraket = ['Vreta Collective', 'Hiven', 'Koloni', 'Team', 'Medlem', 'Sprite', 'Uppdrag'].every((n) => html.includes('<b>' + n + '</b>')) && ['Guld', 'Lila', 'Blått', 'Grönt'].every((n) => html.includes('<b>' + n + '</b>')) && kod.includes('function stjarna(');
   r.skyddetRattAtergivet = html.includes('högst en timme per öppet ärende') && html.includes('eller den oberoende granskaren');
   r.provbarhetIAterkoppling = /namn: 'Återkoppling', text: '[^']*minst två parter/.test(kod) && !/namn: 'Utveckling', text: '[^']*minst två parter/.test(kod);
+  // Klotet och klustren: tre sätt att klustra, valet går att göra med tangentbord och läses upp, punkterna flyttas utan rörelse för den
+  // som valt det, och klotet står stilla då. Relationskartan har samma val och låter bli att animera när rörelsen är pausad.
+  const kn = [...html.matchAll(/<button type="button" data-kluster="(\w+)" aria-pressed="(true|false)">/g)];
+  r.kluster = kn.map((m) => m[1]).join() === 'team,element,samtal' && kn.filter((m) => m[2] === 'true').length === 1 &&
+    /id="hiven-kluster-rad" role="status" aria-live="polite"/.test(html) && ['team', 'element', 'samtal'].every((k) => new RegExp('\\b' + k + ": \\{ namn: '" + k + "'").test(js)) &&
+    /if \(paus\) \{ for \(var n = 0; n < \d+; n\+\+\) svarm\(/.test(js) && /saknar angivet element och ligger kvar/.test(js);
+  r.klotStilla = /vy = stilla \? 0 :/.test(js) && /vx = stilla \? 0 :/.test(js) && /gl2 = stilla \? /.test(js) && /snurr = stilla \? /.test(js);
+  const rk = fs.readFileSync('public/relationskarta.html', 'utf8');
+  r.kartanKlustrar = /<select id="klustra" aria-label="Klustra efter">/.test(rk) && ['team', 'typ', 'uppgift'].every((k) => rk.includes('<option value="' + k + '">')) && /if\(glid&&prev&&!paused&&map\.animate\)/.test(rk) && /prefers-reduced-motion:reduce\)\{\.tw\{animation:none/.test(rk);
   // Samtalen i flödet: samma tal som relationsklotets underlag, bara teamets karaktärer, aldrig Mattias, och tydligt märkta
   const iKlot = klot.e.filter((e) => e[3] === 'samtal');
   r.samtalSammaSomKlotet = samtal.par.length === iKlot.length && samtal.par.reduce((s, q) => s + q[2] + q[3], 0) === iKlot.reduce((s, e) => s + e[2], 0) && samtal.till === klot.till;
@@ -44,7 +53,7 @@ function kontroll(html, js, data, sym, plan, samtal, klot) {
   r.planRummenKvar = ['motesplatsen', 'orangeriet', 'verkstaderna', 'cafeet', 'koken', 'odlingen', 'dammen', 'andligheten', 'boendet'].every((k) => new RegExp(k + ': \\{ namn: ').test(plan)) &&
     ['Mötesplatsen', 'Orangeriet', 'Verkstäderna', 'Caféet', 'Köket', 'Boendet', 'Odlingen', 'Dammen', 'Andligheten'].every((n) => plan.includes(n));
   r.planGarAttPausa = plan.includes('pauseAnimations()') && plan.includes('Pausa rörelsen i bilden');
-  r.fonsterandringIStilla = kod.includes('karna.x = cx; karna.y = cy;') && kod.includes('f.x += f.T.x - g[0]');
+  r.fonsterandringIStilla = kod.includes('karna.lx = cx; karna.ly = cy;') && kod.includes('f.lx = cx + (f.lx - x0) * R / r0');
   r.planStillaUtanRorelse = plan.includes("return stilla ? '' : '<animate attributeName") && plan.includes("s += stilla ? '' : stigar.map");
   return r;
 }
@@ -68,6 +77,8 @@ const varianter = [
   [html.replace('Inga har publicerats, så här står noll', 'Nollor'), js, data, sym, plan, samtal, klot],
   [html.replace(/kolonierna i den är ett exempel/, 'kolonierna'), js, data, sym, plan, samtal, klot],
   [html, js.replace("namn: 'Dialog'", "namn: 'Samtal'"), data, sym, plan, samtal, klot],
+  [html.replace('data-kluster="element" aria-pressed="false"', 'data-kluster="element" aria-pressed="true"'), js, data, sym, plan, samtal, klot],
+  [html, js.replace('vy = stilla ? 0 :', 'vy ='), data, sym, plan, samtal, klot],
   [html, js, data, sym, plan.replace("s += stilla ? '' : stigar.map", 's += stigar.map'), samtal, klot],
 ];
 ut.testetFangar = varianter.every((v) => !Object.values(kontroll(...v)).every(Boolean));

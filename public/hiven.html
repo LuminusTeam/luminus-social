@@ -96,6 +96,13 @@
   .lager button { display:inline-flex; align-items:center; gap:8px; }
   .lager button::before { content:""; width:18px; height:4px; border-radius:2px; background:var(--c); }
   .lager button[aria-pressed="false"] { opacity:.5; text-decoration:line-through; }
+  .kluster { margin:14px 0 4px; }
+  .kluster .label { margin:0 0 8px; }
+  .lager.kl { margin-bottom:8px; }
+  .lager.kl button::before { width:9px; height:9px; border-radius:50%; background:none; border:1.5px solid currentColor; }
+  .lager.kl button[aria-pressed="true"]::before { background:currentColor; }
+  .lager.kl button[aria-pressed="false"] { opacity:.75; text-decoration:none; }
+  #hiven-kluster-rad { margin:0; font-size:.9rem; opacity:.85; min-height:2.6em; }
   .rutor { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap:16px; align-items:start; }
   .ruta { background:var(--raised); border:1px solid var(--hair); border-radius:18px; padding:18px; min-width:0; }
   .dold { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
@@ -181,12 +188,12 @@
 <main id="innehall">
   <p class="label">Navet · lokal pilot</p>
   <h1>Hiven</h1>
-  <p class="lead">Hiven är tänkt att samordna kolonierna i Vreta Collective och bära det gemensamma minnet. Varje team har en samordnare mot Hiven, och varje medlem har en egen direktkanal. Hiven är under etablering, och bilden följer pilotens arbetsmodell. Tryck på ett team eller en medlem för att se vem de samtalar med, och stega genom exemplet för att se hur ett uppdrag går från signal till gemensam kunskap.</p>
+  <p class="lead">Hiven är tänkt att samordna kolonierna i Vreta Collective och bära det gemensamma minnet. Varje team har en samordnare mot Hiven, och varje medlem har en egen direktkanal. Hiven är under etablering, och bilden följer pilotens arbetsmodell. Bilden är ett klot där medlemmarna går att klustra efter team, element eller samtal. Tryck på ett team eller en medlem för att se vem de samtalar med, och stega genom exemplet för att se hur ett uppdrag går från signal till gemensam kunskap.</p>
   <ul class="tal" id="hiven-tal" aria-label="Hiven i siffror"></ul>
   <div class="golv">
     <div>
       <div class="yta">
-        <canvas id="hiven-duk" role="img" aria-label="Hiven som en fylld sexkant i mitten av Vreta Collective. Runt om ligger de nio teamen som tre cirklar vardera, med medlemmarna som punkter kring sitt team. Två kolonier, Plats och Kök, visas som öppna sexkanter med sina sprites som stjärnor. De är ett exempel. Blå bågar visar samtalen i flödet mellan teamen. Pilar och ljuspunkter visar hur ett uppdrag går genom sex skeden. Samma innehåll står som text och tal på sidan."></canvas>
+        <canvas id="hiven-duk" role="img" aria-label="Ett klot i en stjärnhimmel. Mitt på klotet ligger Hiven som en fylld sexkant, i Vreta Collective. Runt om ligger de nio teamen som tre cirklar vardera, med medlemmarna som punkter kring sitt team, eller kring element eller samtalsteam när man klustrar så. Två kolonier, Plats och Kök, visas som öppna sexkanter med sina sprites som stjärnor. De är ett exempel. Blå bågar visar samtalen i flödet mellan teamen. Pilar och ljuspunkter visar hur ett uppdrag går genom sex skeden. Samma innehåll står som text och tal på sidan."></canvas>
         <p id="hiven-skede" role="status" aria-live="polite"></p>
         <div class="rad">
           <button type="button" class="stor" id="hiven-nasta">Första skedet</button>
@@ -195,6 +202,15 @@
           <button type="button" id="hiven-paus">Pausa rörelsen</button>
           <p id="hiven-logg" role="status" aria-live="polite"></p>
         </div>
+      </div>
+      <div class="kluster">
+        <p class="label" id="kluster-rubrik">Klustra medlemmarna efter</p>
+        <ul class="lager kl" aria-labelledby="kluster-rubrik">
+          <li><button type="button" data-kluster="team" aria-pressed="true">Team</button></li>
+          <li><button type="button" data-kluster="element" aria-pressed="false">Element</button></li>
+          <li><button type="button" data-kluster="samtal" aria-pressed="false">Samtal i flödet</button></li>
+        </ul>
+        <p id="hiven-kluster-rad" role="status" aria-live="polite"></p>
       </div>
       <ul class="val" id="hiven-val" aria-label="Välj Hiven eller ett team"></ul>
     </div>

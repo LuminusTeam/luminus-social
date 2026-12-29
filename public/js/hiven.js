@@ -52,15 +52,20 @@
   function starta(D, SM, NY) {
     var duk = $('hiven-duk'), c = duk.getContext('2d');
     var rnd = slump(20261229);
-    var W = 0, H = 0, cx = 0, cy = 0, R = 0, ex = 0, ey = 0, dpr = 1;
+    var W = 0, H = 0, cx = 0, cy = 0, R = 0, G = 0, dpr = 1;
+    /* Klotet: ytan är en glob. Layouten räknas på ett plan och läggs på klotets framsida, så att allt syns hela tiden. */
+    var RMAX = 1.34, TMAX = 1.36, vy = 0, vx = 0, stjarnor = [], klust = 'team';
     var team = D.team.map(function (t, i) { return { t: t, i: i, x: 0, y: 0, r: 0, glod: 0 }; });
     var teamAv = {}; team.forEach(function (T) { teamAv[T.t.namn] = T; });
     var skydd = { x: 0, y: 0, r: 0, t: { namn: D.skydd ? D.skydd.namn : '', farg: TURKOS } };
     var hemAv = function (p) { return teamAv[p.team] || (D.skydd && p.team === D.skydd.namn ? skydd : null); };
     var folk = D.personer.filter(hemAv).map(function (p) {
-      return { p: p, T: hemAv(p), x: 0, y: 0, vx: 0, vy: 0, v: rnd() * TAU, bana: 0.55 + rnd() * 0.75, fart: (0.25 + rnd() * 0.35) * (rnd() < 0.5 ? -1 : 1), satt: false };
+      return { p: p, T: hemAv(p), A: hemAv(p), x: 0, y: 0, lx: 0, ly: 0, s: 1, z: 1, vx: 0, vy: 0, v: rnd() * TAU, bana: 0.55 + rnd() * 0.75, fart: (0.25 + rnd() * 0.35) * (rnd() < 0.5 ? -1 : 1), satt: false };
     });
-    var karna = { x: 0, y: 0 }, uppdrag = { x: 0, y: 0, r: 0 };
+    var karna = { x: 0, y: 0, lx: 0, ly: 0 }, uppdrag = { x: 0, y: 0, r: 0 };
+    /* Kluster efter element: fyra samlingspunkter mellan ringen och navet */
+    var grupper = ['Eld', 'Luft', 'Vatten', 'Jord'].map(function (n, i) { return { namn: n, farg: EL[n], vinkel: [330, 50, 130, 210][i], x: 0, y: 0, r: 0, antal: 0, t: { namn: n, farg: EL[n] } }; });
+    var gruppAv = {}; grupper.forEach(function (g) { gruppAv[g.namn] = g; });
     var kolonier = KOLONIER.map(function (k) { return { k: k, x: 0, y: 0, r: 0 }; });
     var sprites = [];
     kolonier.forEach(function (K) { K.k.sprites.forEach(function (kan, i) { sprites.push({ hem: K, nr: i, kan: kan, x: 0, y: 0, v: rnd() * TAU }); }); });
@@ -87,29 +92,74 @@
     var fotoner = [], vald = null, paus = stilla, tid = 0, senast = 0, ram = 0, nasta = 0, pilTid = 0;
     var skede = 0, spelar = null; /* skede 0 = vila, 1–6 = exemplets skeden */
 
+    /* Planet läggs på klotet: avståndet från mitten blir en vinkel från klotets närmaste punkt. z är djupet, 1 närmast betraktaren. */
+    function klot(lx, ly) {
+      var dx = (lx - cx) / R, dy = (ly - cy) / R, ro = Math.sqrt(dx * dx + dy * dy), th = Math.min(ro / RMAX, 1.1) * TMAX, fi = Math.atan2(dy, dx);
+      var x = Math.sin(th) * Math.cos(fi), y = Math.sin(th) * Math.sin(fi), z = Math.cos(th);
+      var x2 = x * Math.cos(vy) + z * Math.sin(vy), z2 = -x * Math.sin(vy) + z * Math.cos(vy);
+      var y2 = y * Math.cos(vx) - z2 * Math.sin(vx), z3 = y * Math.sin(vx) + z2 * Math.cos(vx);
+      return [cx + x2 * G, cy + y2 * G, z3];
+    }
+    function lagg(o) { var q = klot(o.lx, o.ly); o.x = q[0]; o.y = q[1]; o.z = q[2]; o.s = 0.62 + 0.38 * Math.max(0, q[2]); if (o.r0) o.r = o.r0 * o.s; }
+    function projicera() {
+      /* Klotet vaggar sakta, så att djupet syns. Står stilla när rörelsen är pausad eller avstängd. */
+      vy = stilla ? 0 : Math.sin(tid * 0.13) * 0.1; vx = stilla ? 0 : Math.sin(tid * 0.09 + 1) * 0.05;
+      lagg(karna); team.forEach(lagg); lagg(skydd); kolonier.forEach(lagg); lagg(uppdrag); grupper.forEach(lagg); folk.forEach(lagg);
+    }
     function matt() {
-      var b = duk.getBoundingClientRect(), gx = {};
-      team.concat([skydd]).forEach(function (T) { gx[T.t.namn] = [T.x, T.y]; });
+      var b = duk.getBoundingClientRect(), r0 = R, x0 = cx, y0 = cy;
       dpr = Math.min(w.devicePixelRatio || 1, 2);
       W = Math.max(280, b.width); H = Math.max(280, b.height);
       duk.width = Math.round(W * dpr); duk.height = Math.round(H * dpr);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cx = W / 2; cy = H / 2 - 4; karna.x = cx; karna.y = cy;
-      var rx = W * 0.385, ry = H * 0.355; R = Math.min(rx, ry);
-      /* På breda skärmar blir ringen en liggande ellips så att ytan utnyttjas */
-      ex = Math.min(rx, R * 1.45); ey = R;
+      cx = W / 2; cy = H / 2 - 4; karna.lx = cx; karna.ly = cy;
+      G = Math.min(W * 0.47, H * 0.452); R = G;
       team.forEach(function (T) {
         var a = T.i / team.length * TAU - Math.PI / 2;
-        T.x = cx + Math.cos(a) * ex; T.y = cy + Math.sin(a) * ey; T.r = Math.max(15, R * 0.135);
+        T.lx = cx + Math.cos(a) * R; T.ly = cy + Math.sin(a) * R; T.r0 = Math.max(15, R * 0.125);
       });
-      skydd.r = Math.max(10, R * 0.08);
+      skydd.r0 = Math.max(10, R * 0.078);
       var sa = -Math.PI / 2 + TAU / team.length / 2;
-      skydd.x = cx + Math.cos(sa) * ex * 0.5; skydd.y = cy + Math.sin(sa) * ey * 0.5;
-      kolonier.forEach(function (K) { var a = K.k.vinkel / 360 * TAU; K.x = cx + Math.cos(a) * ex * 0.56; K.y = cy + Math.sin(a) * ey * 0.56; K.r = Math.max(13, R * 0.105); });
-      uppdrag.x = cx; uppdrag.y = cy + ey * 0.56; uppdrag.r = Math.max(11, R * 0.085);
-      folk.forEach(function (f) { var g = gx[f.T.t.namn]; if (f.satt && g) { f.x += f.T.x - g[0]; f.y += f.T.y - g[1]; } });
-      folk.forEach(function (f) { if (!f.satt) { f.x = f.T.x + Math.cos(f.v) * f.T.r * (1.4 + f.bana * 0.5); f.y = f.T.y + Math.sin(f.v) * f.T.r * (1.4 + f.bana * 0.5); f.satt = true; } });
+      skydd.lx = cx + Math.cos(sa) * R * 0.5; skydd.ly = cy + Math.sin(sa) * R * 0.5;
+      kolonier.forEach(function (K) { var a = K.k.vinkel / 360 * TAU; K.lx = cx + Math.cos(a) * R * 0.56; K.ly = cy + Math.sin(a) * R * 0.56; K.r0 = Math.max(13, R * 0.1); });
+      uppdrag.lx = cx; uppdrag.ly = cy + R * 0.56; uppdrag.r0 = Math.max(11, R * 0.082);
+      grupper.forEach(function (g) { var a = g.vinkel / 360 * TAU; g.lx = cx + Math.cos(a) * R * 0.64; g.ly = cy + Math.sin(a) * R * 0.64; g.r0 = Math.max(10, R * 0.085); });
+      folk.forEach(function (f) {
+        if (f.satt && r0) { f.lx = cx + (f.lx - x0) * R / r0; f.ly = cy + (f.ly - y0) * R / r0; }
+        else { f.lx = f.A.lx + Math.cos(f.v) * f.A.r0 * (1.4 + f.bana * 0.5); f.ly = f.A.ly + Math.sin(f.v) * f.A.r0 * (1.4 + f.bana * 0.5); f.satt = true; }
+      });
+      /* Stjärnhimlen: samma stjärnor varje gång, fler på en större yta */
+      var sr = slump(4711), n = Math.round(Math.min(420, W * H / 2100)); stjarnor = [];
+      for (var i = 0; i < n; i++) stjarnor.push({ x: sr() * W, y: sr() * H, r: 0.35 + Math.pow(sr(), 3) * 1.5, fas: sr() * TAU, fart: 0.4 + sr() * 1.3, ton: sr() });
+      projicera();
       sprites.forEach(function (s) { var m = spriteMal(s); s.x = m[0]; s.y = m[1]; });
+    }
+
+    /* Klustra på olika sätt: varje medlem får en samlingspunkt och dras dit. Underlaget är det som står i registret och i flödet. */
+    var KLUSTER = {
+      team: { namn: 'team', mal: function (f) { return f.T; } },
+      element: { namn: 'element', mal: function (f) { return gruppAv[f.p.element] || f.T; } },
+      samtal: { namn: 'samtal', mal: function (f) {
+        if (!f.par || !f.par.length) return f.T;
+        var sum = {}, bast = null, v = 0;
+        f.par.forEach(function (q) { var o = andra(q, f).T, k = o.t.namn; if (o === f.T) return; sum[k] = (sum[k] || 0) + antal(q); if (sum[k] > v) { v = sum[k]; bast = o; } });
+        return bast || f.T;
+      } }
+    };
+    function klustra(slag) {
+      if (!KLUSTER[slag]) return;
+      klust = slag;
+      var flyttat = 0;
+      team.concat([skydd], grupper).forEach(function (A) { A.antal = 0; });
+      folk.forEach(function (f) { f.A = KLUSTER[slag].mal(f); f.A.antal = (f.A.antal || 0) + 1; if (f.A !== f.T) flyttat++; });
+      team.concat([skydd], grupper).forEach(function (A) { A.vid = Math.max(1, Math.min(1.7, Math.sqrt((A.antal || 0) / 16))); });
+      Array.prototype.forEach.call(d.querySelectorAll('[data-kluster]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.kluster === slag)); });
+      var utan = folk.filter(function (f) { return !gruppAv[f.p.element]; }).length;
+      var rad = slag === 'team' ? 'Klustrat efter team. Varje medlem ligger vid sitt första team.'
+        : slag === 'element' ? 'Klustrat efter element. ' + flyttat + ' medlemmar har samlats kring Eld, Luft, Vatten och Jord.' + (utan ? ' ' + utan + ' saknar angivet element och ligger kvar vid sitt team.' : '')
+        : 'Klustrat efter samtal. ' + flyttat + ' medlemmar har flyttat till det andra team de har flest kommentarer med i flödet. ' + (folk.length - flyttat) + ' har inga samtal med andra team i underlaget och ligger kvar vid sitt eget.';
+      var ut = $('hiven-kluster-rad'); if (ut) ut.textContent = rad;
+      if (paus) { for (var n = 0; n < 260; n++) svarm(0.03); projicera(); ritaStilla(); }
     }
 
     /* Var en sprite ska stå: hemma runt sin koloni, eller vid uppdraget när skedet säger det */
@@ -138,22 +188,27 @@
     function skjut(a, b, farg, fart, boj) { fotoner.push({ a: a, b: b, t: 0, farg: farg, fart: fart || 0.6, boj: boj == null ? 0.12 : boj, spar: [] }); }
     function nod(id) { return punkt[id] || teamAv[id] || karna; } /* saknas en part ritas sambandet mot Hiven i stället för att krascha */
 
-    function steg(dt) {
-      tid += dt;
-      /* Svärmen: varje medlem dras till en bana kring sitt team, håller avstånd till grannarna och följer med i varvet */
+    /* Svärmen: varje medlem dras till en bana kring sin samlingspunkt, håller avstånd till grannarna och följer med i varvet */
+    function svarm(dt) {
       for (var i = 0; i < folk.length; i++) {
-        var f = folk[i], T = f.T, dx = f.x - T.x, dy = f.y - T.y, av = Math.sqrt(dx * dx + dy * dy) || 1;
-        var mal = T.r * (1.45 + f.bana * 0.6);
-        var ax = -dx / av * (av - mal) * 7 + (-dy / av) * f.fart * 30;
-        var ay = -dy / av * (av - mal) * 7 + (dx / av) * f.fart * 30;
+        var f = folk[i], A = f.A, dx = f.lx - A.lx, dy = f.ly - A.ly, av = Math.sqrt(dx * dx + dy * dy) || 1;
+        var mal = A.r0 * (1.45 + f.bana * 0.6 * (A.vid || 1)) , drag = Math.max(-260, Math.min(260, (av - mal) * 7));
+        var ax = -dx / av * drag + (-dy / av) * f.fart * 30;
+        var ay = -dy / av * drag + (dx / av) * f.fart * 30;
         for (var j = 0; j < folk.length; j++) {
-          if (j === i) continue; var g = folk[j]; if (g.T !== T) continue;
-          var qx = f.x - g.x, qy = f.y - g.y, e2 = qx * qx + qy * qy;
+          if (j === i) continue; var g = folk[j]; if (g.A !== A) continue;
+          var qx = f.lx - g.lx, qy = f.ly - g.ly, e2 = qx * qx + qy * qy;
           if (e2 < 170 && e2 > 0.01) { ax += qx / e2 * 60; ay += qy / e2 * 60; }
         }
         f.vx = (f.vx + ax * dt) * 0.9; f.vy = (f.vy + ay * dt) * 0.9;
-        f.x += f.vx * dt; f.y += f.vy * dt;
+        f.lx += f.vx * dt; f.ly += f.vy * dt;
+        /* Långt från sin samlingspunkt, som efter ett byte av kluster: glid dit på någon sekund */
+        if (av > mal * 1.3) { var gl = Math.min(1, dt * 2.4) * (1 - mal * 1.3 / av); f.lx -= dx * gl; f.ly -= dy * gl; }
       }
+    }
+    function steg(dt) {
+      tid += dt;
+      svarm(dt); projicera();
       sprites.forEach(function (s) { var m = spriteMal(s), k = Math.min(1, dt * 2.6); s.x += (m[0] - s.x) * k; s.y += (m[1] - s.y) * k; });
       /* Ljuspunkter: i vila längs registrets kanaler, i exemplet längs skedets pilar */
       nasta -= dt;
@@ -202,27 +257,74 @@
       var liten = W < 560, S = skede ? SKEDEN[skede - 1] : null;
       c.clearRect(0, 0, W, H);
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      /* Bikakemönster i bakgrunden */
-      var s = Math.max(22, R * 0.16), hh = s * Math.sqrt(3) / 2, rad = 0;
+      var puls = stilla ? 0.5 : 0.5 + 0.5 * Math.sin(tid * 1.3), i, p;
+      /* Rymden: två svaga töcken och en stjärnhimmel som glimmar */
+      var nb = c.createRadialGradient(W * 0.16, H * 0.14, 0, W * 0.16, H * 0.14, Math.max(W, H) * 0.6);
+      nb.addColorStop(0, 'rgba(120,96,210,.20)'); nb.addColorStop(0.5, 'rgba(70,60,150,.07)'); nb.addColorStop(1, 'rgba(12,15,32,0)');
+      c.fillStyle = nb; c.fillRect(0, 0, W, H);
+      nb = c.createRadialGradient(W * 0.88, H * 0.9, 0, W * 0.88, H * 0.9, Math.max(W, H) * 0.55);
+      nb.addColorStop(0, 'rgba(60,150,170,.16)'); nb.addColorStop(0.5, 'rgba(40,90,140,.05)'); nb.addColorStop(1, 'rgba(12,15,32,0)');
+      c.fillStyle = nb; c.fillRect(0, 0, W, H);
+      for (i = 0; i < stjarnor.length; i++) {
+        var st = stjarnor[i], gl2 = stilla ? 0.75 : 0.55 + 0.45 * Math.sin(tid * st.fart + st.fas);
+        var sx = st.x - vy * 60 * st.r, sy = st.y + vx * 60 * st.r;
+        c.globalAlpha = (0.25 + st.r * 0.38) * gl2; c.fillStyle = st.ton < 0.14 ? '#FFE3B0' : st.ton < 0.3 ? '#BFD9FF' : '#FFFFFF';
+        c.beginPath(); c.arc(sx, sy, st.r, 0, TAU); c.fill();
+        if (st.r > 1.45) { c.globalAlpha *= 0.5; c.fillRect(sx - st.r * 3.2, sy - 0.3, st.r * 6.4, 0.6); c.fillRect(sx - 0.3, sy - st.r * 3.2, 0.6, st.r * 6.4); }
+      }
+      c.globalAlpha = 1;
+      /* Klotet: atmosfär, kropp med ljus från övre vänster, och ett gradnät som vrider sig sakta */
+      var at = c.createRadialGradient(cx, cy, G * 0.9, cx, cy, G * 1.2);
+      at.addColorStop(0, 'rgba(134,190,255,0)'); at.addColorStop(0.42, 'rgba(134,190,255,' + (0.20 + puls * 0.05).toFixed(3) + ')'); at.addColorStop(0.62, 'rgba(160,130,255,.09)'); at.addColorStop(1, 'rgba(12,15,32,0)');
+      c.fillStyle = at; c.beginPath(); c.arc(cx, cy, G * 1.2, 0, TAU); c.fill();
+      var kr0 = c.createRadialGradient(cx - G * 0.38, cy - G * 0.42, G * 0.05, cx, cy, G);
+      kr0.addColorStop(0, '#2B3368'); kr0.addColorStop(0.55, '#171B3C'); kr0.addColorStop(1, '#090B1A');
+      c.fillStyle = kr0; c.beginPath(); c.arc(cx, cy, G, 0, TAU); c.fill();
+      c.save(); c.beginPath(); c.arc(cx, cy, G, 0, TAU); c.clip();
+      /* Bikakan ligger kvar som mönster på klotets yta */
+      var s = Math.max(22, R * 0.15), hh = s * Math.sqrt(3) / 2, rad = 0;
       c.lineWidth = 1;
-      for (var y = -hh; y < H + hh; y += hh, rad++) {
-        for (var x = (rad % 2 ? s * 1.5 : 0) - s; x < W + s; x += s * 3) {
-          var av = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / (R * 2.1);
-          c.strokeStyle = 'rgba(217,188,114,' + Math.max(0, 0.09 - av * 0.075).toFixed(3) + ')';
+      for (var y = cy - G - hh; y < cy + G + hh; y += hh, rad++) {
+        for (var x = cx - G - s * 3 + (rad % 2 ? s * 1.5 : 0); x < cx + G + s; x += s * 3) {
+          var av = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / G;
+          c.strokeStyle = 'rgba(217,188,114,' + Math.max(0, 0.085 - av * 0.07).toFixed(3) + ')';
           hex(x, y, s * 0.96, 0); c.stroke();
         }
       }
-      var puls = stilla ? 0.5 : 0.5 + 0.5 * Math.sin(tid * 1.3);
-      var gl = c.createRadialGradient(cx, cy, 0, cx, cy, R * 1.15);
-      gl.addColorStop(0, 'rgba(226,200,134,' + (0.18 + puls * 0.07).toFixed(3) + ')'); gl.addColorStop(0.35, 'rgba(198,165,255,0.06)'); gl.addColorStop(1, 'rgba(12,15,32,0)');
-      c.fillStyle = gl; c.fillRect(0, 0, W, H);
+      var snurr = stilla ? 0.3 : tid * 0.035, la, lo, forst;
+      function ytp(lat, lon) { /* en punkt på klotets yta, med samma vaggning som resten */
+        var x = Math.cos(lat) * Math.sin(lon), yy = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon);
+        var x2 = x * Math.cos(vy) + z * Math.sin(vy), z2 = -x * Math.sin(vy) + z * Math.cos(vy);
+        return [cx + x2 * G, cy + (yy * Math.cos(vx) - z2 * Math.sin(vx)) * G, yy * Math.sin(vx) + z2 * Math.cos(vx)];
+      }
+      c.lineWidth = 1; c.strokeStyle = 'rgba(134,218,245,.13)';
+      for (lo = 0; lo < 12; lo++) {
+        c.beginPath(); forst = true;
+        for (la = -90; la <= 90; la += 6) { p = ytp(la / 180 * Math.PI, lo / 12 * TAU + snurr); if (p[2] < 0) { forst = true; continue; } c[forst ? 'moveTo' : 'lineTo'](p[0], p[1]); forst = false; }
+        c.stroke();
+      }
+      for (la = -60; la <= 60; la += 30) {
+        c.beginPath(); forst = true;
+        for (lo = 0; lo <= 360; lo += 6) { p = ytp(la / 180 * Math.PI, lo / 180 * Math.PI); if (p[2] < 0) { forst = true; continue; } c[forst ? 'moveTo' : 'lineTo'](p[0], p[1]); forst = false; }
+        c.stroke();
+      }
+      /* Navets sken och skuggan mot klotets kant */
+      var gl = c.createRadialGradient(karna.x, karna.y, 0, karna.x, karna.y, G * 0.95);
+      gl.addColorStop(0, 'rgba(226,200,134,' + (0.22 + puls * 0.07).toFixed(3) + ')'); gl.addColorStop(0.4, 'rgba(198,165,255,0.06)'); gl.addColorStop(1, 'rgba(12,15,32,0)');
+      c.fillStyle = gl; c.fillRect(cx - G, cy - G, G * 2, G * 2);
+      var kant = c.createRadialGradient(cx, cy, G * 0.72, cx, cy, G);
+      kant.addColorStop(0, 'rgba(6,8,20,0)'); kant.addColorStop(1, 'rgba(6,8,20,.55)');
+      c.fillStyle = kant; c.fillRect(cx - G, cy - G, G * 2, G * 2);
+      c.restore();
+      c.strokeStyle = 'rgba(150,200,255,.5)'; c.lineWidth = 1.2; c.beginPath(); c.arc(cx, cy, G, 0, TAU); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.6; c.beginPath(); c.arc(cx, cy, G - 1, Math.PI * 1.08, Math.PI * 1.46); c.stroke();
 
-      /* Vreta Collective: fröet som omsluter allt */
-      var fx = Math.min(W * 0.492, ex * 1.3), fy = Math.min(H * 0.487, ey * 1.36);
-      c.strokeStyle = 'rgba(226,200,134,.5)'; c.lineWidth = 1.4;
-      c.beginPath(); c.ellipse(cx, cy + 4, fx, fy, 0, 0, TAU); c.stroke();
-      c.strokeStyle = 'rgba(226,200,134,.16)'; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(cx, cy + 4 - fy); c.quadraticCurveTo(cx + fx * 1.25, cy + 4, cx, cy + 4 + fy); c.quadraticCurveTo(cx - fx * 1.25, cy + 4, cx, cy + 4 - fy); c.stroke();
+      /* Vreta Collective: fröet som omsluter allt, nu runt klotet */
+      var fx = Math.min(W * 0.495, G * 1.09), fy = Math.min(H * 0.492, G * 1.075);
+      c.strokeStyle = 'rgba(226,200,134,.45)'; c.lineWidth = 1.2;
+      c.beginPath(); c.ellipse(cx, cy, fx, fy, 0, 0, TAU); c.stroke();
+      c.strokeStyle = 'rgba(226,200,134,.14)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(cx, cy - fy); c.quadraticCurveTo(cx + fx * 1.25, cy, cx, cy + fy); c.quadraticCurveTo(cx - fx * 1.25, cy, cx, cy - fy); c.stroke();
       c.textAlign = 'left'; c.font = '500 ' + (liten ? 9 : 11) + 'px "DM Mono", ui-monospace, monospace'; c.fillStyle = 'rgba(226,200,134,.85)';
       c.fillText('VRETA COLLECTIVE', liten ? 10 : 16, liten ? 13 : 18); c.textAlign = 'center';
 
@@ -241,7 +343,7 @@
         c.stroke();
       });
       c.globalAlpha = 0.5 * dov; c.setLineDash([4, 6]); c.strokeStyle = TURKOS; c.lineWidth = 1.2;
-      c.beginPath(); c.moveTo(skydd.x, skydd.y); c.lineTo(cx, cy); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+      c.beginPath(); c.moveTo(skydd.x, skydd.y); c.lineTo(karna.x, karna.y); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
 
       /* Samtalen i flödet mellan teamen: blå bågar, tjockare ju fler kommentarer. Med ett team valt visas bara dess samtal. */
       if (lager.samtal && !S && !valdP) {
@@ -269,8 +371,8 @@
       /* Medlemmarna */
       folk.forEach(function (f) {
         var on = valdP ? (f === valdP || nara[f.p.id]) : (!vald || vald === f.T.t.namn);
-        c.globalAlpha = (on ? 0.95 : 0.2) * (S ? 0.55 : 1); c.fillStyle = EL[f.p.element] || f.T.t.farg;
-        c.beginPath(); c.arc(f.x, f.y, f === valdP ? 5 : on && (vald || valdP) ? 3.4 : 2.4, 0, TAU); c.fill();
+        c.globalAlpha = (on ? 0.95 : 0.2) * (S ? 0.55 : 1) * (0.5 + 0.5 * Math.max(0, f.z)); c.fillStyle = klust === 'team' ? (EL[f.p.element] || f.T.t.farg) : f.T.t.farg;
+        c.beginPath(); c.arc(f.x, f.y, (f === valdP ? 5 : on && (vald || valdP) ? 3.4 : 2.6) * f.s, 0, TAU); c.fill();
         if (f === valdP || f === hov) { c.globalAlpha = 1; c.strokeStyle = LJUS; c.lineWidth = 1.4; c.beginPath(); c.arc(f.x, f.y, 7.5, 0, TAU); c.stroke(); }
       });
       c.globalAlpha = 1;
@@ -298,8 +400,15 @@
         TRE.forEach(function (o) { c.beginPath(); c.arc(T.x + o[0] * r, T.y + o[1] * r, k, 0, TAU); c.fillStyle = on ? '#232A52' : '#161A36'; c.fill(); });
         c.shadowBlur = 0; c.lineWidth = on ? 2.6 : 1.7; c.strokeStyle = T.t.farg;
         TRE.forEach(function (o) { c.beginPath(); c.arc(T.x + o[0] * r, T.y + o[1] * r, k, 0, TAU); c.stroke(); });
-        etikett(T.t.namn + ' · ' + T.t.antal, T.x, T.y + r * 0.86 + (liten ? 9 : 12), LJUS, liten ? 11 : 13.5);
+        etikett(T.t.namn + (klust === 'team' ? ' · ' + T.t.antal : T.antal ? ' · ' + T.antal : ''), T.x, T.y + r * 0.86 + (liten ? 9 : 12), LJUS, liten ? 11 : 13.5);
         c.globalAlpha = 1;
+      });
+
+      /* Samlingspunkterna för element: en ring i elementets färg, bara när man klustrar så */
+      if (klust === 'element') grupper.forEach(function (g) {
+        c.globalAlpha = S ? 0.5 : 1; c.strokeStyle = g.farg; c.lineWidth = 1.6; c.setLineDash([2, 4]);
+        c.beginPath(); c.arc(g.x, g.y, g.r, 0, TAU); c.stroke(); c.setLineDash([]);
+        etikett(g.namn + ' · ' + g.antal, g.x, g.y, g.farg, liten ? 11 : 13); c.globalAlpha = 1;
       });
 
       /* Säkerhetsstaben: en sköld mellan ringen och kärnan */
@@ -337,13 +446,13 @@
       }
 
       /* Hiven: en fylld sexkant */
-      var kr = Math.max(26, R * 0.23) * (1 + puls * 0.03);
+      var kr = Math.max(26, R * 0.185) * (1 + puls * 0.03);
       c.shadowColor = GULD; c.shadowBlur = 24 + puls * 20;
-      var fyll = c.createLinearGradient(cx, cy - kr, cx, cy + kr); fyll.addColorStop(0, '#F0DCA4'); fyll.addColorStop(1, '#C9A85A');
-      hex(cx, cy, kr, 0); c.fillStyle = fyll; c.fill(); c.shadowBlur = 0;
-      hex(cx, cy, kr * 0.8, 0); c.strokeStyle = 'rgba(18,21,42,.35)'; c.lineWidth = 1; c.stroke();
+      var fyll = c.createLinearGradient(karna.x, karna.y - kr, karna.x, karna.y + kr); fyll.addColorStop(0, '#F0DCA4'); fyll.addColorStop(1, '#C9A85A');
+      hex(karna.x, karna.y, kr, 0); c.fillStyle = fyll; c.fill(); c.shadowBlur = 0;
+      hex(karna.x, karna.y, kr * 0.8, 0); c.strokeStyle = 'rgba(18,21,42,.35)'; c.lineWidth = 1; c.stroke();
       c.fillStyle = '#12152A'; c.font = 'italic 600 ' + Math.round(kr * 0.44) + 'px "Bodoni Moda", Didot, Georgia, serif';
-      c.fillText(D.hive.namn, cx, cy + 1);
+      c.fillText(D.hive.namn, karna.x, karna.y + 1);
 
       /* Namn på vald medlem, medlem under pekaren och parterna i repliken som visas */
       if (!S) {
@@ -450,8 +559,9 @@
     duk.addEventListener('mouseleave', function () { if (hov) { hov = null; if (paus) rita(); } });
     /* Knappar i panelen och i kanalrutorna väljer team, medlem eller replik */
     d.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('#hiven-panel button, #hiven-kanaler button'); if (!b) return;
+      var b = e.target.closest && e.target.closest('#hiven-panel button, #hiven-kanaler button, .kluster button'); if (!b) return;
       if (b.dataset.rad != null) { if (visade[b.dataset.rad]) visaReplik(visade[b.dataset.rad]); return; }
+      if (b.dataset.kluster) { klustra(b.dataset.kluster); return; }
       if (b.dataset.lager) { lager[b.dataset.lager] = !lager[b.dataset.lager]; b.setAttribute('aria-pressed', String(lager[b.dataset.lager])); fotoner.length = 0; if (paus) rita(); return; } /* ett lager avbryter inte exemplet */
       var iPanel = !!b.closest('#hiven-panel');
       if (skede) { stopp(); tillSkede(0); }
@@ -514,6 +624,7 @@
     }
 
     matt(); visaHive(); tillSkede(0);
+    klustra('team');
     if (stilla) { for (var n = 0; n < 240; n++) steg(0.03); fotoner.length = 0; team.forEach(function (T) { T.glod = 0; }); rita(); } else ga();
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { if (paus) rita(); });
   }
