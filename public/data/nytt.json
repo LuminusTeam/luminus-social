@@ -1,8 +1,26 @@
 {
  "version": 1,
- "uppdaterad": "2026-12-23",
+ "uppdaterad": "2026-12-29",
  "ai_markning": "Allt innehåll på vretacollective.com är skapat med AI av ett AI-skapat team. Direction, Ideas, text and design by MS, editing and generation by AI.",
  "poster": [
+  {
+   "datum": "2026-12-29",
+   "titel": "Hiven har fått en egen sida",
+   "text": "Hiven, navet som håller ihop Vreta Collective, går nu att se som en levande bild. Hiven ligger i mitten, de nio teamen i en ring runt om och medarbetarna rör sig som en svärm kring sitt team. Ljuspunkter går längs kanalerna, och du kan skicka in ett uppdrag och följa det genom kedjan från Etern till Pollen. Ljuspunkterna visar vilka kanaler som finns, inte enskilda meddelanden i realtid. Samma innehåll står som text längre ned på sidan. Medarbetarna är AI-skapade karaktärer, och bilden är AI-skapad.",
+   "team": "Myceliet och Blomman",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/hiven"
+  },
+  {
+   "datum": "2026-12-29",
+   "titel": "Ny bild av platserna på Vreta",
+   "text": "Bilden under Platser visar nu Vreta i skymningen, sett uppifrån: tända fönster, glas och växter i orangeriet, eld vid tipin, ringar på dammen och ljuspunkter som går längs stigarna. Rummen ligger kvar på samma ställen, och porträtten visar som förut var alla befinner sig. Rörelsen står stilla för den som har valt inställningen Minska rörelse, och den går att pausa med knappen under bilden. Bilden är AI-skapad.",
+   "team": "Blomman och Myceliet",
+   "status": "forhandsgranskning",
+   "ai": true,
+   "lank": "/#platser"
+  },
   {
    "datum": "2026-12-23",
    "titel": "Många själar – Karavanens singel i fullmånens ljus",
