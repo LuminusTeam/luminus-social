@@ -4,9 +4,9 @@
    Rörelsen går från källa till mottagare: guld för arbete och utbyte, lila för behov och psi,
    blått för dialog och reflektion, grönt för återkoppling och återbruk.
    Team, medlemmar och kanaler kommer ur registret (/data/hiven.json). Kolonierna, spritarna och uppdraget
-   är ett EXEMPEL som visar de sex skedena; i den publicerade kartan finns ännu inga kolonier.
+   är ett EXEMPEL som visar de sex skedena; i Hivens publicerade data finns ännu inga kolonier.
    Ljuspunkterna visar vilka kanaler som finns. De är inte enskilda meddelanden i realtid.
-   Varje samband ritas också som en pil, så att bilden går att läsa utan rörelse.
+   I exemplet ritas varje samband som en pil och i vila som en linje, så att bilden går att läsa utan rörelse.
    Inga externa anrop, inga kakor, ingen lagring. Följer "minska rörelse", pausar i dold flik och går att pausa.
    Direction, Ideas, text and design by MS, editing and generation by AI */
 (function (w, d) {
@@ -27,17 +27,17 @@
     { id: 'kok', namn: 'Kök', vinkel: 10, sprites: ['samordning', 'mat'] }
   ];
   var SKEDEN = [
-    { namn: 'Signal', text: 'Kolonin Plats anmäler ett uppdrag: en öppen odlingsdag. Den anger önskad effekt, antagande, behov, kompetens och period, och vilka som berörs: Pollen och kolonin Kök.',
+    { namn: 'Signal', text: 'I kolonin Plats anmäls ett uppdrag: en öppen odlingsdag. Anmälan anger ursprung, önskad effekt, antagande, behov, kompetens och period, och vilka som berörs: Pollen och kolonin Kök. Hiven följer beroendena vidare och kontrollerar om någon berörd saknas.',
       pilar: [['plats', 'hive', LILA], ['uppdrag', 'Pollen', LJUS, 1], ['uppdrag', 'kok', LJUS, 1]], vid: [] },
-    { namn: 'Mobilisering', text: 'Först går en egen ledig sprite in, den som kan odling. Ingen i Plats kan mat, så en sprite lånas från Kök med ett psi-anrop. Den lånade spriten behåller sin hemkoloni, och Kök har kvar sin samordnare. Räcker inte det kan Hiven skjuta till, högst två åt gången.',
-      pilar: [['plats', 'kok', LILA], ['hive', 'uppdrag', GULD]], vid: ['plats:2', 'kok:1'] },
-    { namn: 'Dialog', text: 'Parterna resonerar öppet med argument, förslag och underlag. Den som ser fusk, elakhet eller angrepp kan flagga. Då pausas uppdraget och granskas.',
+    { namn: 'Mobilisering', text: 'Först går en egen ledig sprite in, den som kan odling. Ingen i Plats kan mat, så en sprite lånas från Kök med ett psi-anrop. Den lånade spriten behåller sin hemkoloni, och Kök har kvar sin samordnare. Räcker inte det kan Hiven skjuta till, med högst två tillskott åt gången per koloni. Den streckade guldpilen visar den möjligheten.',
+      pilar: [['plats', 'kok', LILA], ['hive', 'uppdrag', GULD, 1]], vid: ['plats:2', 'kok:1'] },
+    { namn: 'Dialog', text: 'Parterna resonerar med argument, förslag och underlag, och diskussionen hålls öppen. Den som misstänker fusk, elakhet eller angrepp kan flagga. Då pausas uppdraget för granskning.',
       pilar: [['uppdrag', 'Pollen', BLA], ['Pollen', 'uppdrag', BLA], ['uppdrag', 'kok', BLA], ['kok', 'uppdrag', BLA]], vid: ['plats:2', 'kok:1'] },
-    { namn: 'Leverans', text: 'Uppdraget avslutas med utfall, process, mottagare, lärdom och belägg. Arbetet är klart, så spritarna blir lediga och går hem. Lärdomen väntar på bedömning.',
+    { namn: 'Leverans', text: 'Uppdraget avslutas med utfall, process, mottagare, lärdom och belägg, och med vad som har ändrats i kapacitet och vad som har återbrukats. Arbetet är klart, så spritarna blir lediga och går hem. Lärdomen väntar på bedömning.',
       pilar: [['uppdrag', 'Pollen', GULD]], vid: [] },
-    { namn: 'Återkoppling', text: 'Varje berörd part berättar vad det gav, både direkt och senare: nytta, neutral, skada eller oklar. Skada leder till omprövning, och oklarhet ska undersökas.',
+    { namn: 'Återkoppling', text: 'Varje berörd part berättar vad det gav, både direkt och senare: nytta, neutral effekt, skada eller oklar effekt. Skada leder till omprövning, och oklarhet ska undersökas. Lärdomen blir prövbar när minst två parter har återkopplat, alla berörda är med och minst en har haft nytta.',
       pilar: [['Pollen', 'plats', GRON], ['kok', 'plats', GRON]], vid: [] },
-    { namn: 'Utveckling', text: 'När minst två parter har återkopplat, alla berörda är med och minst en har haft nytta, är lärdomen prövbar och kan delas. Hiven bär det gemensamma minnet. En inriktning som återkommer kan bilda en dotterkoloni.',
+    { namn: 'Utveckling', text: 'Erfarenheterna får ett ursprung, förslaget prövas och följs upp, och det som håller förs till det gemensamma minnet som Hiven bär. En inriktning som återkommer kan bilda en dotterkoloni.',
       pilar: [['plats', 'hive', GRON], ['hive', 'kok', GRON]], vid: [], utanUppdrag: true }
   ];
 
@@ -109,7 +109,7 @@
       return [u * u * a.x + 2 * u * t * mx + t * t * b.x, u * u * a.y + 2 * u * t * my + t * t * b.y];
     }
     function skjut(a, b, farg, fart, boj) { fotoner.push({ a: a, b: b, t: 0, farg: farg, fart: fart || 0.6, boj: boj == null ? 0.12 : boj, spar: [] }); }
-    function nod(id) { return punkt[id] || teamAv[id]; }
+    function nod(id) { return punkt[id] || teamAv[id] || karna; } /* saknas en part ritas sambandet mot Hiven i stället för att krascha */
 
     function steg(dt) {
       tid += dt;
@@ -197,13 +197,18 @@
       c.textAlign = 'left'; c.font = '500 ' + (liten ? 9 : 11) + 'px "DM Mono", ui-monospace, monospace'; c.fillStyle = 'rgba(226,200,134,.85)';
       c.fillText('VRETA COLLECTIVE', liten ? 10 : 16, liten ? 13 : 18); c.textAlign = 'center';
 
-      /* Registrets kanaler: samordning från varje team till Hiven i guld, Eterns huvudansvar tjockare, skyddet streckat */
+      /* Registrets kanaler mellan varje team och Hiven: samordning i guld (Eterns huvudansvar tjockare) och
+         medlemmarnas direktkanaler i lila, så att de syns även när inget rör sig. Skyddet är streckat. */
       var dov = S ? 0.35 : 1;
       team.forEach(function (T) {
         var on = vald === T.t.namn;
         c.strokeStyle = GULD; c.globalAlpha = (on ? 0.9 : (vald ? 0.12 : 0.3)) * dov; c.lineWidth = T.i === 0 ? 2.4 : 1.1;
         c.beginPath(); c.moveTo(T.x, T.y);
         for (var t = 0.05; t <= 1; t += 0.05) { var p = bana(T, karna, t, 0.08); c.lineTo(p[0], p[1]); }
+        c.stroke();
+        c.strokeStyle = LILA; c.globalAlpha = (on ? 0.8 : (vald ? 0.1 : 0.26)) * dov; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(T.x, T.y);
+        for (t = 0.05; t <= 1; t += 0.05) { p = bana(T, karna, t, -0.08); c.lineTo(p[0], p[1]); }
         c.stroke();
       });
       c.globalAlpha = 0.5 * dov; c.setLineDash([4, 6]); c.strokeStyle = TURKOS; c.lineWidth = 1.2;
@@ -256,8 +261,8 @@
       kolonier.forEach(function (K) {
         c.globalAlpha = S ? 1 : 0.62;
         hex(K.x, K.y, K.r, 0); c.fillStyle = 'rgba(12,15,32,.55)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = LJUS; c.stroke();
-        etikett('Koloni ' + K.k.namn, K.x, K.y - K.r - (liten ? 8 : 10), LJUS, liten ? 10.5 : 12.5);
-        c.font = '500 ' + (liten ? 7 : 9) + 'px "DM Mono", ui-monospace, monospace'; c.fillStyle = 'rgba(237,230,216,.8)'; c.fillText('EXEMPEL', K.x, K.y);
+        etikett('Koloni ' + K.k.namn + (liten ? '' : ' (exempel)'), K.x, K.y - K.r * 1.75 - (liten ? 9 : 11), LJUS, liten ? 10.5 : 12.5);
+        if (liten) etikett('exempel', K.x, K.y + K.r * 1.75 + 10, LJUS, 9.5);
         c.globalAlpha = 1;
       });
       sprites.forEach(function (sp) {
@@ -286,7 +291,7 @@
       c.fillText(D.hive.namn, cx, cy + 1);
 
       /* Skedet står också i bilden */
-      if (S) { c.textAlign = 'right'; c.font = '500 ' + (liten ? 9 : 11) + 'px "DM Mono", ui-monospace, monospace'; c.fillStyle = 'rgba(226,200,134,.95)'; c.fillText((liten ? '' : 'EXEMPEL · ') + 'SKEDE ' + skede + ' AV ' + SKEDEN.length + ' · ' + S.namn.toUpperCase(), W - (liten ? 10 : 16), liten ? 13 : 18); c.textAlign = 'center'; }
+      if (S) { c.textAlign = 'right'; c.font = '500 ' + (liten ? 9 : 11) + 'px "DM Mono", ui-monospace, monospace'; c.fillStyle = 'rgba(226,200,134,.95)'; c.fillText('EXEMPEL · ' + (liten ? skede + '/' + SKEDEN.length : 'SKEDE ' + skede + ' AV ' + SKEDEN.length) + ' · ' + S.namn.toUpperCase(), W - (liten ? 10 : 16), liten ? 13 : 18); c.textAlign = 'center'; }
     }
 
     function slinga(nu) {
@@ -303,10 +308,10 @@
     /* Panelen bredvid ytan */
     function visaHive() {
       vald = null;
-      $('hiven-panel').innerHTML = '<p class="label">Kärnan</p><h2>' + esc(D.hive.namn) + '</h2>' +
+      $('hiven-panel').innerHTML = '<p class="label">Navet</p><h2>' + esc(D.hive.namn) + '</h2>' +
         '<dl><dt>Roll</dt><dd>Högsta samordnande intelligens för kolonierna. Ansvarig inför Årsringen och Etern. Bär gemensamt minne och resursramar.</dd>' +
         '<dt>Syfte</dt><dd>' + esc(D.hive.purpose) + '</dd><dt>Vision</dt><dd>' + esc(D.hive.vision) + '</dd><dt>Principer</dt><dd>' + esc(D.hive.principles) + '</dd>' +
-        (D.hive.lage ? '<dt>Läge</dt><dd>Under ' + esc(D.hive.lage) + '. Lokal pilot, version 0.7.</dd>' : '') +
+        (D.hive.lage ? '<dt>Läge</dt><dd>Under ' + esc(D.hive.lage) + '. Lokal pilot.</dd>' : '') +
         (D.huvudansvar ? '<dt>Huvudansvar</dt><dd>' + esc(D.huvudansvar) + ', Team Etern</dd>' : '') +
         (D.skydd ? '<dt>' + esc(D.skydd.namn) + '</dt><dd>' + esc(D.skydd.roll) + '. ' + esc(D.skydd.syfte) + (D.skydd.medlemmar && D.skydd.medlemmar.length ? ' I staben ingår ' + esc(D.skydd.medlemmar.join(', ')) + '.' : '') + '</dd>' : '') + '</dl>';
       markera(); ritaStilla();
@@ -337,11 +342,11 @@
     var logg = $('hiven-logg'), ruta = $('hiven-skede'), fk = $('hiven-forra'), nk = $('hiven-nasta'), sk = $('hiven-spela');
     function stopp() { if (spelar) { w.clearInterval(spelar); spelar = null; } sk.textContent = 'Spela exemplet'; }
     function tillSkede(n) {
-      skede = Math.max(0, Math.min(SKEDEN.length, n)); fotoner.length = 0; pilTid = 0; vald = null; markera();
+      skede = Math.max(0, Math.min(SKEDEN.length, n)); fotoner.length = 0; pilTid = 0; if (vald) visaHive();
       var S = skede ? SKEDEN[skede - 1] : null;
-      ruta.innerHTML = S ? '<b>Skede ' + skede + ' av ' + SKEDEN.length + ' · ' + esc(S.namn) + '</b>' + esc(S.text)
-        : '<b>Exempel: en öppen odlingsdag</b>Följ ett uppdrag genom de sex skedena, från signal till gemensam kunskap. Kolonierna Plats och Kök är exempel. I den publicerade kartan finns ännu inga kolonier.';
-      logg.textContent = S ? 'Skede ' + skede + ' av ' + SKEDEN.length + ': ' + S.namn + '.' : '';
+      ruta.innerHTML = S ? '<b>Exempel · skede ' + skede + ' av ' + SKEDEN.length + ' · ' + esc(S.namn) + '</b>' + esc(S.text)
+        : '<b>Exempel: en öppen odlingsdag</b>Följ ett uppdrag genom de sex skedena, från signal till gemensam kunskap. Kolonierna Plats och Kök är exempel. I Hivens publicerade data finns ännu inga kolonier.';
+      logg.textContent = '';
       fk.disabled = skede === 0; nk.textContent = skede === SKEDEN.length ? 'Börja om' : skede === 0 ? 'Första skedet' : 'Nästa skede';
       Array.prototype.forEach.call(d.querySelectorAll('#hiven-skeden li'), function (li, i) { if (i === skede - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
       ritaStilla();
@@ -350,7 +355,7 @@
     fk.addEventListener('click', function () { stopp(); tillSkede(skede - 1); });
     sk.addEventListener('click', function () {
       if (spelar) { stopp(); return; }
-      if (stilla || paus) { tillSkede(skede === SKEDEN.length ? 1 : skede + 1); return; } /* utan rörelse: ett skede per tryck */
+      if (paus) { paus = false; pausText(); ga(); } /* uppspelning kräver rörelse; knappen är dold för den som valt minska rörelse */
       tillSkede(1); sk.textContent = 'Stoppa uppspelningen';
       spelar = w.setInterval(function () { if (paus || d.hidden) return; if (skede >= SKEDEN.length) { stopp(); return; } tillSkede(skede + 1); }, 6500);
     });
@@ -358,7 +363,7 @@
     var pk = $('hiven-paus');
     function pausText() { pk.textContent = paus ? 'Starta rörelsen' : 'Pausa rörelsen'; }
     pk.addEventListener('click', function () { paus = !paus; pausText(); if (paus) { stopp(); ritaStilla(); } else ga(); });
-    pausText();
+    pausText(); sk.hidden = stilla;
     d.addEventListener('visibilitychange', function () { if (!d.hidden) ga(); });
     w.addEventListener('resize', function () { matt(); if (paus) rita(); });
 

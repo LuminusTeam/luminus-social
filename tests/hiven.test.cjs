@@ -17,11 +17,13 @@ function kontroll(html, js, data, sym, plan) {
   r.bildenHarText = /<canvas id="hiven-duk" role="img" aria-label="[^"]{80,}"/.test(html) && html.includes('id="hiven-lista"') && html.includes('id="hiven-principer"') && html.includes('id="hiven-skeden"');
   r.arligOmLjuspunkterna = html.includes('inte enskilda meddelanden i realtid');
   r.pausOchStilla = html.includes('id="hiven-paus"') && kod.includes("prefers-reduced-motion: reduce") && kod.includes('paus = stilla') && kod.includes('d.hidden');
-  r.skedenBerattasSomText = /id="hiven-logg" role="status" aria-live="polite"/.test(html) && kod.includes("logg.textContent") && html.includes('id="hiven-skede"');
+  r.skedenBerattasSomText = /id="hiven-logg" role="status" aria-live="polite"/.test(html) && kod.includes("logg.textContent") && /id="hiven-skede" role="status" aria-live="polite"/.test(html);
   r.sexSkeden = ['Signal', 'Mobilisering', 'Dialog', 'Leverans', 'Återkoppling', 'Utveckling'].every((n, i, a) => kod.includes("namn: '" + n + "'") && (i === 0 || kod.indexOf("namn: '" + a[i - 1] + "'") < kod.indexOf("namn: '" + n + "'")));
-  r.skedenGarAttStega = html.includes('id="hiven-nasta"') && html.includes('id="hiven-forra"') && kod.includes('function pil(') && kod.includes('if (stilla || paus) { tillSkede(');
-  r.exempletArMarkt = html.includes('ännu inga') && /kolonierna i den är ett exempel/.test(html) && kod.includes("'EXEMPEL'") && kod.includes('finns ännu inga kolonier');
+  r.skedenGarAttStega = html.includes('id="hiven-nasta"') && html.includes('id="hiven-forra"') && kod.includes('function pil(') && kod.includes('sk.hidden = stilla');
+  r.exempletArMarkt = html.includes('ännu inga') && /kolonierna i den är ett exempel/.test(html) && kod.includes("' (exempel)'") && kod.includes('Exempel · skede') && kod.includes('finns ännu inga kolonier');
   r.formspraket = ['Vreta Collective', 'Hiven', 'Koloni', 'Team', 'Medlem', 'Sprite', 'Uppdrag'].every((n) => html.includes('<b>' + n + '</b>')) && ['Guld', 'Lila', 'Blått', 'Grönt'].every((n) => html.includes('<b>' + n + '</b>')) && kod.includes('function stjarna(');
+  r.skyddetRattAtergivet = html.includes('högst en timme per öppet ärende') && html.includes('eller den oberoende granskaren');
+  r.provbarhetIAterkoppling = /namn: 'Återkoppling', text: '[^']*minst två parter/.test(kod) && !/namn: 'Utveckling', text: '[^']*minst två parter/.test(kod);
   r.mandat = ['Mattias', 'Linnea Ahlgren', 'Årsringen', 'Etern', 'Hiven', 'Koloni och sprite', 'Medlem och team'].every((n) => html.includes('<dt>' + n + '</dt>'));
   r.texterEscapas = (kod.match(/esc\(p\.namn\)/g) || []).length >= 1 && kod.includes('esc(T.t.samordnare)');
   r.verkligPerson = /Mattias Seger[^<]*verklig person/.test(html);
