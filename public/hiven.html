@@ -1,8 +1,9 @@
 <!doctype html>
 <!--
   Hiven – Vreta Collective (vretacollective.com)
-  Mattias 2026-12-29: en egen sida som visualiserar Hiven. Kärnan i mitten, de nio teamen i en ring,
-  medarbetarna som en svärm och ljuspunkter längs kanalerna. Team Myceliet med Blommans designgrupp.
+  Mattias 2026-12-29: en egen sida som visualiserar Hiven, ombyggd samma dag efter Vretas eget Hive-koncept
+  (Systemdokument 0.7, Hiven-Holism 0.3 och Evolution, 12 december 2026): formspråket, de sex skedena, hjälp i tre steg,
+  mandat och holonprinciper. Kolonierna, spritarna och uppdraget i bilden är ett exempel. Team Myceliet med Blommans designgrupp.
   Direction, Ideas, text and design by MS, editing and generation by AI.
   Fristående sida: inga externa resurser, inga kakor, ingen spårning. Data: /data/hiven.json (tools/hiven/bygg.py).
 -->
@@ -17,7 +18,7 @@
 <meta property="og:url" content="https://vretacollective.com/hiven">
 <meta property="og:site_name" content="Vreta Collective">
 <meta property="og:title" content="Hiven – Vreta Collective">
-<meta property="og:description" content="Hiven är navet i Vreta Collective. Se de nio teamen, medarbetarna och kanalerna mellan dem i en levande bild. AI-skapat.">
+<meta property="og:description" content="Hiven är navet i Vreta Collective. Se team och medlemmar, och följ ett exempel med kolonier och sprites genom sex skeden från signal till gemensam kunskap. AI-skapat.">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:image" content="https://vretacollective.com/img/dela/vretacollective.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +26,7 @@
 <meta property="og:image:alt" content="AI-skapad bild: karaktärerna i Vreta Collective samlade kring en eld vid tipin på Vreta en höstkväll.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- seo:end -->
-<meta name="description" content="Hiven är navet i Vreta Collective. Se de nio teamen, medarbetarna och kanalerna mellan dem i en levande bild. AI-skapat.">
+<meta name="description" content="Hiven är navet i Vreta Collective. Se team och medlemmar, och följ ett exempel med kolonier och sprites genom sex skeden från signal till gemensam kunskap. AI-skapat.">
 <link rel="stylesheet" href="/fonts/typsnitt.css">
 <style>
   :root { --ground:#12152A; --raised:#1B2040; --sunk:#0C0F20; --ink:#EDE6D8; --muted:#B8B2C8; --hair:#343B63; --weft:#D9BC72; --weft-text:#E2C886; }
@@ -55,9 +56,6 @@
   button:hover { border-color:var(--weft); }
   .stor { background:var(--weft); color:#12152A; border-color:var(--weft); font-weight:500; }
   #hiven-logg { flex:1 1 220px; align-self:center; margin:0; color:var(--weft-text); font:500 13px/18px "DM Mono", ui-monospace, monospace; min-height:18px; }
-  #hiven-princip { margin:0; padding:12px 16px; border-top:1px solid var(--hair); color:var(--muted); font-size:15px; line-height:22px; min-height:68px; }
-  @media (max-width:500px) { #hiven-princip { min-height:112px; } }
-  #hiven-princip b { color:var(--ink); font-weight:600; display:block; font:500 12px/18px "DM Mono", ui-monospace, monospace; letter-spacing:.08em; }
   .val { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; padding:0; list-style:none; }
   .val button { display:inline-flex; align-items:center; gap:8px; }
   .val button::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--c); }
@@ -75,6 +73,76 @@
   .folk b { display:block; font:600 15px/20px "Instrument Sans", system-ui, sans-serif; color:var(--ink); }
   .folk span { display:block; font:400 12px/16px "DM Mono", ui-monospace, monospace; color:var(--muted); }
   .folk a:hover b { text-decoration:underline; }
+  .former { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin:16px 0 24px; padding:0; list-style:none; }
+  .former li { display:flex; align-items:center; gap:12px; border:1px solid var(--hair); border-radius:14px; padding:10px 14px; color:var(--muted); font-size:15px; line-height:21px; }
+  .former svg { flex:none; }
+  .former b, .farger b { display:block; color:var(--ink); font-weight:600; }
+  .farger { display:flex; flex-wrap:wrap; gap:10px 24px; margin:0 0 20px; padding:0; list-style:none; color:var(--muted); font-size:15px; }
+  .farger li { display:flex; align-items:center; gap:10px; }
+  .farger i { width:28px; height:6px; border-radius:3px; flex:none; }
+  .farger b { display:inline; }
+  .mandat { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin:16px 0 24px; }
+  .mandat div { border-left:2px solid var(--weft); padding:2px 0 2px 14px; }
+  .mandat dt { font:600 16px/22px "Instrument Sans", system-ui, sans-serif; }
+  .mandat dd { margin:2px 0 0; color:var(--muted); font-size:15px; line-height:23px; }
+  #hiven-skede { margin:0; padding:12px 16px; border-top:1px solid var(--hair); color:var(--muted); font-size:15px; line-height:22px; min-height:112px; }
+  #hiven-skede b { color:var(--weft-text); display:block; font:500 12px/18px "DM Mono", ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; margin-bottom:2px; }
+  @media (max-width:500px) { #hiven-skede { min-height:214px; } }
+  button:disabled { opacity:.45; cursor:default; }
+  #hiven-skeden li[aria-current] { border-color:var(--weft); }
+  h3 { font:500 12px/16px "DM Mono", ui-monospace, monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--weft-text); margin:18px 0 8px; }
+  h3:first-child { margin-top:0; }
+  .lager { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:0; list-style:none; }
+  .lager button { display:inline-flex; align-items:center; gap:8px; }
+  .lager button::before { content:""; width:18px; height:4px; border-radius:2px; background:var(--c); }
+  .lager button[aria-pressed="false"] { opacity:.5; text-decoration:line-through; }
+  .rutor { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap:16px; align-items:start; }
+  .ruta { background:var(--raised); border:1px solid var(--hair); border-radius:18px; padding:18px; min-width:0; }
+  .dold { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .not { margin:0 0 10px; color:var(--muted); font-size:13px; line-height:19px; }
+  .stor-tal { margin:0; color:var(--muted); font-size:16px; line-height:24px; }
+  .stor-tal b { color:var(--ink); font:italic 500 34px/1 "Bodoni Moda", Didot, Georgia, serif; }
+  .staplar { margin:0; padding:0; list-style:none; }
+  .staplar button { display:grid; grid-template-columns:92px minmax(0,1fr); gap:2px 10px; align-items:center; width:100%; min-height:44px; padding:5px 8px; border-radius:10px; border-color:transparent; background:none; text-align:left; }
+  .staplar button:hover { border-color:var(--hair); background:#232A52; }
+  .staplar span { grid-row:span 2; font:600 14px/18px "Instrument Sans", system-ui, sans-serif; color:var(--ink); overflow-wrap:anywhere; }
+  .staplar i { display:block; height:7px; border-radius:4px; background:var(--c); width:max(3px, var(--b)); }
+  .staplar i.in { opacity:.45; }
+  .staplar em { grid-column:2; font:400 11px/14px "DM Mono", ui-monospace, monospace; color:var(--muted); font-style:normal; }
+  .staplar.tva span { grid-row:span 3; }
+  .strom, .nytt, .nollor { margin:0; padding:0; list-style:none; }
+  .strom li { border-top:1px solid var(--hair); }
+  .strom li:first-child { border-top:0; }
+  .strom button { display:block; width:100%; text-align:left; background:none; border:0; border-radius:8px; padding:10px 6px; min-height:44px; font:400 14px/21px "Instrument Sans", system-ui, sans-serif; color:var(--muted); }
+  .strom button:hover { background:#232A52; color:var(--ink); }
+  .strom .vem { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font:500 12px/18px "DM Mono", ui-monospace, monospace; color:var(--ink); }
+  .strom .vem i { width:8px; height:8px; border-radius:50%; flex:none; }
+  .strom time { margin-left:auto; color:var(--muted); }
+  .tom { color:var(--muted); font-size:14px; padding:8px 0; }
+  .rulla { overflow-x:auto; position:relative; }
+  .matris { border-collapse:separate; border-spacing:2px; font:400 11px/1 "DM Mono", ui-monospace, monospace; color:var(--ink); }
+  .matris td.ljus { color:#12152A; font-weight:500; }
+  .matris td { min-width:27px; height:28px; text-align:center; border-radius:5px; background:rgba(134,218,245,var(--v,0)); color:#EDE6D8; }
+  .matris thead th { font-weight:400; color:var(--muted); padding-bottom:4px; }
+  .matris thead th i, .matris tbody th i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; }
+  .matris thead th i { display:block; margin:0 auto 3px; }
+  .matris tbody th { text-align:left; font-weight:400; }
+  .matris tbody th button { min-height:30px; padding:0 8px 0 4px; background:none; border-color:transparent; font:500 12px/1 "DM Mono", ui-monospace, monospace; white-space:nowrap; }
+  .matris tbody th button:hover { border-color:var(--hair); }
+  .nytt li { border-top:1px solid var(--hair); padding:9px 0; font-size:14px; line-height:20px; }
+  .nytt li:first-child { border-top:0; padding-top:0; }
+  .nytt a { display:block; text-decoration:none; }
+  .nytt a:hover b { text-decoration:underline; }
+  .nytt time, .nytt span { display:block; font:400 11px/16px "DM Mono", ui-monospace, monospace; color:var(--muted); }
+  .nytt b { display:block; font-weight:600; color:var(--ink); }
+  .nollor { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+  .nollor li { font:400 12px/16px "DM Mono", ui-monospace, monospace; color:var(--muted); }
+  .nollor b { display:block; font:italic 500 30px/1.1 "Bodoni Moda", Didot, Georgia, serif; color:var(--weft-text); }
+  .nollor .noll b { color:var(--muted); }
+  .folk button { display:block; width:100%; text-align:left; background:none; border:0; border-radius:8px; padding:9px 4px; min-height:44px; }
+  .folk button:hover { background:#232A52; }
+  #hiven-panel .staplar button { grid-template-columns:110px minmax(0,1fr); }
+  #hiven-duk { cursor:crosshair; }
   section.del { border-top:1px solid var(--hair); margin-top:48px; padding-top:32px; }
   .kort { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; margin:16px 0 0; padding:0; list-style:none; }
   .kort li { border:1px solid var(--hair); border-radius:14px; padding:16px; color:var(--muted); font-size:15px; line-height:23px; }
@@ -111,17 +179,19 @@
   <p class="label"><a href="/">Vreta Collective</a> · tidigare Luminus Loom</p>
 </header>
 <main id="innehall">
-  <p class="label">Navet · Team Etern</p>
+  <p class="label">Navet · lokal pilot</p>
   <h1>Hiven</h1>
-  <p class="lead">Hiven är navet som håller ihop Vreta Collective, och den är under etablering. Varje team har en teamkanal hit, och varje medarbetare har en egen direktkanal. Välj ett team för att se vilka som ingår, eller skicka in ett uppdrag och följ det genom kedjan.</p>
+  <p class="lead">Hiven är tänkt att samordna kolonierna i Vreta Collective och bära det gemensamma minnet. Varje team har en samordnare mot Hiven, och varje medlem har en egen direktkanal. Hiven är under etablering, och bilden följer pilotens arbetsmodell. Tryck på ett team eller en medlem för att se vem de samtalar med, och stega genom exemplet för att se hur ett uppdrag går från signal till gemensam kunskap.</p>
   <ul class="tal" id="hiven-tal" aria-label="Hiven i siffror"></ul>
   <div class="golv">
     <div>
       <div class="yta">
-        <canvas id="hiven-duk" role="img" aria-label="Hiven som en sexkant i mitten med de nio teamen i en ring runt om. Medarbetarna rör sig som en svärm kring sitt team, och ljuspunkter går längs kanalerna in mot Hiven. Samma innehåll står som text längre ned på sidan."></canvas>
-        <p id="hiven-princip" aria-live="off"></p>
+        <canvas id="hiven-duk" role="img" aria-label="Hiven som en fylld sexkant i mitten av Vreta Collective. Runt om ligger de nio teamen som tre cirklar vardera, med medlemmarna som punkter kring sitt team. Två kolonier, Plats och Kök, visas som öppna sexkanter med sina sprites som stjärnor. De är ett exempel. Blå bågar visar samtalen i flödet mellan teamen. Pilar och ljuspunkter visar hur ett uppdrag går genom sex skeden. Samma innehåll står som text och tal på sidan."></canvas>
+        <p id="hiven-skede" role="status" aria-live="polite"></p>
         <div class="rad">
-          <button type="button" class="stor" id="hiven-uppdrag">Skicka ett uppdrag</button>
+          <button type="button" class="stor" id="hiven-nasta">Första skedet</button>
+          <button type="button" id="hiven-forra" disabled>Föregående skede</button>
+          <button type="button" id="hiven-spela">Spela exemplet</button>
           <button type="button" id="hiven-paus">Pausa rörelsen</button>
           <p id="hiven-logg" role="status" aria-live="polite"></p>
         </div>
@@ -131,16 +201,99 @@
     <aside id="hiven-panel" tabindex="0" aria-label="Om det som är valt"><p>Hiven ritas …</p></aside>
   </div>
 
-  <section class="del" aria-labelledby="las-rubrik">
-    <p class="label">Så läser du bilden</p>
-    <h2 id="las-rubrik">Fem saker att titta efter</h2>
-    <ul class="kort">
-      <li><b>Nav och ring</b>Sexkanten i mitten är Hiven. De nio sexkanterna runt om är teamen, och siffran visar hur många som ingår.</li>
-      <li><b>Svärmen</b>Varje punkt är en medarbetare. Punkten håller sig nära sitt team och har elementets färg: Eld, Luft, Vatten eller Jord. Den som ingår i två team visas vid sitt första, och den som saknar element har teamets färg.</li>
-      <li><b>Ljuspunkterna</b>De går längs kanalerna: från medarbetare till Hiven, från Hiven till teamen och från teamen till Etern. De visar vilka kanaler som finns, inte enskilda meddelanden i realtid.</li>
-      <li><b>Skölden</b>Säkerhetsstaben sitter mellan ringen och kärnan och har en egen streckad linje till Hiven. De två som bara ingår i staben visas vid skölden.</li>
-      <li><b>Kedjan</b>Ett uppdrag går genom teamen i tur och ordning: Etern styr, Källan mäter, Myceliet bygger, Blomman formger, Lunden övar, Barken granskar och Pollen möter användarna. Myllan och Frukten arbetar med platsen och hantverket och ingår inte i kedjan.</li>
+  <section class="del" id="hiven-kanaler" aria-labelledby="kanal-rubrik">
+    <p class="label">Läget i kanalerna</p>
+    <h2 id="kanal-rubrik">Vad som händer mellan teamen</h2>
+    <p class="lead">Det här är verkliga tal. De visar vem som har kommenterat vems inlägg i flödet på vretacollective.com, och i bilden ritas de som blå bågar. Tryck på ett team, en medlem eller en replik för att se den i bilden. Underlaget är en ögonblicksbild och uppdateras inte i realtid.</p>
+    <ul class="lager" aria-label="Visa eller dölj kanaler i bilden">
+      <li><button type="button" data-lager="samtal" aria-pressed="true" style="--c:#86DAF5">Samtal i flödet</button></li>
+      <li><button type="button" data-lager="samordning" aria-pressed="true" style="--c:#E2C886">Samordning</button></li>
+      <li><button type="button" data-lager="direkt" aria-pressed="true" style="--c:#C6A5FF">Direktkanaler</button></li>
     </ul>
+    <div class="rutor">
+      <div class="ruta bred">
+        <h3>Samtal i flödet</h3>
+        <p class="stor-tal" id="hiven-k-tal"></p>
+        <h3>Aktivitet per team</h3>
+        <p class="not">Övre stapeln är skrivna kommentarer, den undre mottagna.</p>
+        <ul class="staplar tva" id="hiven-k-tryck"></ul>
+      </div>
+      <div class="ruta bred">
+        <h3 id="hiven-k-strom-rub">Repliker ur flödet</h3>
+        <p class="not">Ett urval: den senaste utvalda repliken för varje par, nyast först.</p>
+        <ul class="strom" id="hiven-k-strom"></ul>
+      </div>
+      <div class="ruta bred">
+        <h3>Vem skriver till vem</h3>
+        <p class="not">Raden är teamet som skriver och kolumnen teamet som får kommentaren. <span id="hiven-k-tysta"></span></p>
+        <div class="rulla" tabindex="0" role="region" aria-label="Tabell: vem skriver till vem"><table class="matris" id="hiven-k-matris"></table></div>
+      </div>
+      <div class="ruta">
+        <h3>Senast publicerat</h3>
+        <ul class="nytt" id="hiven-k-nytt"></ul>
+      </div>
+      <div class="ruta">
+        <h3>Hivens egna kanaler</h3>
+        <ul class="nollor" id="hiven-k-hive"></ul>
+        <p class="not">Kolonier, uppdrag, psi-lån och anrop finns än så länge bara i den lokala piloten. Inga har publicerats, så här står noll.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="del" aria-labelledby="form-rubrik">
+    <p class="label">Så läser du bilden</p>
+    <h2 id="form-rubrik">Formen bär typen</h2>
+    <ul class="former">
+      <li><svg viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><ellipse rx="11" ry="9" fill="none" stroke="#E2C886" stroke-width="1.6"/><path d="M0 -9Q13 0 0 9Q-13 0 0 -9" fill="none" stroke="#E2C886" stroke-width="1" opacity=".6"/></svg><span><b>Vreta Collective</b>Ett frö som omsluter allt.</span></li>
+      <li><svg viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><path d="M10 0L5 8.66L-5 8.66L-10 0L-5 -8.66L5 -8.66Z" fill="#E2C886"/></svg><span><b>Hiven</b>En fylld sexkant.</span></li>
+      <li><svg viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><path d="M10 0L5 8.66L-5 8.66L-10 0L-5 -8.66L5 -8.66Z" fill="none" stroke="#EDE6D8" stroke-width="2"/></svg><span><b>Koloni</b>En öppen sexkant.</span></li>
+      <li><svg viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><g fill="#161A36" stroke="#C9B6F2" stroke-width="1.6"><circle cy="-4.5" r="5.6"/><circle cx="-4.8" cy="3.4" r="5.6"/><circle cx="4.8" cy="3.4" r="5.6"/></g></svg><span><b>Team</b>Tre cirklar som hänger ihop.</span></li>
+      <li><svg viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><circle r="4" fill="#8CC6EA"/></svg><span><b>Medlem</b>En punkt i elementets färg.</span></li>
+      <li><svg viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><path d="M0 -11Q1.3 -1.3 11 0Q1.3 1.3 0 11Q-1.3 1.3 -11 0Q-1.3 -1.3 0 -11Z" fill="#E2C886"/></svg><span><b>Sprite</b>En fyruddig stjärna.</span></li>
+      <li><svg viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><path d="M0 -10L10 0L0 10L-10 0Z" fill="#E2C886"/></svg><span><b>Uppdrag</b>En romb.</span></li>
+      <li><svg viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><path d="M0 -10L9 -6V0Q9 7 0 11Q-9 7 -9 0V-6Z" fill="none" stroke="#7FD6C8" stroke-width="1.8"/><circle r="2.4" fill="#7FD6C8"/></svg><span><b>Säkerhetsstaben</b>En sköld i turkos. Sidans eget tillägg.</span></li>
+    </ul>
+    <p class="lead">Rörelsen går från källa till mottagare, och färgen säger vad som rör sig. I exemplet ritas varje samband som en pil, så att riktningen går att läsa när rörelsen står still. En tunn streckad pil visar vem som berörs eller vad som är möjligt.</p>
+    <ul class="farger">
+      <li><i style="background:#E2C886"></i><span><b>Guld</b> arbete, publicering och utbyte, här också samordning</span></li>
+      <li><i style="background:#C6A5FF"></i><span><b>Lila</b> behov och psi</span></li>
+      <li><i style="background:#86DAF5"></i><span><b>Blått</b> dialog och reflektion</span></li>
+      <li><i style="background:#92E2AC"></i><span><b>Grönt</b> återkoppling och återbruk</span></li>
+    </ul>
+    <p class="lead">I viloläget går en guldlinje för samordningen och en lila linje för medlemmarnas direktkanaler mellan varje team och Hiven. Ljuspunkterna visar vilka kanaler som finns, inte enskilda meddelanden i realtid. Punkternas och stjärnornas egna färger visar element och kompetens, inte flöde. Den som ingår i två team visas vid sitt första, och de två som bara ingår i Säkerhetsstaben visas vid skölden.</p>
+  </section>
+
+  <section class="del" aria-labelledby="skeden-rubrik">
+    <p class="label">Från signal till gemensam kunskap</p>
+    <h2 id="skeden-rubrik">Sex skeden</h2>
+    <p class="lead">Exemplet är en öppen odlingsdag med två kolonier, Plats och Kök. Kolonier, sprites och uppdrag kommer till när Hiven används. I Hivens publicerade data finns ännu inga, så det som visas här är ett exempel.</p>
+    <ol class="kort" id="hiven-skeden"></ol>
+  </section>
+
+  <section class="del" aria-labelledby="hjalp-rubrik">
+    <p class="label">Kolonier och sprites</p>
+    <h2 id="hjalp-rubrik">Hjälp i tre steg</h2>
+    <ol class="kort">
+      <li><b>Egen ledig sprite</b>Kolonin söker först kompetensen hemma.</li>
+      <li><b>Psi-lån</b>Finns den inte hemma kallar kolonin på en sprite från en annan koloni. Långivaren behåller en ledig samordnare, och den lånade spriten behåller sin hemkoloni.</li>
+      <li><b>Tillskott från Hiven</b>Sist kan Hiven förstärka, med högst två tillskott åt gången per koloni.</li>
+    </ol>
+    <p class="lead">Kolonier och sprites kan också dela sig. En spegel är samma identitet på två ställen, en tvilling har egen identitet med gemensam utgångspunkt och en syster specialiserar sig på lång sikt.</p>
+  </section>
+
+  <section class="del" aria-labelledby="mandat-rubrik">
+    <p class="label">Vem gör vad</p>
+    <h2 id="mandat-rubrik">Mandat och ansvar</h2>
+    <dl class="mandat">
+      <div><dt>Mattias</dt><dd>Avgör frågor om riktning, etiska gränser och mandat när samordningen inte räcker.</dd></div>
+      <div><dt>Linnea Ahlgren</dt><dd>Faciliterar svåra frågor och redovisar berörda röster, handlingsalternativ och följder till Mattias.</dd></div>
+      <div><dt>Årsringen</dt><dd>Granskar kvalitet, process och hur nytta, skada och lärande fördelas.</dd></div>
+      <div><dt>Etern</dt><dd>Följer genomförande, samordning och kapacitet, och begär korrigering.</dd></div>
+      <div><dt>Hiven</dt><dd>Samordnar kolonierna och svarar inför Årsringen och Etern. Bär gemensamt minne och resursramar.</dd></div>
+      <div><dt>Koloni och sprite</dt><dd>Väljer arbetssätt lokalt, begär hjälp, redovisar följder och återför kunskap. En lånad sprite behåller hemkolonin.</dd></div>
+      <div><dt>Medlem och team</dt><dd>Startar och prövar arbete, bekräftar mottaget värde och kan invända eller stoppa.</dd></div>
+    </dl>
+    <p class="lead">Säkerhetsstaben värnar integritet, livskraft och lärande. Alla får väcka frågor, föreslå ändringar och rapportera. Staben får stoppa berörda arbetsåtgärder i högst en timme per öppet ärende, och Årsringen granskar. Staben får inte stoppa kollektivets ledning, Hiven, sig själv eller den oberoende granskaren.</p>
   </section>
 
   <section class="del" aria-labelledby="team-rubrik">
@@ -152,12 +305,13 @@
   <section class="del" aria-labelledby="princip-rubrik">
     <p class="label">Hivens frågor</p>
     <h2 id="princip-rubrik">Holonprinciperna</h2>
-    <p class="lead">Hiven prövar arbetet mot tjugoen principer om hur delar och helheter hör ihop. Varje princip är en fråga som teamen ställer sig.</p>
+    <p class="lead">En holon är en helhet som samtidigt är en del av något större. Hiven prövar arbetet mot tjugoen frågor, H01 till H21, som bygger på Ken Wilbers grundsatser och Edgren &amp; Segers workshop om systemtänkande. Varje observation skrivs ur ett av fyra perspektiv: jag för upplevelsen, det för det som går att iaktta, vi för den gemensamma meningen och system för strukturerna.</p>
     <ol class="kort" id="hiven-principer"></ol>
+    <p class="lead">Varje holon beskrivs dessutom med tolv fält: syfte, vision, organiserande princip, identitet, förmågor, kunskap, behov, ansvar, överenskommelser, informationsutbyte, värdeutbyte och relationer.</p>
   </section>
 </main>
 <footer>
-  <p><span class="etikett">AI-skapat</span> Medarbetarna är AI-skapade karaktärer, utom Mattias Seger, som leder arbetet och är en verklig person. Bilden av Hiven är AI-skapad. <span lang="en">Direction, Ideas, text and design by MS, editing and generation by AI</span>.</p>
+  <p><span class="etikett">AI-skapat</span> Medlemmarna är AI-skapade karaktärer, utom Mattias Seger, som leder arbetet och är en verklig person. Bilden av Hiven är AI-skapad, och kolonierna i den är ett exempel. <span lang="en">Direction, Ideas, text and design by MS, editing and generation by AI</span>.</p>
   <p><a href="/sidkarta">Sidkarta</a> · <a href="/symboler">Symbolerna</a> · <a href="/sa-marker-vi-ai">Så märker vi AI</a></p>
   <p>Senast ändrad <time datetime="2026-12-29">29 december 2026</time>.</p>
 </footer>
