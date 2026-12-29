@@ -155,9 +155,11 @@
       team.concat([skydd], grupper).forEach(function (A) { A.vid = Math.max(1, Math.min(1.7, Math.sqrt((A.antal || 0) / 16))); });
       Array.prototype.forEach.call(d.querySelectorAll('[data-kluster]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.kluster === slag)); });
       var utan = folk.filter(function (f) { return !gruppAv[f.p.element]; }).length;
-      var rad = slag === 'team' ? 'Klustrat efter team. Varje medlem ligger vid sitt första team.'
-        : slag === 'element' ? 'Klustrat efter element. ' + flyttat + ' medlemmar har samlats kring Eld, Luft, Vatten och Jord.' + (utan ? ' ' + utan + ' saknar angivet element och ligger kvar vid sitt team.' : '')
-        : 'Klustrat efter samtal. ' + flyttat + ' medlemmar har flyttat till det andra team de har flest kommentarer med i flödet. ' + (folk.length - flyttat) + ' har inga samtal med andra team i underlaget och ligger kvar vid sitt eget.';
+      var lista = function (l) { return l.filter(function (A) { return A.antal; }).map(function (A) { return A.t.namn + ' ' + A.antal; }).join(', '); };
+      var rad = slag === 'team' ? 'Klustrat efter team. Varje medlem ligger vid sitt första team, och de som bara är med i Säkerhetsstaben ligger vid den.'
+        : slag === 'element' ? 'Klustrat efter element. ' + flyttat + ' medlemmar har samlats kring sitt element: ' + lista(grupper) + '.' + (utan ? ' ' + utan + ' saknar angivet element och ligger kvar vid sitt team.' : '')
+        : !par.length ? 'Underlaget för samtalen i flödet kunde inte hämtas, så medlemmarna ligger kvar vid sitt team.'
+        : 'Klustrat efter samtal. ' + flyttat + ' medlemmar har flyttat till det andra team de har flest kommentarer med i flödet. ' + (folk.length - flyttat) + ' har inga samtal med andra team i underlaget och ligger kvar vid sitt eget. Så många ligger nu vid varje: ' + lista(team.concat([skydd])) + '.';
       var ut = $('hiven-kluster-rad'); if (ut) ut.textContent = rad;
       if (paus) { for (var n = 0; n < 260; n++) svarm(0.03); projicera(); ritaStilla(); }
     }
@@ -552,7 +554,9 @@
       var n = narmast(e, 13), traff = null;
       team.forEach(function (T) { if ((n.x - T.x) * (n.x - T.x) + (n.y - T.y) * (n.y - T.y) < T.r * T.r * 1.5) traff = T; });
       if (skede) { if (!n.f && !traff) return; stopp(); tillSkede(0); } /* ett tryck i tomma ytan avbryter inte exemplet */
-      if (n.f) { visaPerson(n.f.p.id); sag(n.f.p.namn + ' vald.'); return; }
+      /* Mitt på teamets symbol väljs teamet, även om en medlem råkar ligga där på en smal skärm */
+      var mitt = traff && (n.x - traff.x) * (n.x - traff.x) + (n.y - traff.y) * (n.y - traff.y) < traff.r * traff.r * 0.72;
+      if (n.f && !mitt) { visaPerson(n.f.p.id); sag(n.f.p.namn + ' vald.'); return; }
       if (traff) { visaTeam(traff.t.namn); sag(traff.t.namn + ' valt.'); } else { visaHive(); sag(D.hive.namn + ' valt.'); }
     });
     duk.addEventListener('mousemove', function (e) { var f = skede ? null : narmast(e, 11).f; if (f !== hov) { hov = f; if (paus) rita(); } });
