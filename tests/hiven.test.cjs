@@ -1,6 +1,7 @@
 // Hiven (/hiven) och Vretas plan i skymningen (Mattias 2026-12-29).
 // Sidan: egen fristående sida utan externa resurser, med textversion av bilden, paus och hänsyn till minska rörelse,
-// och en rad om att ljuspunkterna inte är meddelanden i realtid. Data: public/data/hiven.json stämmer med symbolerna
+// och en rad om att ljuspunkterna inte är meddelanden i realtid. Sidan följer Vretas Hive-koncept (Systemdokument 0.7):
+// formspråket, de sex skedena som går att stega utan rörelse, och en tydlig rad om att kolonierna i bilden är ett exempel. Data: public/data/hiven.json stämmer med symbolerna
 // och relationskartan. Planen: rummen ligger kvar, rörelsen ritas bara utan minska rörelse, inga externa anrop.
 // Testet ser inte hur bilden ser ut eller om rörelsen går mjukt; det prövas i webbläsare.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI.
@@ -13,17 +14,21 @@ function kontroll(html, js, data, sym, plan) {
   r.sidanFinns = /<html lang="sv">/.test(html) && /<h1>Hiven<\/h1>/.test(html) && html.includes('class="hoppa" href="#innehall"');
   r.ingaExternaResurser = !/https?:\/\//.test(html.replace(/<!--[\s\S]*?-->/g, '')) && !/https?:\/\//.test(kod);
   r.ingenLagring = !/localStorage|sessionStorage|document\.cookie|indexedDB/.test(kod);
-  r.bildenHarText = /<canvas id="hiven-duk" role="img" aria-label="[^"]{80,}"/.test(html) && html.includes('id="hiven-lista"') && html.includes('id="hiven-principer"');
+  r.bildenHarText = /<canvas id="hiven-duk" role="img" aria-label="[^"]{80,}"/.test(html) && html.includes('id="hiven-lista"') && html.includes('id="hiven-principer"') && html.includes('id="hiven-skeden"');
   r.arligOmLjuspunkterna = html.includes('inte enskilda meddelanden i realtid');
   r.pausOchStilla = html.includes('id="hiven-paus"') && kod.includes("prefers-reduced-motion: reduce") && kod.includes('paus = stilla') && kod.includes('d.hidden');
-  r.uppdragBerattasSomText = /id="hiven-logg" role="status" aria-live="polite"/.test(html) && kod.includes("logg.textContent");
+  r.skedenBerattasSomText = /id="hiven-logg" role="status" aria-live="polite"/.test(html) && kod.includes("logg.textContent") && html.includes('id="hiven-skede"');
+  r.sexSkeden = ['Signal', 'Mobilisering', 'Dialog', 'Leverans', 'Återkoppling', 'Utveckling'].every((n, i, a) => kod.includes("namn: '" + n + "'") && (i === 0 || kod.indexOf("namn: '" + a[i - 1] + "'") < kod.indexOf("namn: '" + n + "'")));
+  r.skedenGarAttStega = html.includes('id="hiven-nasta"') && html.includes('id="hiven-forra"') && kod.includes('function pil(') && kod.includes('if (stilla || paus) { tillSkede(');
+  r.exempletArMarkt = html.includes('ännu inga') && /kolonierna i den är ett exempel/.test(html) && kod.includes("'EXEMPEL'") && kod.includes('finns ännu inga kolonier');
+  r.formspraket = ['Vreta Collective', 'Hiven', 'Koloni', 'Team', 'Medlem', 'Sprite', 'Uppdrag'].every((n) => html.includes('<b>' + n + '</b>')) && ['Guld', 'Lila', 'Blått', 'Grönt'].every((n) => html.includes('<b>' + n + '</b>')) && kod.includes('function stjarna(');
+  r.mandat = ['Mattias', 'Linnea Ahlgren', 'Årsringen', 'Etern', 'Hiven', 'Koloni och sprite', 'Medlem och team'].every((n) => html.includes('<dt>' + n + '</dt>'));
   r.texterEscapas = (kod.match(/esc\(p\.namn\)/g) || []).length >= 1 && kod.includes('esc(T.t.samordnare)');
   r.verkligPerson = /Mattias Seger[^<]*verklig person/.test(html);
   const namn = data.team.map((t) => t.namn);
   r.nioTeam = namn.length === 9 && namn.every((t) => sym.personer.some((p) => (p.teams || []).includes(t)));
   r.antalStammer = data.team.every((t) => t.antal === sym.personer.filter((p) => (p.teams || []).includes(t.namn)).length) && data.personer.length >= sym.personer.length && data.direktkanaler === data.personer.length;
   r.kanalerOchPrinciper = data.team.every((t) => t.samordnare && /^#[0-9A-Fa-f]{6}$/.test(t.farg)) && data.principer.length === 21 && data.principer.every((p) => p.namn && p.fraga) && !!data.hive.purpose;
-  r.kedjanFinns = data.kedja.length === 7 && data.kedja.every((k) => namn.includes(k.team) && html.includes(k.team + ' ' + k.gor));
   r.planRummenKvar = ['motesplatsen', 'orangeriet', 'verkstaderna', 'cafeet', 'koken', 'odlingen', 'dammen', 'andligheten', 'boendet'].every((k) => new RegExp(k + ': \\{ namn: ').test(plan)) &&
     ['Mötesplatsen', 'Orangeriet', 'Verkstäderna', 'Caféet', 'Köket', 'Boendet', 'Odlingen', 'Dammen', 'Andligheten'].every((n) => plan.includes(n));
   r.planGarAttPausa = plan.includes('pauseAnimations()') && plan.includes('Pausa rörelsen i bilden');
@@ -45,6 +50,8 @@ const varianter = [
   [html, js + "\nfetch('https://example.com/x')", data, sym, plan],
   [html, js.replace('paus = stilla', 'paus = false'), data, sym, plan],
   [html, js, utanRad, sym, plan],
+  [html.replace(/kolonierna i den är ett exempel/, 'kolonierna'), js, data, sym, plan],
+  [html, js.replace("namn: 'Dialog'", "namn: 'Samtal'"), data, sym, plan],
   [html, js, data, sym, plan.replace("s += stilla ? '' : stigar.map", 's += stigar.map')],
 ];
 ut.testetFangar = varianter.every((v) => !Object.values(kontroll(...v)).every(Boolean));

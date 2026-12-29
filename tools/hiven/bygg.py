@@ -13,10 +13,6 @@ import json, pathlib, re
 ROT = pathlib.Path(__file__).resolve().parents[2]
 PUB = ROT / 'public'
 AI = 'Direction, Ideas, text and design by MS, editing and generation by AI'
-# Teamens roller i kedjan, enligt teamstrukturen (Processer v1). Myllan och Frukten har ingen rad där.
-KEDJA = [('Etern', 'styr'), ('Källan', 'mäter'), ('Myceliet', 'bygger'), ('Blomman', 'formger'),
-         ('Lunden', 'övar'), ('Barken', 'granskar'), ('Pollen', 'möter användarna')]
-
 
 def main():
     s = (PUB / 'relationskarta.html').read_text()
@@ -56,7 +52,6 @@ def main():
                   'medlemmar': stabfolk} if stab else None,
         'direktkanal': direkt,
         'direktkanaler': kanaler,
-        'kedja': [{'team': t, 'gor': g} for t, g in KEDJA],
         'team': team,
         'principer': [{'id': p['id'], 'namn': p['name'], 'fraga': p['question']} for p in karta['principles']],
         'personer': personer,
