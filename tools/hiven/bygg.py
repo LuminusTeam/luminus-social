@@ -22,9 +22,9 @@ def samtal(personer):
     klot = json.loads((PUB / 'data/relationer.json').read_text())
     noder = klot['n']
     kanda = {p['id'] for p in personer}
-    ordning = [p['id'] for p in personer]
+    ordning = [p['id'] for p in personer if p['id'] != MS]
     nr = {pid: i for i, pid in enumerate(ordning)}
-    par, datum = [], []
+    par = []
     for e in klot['e']:
         if e[3] != 'samtal':
             continue
@@ -32,10 +32,9 @@ def samtal(personer):
         if a not in kanda or b not in kanda or MS in (a, b):
             continue
         sist = max(e[4], key=lambda c: c[2]) if e[4] else ['', 0, '']  # par utan citat räknas men har ingen replik att visa
-        datum += [c[2] for c in e[4]]
         par.append([nr[a], nr[b], e[5][0], e[5][1], sist[0], sist[1], sist[2]])
     ut = {'om': 'Samtal i flödet på vretacollective.com, byggt av tools/hiven/bygg.py ur data/relationer.json.', 'ai': AI,
-          'fran': min(datum) if datum else '', 'till': klot.get('till', ''), 'personer': ordning, 'par': par}
+          'till': klot.get('till', ''), 'personer': ordning, 'par': par}
     (PUB / 'data/hiven-samtal.json').write_text(json.dumps(ut, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(len(par), 'par,', sum(q[2] + q[3] for q in par), 'kommentarer i flödet')
 

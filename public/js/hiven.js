@@ -46,6 +46,9 @@
   var MAN = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   function dag(d) { return d ? parseInt(d.slice(8, 10), 10) + ' ' + MAN[parseInt(d.slice(5, 7), 10) - 1] : ''; }
 
+  function gen(n) { return n + (/[sxzSXZ]$/.test(n) ? '' : 's'); } /* genitiv: inget s efter s, x eller z */
+  function tal(n) { return Number(n).toLocaleString('sv-SE'); }
+
   function starta(D, SM, NY) {
     var duk = $('hiven-duk'), c = duk.getContext('2d');
     var rnd = slump(20261229);
@@ -253,7 +256,7 @@
       }
       /* En vald medlems samtal: en blå tråd till var och en som den har kommenterat eller fått svar av */
       var nara = {};
-      if (valdP && !S && valdP.par) {
+      if (valdP && !S && valdP.par && lager.samtal) {
         var mest = Math.max.apply(null, valdP.par.map(antal));
         valdP.par.forEach(function (q) {
           var o = andra(q, valdP), k = antal(q) / mest; nara[o.p.id] = 1;
@@ -272,7 +275,7 @@
       });
       c.globalAlpha = 1;
       /* Repliken som visas: en pil från den som skrev till den som fick svaret */
-      if (blixt && !S) pil(blixt.fran, blixt.till, '#FFFFFF', false);
+      if (blixt && !S && lager.samtal) pil(blixt.fran, blixt.till, '#FFFFFF', false);
 
       /* Skedets samband som pilar, så att riktningen går att läsa även när inget rör sig */
       if (S) S.pilar.forEach(function (p) { pil(nod(p[0]), nod(p[1]), p[2], !!p[3]); });
@@ -386,7 +389,7 @@
         '<p class="ord">' + esc(T.t.ord) + '</p>' +
         (T.t.samordnare ? '<p><b>Samordnare mot Hiven:</b> ' + esc(T.t.samordnare) + '</p>' : '') +
         (D.direktkanal ? '<p><b>Direktkanal för var och en:</b> ' + esc(D.direktkanal.toLowerCase()) + '.</p>' : '') +
-        (par.length ? '<h3>Samtal i flödet</h3><p>' + skrivit[namn] + ' kommentarer skrivna, ' + fatt[namn] + ' mottagna, varav ' + matris[namn][namn] + ' inom teamet.</p>' +
+        (par.length ? '<h3>Samtal i flödet</h3><p>' + tal(skrivit[namn]) + ' kommentarer skrivna, ' + tal(fatt[namn]) + ' mottagna, varav ' + tal(matris[namn][namn]) + ' inom teamet. Talen räknar varje medlem till sitt första team.</p>' +
           '<ul class="staplar">' + D.team.filter(function (t) { return t.namn !== namn && matris[namn][t.namn] + matris[t.namn][namn] > 0; }).sort(function (x, y) { return matris[namn][y.namn] + matris[y.namn][namn] - matris[namn][x.namn] - matris[x.namn][namn]; }).map(function (t) {
             var ut = matris[namn][t.namn], inn = matris[t.namn][namn], mx = Math.max(skrivit[namn], fatt[namn], 1);
             return '<li><button type="button" data-team="' + esc(t.namn) + '"><span>' + esc(t.namn) + '</span><i style="--b:' + (ut / mx * 100).toFixed(1) + '%;--c:' + t.farg + '"></i><em>' + ut + ' till · ' + inn + ' från</em></button></li>';
@@ -400,10 +403,10 @@
       var l = (f.par || []).slice().sort(function (x, y) { return antal(y) - antal(x); }), mx = l.length ? antal(l[0]) : 1, n = 0, ut = 0;
       l.forEach(function (q) { n += antal(q); ut += q.a === f ? q.na : q.nb; });
       $('hiven-panel').innerHTML = '<p class="label" style="color:' + f.T.t.farg + '">Medlem · ' + esc(f.p.teams.join(', ') || f.T.t.namn) + '</p><h2>' + esc(f.p.namn) + '</h2>' +
-        '<p class="ord">' + esc(f.p.roll) + '</p>' + (f.p.sida ? '<p><a href="/medlem/' + esc(f.p.id) + '">Till ' + esc(f.p.namn.split(' ')[0]) + 's sida</a></p>' : '') +
+        '<p class="ord">' + esc(f.p.roll) + '</p>' + (f.p.sida ? '<p><a href="/medlem/' + esc(f.p.id) + '">Till ' + esc(gen(f.p.namn.split(' ')[0])) + ' sida</a></p>' : '') +
         (l.length ? '<h3>Samtal i flödet</h3><p>' + ut + ' kommentarer skrivna och ' + (n - ut) + ' mottagna, i samtal med ' + l.length + ' medlemmar.</p>' +
           '<ul class="staplar">' + l.slice(0, 8).map(function (q) { var o = andra(q, f); return '<li><button type="button" data-p="' + esc(o.p.id) + '"><span>' + esc(o.p.namn) + '</span><i style="--b:' + (antal(q) / mx * 100).toFixed(1) + '%;--c:' + o.T.t.farg + '"></i><em>' + antal(q) + '</em></button></li>'; }).join('') + '</ul>'
-          : '<p>Inga samtal i flödet finns i underlaget för ' + esc(f.p.namn.split(' ')[0]) + '.</p>');
+          : f.p.id === 'mattias-seger' ? '<p>Mattias är en verklig person. Hans kommentarer tas inte med i underlaget.</p>' : '<p>Inga samtal i flödet finns i underlaget för ' + esc(f.p.namn.split(' ')[0]) + '.</p>');
       markera(); strom(); ritaStilla();
     }
     /* Senaste replikerna, för allt eller för det som är valt. Ett tryck visar repliken i bilden. */
@@ -412,7 +415,7 @@
       var ruta = $('hiven-k-strom'); if (!ruta) return;
       visade = par.filter(function (q) { return q.text && (valdP ? (q.a === valdP || q.b === valdP) : vald ? (q.a.T.t.namn === vald || q.b.T.t.namn === vald) : true); })
         .sort(function (x, y) { return x.dat < y.dat ? 1 : x.dat > y.dat ? -1 : 0; }).slice(0, 12);
-      $('hiven-k-strom-rub').textContent = 'Senaste replikerna' + (valdP ? ' · ' + valdP.p.namn : vald ? ' · ' + vald : '');
+      $('hiven-k-strom-rub').textContent = 'Repliker ur flödet' + (valdP ? ' · ' + valdP.p.namn : vald ? ' · ' + vald : '');
       ruta.innerHTML = visade.length ? visade.map(function (q, i) {
         var fr = q.dir ? q.b : q.a, ti = q.dir ? q.a : q.b;
         return '<li><button type="button" data-rad="' + i + '"><span class="vem"><i style="background:' + fr.T.t.farg + '"></i>' + esc(fr.p.namn) + ' → ' + esc(ti.p.namn) + '<time datetime="' + esc(q.dat) + '">' + dag(q.dat) + '</time></span>' + esc(q.text) + '</button></li>';
@@ -422,7 +425,7 @@
       var fr = q.dir ? q.b : q.a, ti = q.dir ? q.a : q.b;
       if (skede) { stopp(); tillSkede(0); }
       blixt = { fran: fr, till: ti }; if (!paus) for (var i = 0; i < 3; i++) skjut(fr, ti, '#FFFFFF', 0.7 + i * 0.25, 0.16);
-      $('hiven-logg').textContent = fr.p.namn + ' kommenterade ' + ti.p.namn + 's inlägg ' + dag(q.dat) + '.';
+      $('hiven-logg').textContent = fr.p.namn + ' kommenterade ' + gen(ti.p.namn) + ' inlägg ' + dag(q.dat) + '.';
       if (w.matchMedia && w.matchMedia('(max-width: 979px)').matches) duk.scrollIntoView({ block: 'center', behavior: stilla ? 'auto' : 'smooth' });
       ritaStilla();
     }
@@ -449,10 +452,13 @@
     d.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('#hiven-panel button, #hiven-kanaler button'); if (!b) return;
       if (b.dataset.rad != null) { if (visade[b.dataset.rad]) visaReplik(visade[b.dataset.rad]); return; }
+      if (b.dataset.lager) { lager[b.dataset.lager] = !lager[b.dataset.lager]; b.setAttribute('aria-pressed', String(lager[b.dataset.lager])); fotoner.length = 0; if (paus) rita(); return; } /* ett lager avbryter inte exemplet */
+      var iPanel = !!b.closest('#hiven-panel');
       if (skede) { stopp(); tillSkede(0); }
       if (b.dataset.p) { visaPerson(b.dataset.p); sag(folkAv[b.dataset.p].p.namn + ' vald.'); }
       else if (b.dataset.team) { visaTeam(b.dataset.team); sag(b.dataset.team + ' valt.'); }
-      else if (b.dataset.lager) { lager[b.dataset.lager] = !lager[b.dataset.lager]; b.setAttribute('aria-pressed', String(lager[b.dataset.lager])); fotoner.length = 0; if (paus) rita(); }
+      /* Panelens innehåll byts ut, så fokus flyttas till panelen i stället för att försvinna */
+      if (iPanel) $('hiven-panel').focus(); else if (w.matchMedia && w.matchMedia('(max-width: 979px)').matches) $('hiven-panel').scrollIntoView({ block: 'nearest', behavior: stilla ? 'auto' : 'smooth' });
     });
 
     /* Exemplet: sex skeden som går att stega eller spela upp */
@@ -494,12 +500,14 @@
     if ($('hiven-kanaler')) {
       var mxT = 1; D.team.forEach(function (t) { mxT = Math.max(mxT, skrivit[t.namn], fatt[t.namn]); });
       var mxM = 1; D.team.forEach(function (t) { D.team.forEach(function (u) { mxM = Math.max(mxM, matris[t.namn][u.namn]); }); });
-      $('hiven-k-tal').innerHTML = par.length ? '<b>' + totalt.toLocaleString('sv-SE') + '</b> kommentarer mellan <b>' + par.length.toLocaleString('sv-SE') + '</b> par av medlemmar, ' + dag(SM.fran) + ' till ' + dag(SM.till) + ' ' + SM.till.slice(0, 4) + '.' : 'Samtalen kunde inte hämtas just nu.';
+      $('hiven-k-tal').innerHTML = par.length ? '<b>' + tal(totalt) + '</b> kommentarer mellan <b>' + par.length.toLocaleString('sv-SE') + '</b> par av medlemmar, till och med ' + dag(SM.till) + ' ' + SM.till.slice(0, 4) + '.' : 'Samtalen kunde inte hämtas just nu.';
       $('hiven-k-tryck').innerHTML = D.team.map(function (t) {
-        return '<li><button type="button" data-team="' + esc(t.namn) + '"><span>' + esc(t.namn) + '</span><i style="--b:' + (skrivit[t.namn] / mxT * 100).toFixed(1) + '%;--c:' + t.farg + '"></i><i class="in" style="--b:' + (fatt[t.namn] / mxT * 100).toFixed(1) + '%;--c:' + t.farg + '"></i><em>' + skrivit[t.namn] + ' skrivna · ' + fatt[t.namn] + ' mottagna</em></button></li>';
+        return '<li><button type="button" data-team="' + esc(t.namn) + '"><span>' + esc(t.namn) + '</span><i style="--b:' + (skrivit[t.namn] / mxT * 100).toFixed(1) + '%;--c:' + t.farg + '"></i><i class="in" style="--b:' + (fatt[t.namn] / mxT * 100).toFixed(1) + '%;--c:' + t.farg + '"></i><em>' + tal(skrivit[t.namn]) + ' skrivna · ' + tal(fatt[t.namn]) + ' mottagna</em></button></li>';
       }).join('');
-      $('hiven-k-matris').innerHTML = '<thead><tr><td></td>' + D.team.map(function (t) { return '<th scope="col" title="' + esc(t.namn) + '"><i style="background:' + t.farg + '"></i><span>' + esc(t.namn.slice(0, 3)) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
+      $('hiven-k-matris').innerHTML = '<caption class="dold">Kommentarer i flödet mellan teamen. Raden är teamet som skriver, kolumnen teamet som får kommentaren.</caption><thead><tr><td></td>' + D.team.map(function (t) { return '<th scope="col" title="' + esc(t.namn) + '"><i style="background:' + t.farg + '"></i><span aria-hidden="true">' + esc(t.namn.slice(0, 3)) + '</span><span class="dold">' + esc(t.namn) + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
         D.team.map(function (t) { return '<tr><th scope="row"><button type="button" data-team="' + esc(t.namn) + '"><i style="background:' + t.farg + '"></i>' + esc(t.namn) + '</button></th>' + D.team.map(function (u) { var v = matris[t.namn][u.namn]; var h = v ? 0.12 + 0.88 * Math.sqrt(v / mxM) : 0; return '<td' + (h > 0.6 ? ' class="ljus"' : '') + ' style="--v:' + h.toFixed(2) + '" title="' + esc(t.namn + ' har skrivit ' + v + ' kommentarer till ' + u.namn) + '">' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+      var tysta = D.team.filter(function (t) { return !skrivit[t.namn] && !fatt[t.namn]; }).map(function (t) { return t.namn; });
+      $('hiven-k-tysta').textContent = par.length && tysta.length ? tysta.join(' och ') + ' har inga samtal i underlaget.' : '';
       var ny = NY && NY.poster ? NY.poster.slice(0, 5) : [];
       $('hiven-k-nytt').innerHTML = ny.length ? ny.map(function (x) { var r = '<time datetime="' + esc(x.datum) + '">' + dag(x.datum) + '</time><b>' + esc(x.titel) + '</b><span>' + esc(x.team || '') + '</span>'; return '<li>' + (/^\/[^/]/.test(x.lank || '') ? '<a href="' + esc(x.lank) + '">' + r + '</a>' : r) + '</li>'; }).join('') : '<li class="tom">Nyheterna kunde inte hämtas just nu.</li>';
       $('hiven-k-hive').innerHTML = [[D.team.length, 'samordnare mot Hiven'], [D.direktkanaler, 'direktkanaler'], [0, 'kolonier'], [0, 'uppdrag'], [0, 'psi-lån'], [0, 'anrop till Hiven']].map(function (x) { return '<li' + (x[0] ? '' : ' class="noll"') + '><b>' + x[0] + '</b>' + x[1] + '</li>'; }).join('');

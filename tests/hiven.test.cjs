@@ -27,7 +27,9 @@ function kontroll(html, js, data, sym, plan, samtal, klot) {
   // Samtalen i flödet: samma tal som relationsklotets underlag, bara teamets karaktärer, aldrig Mattias, och tydligt märkta
   const iKlot = klot.e.filter((e) => e[3] === 'samtal');
   r.samtalSammaSomKlotet = samtal.par.length === iKlot.length && samtal.par.reduce((s, q) => s + q[2] + q[3], 0) === iKlot.reduce((s, e) => s + e[2], 0) && samtal.till === klot.till;
-  r.samtalUtanMattias = samtal.par.every((q) => samtal.personer[q[0]] !== 'mattias-seger' && samtal.personer[q[1]] !== 'mattias-seger');
+  r.genitivOchFokus = kod.includes("/[sxzSXZ]$/") && kod.includes("$('hiven-panel').focus()");
+  r.urvalSagsUt = html.includes('Ett urval: den senaste utvalda repliken') && !html.includes('Senaste replikerna');
+  r.samtalUtanMattias = !samtal.personer.includes('mattias-seger') && samtal.par.every((q) => samtal.personer[q[0]] !== 'mattias-seger' && samtal.personer[q[1]] !== 'mattias-seger');
   r.samtalArMarkta = html.includes('Det här är verkliga tal') && html.includes('uppdateras inte i realtid') && html.includes('flödet på vretacollective.com');
   r.hivensKanalerArligaNollor = html.includes('Inga har publicerats, så här står noll') && kod.includes("[0, 'kolonier'], [0, 'uppdrag'], [0, 'psi-lån'], [0, 'anrop till Hiven']");
   r.lagerOchVal = ['samtal', 'samordning', 'direkt'].every((l) => html.includes('data-lager="' + l + '" aria-pressed="true"')) && kod.includes('function visaPerson(') && kod.includes('function visaReplik(');
