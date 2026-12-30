@@ -32,7 +32,7 @@ function kontroll(html, js, data, sym, plan, samtal, klot) {
     /if \(paus\) \{ for \(var n = 0; n < \d+; n\+\+\) svarm\(/.test(js) && /saknar angivet element och ligger kvar/.test(js);
   r.klotStilla = /vy = stilla \? 0 :/.test(js) && /vx = stilla \? 0 :/.test(js) && /gl2 = stilla \? /.test(js) && /snurr = stilla \? /.test(js);
   const rk = fs.readFileSync('public/relationskarta.html', 'utf8');
-  r.kartanKlustrar = /<select id="klustra" aria-label="Klustra efter">/.test(rk) && ['team', 'typ', 'uppgift'].every((k) => rk.includes('<option value="' + k + '">')) && /if\(glid&&prev&&!paused&&map\.animate\)/.test(rk) && /prefers-reduced-motion:reduce\)\{\.tw\{animation:none/.test(rk);
+  r.kartanKlustrar = /<select id="klustra" aria-label="Klustra efter">/.test(rk) && ['team', 'typ', 'uppgift'].every((k) => rk.includes('<option value="' + k + '">')) && /if\(glid&&prev&&!paused&&map\.animate\)/.test(rk) && /prefers-reduced-motion:reduce\)\{\.tw,\.sf\{animation:none/.test(rk);
   // Klustren körs på riktigt: koden för samlingspunkterna lyfts ur sidan och får samma underlag som den, och talen jämförs med en egen räkning.
   r.klusterRaknarRatt = (() => { try {
     const kalla = js.slice(js.indexOf('var KLUSTER = {'), js.indexOf('function klustra('));
@@ -70,8 +70,13 @@ function kontroll(html, js, data, sym, plan, samtal, klot) {
     const sam = new Set(d.edges.filter((e) => e.type === 'Samordnar').map((e) => e.a)).size, medl = d.nodes.filter((n) => n.kind === 'medlem').length;
     const globe = new Function(rk.slice(rk.indexOf('const GR=385;'), rk.indexOf('const sky=')) + '; return globe;')();
     for (let x = -300; x <= 1300; x += 100) for (let y = -300; y <= 1100; y += 100) { const q = globe(x, y); if (!q.every(Number.isFinite) || Math.hypot(q[0] - 500, q[1] - 400) > 385.01) return false; }
-    return tal.Samordnare === sam && sam > 0 && Object.values(tal).reduce((a, b) => a + b, 0) === medl && Object.keys(tal).length === 4 && /\$\('klustra'\)\.onchange=\(\)=>\{stopReplay\(\);glid=true;draw\(\);lage\(\)\}/.test(rk) && /\.pausad \.tw\{animation:none\}/.test(rk) && /classList\.toggle\('pausad',paused\)/.test(rk);
+    return tal.Samordnare === sam && sam > 0 && Object.values(tal).reduce((a, b) => a + b, 0) === medl && Object.keys(tal).length === 4 && /\$\('klustra'\)\.onchange=\(\)=>\{stopReplay\(\);glid=true;draw\(\);lage\(\)\}/.test(rk) && /\.pausad \.tw,\.pausad \.sf\{animation:none\}/.test(rk) && /classList\.toggle\('pausad',paused\)/.test(rk);
   } catch (e) { return false; } })();
+  // Dragningskraften: den som väljs drar till sig dem den har samtal med. Valet anropar den i alla tre fall, den flyttar punkterna
+  // direkt när rörelsen är pausad, och stjärnfall och månar står stilla då. Relationskartan drar grannarna mot vald nod och låter månarna stå vid paus.
+  r.dragning = (js.match(/blixt = null;(?: T\.glod = paus \? 0 : 1;)? dra\(\);/g) || []).length === 3 && /function dra\(\) \{[\s\S]*?if \(paus\) \{ for \(var n = 0; n < \d+; n\+\+\) svarm\(/.test(js) &&
+    /if \(f\.nara\) \{ C = f\.G; ox = C\.lx; oy = C\.ly;/.test(js) && /var a = m\[1\] \+ \(stilla \? 0 : tid \* m\[0\]\)/.test(js) && /fallOm -= dt;/.test(js) && !/fallOm -= dt;/.test(js.slice(js.indexOf('function rita('))) &&
+    (() => { const rk = fs.readFileSync('public/relationskarta.html', 'utf8'); return /const sol=!routeView&&!cluster&&selected&&pos\.get\(selected\)/.test(rk) && /if\(selected!==lastSel\)\{glid=true;lastSel=selected\}/.test(rk) && /paused\?'<circle cx=/.test(rk) && /Math\.max\(Math\.min\(d,54\),d\*\(1-f\)\)/.test(rk); })();
   // Samtalen i flödet: samma tal som relationsklotets underlag, bara teamets karaktärer, aldrig Mattias, och tydligt märkta
   const iKlot = klot.e.filter((e) => e[3] === 'samtal');
   r.samtalSammaSomKlotet = samtal.par.length === iKlot.length && samtal.par.reduce((s, q) => s + q[2] + q[3], 0) === iKlot.reduce((s, e) => s + e[2], 0) && samtal.till === klot.till;
@@ -122,6 +127,7 @@ const varianter = [
   [html, js.replace("if (o === f.T) return; sum[k]", "return; sum[k]"), data, sym, plan, samtal, klot],
   [html, js.replace("var x = Math.sin(th) * Math.cos(fi), y", "var x = Math.sin(th) / 0 * 0, y"), data, sym, plan, samtal, klot],
   [html, js.replace("klustra(b.dataset.kluster); return;", "return;"), data, sym, plan, samtal, klot],
+  [html, js.replace('valdP = f; vald = null; blixt = null; dra();', 'valdP = f; vald = null; blixt = null;'), data, sym, plan, samtal, klot],
   [html, js, data, sym, plan.replace("s += stilla ? '' : stigar.map", 's += stigar.map'), samtal, klot],
 ];
 ut.testetFangar = varianter.every((v) => !Object.values(kontroll(...v)).every(Boolean));
