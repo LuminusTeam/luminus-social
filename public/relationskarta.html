@@ -213,10 +213,10 @@ function draw(){
  const sol=!routeView&&!cluster&&selected&&pos.get(selected);
  if(selected!==lastSel){glid=true;lastSel=selected}
  if(sol){
-   const nb=new Set(edges.filter(e=>e.a===selected||e.b===selected).map(e=>e.a===selected?e.b:e.a)),k=nb.size>40?.1:nb.size>12?.22:.36;
+   const nb=new Set(edges.filter(e=>e.a===selected||e.b===selected).map(e=>e.a===selected?e.b:e.a)),k=nb.size>40?.18:nb.size>12?.24:.36;
    for(const [id,p] of pos){
      if(id===selected)continue;
-     const f=nb.has(id)?k:.045,dx=p.X-sol.X,dy=p.Y-sol.Y,d=Math.hypot(dx,dy)||1,ny=Math.max(Math.min(d,54),d*(1-f));
+     const f=nb.has(id)?k:.02,dx=p.X-sol.X,dy=p.Y-sol.Y,d=Math.hypot(dx,dy)||1,ny=Math.max(Math.min(d,54),d*(1-f));
      p.X=sol.X+dx/d*ny;p.Y=sol.Y+dy/d*ny;
    }
  }
@@ -318,7 +318,7 @@ const lage=()=>{$('status').textContent='Ögonblicksbild · 12 december 2026 · 
 $('klustra').onchange=()=>{stopReplay();glid=true;draw();lage()};
 $('group').onchange=()=>{glid=true;cluster=$('group').value;mode.selectedIndex=0;filters();choose(cluster);center()};
 $('motion').onclick=()=>{paused=!paused;map.classList.toggle('pausad',paused);draw();$('motion').textContent=paused?'Starta rörelsen':'Pausa rörelsen'};
-$('motion').textContent=paused?'Starta flöden':'Pausa flöden';
+$('motion').textContent=paused?'Starta rörelsen':'Pausa rörelsen';
 $('key').innerHTML=Object.values(glyphs).map(([name,size,shape])=>'<span><svg viewBox="-12 -12 24 24" style="width:18px;height:18px;min-height:0;vertical-align:middle" fill="#b7d9c6" color="#b7d9c6">'+shape+'</svg> '+name+'</span>').join('')+'<span style="color:#ffd281">● Arbete / utbyte</span><span style="color:#c6a5ff">● Behov / psi</span><span style="color:#86daf5">● Dialog</span><span style="color:#92e2ac">● Lärande</span>';
 const pointers=new Map();
 let moved=false;

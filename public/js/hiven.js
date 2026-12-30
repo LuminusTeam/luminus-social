@@ -210,6 +210,11 @@
           var qx = f.lx - g.lx, qy = f.ly - g.ly, e2 = qx * qx + qy * qy;
           if (e2 < 170 && e2 > 0.01) { ax += qx / e2 * 60; ay += qy / e2 * 60; }
         }
+        /* De som dragits nära någon håller sig undan teamens symboler, så att både symbol och punkt går att träffa */
+        if (f.nara) for (var t = 0; t < team.length; t++) {
+          var tx = f.lx - team[t].lx, ty = f.ly - team[t].ly, td = Math.sqrt(tx * tx + ty * ty) || 1, fri = team[t].r0 * 1.5;
+          if (td < fri) { ax += tx / td * (fri - td) * 40; ay += ty / td * (fri - td) * 40; }
+        }
         f.vx = (f.vx + ax * dt) * 0.9; f.vy = (f.vy + ay * dt) * 0.9;
         f.lx += f.vx * dt; f.ly += f.vy * dt;
         /* Långt från sin samlingspunkt, som efter ett byte av kluster: glid dit på någon sekund */
@@ -302,7 +307,7 @@
         if (st.r > 1.45) { c.globalAlpha *= 0.5; c.fillRect(sx - st.r * 3.2, sy - 0.3, st.r * 6.4, 0.6); c.fillRect(sx - 0.3, sy - st.r * 3.2, 0.6, st.r * 6.4); }
       }
       c.globalAlpha = 1;
-      if (fall) { /* stjärnfall: ett ljust huvud med en svans som tonar ut */
+      if (fall && !paus) { /* stjärnfall: ett ljust huvud med en svans som tonar ut */
         var hx = fall.x + fall.dx * fall.t, hy = fall.y + fall.dy * fall.t, sv = c.createLinearGradient(hx - fall.dx * 0.28, hy - fall.dy * 0.28, hx, hy), st2 = Math.sin(fall.t * Math.PI);
         sv.addColorStop(0, 'rgba(255,255,255,0)'); sv.addColorStop(1, 'rgba(255,244,214,' + (0.85 * st2).toFixed(3) + ')');
         c.strokeStyle = sv; c.lineWidth = 1.5; c.beginPath(); c.moveTo(hx - fall.dx * 0.28, hy - fall.dy * 0.28); c.lineTo(hx, hy); c.stroke();
@@ -598,7 +603,7 @@
       if (skede) { if (!n.f && !traff) return; stopp(); tillSkede(0); } /* ett tryck i tomma ytan avbryter inte exemplet */
       /* Mitt på teamets symbol väljs teamet, även om en medlem råkar ligga där på en smal skärm */
       var mitt = traff && (n.x - traff.x) * (n.x - traff.x) + (n.y - traff.y) * (n.y - traff.y) < traff.r * traff.r * 0.72;
-      if (n.f && !mitt) { visaPerson(n.f.p.id); sag(n.f.p.namn + ' vald.'); return; }
+      if (n.f && (!mitt || n.f.nara)) { visaPerson(n.f.p.id); sag(n.f.p.namn + ' vald.'); return; }
       if (traff) { visaTeam(traff.t.namn); sag(traff.t.namn + ' valt.'); } else { visaHive(); sag(D.hive.namn + ' valt.'); }
     });
     duk.addEventListener('mousemove', function (e) { var f = skede ? null : narmast(e, 11).f; if (f !== hov) { hov = f; if (paus) rita(); } });
