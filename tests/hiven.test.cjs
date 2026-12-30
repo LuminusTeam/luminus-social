@@ -75,7 +75,7 @@ function kontroll(html, js, data, sym, plan, samtal, klot) {
   // Dragningskraften: den som väljs drar till sig dem den har samtal med. Valet anropar den i alla tre fall, den flyttar punkterna
   // direkt när rörelsen är pausad, och stjärnfall och månar står stilla då. Relationskartan drar grannarna mot vald nod och låter månarna stå vid paus.
   r.dragning = (js.match(/blixt = null;(?: T\.glod = paus \? 0 : 1;)? dra\(\);/g) || []).length === 3 && /function dra\(\) \{[\s\S]*?if \(paus\) \{ for \(var n = 0; n < \d+; n\+\+\) svarm\(/.test(js) &&
-    /if \(f\.nara\) \{ C = f\.G; ox = C\.lx; oy = C\.ly;/.test(js) && /var a = m\[1\] \+ \(stilla \? 0 : tid \* m\[0\]\)/.test(js) && /fallOm -= dt;/.test(js) && !/fallOm -= dt;/.test(js.slice(js.indexOf('function rita('))) &&
+    /var nar = f\.nara \? 0\.5 : 0\.1; ox \+= \(f\.G\.lx - ox\) \* nar;/.test(js) && /if \(!o\.G && o !== mitt && o\.T !== mitt && o\.A !== mitt\) o\.G = mitt;/.test(js) && /var a = m\[1\] \+ \(stilla \? 0 : tid \* m\[0\]\)/.test(js) && /fallOm -= dt;/.test(js) && !/fallOm -= dt;/.test(js.slice(js.indexOf('function rita('))) &&
     (() => { const rk = fs.readFileSync('public/relationskarta.html', 'utf8'); return /const sol=!routeView&&!cluster&&selected&&pos\.get\(selected\)/.test(rk) && /if\(selected!==lastSel\)\{glid=true;lastSel=selected\}/.test(rk) && /paused\?'<circle cx=/.test(rk) && /Math\.max\(Math\.min\(d,54\),d\*\(1-f\)\)/.test(rk); })();
   // Samtalen i flödet: samma tal som relationsklotets underlag, bara teamets karaktärer, aldrig Mattias, och tydligt märkta
   const iKlot = klot.e.filter((e) => e[3] === 'samtal');

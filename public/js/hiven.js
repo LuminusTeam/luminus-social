@@ -195,18 +195,19 @@
     /* Svärmen: varje medlem dras till en bana kring sin samlingspunkt, håller avstånd till grannarna och följer med i varvet */
     function svarm(dt) {
       for (var i = 0; i < folk.length; i++) {
-        var f = folk[i], A = f.A, ox = A.lx, oy = A.ly, mal = A.r0 * (1.45 + f.bana * 0.6 * (A.vid || 1)), C = A, fart = f.fart;
-        /* Dragningskraften från den som är vald: de med samtal dit går i bana runt den, de andra lutar sig lite ditåt */
+        var f = folk[i], A = f.A, ox = A.lx, oy = A.ly, mal = A.r0 * (1.45 + f.bana * 0.6 * (A.vid || 1)), fart = f.fart;
+        /* Dragningskraften från den som är vald avtar med avståndet i samtalen */
         if (f.G) {
-          if (f.nara) { C = f.G; ox = C.lx; oy = C.ly; mal = C.r0 ? C.r0 * (2.6 + f.bana * 0.8) : Math.max(18, R * 0.085) * (1 + f.bana * 0.9 * (C.vidG || 1)); }
-          else { ox += (f.G.lx - ox) * 0.07; oy += (f.G.ly - oy) * 0.07; }
+          /* ett steg bort (samtal direkt med den valda): halvvägs dit. Två steg bort: bara en liten bit. Övriga står kvar. */
+          var nar = f.nara ? 0.5 : 0.1; ox += (f.G.lx - ox) * nar; oy += (f.G.ly - oy) * nar;
+          if (f.nara) mal *= 0.75;
         }
         if (f === valdP) fart *= 0.12;
         var dx = f.lx - ox, dy = f.ly - oy, av = Math.sqrt(dx * dx + dy * dy) || 1, drag = Math.max(-260, Math.min(260, (av - mal) * 7));
         var ax = -dx / av * drag + (-dy / av) * fart * 30;
         var ay = -dy / av * drag + (dx / av) * fart * 30;
         for (var j = 0; j < folk.length; j++) {
-          if (j === i) continue; var g = folk[j]; if ((g.nara ? g.G : g.A) !== C) continue;
+          if (j === i) continue; var g = folk[j]; if (g.A !== A && !(g.nara && f.nara)) continue;
           var qx = f.lx - g.lx, qy = f.ly - g.ly, e2 = qx * qx + qy * qy;
           if (e2 < 170 && e2 > 0.01) { ax += qx / e2 * 60; ay += qy / e2 * 60; }
         }
@@ -222,11 +223,12 @@
       }
     }
     function dra() {
-      var T = vald ? teamAv[vald] : null, mitt = valdP || T;
+      var T = vald ? teamAv[vald] : null, mitt = valdP || T, ett = [];
       folk.forEach(function (f) { f.G = null; f.nara = false; });
-      if (valdP && valdP.par) { valdP.par.forEach(function (q) { var o = andra(q, valdP); o.G = valdP; o.nara = true; }); valdP.vidG = Math.max(1, Math.min(2.3, Math.sqrt(valdP.par.length / 10))); }
-      if (T) folk.forEach(function (f) { if (f.T !== T && f.A !== T && f.par && f.par.some(function (q) { return andra(q, f).T === T; })) { f.G = T; f.nara = true; } });
-      if (mitt) folk.forEach(function (f) { if (!f.G && f !== mitt && f.A !== mitt) f.G = mitt; });
+      if (valdP && valdP.par) valdP.par.forEach(function (q) { var o = andra(q, valdP); o.G = valdP; o.nara = true; ett.push(o); });
+      if (T) folk.forEach(function (f) { if (f.T !== T && f.A !== T && f.par && f.par.some(function (q) { return andra(q, f).T === T; })) { f.G = T; f.nara = true; ett.push(f); } });
+      /* två steg bort: de som har samtal med någon som har samtal med den valda */
+      if (mitt) ett.forEach(function (f) { (f.par || []).forEach(function (q) { var o = andra(q, f); if (!o.G && o !== mitt && o.T !== mitt && o.A !== mitt) o.G = mitt; }); });
       if (paus) { for (var n = 0; n < 260; n++) svarm(0.03); projicera(); }
     }
     var fall = null, fallOm = 5; /* stjärnfall: ett i taget, med några sekunders mellanrum */
