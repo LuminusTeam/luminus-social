@@ -86,7 +86,7 @@
         var u = Math.abs(c[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], d = u[0] * c[0] + u[1] * c[1] + u[2] * c[2];
         u = [u[0] - c[0] * d, u[1] - c[1] * d, u[2] - c[2] * d]; var ul = Math.hypot(u[0], u[1], u[2]); u = [u[0] / ul, u[1] / ul, u[2] / ul];
         var v = [c[1] * u[2] - c[2] * u[1], c[2] * u[0] - c[0] * u[2], c[0] * u[1] - c[1] * u[0]];
-        m.forEach(function (n, i) { var w = 0.1 + 0.042 * Math.sqrt(i), f = i * 2.39996, sx = Math.sin(w) * Math.cos(f), sy = Math.sin(w) * Math.sin(f), cw = Math.cos(w);
+        m.forEach(function (n, i) { var w = 0.11 + 0.054 * Math.sqrt(i), f = i * 2.39996, sx = Math.sin(w) * Math.cos(f), sy = Math.sin(w) * Math.sin(f), cw = Math.cos(w);
           n.p = [c[0] * cw + u[0] * sx + v[0] * sy, c[1] * cw + u[1] * sx + v[1] * sy, c[2] * cw + u[2] * sx + v[2] * sy]; });
       });
     })();
@@ -177,7 +177,7 @@
         if (a < 0.02 || q[0] < -r || q[0] > W + r || q[1] < -r || q[1] > H + r) continue;
         if (n.pr && !n.s && !ansikte(j)) { /* en punkt i teamets färg; ansiktet visas först när noden väljs */
           ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill();
-          ctx.strokeStyle = rgba(INK, a * 0.55); ctx.lineWidth = 1; ctx.stroke();
+          ctx.strokeStyle = rgba(INK, a * 0.9); ctx.lineWidth = 1.5; ctx.stroke(); /* ljus kant, så att också de mörka teamfärgerna syns */
         } else if (n.pr && !n.s) {
           ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.arc(q[0], q[1], r + 2, 0, 6.2832); ctx.fill();
           if (arkOk) { ctx.globalAlpha = a; ctx.fillStyle = BG; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill(); ctx.drawImage(ark, (n.a % D.ark.k) * D.ark.s, ((n.a / D.ark.k) | 0) * D.ark.s, D.ark.s, D.ark.s, q[0] - r, q[1] - r, r * 2, r * 2); ctx.globalAlpha = 1; }
@@ -317,7 +317,7 @@
     hint.textContent = L.hint(!!window.matchMedia && matchMedia('(pointer: coarse)').matches); pane.innerHTML = start();
 
     /* ---------- händelser ---------- */
-    function pick(x, y) { var P = cv._P, best = -1, bd = 1e9; if (!P) return -1; for (var j = 0; j < N.length; j++) { var q = P[j]; if (q[3] < -0.02 || (nf[j] < 0.4 && !(akt[j] && (sel >= 0 || filt))) || (sel >= 0 && !akt[j] && nf[j] < 0.4)) continue; var d = Math.hypot(q[0] - x, q[1] - y), r = rad(N[j], q, j), v = d - r * 0.6 - (akt[j] ? 3 : 0); if (d < Math.max(r + 5, 20) && v < bd) { bd = v; best = j; } } return best; }
+    function pick(x, y) { var P = cv._P, best = -1, bd = 1e9; if (!P) return -1; for (var j = 0; j < N.length; j++) { var q = P[j]; if (q[3] < -0.02 || (nf[j] < 0.4 && !(akt[j] && (sel >= 0 || filt))) || (sel >= 0 && !akt[j] && nf[j] < 0.4)) continue; var d = Math.hypot(q[0] - x, q[1] - y), r = rad(N[j], q, j), v = d - r * 0.6 - (akt[j] ? 3 : 0) + (1 - Math.min(1, Math.max(0, q[3]))) * 8; /* en nod i klotets kant ska inte ta klicket från en som ligger framför */ if (d < Math.max(r + 5, 20) && v < bd) { bd = v; best = j; } } return best; }
     var drag = null, pt2 = {}, pinch = null, tap = { i: -1, t: 0 };
     function np() { return Object.keys(pt2).length; }
     function pd() { var a = Object.keys(pt2).map(function (q) { return pt2[q]; }); return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); }
