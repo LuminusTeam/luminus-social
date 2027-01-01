@@ -4,7 +4,7 @@
 // (motor_ingang_ok). Funktionen läggs ut med verify_jwt = false, eftersom nyckeln prövas här.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, modeller, sidtext } from "./logik.js";
+import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, modeller, sidtext, beslutUr } from "./logik.js";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const iso = (t = Date.now()) => new Date(t).toISOString();
@@ -131,14 +131,14 @@ async function tur(msg: any, inst: Record<string, unknown>) {
       const apiKey = Deno.env.get("ANTHROPIC_API_KEY") ?? Deno.env.get("ANTHROPIC_KEY") ?? Deno.env.get("CLAUDE_API_KEY");
       if (!apiKey) throw new Error("nyckel till modellen saknas");
       const r = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST", signal: AbortSignal.timeout(60000),
+        method: "POST", signal: AbortSignal.timeout(110000),
         headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
         body: JSON.stringify({ model: modell, max_tokens: MAX_UT, system: ctx.system, tools: [VERKTYG], tool_choice: { type: "auto" }, messages: [{ role: "user", content: ctx.user }] }),
       });
       if (!r.ok) throw new Error(`modellen svarade ${r.status}: ${(await r.text()).slice(0, 300)}`);
       const out = await r.json();
       await satt({ modell, kostnad_usd: kostnad(out.usage, modell) });
-      beslut = (out.content ?? []).find((c: any) => c.type === "tool_use")?.input;
+      beslut = beslutUr(out);
     }
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
       pagaendeKort: ctx.kort.filter((x: any) => x.status === "pagar").length });
