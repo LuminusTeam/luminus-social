@@ -184,7 +184,7 @@
     "Myceliet",
     "Barken"
    ],
-   "element": "Luft"
+   "element": "Vatten"
   },
   {
    "id": "marisol-quispe",
@@ -1011,6 +1011,34 @@
     "Frukten"
    ],
    "element": "Eld"
+  },
+  {
+   "id": "liv-noren",
+   "name": "Liv Norén",
+   "role": "Stabschef för Säkerhetsstaben · kontinuitet och återhämtning",
+   "teams": [
+    "Etern"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "samira-haddad",
+   "name": "Samira Haddad",
+   "role": "Oberoende granskare av AI-system och beslut",
+   "teams": [
+    "Källan"
+   ],
+   "element": "Jord"
+  },
+  {
+   "id": "ingrid-solheim",
+   "name": "Ingrid Solheim",
+   "role": "Manusförfattare",
+   "teams": [
+    "Blomman",
+    "Pollen"
+   ],
+   "element": "Luft"
   }
  ]
 }

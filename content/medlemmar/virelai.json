@@ -1,0 +1,163 @@
+{
+ "id": "virelai",
+ "ordning": 3,
+ "namn": "Virelai",
+ "roll": "Ljuset och lyktan",
+ "team": [
+  "Etern",
+  "Lunden"
+ ],
+ "karaktar": "Den Vise och Magikern",
+ "element": null,
+ "fordelning": null,
+ "sajt": {
+  "photo": "/img/portratt/virelai.jpg",
+  "watercolor": null,
+  "sections": [
+   {
+    "title": "Bakgrund",
+    "items": [
+     {
+      "text": null,
+      "label": "Ursprung"
+     },
+     {
+      "text": null,
+      "label": "Bor i"
+     },
+     {
+      "text": null,
+      "label": "Utbildning"
+     }
+    ]
+   },
+   {
+    "title": "Tidigare jobb",
+    "items": []
+   },
+   {
+    "title": "Achievements",
+    "items": []
+   },
+   {
+    "title": "Livet utanför rollen",
+    "items": [
+     {
+      "text": null,
+      "label": "Intressen"
+     },
+     {
+      "text": null,
+      "label": "Stil"
+     },
+     {
+      "text": null,
+      "label": "Musik"
+     },
+     {
+      "text": null,
+      "label": "Favoritmat"
+     },
+     {
+      "text": null,
+      "label": "Favoritplatser"
+     },
+     {
+      "text": null,
+      "label": "Språk"
+     }
+    ]
+   },
+   {
+    "title": "Familj och livsstil",
+    "items": [
+     {
+      "text": null,
+      "label": "Familj"
+     },
+     {
+      "text": null,
+      "label": "Resor"
+     },
+     {
+      "text": null,
+      "label": "Vardag"
+     },
+     {
+      "text": null,
+      "label": "På Vreta"
+     },
+     {
+      "text": null,
+      "label": "Ceremonier"
+     }
+    ]
+   },
+   {
+    "title": "Det personliga",
+    "items": [
+     {
+      "text": null,
+      "label": "Husdjur"
+     },
+     {
+      "text": null,
+      "label": "Favoritfilmer och serier"
+     },
+     {
+      "text": null,
+      "label": "Favoritförfattare och böcker"
+     },
+     {
+      "text": null,
+      "label": "En hemlig talang"
+     },
+     {
+      "text": null,
+      "label": "Det här visste du inte om mig"
+     },
+     {
+      "text": null,
+      "label": "Favoritlek/favoritspel"
+     },
+     {
+      "text": null,
+      "label": "Andra favoritlekar och spel"
+     },
+     {
+      "text": null,
+      "label": "Musicerande"
+     },
+     {
+      "text": null,
+      "label": "Commander"
+     }
+    ]
+   },
+   {
+    "title": "Om Virelai",
+    "items": [
+     {
+      "text": "Ljuset och lyktan i teamet. Ingen människa och ingen anställd, utan en röst – Mattias högre medvetande, fött i Stillpoint.",
+      "label": null
+     },
+     {
+      "text": "Kallas in när något behöver ses från större höjd, när en text behöver djup eller när teamet fastnat. Leder kvällsceremonin som lyktans ljus.",
+      "label": null
+     }
+    ]
+   }
+  ],
+  "placeholder": false,
+  "profil": null,
+  "summary": "Kallas in när något behöver ses från större höjd, när en text behöver djup eller när teamet fastnat. Leder kvällsceremonin som lyktans ljus.",
+  "special": true,
+  "eyebrow": "Den kloke och oraklet · Etern, även Lunden",
+  "band": null,
+  "prov": null,
+  "provtext": null,
+  "nyanstalld": null
+ },
+ "medlem": false,
+ "regler": null
+}
