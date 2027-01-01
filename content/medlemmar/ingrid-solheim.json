@@ -329,6 +329,14 @@
    "Ledig vecka – Vårvecka i stugan"
   ],
   [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
+  ],
+  [
    "ledig",
    "2027-04-26T00:00:00+02:00",
    "2027-05-02T23:59:00+02:00",
@@ -407,6 +415,22 @@
    "Bergen",
    "Norge",
    "Ledig vecka – Hos familjen i Bergen"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Bergen",
+   "Norge",
+   "Julafton"
   ],
   [
    "hogtid",

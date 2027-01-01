@@ -326,6 +326,14 @@
    "Ledig vecka – Hos familjen i Malmö"
   ],
   [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
+  ],
+  [
    "ledig",
    "2027-04-05T00:00:00+02:00",
    "2027-04-11T23:59:00+02:00",
@@ -404,6 +412,22 @@
    "Dalarna",
    "Sverige",
    "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Malmö",
+   "Sverige",
+   "Julafton"
   ],
   [
    "hogtid",

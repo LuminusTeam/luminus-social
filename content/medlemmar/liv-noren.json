@@ -327,6 +327,14 @@
    "Ledig vecka – Hos familjen i Falun"
   ],
   [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Västerås",
+   "Sverige",
+   "Påsk"
+  ],
+  [
    "ledig",
    "2027-04-26T00:00:00+02:00",
    "2027-05-02T23:59:00+02:00",
@@ -405,6 +413,22 @@
    "Roslagen",
    "Sverige",
    "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Falun",
+   "Sverige",
+   "Julafton"
   ],
   [
    "hogtid",
