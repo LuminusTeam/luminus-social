@@ -4,7 +4,7 @@
 // (motor_ingang_ok). Funktionen läggs ut med verify_jwt = false, eftersom nyckeln prövas här.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, modeller } from "./logik.js";
+import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, modeller, sidtext, beslutUr } from "./logik.js";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const iso = (t = Date.now()) => new Date(t).toISOString();
@@ -18,14 +18,16 @@ async function kor<T = any>(q: PromiseLike<{ data: T; error: any }>): Promise<T>
 }
 const lagg = (tabell: string, rad: any, onConflict: string) => kor(sb.from(tabell).upsert(rad, { onConflict, ignoreDuplicates: true }));
 
-async function sidfot(medlem: string): Promise<string> {
+async function sajt(vag: string): Promise<string> {
   try {
-    const r = await fetch(`https://vretacollective.com/sidfot/${medlem}`, { signal: AbortSignal.timeout(5000) });
-    if (!r.ok) return "";
-    const h = await r.text();
-    const a = h.indexOf("<table"), b = h.lastIndexOf("</table>");
-    return a >= 0 && b > a ? h.slice(a, b + 8) : "";
+    const r = await fetch(`https://vretacollective.com/${vag}`, { signal: AbortSignal.timeout(5000) });
+    return r.ok ? await r.text() : "";
   } catch { return ""; }
+}
+async function sidfot(medlem: string): Promise<string> {
+  const h = await sajt(`sidfot/${medlem}`);
+  const a = h.indexOf("<table"), b = h.lastIndexOf("</table>");
+  return a >= 0 && b > a ? h.slice(a, b + 8) : "";
 }
 
 // Varje handling har ett fast id ur händelsen och ordningen, så att ett nytt försök inte gör samma sak två gånger.
@@ -69,7 +71,7 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
   if (h.typ === "vackarklocka") {
     const finns: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("tid", h.tid).eq("arende", h.arende).limit(1));
     const vantar: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").limit(3));
-    if (!finns.length && vantar.length >= 3) throw new Error("väckarklocka: tre väntar redan");
+    if (!finns.length && vantar.length >= 3) return "väckarklocka hoppad: tre väntar redan";
     if (!finns.length) await kor(sb.from("motor_vackarklockor").insert({ medlem, tid: h.tid, arende: h.arende, koppling: handelse.kalla ?? {} }));
     return "väckarklocka";
   }
@@ -87,7 +89,7 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any) {
     const mejl: any = await kor(sb.from("motor_mejl").select("amne, text, motpart, skapad").eq("id", k.id).eq("medlem", medlem).single());
     const trad: any = await kor(sb.from("motor_mejl").select("riktning, text, skapad").eq("medlem", medlem).eq("motpart", mejl.motpart)
       .lt("skapad", mejl.skapad).in("status", ["mottaget", "skickat"]).order("skapad", { ascending: false }).limit(4));
-    return { ...byggMejl({ profil, mejl, trad: trad.reverse() }), kort: [], minnen: [] };
+    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)) }), kort: [], minnen: [] };
   }
   const kortRader: any = await kor(sb.from("docs").select("id, data").eq("collection", "kanban").eq("data->>agare", medlem).neq("data->>status", "klar").limit(20));
   const kort = kortRader.map((x: any) => ({ id: x.id, titel: x.data?.titel, status: x.data?.status, forfaller: x.data?.forfaller }));
@@ -129,14 +131,14 @@ async function tur(msg: any, inst: Record<string, unknown>) {
       const apiKey = Deno.env.get("ANTHROPIC_API_KEY") ?? Deno.env.get("ANTHROPIC_KEY") ?? Deno.env.get("CLAUDE_API_KEY");
       if (!apiKey) throw new Error("nyckel till modellen saknas");
       const r = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST", signal: AbortSignal.timeout(60000),
+        method: "POST", signal: AbortSignal.timeout(110000),
         headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model: modell, max_tokens: MAX_UT, system: ctx.system, tools: [VERKTYG], tool_choice: { type: "tool", name: "tur" }, messages: [{ role: "user", content: ctx.user }] }),
+        body: JSON.stringify({ model: modell, max_tokens: MAX_UT, system: ctx.system, tools: [VERKTYG], tool_choice: { type: "auto" }, messages: [{ role: "user", content: ctx.user }] }),
       });
-      if (!r.ok) throw new Error(`modellen svarade ${r.status}`);
+      if (!r.ok) throw new Error(`modellen svarade ${r.status}: ${(await r.text()).slice(0, 300)}`);
       const out = await r.json();
       await satt({ modell, kostnad_usd: kostnad(out.usage, modell) });
-      beslut = (out.content ?? []).find((c: any) => c.type === "tool_use")?.input;
+      beslut = beslutUr(out);
     }
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
       pagaendeKort: ctx.kort.filter((x: any) => x.status === "pagar").length });
