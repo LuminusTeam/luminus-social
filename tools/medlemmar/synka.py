@@ -86,15 +86,16 @@ def bakgrund(o):
     sek = {x['title']: x['items'] for x in (o.get('sajt') or {}).get('sections') or []}
     b = {i.get('label'): i['text'] for i in sek.get('Bakgrund', [])}
     delar = []
+    mening = lambda s: s.strip().rstrip('.') + '.'
     if b.get('Ursprung'):
-        delar.append('Ursprung: ' + b['Ursprung'] + '.')
+        delar.append(mening('Ursprung: ' + b['Ursprung']))
     if b.get('Bor i'):
-        delar.append('Bor i ' + b['Bor i'] + '.')
+        delar.append(mening('Bor i ' + b['Bor i']))
     if b.get('Utbildning'):
-        delar.append('Utbildning: ' + b['Utbildning'] + '.')
-    jobb = [i['text'] for i in sek.get('Tidigare jobb', [])]
+        delar.append(mening('Utbildning: ' + b['Utbildning']))
+    jobb = [i['text'].strip().rstrip('.') for i in sek.get('Tidigare jobb', [])]
     if jobb:
-        delar.append('Tidigare jobb: ' + '; '.join(jobb) + '.')
+        delar.append(mening('Tidigare jobb: ' + '; '.join(jobb)))
     return ' '.join(delar)
 
 
@@ -124,9 +125,15 @@ def sql():
         i = o['id'].replace("'", "''")
         rader.append(f"('{i}','{data}'::jsonb)")
     v = ',\n'.join(rader)
-    return (
+    mall = _MALL
+    if re.search(r'\b(delete|drop|truncate)\b', mall, re.I):
+        raise SystemExit('SQL-mallen innehåller en radering. Avbryter.')
+    return mall.replace('{VALUES}', v)
+
+
+_MALL = (
         "-- Genererat av tools/medlemmar/synka.py --sql. Källa: content/medlemmar/.\n"
-        f"with kalla(id, data) as (values\n{v})\n"
+        "with kalla(id, data) as (values\n{VALUES})\n"
         ", p as (insert into public.docs (collection, id, data, owner)\n"
         "  select 'profilregler', id, data, null from kalla\n"
         "  on conflict (collection, id) do update set data = excluded.data\n"

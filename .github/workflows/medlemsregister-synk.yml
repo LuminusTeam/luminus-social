@@ -1,0 +1,41 @@
+# Synkar Supabase (profilreglerna, kalendrarna och just nu) från medlemsregistret i content/medlemmar/
+# varje gång registret ändras på main. Beslut av Mattias 2027-01-01: en källa, aldrig missmatch.
+# Kräver hemligheten SUPABASE_DB_URL (Supabase → Connect → Session pooler, med lösenordet ifyllt).
+# SQL:en raderar aldrig något: den uppdaterar och lägger till, och en andra körning ändrar inget.
+# Direction, Ideas, text and design by MS, editing and generation by AI
+name: Medlemsregister till Supabase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/medlemmar/**'
+      - 'tools/medlemmar/**'
+      - '.github/workflows/medlemsregister-synk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medlemsregister-synk
+  cancel-in-progress: false
+
+jobs:
+  synk:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kontrollera registret
+        run: python3 tools/medlemmar/synka.py --kontroll
+      - name: Bygg SQL
+        run: python3 tools/medlemmar/synka.py --sql > synk.sql
+      - name: Installera psql
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Synka Supabase
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo "Hemligheten SUPABASE_DB_URL saknas. Se content/medlemmar/README.md."; exit 1; fi
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f synk.sql
