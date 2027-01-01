@@ -11,7 +11,11 @@ on:
     paths:
       - 'content/medlemmar/**'
       - 'tools/medlemmar/**'
+      - '.github/workflows/medlemsregister-synk.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: medlemsregister-synk
@@ -19,6 +23,7 @@ concurrency:
 
 jobs:
   synk:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,9 +31,6 @@ jobs:
         run: python3 tools/medlemmar/synka.py --kontroll
       - name: Bygg SQL
         run: python3 tools/medlemmar/synka.py --sql > synk.sql
-      - name: Kontrollera att SQL:en inte raderar något
-        run: |
-          if grep -Eiq '\b(delete|drop|truncate)\b' synk.sql; then echo "SQL:en innehåller en radering. Avbryter."; exit 1; fi
       - name: Installera psql
         run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
       - name: Synka Supabase

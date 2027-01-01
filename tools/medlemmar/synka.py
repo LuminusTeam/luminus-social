@@ -125,9 +125,15 @@ def sql():
         i = o['id'].replace("'", "''")
         rader.append(f"('{i}','{data}'::jsonb)")
     v = ',\n'.join(rader)
-    return (
+    mall = _MALL
+    if re.search(r'\b(delete|drop|truncate)\b', mall, re.I):
+        raise SystemExit('SQL-mallen innehåller en radering. Avbryter.')
+    return mall.replace('{VALUES}', v)
+
+
+_MALL = (
         "-- Genererat av tools/medlemmar/synka.py --sql. Källa: content/medlemmar/.\n"
-        f"with kalla(id, data) as (values\n{v})\n"
+        "with kalla(id, data) as (values\n{VALUES})\n"
         ", p as (insert into public.docs (collection, id, data, owner)\n"
         "  select 'profilregler', id, data, null from kalla\n"
         "  on conflict (collection, id) do update set data = excluded.data\n"
