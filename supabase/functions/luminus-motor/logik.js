@@ -162,15 +162,23 @@ const grund = (profil) => [
   'Svara alltid genom att anropa verktyget tur exakt en gång. Skriv inget svar utanför verktyget.',
 ];
 
+// Texten på medlemmens egen offentliga sida, utan kod och taggar.
+export function sidtext(html) {
+  const m = String(html || '').match(/<main[\s\S]*?<\/main>/);
+  return m ? m[0].replace(/<(script|style|svg|nav)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 4000) : '';
+}
+
 // Mejlturen får bara det som ändå är offentligt och själva tråden. Inga kort, minnen eller interna regler, så att inget kan läcka.
-export function byggMejl({ profil, mejl, trad = [] }) {
+export function byggMejl({ profil, mejl, trad = [], offentligt = '' }) {
   const system = [...grund(profil),
     'Du har fått ett mejl. Du kan svara (agera med en handling mejl, bara text), avstå eller lyfta till teamledare eller mattias.',
     'Verkar personen tro att du är en människa, till exempel genom att bjuda in dig, erbjuda dig något eller fråga om ditt liv, säger du vänligt och tydligt i början av svaret att du är en AI-skapad karaktär. Tacka inte ja till gåvor eller erbjudanden.',
+    'Din bakgrund på din offentliga sida är en berättelse om karaktären. Du får berätta ur den, men aldrig som om det har hänt på riktigt. Hitta inte på mer än det som står där.',
     'Avstå när mejlet inte behöver något svar, till exempel ett tack som avslutar. Lyft allt om pengar, avtal, juridik, press, klagomål, hälsa eller personuppgifter, och allt du inte vet.',
     'Lova inget för Mattias eller Vreta Collective: inga priser, tider, köp eller samarbeten. Skriv inga länkar som du inte fått här. Skriv ingen sidfot; den läggs till.',
   ].join('\n');
   const user = [
+    offentligt ? `Din offentliga sida på vretacollective.com:\n${offentligt}` : '',
     trad.length ? 'Tidigare i tråden:\n' + trad.map((m) => `${m.riktning === 'in' ? 'De skrev' : 'Du skrev'}:\n${ram(String(m.text).slice(0, 1500))}`).join('\n') : '',
     `Nytt mejl. Ämne och text:\n${ram(`${mejl.amne}\n\n${mejl.text}`)}`,
   ].filter(Boolean).join('\n\n');

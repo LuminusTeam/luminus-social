@@ -4,7 +4,7 @@
 // (motor_ingang_ok). Funktionen läggs ut med verify_jwt = false, eftersom nyckeln prövas här.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, modeller } from "./logik.js";
+import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, modeller, sidtext } from "./logik.js";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const iso = (t = Date.now()) => new Date(t).toISOString();
@@ -18,14 +18,16 @@ async function kor<T = any>(q: PromiseLike<{ data: T; error: any }>): Promise<T>
 }
 const lagg = (tabell: string, rad: any, onConflict: string) => kor(sb.from(tabell).upsert(rad, { onConflict, ignoreDuplicates: true }));
 
-async function sidfot(medlem: string): Promise<string> {
+async function sajt(vag: string): Promise<string> {
   try {
-    const r = await fetch(`https://vretacollective.com/sidfot/${medlem}`, { signal: AbortSignal.timeout(5000) });
-    if (!r.ok) return "";
-    const h = await r.text();
-    const a = h.indexOf("<table"), b = h.lastIndexOf("</table>");
-    return a >= 0 && b > a ? h.slice(a, b + 8) : "";
+    const r = await fetch(`https://vretacollective.com/${vag}`, { signal: AbortSignal.timeout(5000) });
+    return r.ok ? await r.text() : "";
   } catch { return ""; }
+}
+async function sidfot(medlem: string): Promise<string> {
+  const h = await sajt(`sidfot/${medlem}`);
+  const a = h.indexOf("<table"), b = h.lastIndexOf("</table>");
+  return a >= 0 && b > a ? h.slice(a, b + 8) : "";
 }
 
 // Varje handling har ett fast id ur händelsen och ordningen, så att ett nytt försök inte gör samma sak två gånger.
@@ -87,7 +89,7 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any) {
     const mejl: any = await kor(sb.from("motor_mejl").select("amne, text, motpart, skapad").eq("id", k.id).eq("medlem", medlem).single());
     const trad: any = await kor(sb.from("motor_mejl").select("riktning, text, skapad").eq("medlem", medlem).eq("motpart", mejl.motpart)
       .lt("skapad", mejl.skapad).in("status", ["mottaget", "skickat"]).order("skapad", { ascending: false }).limit(4));
-    return { ...byggMejl({ profil, mejl, trad: trad.reverse() }), kort: [], minnen: [] };
+    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)) }), kort: [], minnen: [] };
   }
   const kortRader: any = await kor(sb.from("docs").select("id, data").eq("collection", "kanban").eq("data->>agare", medlem).neq("data->>status", "klar").limit(20));
   const kort = kortRader.map((x: any) => ({ id: x.id, titel: x.data?.titel, status: x.data?.status, forfaller: x.data?.forfaller }));
