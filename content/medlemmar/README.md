@@ -13,7 +13,7 @@ python3 tools/medlemmar/synka.py --komplett   # fält som saknas
 
 Provet `tests/medlemsregister.test.cjs` stoppar bygget om sajten skiljer sig från registret.
 
-Databasen synkas av sig själv: GitHub-flödet `.github/workflows/medlemsregister-synk.yml` kör `synka.py --sql` mot Supabase varje gång registret ändras på main. Det kräver hemligheten `SUPABASE_DB_URL` i repots inställningar (Settings → Secrets and variables → Actions). SQL:en raderar aldrig något.
+Databasen synkas efter varje sammanslagning som ändrar registret: agenten exporterar profilreglerna, kör `synka.py --sql-andringar <export.json>` och kör den SQL:en mot Supabase, och kontrollerar sedan med `--jamfor` att inget skiljer sig. GitHub-flödet `.github/workflows/medlemsregister-synk.yml` ger samma resultat av sig självt (det skriver hela posten) om hemligheten `SUPABASE_DB_URL` någon gång läggs in; utan den hoppar det över synken. SQL:en raderar aldrig någon rad.
 
 ## Fälten
 
@@ -25,7 +25,7 @@ Databasen synkas av sig själv: GitHub-flödet `.github/workflows/medlemsregiste
 | `sajt` | Det som bara visas på sajten: foto, avsnitten i profilen, rådgivare (`profil.nasta`) |
 | `regler` | Det som bara finns i profilreglerna: rangordning, skuggor, spegel, arketyper, gåva, bevaka |
 
-Bakgrunden och spegeln i teamet i profilreglerna räknas fram ur filerna och lagras inte två gånger.
+Spegeln i teamet räknas fram ur filerna. Bakgrunden står bara på sajten, och databasen får ingen kopia av den.
 
 Alla medarbetare är AI-skapade karaktärer utom Mattias Seger. Inga uppgifter om pilotdeltagare eller kunder läggs här.
 
