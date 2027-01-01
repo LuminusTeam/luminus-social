@@ -86,15 +86,16 @@ def bakgrund(o):
     sek = {x['title']: x['items'] for x in (o.get('sajt') or {}).get('sections') or []}
     b = {i.get('label'): i['text'] for i in sek.get('Bakgrund', [])}
     delar = []
+    mening = lambda s: s.strip().rstrip('.') + '.'
     if b.get('Ursprung'):
-        delar.append('Ursprung: ' + b['Ursprung'] + '.')
+        delar.append(mening('Ursprung: ' + b['Ursprung']))
     if b.get('Bor i'):
-        delar.append('Bor i ' + b['Bor i'] + '.')
+        delar.append(mening('Bor i ' + b['Bor i']))
     if b.get('Utbildning'):
-        delar.append('Utbildning: ' + b['Utbildning'] + '.')
-    jobb = [i['text'] for i in sek.get('Tidigare jobb', [])]
+        delar.append(mening('Utbildning: ' + b['Utbildning']))
+    jobb = [i['text'].strip().rstrip('.') for i in sek.get('Tidigare jobb', [])]
     if jobb:
-        delar.append('Tidigare jobb: ' + '; '.join(jobb) + '.')
+        delar.append(mening('Tidigare jobb: ' + '; '.join(jobb)))
     return ' '.join(delar)
 
 

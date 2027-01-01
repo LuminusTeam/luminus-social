@@ -13,6 +13,8 @@ python3 tools/medlemmar/synka.py --komplett   # fält som saknas
 
 Provet `tests/medlemsregister.test.cjs` stoppar bygget om sajten skiljer sig från registret.
 
+Databasen synkas av sig själv: GitHub-flödet `.github/workflows/medlemsregister-synk.yml` kör `synka.py --sql` mot Supabase varje gång registret ändras på main. Det kräver hemligheten `SUPABASE_DB_URL` i repots inställningar (Settings → Secrets and variables → Actions). SQL:en raderar aldrig något.
+
 ## Fälten
 
 | Fält | Vad |
