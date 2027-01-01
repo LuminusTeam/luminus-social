@@ -329,7 +329,13 @@
   "Se relationerna": "See the relations",
   "Vreta Collective – kollektivet på Vreta i Uppland": "Vreta Collective – the collective at Vreta in Uppland, Sweden",
   "Teamets egen sida": "The team's own page",
-  "Profilens egen sida": "The profile's own page"
+  "Profilens egen sida": "The profile's own page",
+  "Den här veckan": "This week",
+  "Veckan före": "Previous week",
+  "Veckan efter": "Next week",
+  "Inget i kalendern den här veckan.": "Nothing in the calendar this week.",
+  "Här går det att bläddra fyra veckor bakåt.": "You can browse four weeks back here.",
+  "Bläddra bland veckor": "Browse weeks"
  },
  "monster": [
   [
@@ -731,6 +737,10 @@
   [
    "^Arbetsprov av (.+?): (.*)$",
    "Work sample by $1: $2"
+  ],
+  [
+   "^Vecka (\\d+) · (.+)$",
+   "Week $1 · $2"
   ]
  ]
 }
