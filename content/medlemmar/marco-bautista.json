@@ -343,5 +343,123 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Gävle – Brynäs och Gavleån",
+   "Furuvik – havet en vinterdag",
+   "Vretas damm – dansen vid elden"
+  ],
+  "evenemang": [
+   "fordefestivalen",
+   "storsjoyran",
+   "ystad-jazz"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Gävle"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Fjällnora",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-15T00:00:00+01:00",
+   "2027-03-21T23:59:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-04-19T00:00:00+02:00",
+   "2027-04-25T23:59:00+02:00",
+   "Gävle",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Gävle"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Gävle",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-10T00:00:00+02:00",
+   "2027-05-16T23:59:00+02:00",
+   "Öland",
+   "Sverige",
+   "Ledig vecka – Cykelvecka"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Kroatien",
+   "Kroatien",
+   "Ledig vecka – Bilresa med vänner"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-08-09T00:00:00+02:00",
+   "2027-08-15T23:59:00+02:00",
+   "Göteborg",
+   "Sverige",
+   "Ledig vecka – Bilresa och festival"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Göteborg",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Gävle",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Gävle"
+  ],
+  [
+   "ledig",
+   "2027-10-04T00:00:00+02:00",
+   "2027-10-10T23:59:00+02:00",
+   "Upplandsleden",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

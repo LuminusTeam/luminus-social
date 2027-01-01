@@ -281,5 +281,131 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Biotopia i Uppsala",
+   "Linnéträdgården",
+   "Hjälstaviken"
+  ],
+  "evenemang": [
+   "bokmassan",
+   "osterlen-konstrunda",
+   "buchmesse"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Fjällnora",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-15T00:00:00+01:00",
+   "2027-03-21T23:59:00+01:00",
+   "Lund",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Lund"
+  ],
+  [
+   "ledig",
+   "2027-04-05T00:00:00+02:00",
+   "2027-04-11T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Tiveden",
+   "Sverige",
+   "Ledig vecka – Fältvecka bland mossor"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Färnebofjärden",
+   "Sverige",
+   "Ledig vecka – Kanotvecka"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Färnebofjärden",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-08-16T00:00:00+02:00",
+   "2027-08-22T23:59:00+02:00",
+   "Lund",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Lund"
+  ],
+  [
+   "ledig",
+   "2027-09-20T00:00:00+02:00",
+   "2027-09-26T23:59:00+02:00",
+   "Öland",
+   "Sverige",
+   "Ledig vecka – Fältvecka vid småvatten"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Tiveden",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

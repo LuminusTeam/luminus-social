@@ -285,5 +285,131 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Ulva kvarn",
+   "Walmstedtska gården",
+   "Österbybruk"
+  ],
+  "evenemang": [
+   "stockholm-design-week",
+   "salone",
+   "osterlen-konstrunda"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-22T00:00:00+01:00",
+   "2027-03-28T23:59:00+02:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Fès",
+   "Marocko",
+   "Ledig vecka – Hos släkten"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-31T00:00:00+02:00",
+   "2027-06-06T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-07T00:00:00+02:00",
+   "2027-06-13T23:59:00+02:00",
+   "Öregrund",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-08-30T00:00:00+02:00",
+   "2027-09-05T23:59:00+02:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "ledig",
+   "2027-09-27T00:00:00+02:00",
+   "2027-10-03T23:59:00+02:00",
+   "Skåne",
+   "Sverige",
+   "Ledig vecka – Höstcykling"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Lissabon",
+   "Portugal",
+   "Ledig vecka – Kamera och gamla fönster"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

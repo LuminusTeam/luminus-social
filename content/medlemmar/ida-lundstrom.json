@@ -349,5 +349,171 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Hammarskog",
+   "Wiks slott",
+   "Vaxholm"
+  ],
+  "evenemang": [
+   "stockholm-design-week",
+   "osterlen-konstrunda",
+   "way-out-west"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-30T00:00:00+01:00",
+   "2026-12-06T23:59:00+01:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Svamp och stuga"
+  ],
+  [
+   "hogtid",
+   "2026-12-13T08:00:00+01:00",
+   "2026-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Västervik",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Västervik"
+  ],
+  [
+   "hogtid",
+   "2026-12-24T08:00:00+01:00",
+   "2026-12-24T23:00:00+01:00",
+   "Västervik",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Hälsingland",
+   "Sverige",
+   "Ledig vecka – Stugvecka med bastu"
+  ],
+  [
+   "ledig",
+   "2027-02-15T00:00:00+01:00",
+   "2027-02-21T23:59:00+01:00",
+   "Idre",
+   "Sverige",
+   "Ledig vecka – Stugvecka vid fjället"
+  ],
+  [
+   "ledig",
+   "2027-03-22T00:00:00+01:00",
+   "2027-03-28T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vårvecka vid sjön"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-10T00:00:00+02:00",
+   "2027-05-16T23:59:00+02:00",
+   "Vaxholm",
+   "Sverige",
+   "Ledig vecka – Vecka vid Vaxholm"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Västervik",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Västervik"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Västervik",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Stockholms skärgård",
+   "Sverige",
+   "Ledig vecka – Segelbåt med vänner"
+  ],
+  [
+   "ledig",
+   "2027-08-02T00:00:00+02:00",
+   "2027-08-08T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-09-06T00:00:00+02:00",
+   "2027-09-12T23:59:00+02:00",
+   "Hammarskog",
+   "Sverige",
+   "Ledig vecka – Vecka vid Hammarskog"
+  ],
+  [
+   "ledig",
+   "2027-10-18T00:00:00+02:00",
+   "2027-10-24T23:59:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ]
+ ]
 }

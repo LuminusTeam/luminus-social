@@ -455,5 +455,155 @@
     "tillagd": "Mattias 2026-12-04: inspiratör för Blomman"
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Millesgården",
+   "Gustavsbergs porslinsfabrik",
+   "Moderna museet"
+  ],
+  "evenemang": [
+   "salone",
+   "way-out-west",
+   "flow"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-23T00:00:00+01:00",
+   "2026-11-29T23:59:00+01:00",
+   "Wien",
+   "Österrike",
+   "Ledig vecka – Höststad med museer"
+  ],
+  [
+   "ledig",
+   "2026-12-07T00:00:00+01:00",
+   "2026-12-13T23:59:00+01:00",
+   "Berlin",
+   "Tyskland",
+   "Ledig vecka – Storstadsvecka med jazz"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-04T00:00:00+01:00",
+   "2027-01-10T23:59:00+01:00",
+   "London",
+   "Storbritannien",
+   "Ledig vecka – Storstadsvecka med teater och museer"
+  ],
+  [
+   "ledig",
+   "2027-02-08T00:00:00+01:00",
+   "2027-02-14T23:59:00+01:00",
+   "Berlin",
+   "Tyskland",
+   "Ledig vecka – Storstadsvecka med jazz"
+  ],
+  [
+   "hogtid",
+   "2027-02-08T08:00:00+01:00",
+   "2027-02-08T23:00:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Ramadan inleds (fastan pågår till omkring 9 mars)"
+  ],
+  [
+   "ledig",
+   "2027-03-08T00:00:00+01:00",
+   "2027-03-14T23:59:00+01:00",
+   "Örebro",
+   "Somalia",
+   "Ledig vecka – Hos familjen i Örebro"
+  ],
+  [
+   "hogtid",
+   "2027-03-09T08:00:00+01:00",
+   "2027-03-11T23:00:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Eid al-Fitr (omkring)"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Amsterdam",
+   "Nederländerna",
+   "Ledig vecka – Storstadsvecka"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Paris",
+   "Frankrike",
+   "Ledig vecka – Storstadsvecka"
+  ],
+  [
+   "hogtid",
+   "2027-05-16T08:00:00+02:00",
+   "2027-05-18T23:00:00+02:00",
+   "Gävle",
+   "Sverige",
+   "Eid al-Adha (omkring)"
+  ],
+  [
+   "ledig",
+   "2027-06-07T00:00:00+02:00",
+   "2027-06-13T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "hogtid",
+   "2027-07-01T08:00:00+02:00",
+   "2027-07-01T23:00:00+02:00",
+   "Gävle",
+   "Sverige",
+   "Somaliska republikens dag"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Örebro",
+   "Somalia",
+   "Ledig vecka – Sommarvecka hos familjen i Örebro"
+  ],
+  [
+   "ledig",
+   "2027-08-23T00:00:00+02:00",
+   "2027-08-29T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-09-06T00:00:00+02:00",
+   "2027-09-12T23:59:00+02:00",
+   "Wien",
+   "Österrike",
+   "Ledig vecka – Höststad med museer"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Gävle",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ]
+ ]
 }

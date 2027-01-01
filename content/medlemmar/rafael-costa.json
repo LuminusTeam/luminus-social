@@ -349,5 +349,147 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Tyresta nationalpark",
+   "Söderfors vid Dalälven",
+   "Sigtuna"
+  ],
+  "evenemang": [
+   "flow",
+   "way-out-west",
+   "kelburn"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-23T00:00:00+01:00",
+   "2026-11-29T23:59:00+01:00",
+   "Vadstena och Vättern",
+   "Sverige",
+   "Ledig vecka – Höstcykling"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Vila Nova de Gaia",
+   "Portugal",
+   "Ledig vecka – Hos familjen i Vila Nova de Gaia"
+  ],
+  [
+   "hogtid",
+   "2026-12-24T08:00:00+01:00",
+   "2026-12-24T23:00:00+01:00",
+   "Vila Nova de Gaia",
+   "Portugal",
+   "Consoada"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-04T00:00:00+01:00",
+   "2027-01-10T23:59:00+01:00",
+   "Göteborg och Bohuslän",
+   "Sverige",
+   "Ledig vecka – Cykelvecka i vinterljus"
+  ],
+  [
+   "ledig",
+   "2027-02-08T00:00:00+01:00",
+   "2027-02-14T23:59:00+01:00",
+   "Södermanland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-15T00:00:00+01:00",
+   "2027-03-21T23:59:00+01:00",
+   "Skåne",
+   "Sverige",
+   "Ledig vecka – Cykelvecka längs kusten"
+  ],
+  [
+   "hogtid",
+   "2027-03-28T08:00:00+02:00",
+   "2027-03-28T23:00:00+02:00",
+   "Västerås",
+   "Sverige",
+   "Páscoa"
+  ],
+  [
+   "ledig",
+   "2027-04-19T00:00:00+02:00",
+   "2027-04-25T23:59:00+02:00",
+   "Själland",
+   "Danmark",
+   "Ledig vecka – Cykelvecka"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Skåne",
+   "Sverige",
+   "Ledig vecka – Cykelvecka längs kusten"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Vila Nova de Gaia",
+   "Portugal",
+   "Ledig vecka – Hos familjen i Vila Nova de Gaia"
+  ],
+  [
+   "hogtid",
+   "2027-06-23T08:00:00+02:00",
+   "2027-06-24T23:00:00+02:00",
+   "Vila Nova de Gaia",
+   "Portugal",
+   "São João"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Vila Nova de Gaia",
+   "Portugal",
+   "Ledig vecka – Sommarvecka hos familjen i Vila Nova de Gaia"
+  ],
+  [
+   "ledig",
+   "2027-08-23T00:00:00+02:00",
+   "2027-08-29T23:59:00+02:00",
+   "Mälaren runt",
+   "Sverige",
+   "Ledig vecka – Cykelvecka"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Vadstena och Vättern",
+   "Sverige",
+   "Ledig vecka – Höstcykling"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Västerås",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ]
+ ]
 }

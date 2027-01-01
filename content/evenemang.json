@@ -1,0 +1,187 @@
+{
+ "not": "Evenemangen återkommer varje år; längd och månad är ungefärliga och kan skifta mellan åren.",
+ "evenemang": {
+  "way-out-west": {
+   "namn": "Way Out West",
+   "ort": "Göteborg",
+   "manad": "augusti",
+   "dagar": 3,
+   "typ": "festival"
+  },
+  "sweden-rock": {
+   "namn": "Sweden Rock Festival",
+   "ort": "Sölvesborg",
+   "manad": "juni",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "storsjoyran": {
+   "namn": "Storsjöyran",
+   "ort": "Östersund",
+   "manad": "juli",
+   "dagar": 3,
+   "typ": "festival"
+  },
+  "urkult": {
+   "namn": "Urkult",
+   "ort": "Näsåker",
+   "manad": "augusti",
+   "dagar": 3,
+   "typ": "festival"
+  },
+  "falun-folk": {
+   "namn": "Falun Folk Music Festival",
+   "ort": "Falun",
+   "manad": "juli",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "bokmassan": {
+   "namn": "Bokmässan",
+   "ort": "Göteborg",
+   "manad": "september",
+   "dagar": 4,
+   "typ": "mässa"
+  },
+  "olands-skordefest": {
+   "namn": "Ölands skördefest",
+   "ort": "Öland",
+   "manad": "september",
+   "dagar": 4,
+   "typ": "marknad"
+  },
+  "jokkmokks-marknad": {
+   "namn": "Jokkmokks marknad",
+   "ort": "Jokkmokk",
+   "manad": "februari",
+   "dagar": 3,
+   "typ": "marknad"
+  },
+  "tonder": {
+   "namn": "Tønder Festival",
+   "ort": "Tønder",
+   "manad": "augusti",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "oya": {
+   "namn": "Øyafestivalen",
+   "ort": "Oslo",
+   "manad": "augusti",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "flow": {
+   "namn": "Flow Festival",
+   "ort": "Helsingfors",
+   "manad": "augusti",
+   "dagar": 3,
+   "typ": "festival"
+  },
+  "kaustinen": {
+   "namn": "Kaustinen Folk Music Festival",
+   "ort": "Kaustinen",
+   "manad": "juli",
+   "dagar": 6,
+   "typ": "festival"
+  },
+  "womad": {
+   "namn": "WOMAD",
+   "ort": "Charlton Park, England",
+   "manad": "juli",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "glastonbury": {
+   "namn": "Glastonbury Festival",
+   "ort": "Pilton, England",
+   "manad": "juni",
+   "dagar": 5,
+   "typ": "festival"
+  },
+  "salone": {
+   "namn": "Salone del Mobile",
+   "ort": "Milano",
+   "manad": "april",
+   "dagar": 6,
+   "typ": "mässa"
+  },
+  "ars-electronica": {
+   "namn": "Ars Electronica Festival",
+   "ort": "Linz",
+   "manad": "september",
+   "dagar": 5,
+   "typ": "festival"
+  },
+  "buchmesse": {
+   "namn": "Frankfurter Buchmesse",
+   "ort": "Frankfurt",
+   "manad": "oktober",
+   "dagar": 5,
+   "typ": "mässa"
+  },
+  "riddu-riddu": {
+   "namn": "Riddu Riđđu",
+   "ort": "Manndalen, Norge",
+   "manad": "juli",
+   "dagar": 4,
+   "typ": "festival"
+  },
+  "stockholm-design-week": {
+   "namn": "Stockholm Design Week",
+   "ort": "Stockholm",
+   "manad": "februari",
+   "dagar": 6,
+   "typ": "mässa"
+  },
+  "osterlen-konstrunda": {
+   "namn": "Österlens konstrunda",
+   "ort": "Österlen",
+   "manad": "påsk",
+   "dagar": 4,
+   "typ": "konstrunda"
+  },
+  "stockholm-pride": {
+   "namn": "Stockholm Pride",
+   "ort": "Stockholm",
+   "manad": "augusti",
+   "dagar": 6,
+   "typ": "festival"
+  },
+  "musikhjalpen": {
+   "namn": "Musikhjälpen",
+   "ort": "olika städer",
+   "manad": "december",
+   "dagar": 6,
+   "typ": "insamling"
+  },
+  "ystad-jazz": {
+   "namn": "Ystad Sweden Jazz Festival",
+   "ort": "Ystad",
+   "manad": "juli–augusti",
+   "dagar": 5,
+   "typ": "festival"
+  },
+  "lafolk": {
+   "namn": "LaFolk Festival",
+   "ort": "Vasa",
+   "manad": "augusti",
+   "dagar": 7,
+   "typ": "festival"
+  },
+  "fordefestivalen": {
+   "namn": "Førdefestivalen",
+   "ort": "Førde, Norge",
+   "manad": "juli",
+   "dagar": 5,
+   "typ": "festival"
+  },
+  "kelburn": {
+   "namn": "Kelburn Garden Party",
+   "ort": "Largs, Skottland",
+   "manad": "juli",
+   "dagar": 5,
+   "typ": "festival"
+  }
+ }
+}

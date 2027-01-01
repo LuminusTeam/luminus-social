@@ -351,5 +351,139 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Djurgården",
+   "Sigtuna",
+   "Uppsala domkyrka"
+  ],
+  "evenemang": [
+   "kaustinen",
+   "urkult",
+   "fordefestivalen"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-30T00:00:00+01:00",
+   "2026-12-06T23:59:00+01:00",
+   "Prag",
+   "Tjeckien",
+   "Ledig vecka – Höststad"
+  ],
+  [
+   "ledig",
+   "2026-12-14T00:00:00+01:00",
+   "2026-12-20T23:59:00+01:00",
+   "London",
+   "Storbritannien",
+   "Ledig vecka – Storstadsvecka med teater och museer"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "hogtid",
+   "2027-01-07T08:00:00+01:00",
+   "2027-01-07T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Koptisk jul"
+  ],
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Berlin",
+   "Tyskland",
+   "Ledig vecka – Storstadsvecka med jazz"
+  ],
+  [
+   "ledig",
+   "2027-02-15T00:00:00+01:00",
+   "2027-02-21T23:59:00+01:00",
+   "London",
+   "Storbritannien",
+   "Ledig vecka – Storstadsvecka med teater och museer"
+  ],
+  [
+   "ledig",
+   "2027-03-22T00:00:00+01:00",
+   "2027-03-28T23:59:00+02:00",
+   "Amsterdam",
+   "Nederländerna",
+   "Ledig vecka – Storstadsvecka"
+  ],
+  [
+   "ledig",
+   "2027-04-26T00:00:00+02:00",
+   "2027-05-02T23:59:00+02:00",
+   "Alexandria",
+   "Egypten",
+   "Ledig vecka – Hos familjen i Alexandria"
+  ],
+  [
+   "hogtid",
+   "2027-05-02T08:00:00+02:00",
+   "2027-05-03T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Koptisk påsk och Sham el-Nessim"
+  ],
+  [
+   "ledig",
+   "2027-05-10T00:00:00+02:00",
+   "2027-05-16T23:59:00+02:00",
+   "Amsterdam",
+   "Nederländerna",
+   "Ledig vecka – Storstadsvecka"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Köpenhamn",
+   "Danmark",
+   "Ledig vecka – Stadsvecka vid vattnet"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Alexandria",
+   "Egypten",
+   "Ledig vecka – Sommarvecka hos familjen i Alexandria"
+  ],
+  [
+   "ledig",
+   "2027-08-02T00:00:00+02:00",
+   "2027-08-08T23:59:00+02:00",
+   "Köpenhamn",
+   "Danmark",
+   "Ledig vecka – Stadsvecka vid vattnet"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Prag",
+   "Tjeckien",
+   "Ledig vecka – Höststad"
+  ],
+  [
+   "ledig",
+   "2027-10-18T00:00:00+02:00",
+   "2027-10-24T23:59:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ]
+ ]
 }

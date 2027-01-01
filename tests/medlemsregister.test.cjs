@@ -62,6 +62,12 @@ function kontroll(html, filer) {
     if (!f.length || f.some((i) => !i.namn || !i.land || !(i.domaner || []).length || !['verifierad', 'offentlig profil', 'att verifiera'].includes(i.status)
       || !(i.exempel || []).length || i.exempel.some((e) => !e.verk || !e.insikt || !e.bidrag))) fel.push(o.id + ': förebilden saknas eller är ofullständig');
   }
+  // Årskalendern och favoriterna (Mattias 2027-01-01, "Detta skall finnas för varje medlem"): alla har dem, och sajtens filer är byggda ur registret.
+  for (const o of alla.filter((x) => x.medlem)) {
+    const k = o.arskalender || [], v = o.favoriter || {};
+    if (k.length < 12 || k.some((e) => e.length !== 6 || !['ledig', 'hogtid'].includes(e[0]) || !(Date.parse(e[2]) > Date.parse(e[1])) || !e[3] || !e[4] || !e[5])) fel.push(o.id + ': årskalendern saknas eller är ofullständig');
+    if ((v.smultron || []).length !== 3 || (v.evenemang || []).length !== 3) fel.push(o.id + ': favoriterna saknas');
+  }
   const ordning = alla.map((o) => o.ordning);
   if (new Set(ordning).size !== ordning.length) fel.push('två filer har samma ordning');
   const paSajten = alla.filter((o) => o.sajt).sort((a, b) => a.ordning - b.ordning);
@@ -107,6 +113,8 @@ const fall = [
   ['icke-medlem med mejladress', html, filer.map(([n, x]) => { if (n !== 'virelai.json') return [n, x]; const o = JSON.parse(x); o.epost = 'virelai@vretacollective.com'; return [n, JSON.stringify(o)]; })],
   ['två med samma mejladress', html, filer.map(([n, x]) => { if (n !== 'leila-osman.json') return [n, x]; const o = JSON.parse(x); o.namn = 'Polly'; o.epost = 'polly@vretacollective.com'; return [n, JSON.stringify(o)]; })],
   ['medlem utan förebild', html, filer.map(([n, x]) => { if (n !== 'hedda-jonsson.json') return [n, x]; const o = JSON.parse(x); delete o.inspiration; return [n, JSON.stringify(o)]; })],
+  ['medlem utan årskalender', html, filer.map(([n, x]) => { if (n !== 'omar-haddadi.json') return [n, x]; const o = JSON.parse(x); delete o.arskalender; return [n, JSON.stringify(o)]; })],
+  ['medlem med två smultronställen', html, filer.map(([n, x]) => { if (n !== 'kelda.json') return [n, x]; const o = JSON.parse(x); o.favoriter.smultron.pop(); return [n, JSON.stringify(o)]; })],
   ['förebild utan exempel', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.inspiration.inspirationer[0].exempel = []; return [n, JSON.stringify(o)]; })],
   ['rådgivare som inte stämmer', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.radgivare = o.regler.radgivare.slice().reverse(); return [n, JSON.stringify(o)]; })],
 ];

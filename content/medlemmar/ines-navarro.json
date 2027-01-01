@@ -386,5 +386,163 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Enköping",
+   "Mälaren vid Ängsö",
+   "Sigtuna"
+  ],
+  "evenemang": [
+   "tonder",
+   "glastonbury",
+   "falun-folk"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-23T00:00:00+01:00",
+   "2026-11-29T23:59:00+01:00",
+   "Wien",
+   "Österrike",
+   "Ledig vecka – Höststad med museer"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Sevilla",
+   "Spanien",
+   "Ledig vecka – Hos familjen i Sevilla"
+  ],
+  [
+   "hogtid",
+   "2026-12-24T08:00:00+01:00",
+   "2026-12-24T23:00:00+01:00",
+   "Enköping",
+   "Sverige",
+   "Nochebuena"
+  ],
+  [
+   "hogtid",
+   "2026-12-25T08:00:00+01:00",
+   "2026-12-25T23:00:00+01:00",
+   "Enköping",
+   "Sverige",
+   "Juldagen"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Enköping",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "hogtid",
+   "2027-01-06T08:00:00+01:00",
+   "2027-01-06T23:00:00+01:00",
+   "Enköping",
+   "Sverige",
+   "Reyes Magos (trettondagen)"
+  ],
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "London",
+   "Storbritannien",
+   "Ledig vecka – Storstadsvecka med teater och museer"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Berlin",
+   "Tyskland",
+   "Ledig vecka – Storstadsvecka med jazz"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Paris",
+   "Frankrike",
+   "Ledig vecka – Storstadsvecka"
+  ],
+  [
+   "hogtid",
+   "2027-03-21T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Enköping",
+   "Sverige",
+   "Semana Santa"
+  ],
+  [
+   "hogtid",
+   "2027-03-26T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Enköping",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-19T00:00:00+02:00",
+   "2027-04-25T23:59:00+02:00",
+   "Enköping",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Enköping",
+   "Sverige",
+   "Ledig vecka – Vecka vid Enköping"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Sevilla",
+   "Spanien",
+   "Ledig vecka – Sommarvecka hos familjen i Sevilla"
+  ],
+  [
+   "ledig",
+   "2027-08-09T00:00:00+02:00",
+   "2027-08-15T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Wien",
+   "Österrike",
+   "Ledig vecka – Höststad med museer"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Prag",
+   "Tjeckien",
+   "Ledig vecka – Höststad"
+  ]
+ ]
 }

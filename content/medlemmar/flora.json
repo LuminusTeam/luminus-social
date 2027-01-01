@@ -351,5 +351,155 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Fotografiska",
+   "Djurgården",
+   "Millesgården"
+  ],
+  "evenemang": [
+   "kelburn",
+   "osterlen-konstrunda",
+   "salone"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-30T00:00:00+01:00",
+   "2026-12-06T23:59:00+01:00",
+   "Euboia",
+   "Grekland",
+   "Ledig vecka – Höstvecka på ön"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Thessaloniki",
+   "Grekland",
+   "Ledig vecka – Hos familjen i Thessaloniki"
+  ],
+  [
+   "hogtid",
+   "2026-12-25T08:00:00+01:00",
+   "2026-12-25T23:00:00+01:00",
+   "Thessaloniki",
+   "Grekland",
+   "Χριστούγεννα (jul)"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-25T00:00:00+01:00",
+   "2027-01-31T23:59:00+01:00",
+   "Fjällen",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Kanarieöarna",
+   "Spanien",
+   "Ledig vecka – Öhoppning i vintersol"
+  ],
+  [
+   "ledig",
+   "2027-03-08T00:00:00+01:00",
+   "2027-03-14T23:59:00+01:00",
+   "Dodekaneserna",
+   "Grekland",
+   "Ledig vecka – Färjeveckan"
+  ],
+  [
+   "ledig",
+   "2027-04-26T00:00:00+02:00",
+   "2027-05-02T23:59:00+02:00",
+   "Thessaloniki",
+   "Grekland",
+   "Ledig vecka – Hos familjen i Thessaloniki"
+  ],
+  [
+   "hogtid",
+   "2027-05-01T08:00:00+02:00",
+   "2027-05-02T23:00:00+02:00",
+   "Thessaloniki",
+   "Grekland",
+   "Ortodox påsk"
+  ],
+  [
+   "ledig",
+   "2027-05-24T00:00:00+02:00",
+   "2027-05-30T23:59:00+02:00",
+   "Dodekaneserna",
+   "Grekland",
+   "Ledig vecka – Färjeveckan"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Ionska öarna",
+   "Grekland",
+   "Ledig vecka – Öhoppning"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Thessaloniki",
+   "Grekland",
+   "Ledig vecka – Sommarvecka hos familjen i Thessaloniki"
+  ],
+  [
+   "hogtid",
+   "2027-08-15T08:00:00+02:00",
+   "2027-08-15T23:00:00+02:00",
+   "Thessaloniki",
+   "Grekland",
+   "Dekapentavgoustos (Marias himmelsfärd)"
+  ],
+  [
+   "ledig",
+   "2027-08-16T00:00:00+02:00",
+   "2027-08-22T23:59:00+02:00",
+   "Ionska öarna",
+   "Grekland",
+   "Ledig vecka – Öhoppning"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Euboia",
+   "Grekland",
+   "Ledig vecka – Höstvecka på ön"
+  ],
+  [
+   "ledig",
+   "2027-10-04T00:00:00+02:00",
+   "2027-10-10T23:59:00+02:00",
+   "Kreta",
+   "Grekland",
+   "Ledig vecka – Höstvecka på ön"
+  ],
+  [
+   "hogtid",
+   "2027-10-28T08:00:00+02:00",
+   "2027-10-28T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Ochi-dagen"
+  ]
+ ]
 }
