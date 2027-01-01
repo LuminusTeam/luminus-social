@@ -47,6 +47,8 @@ function kontroll(s) {
   ok('mejlStyrInteAnnat', ['skapa_kort', 'meddela', 'vackarklocka', 'spara_minne', 'kop', 'radering', 'kod_i_drift'].every((typ) => a({ typ, text: 'x', titel: 'x', till: 'eon' }, mejl).fel.length));
   ok('mejlGerInteMinne', g({ val: 'avsta', minne: 'x' }, mejl).fel.length);
   ok('mejlLyft', g({ val: 'lyfta', lyft: { till: 'mattias', text: 'Avtal' } }, mejl).utfor.length === 1);
+  ok('svarMedLyft', g({ val: 'agera', handlingar: [{ typ: 'mejl', text: 'Ja tack' }], lyft: { till: 'mattias', text: 'Kurs' } }, mejl).utfor.map((x) => x.typ).join() === 'mejl,lyft'
+    && g({ val: 'agera', handlingar: [{ typ: 'mejl', text: 'Ja tack' }], lyft: { till: 'vem', text: 'Kurs' } }, mejl).fel.length);
   ok('mejlUtanMandat', a({ typ: 'mejl', text: 'x', titel: 'x', till: 'x@y.se' }, { mandat: { niva: 3, externa: [] } }).fel.length);
   ok('mejlFleraAdresser', a({ typ: 'mejl', text: 'x', titel: 'x', till: 'x@y.se, z@y.se' }).fel.length);
   ok('kopOchInlaggAv', ['kop', 'inlagg'].every((typ) => a({ typ, text: 'x' }).fel.length));

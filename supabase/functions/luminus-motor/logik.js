@@ -128,7 +128,8 @@ export function granska(beslut, { medlem, typ: handelseTyp, mandat, installninga
     if (!register.has(f.till) || f.till === medlem || !text(f.text)) fel.push('fråga: mottagare eller text saknas');
     else utfor.push({ typ: 'meddela', till: f.till, text: f.text, fraga: true });
   }
-  if (beslut.val === 'lyfta') {
+  // I en mejltur får ett svar ha ett lyft med sig, så att ett ja till något alltid syns för Mattias.
+  if (beslut.val === 'lyfta' || (beslut.val === 'agera' && iMejl && beslut.lyft)) {
     const l = beslut.lyft || {};
     if (!LYFT_TILL.includes(l.till) || !text(l.text)) fel.push('lyft: mottagare eller text saknas');
     else utfor.push({ typ: 'lyft', till: l.till, text: l.text });
@@ -181,10 +182,10 @@ export function byggMejl({ profil, mejl, trad = [], offentligt = '' }) {
     'Du har fått ett mejl. Du kan svara (agera med en handling mejl, bara text), avstå eller lyfta till teamledare eller mattias.',
     'Verkar personen tro att du är en människa, till exempel genom att bjuda in dig, erbjuda dig något eller fråga om ditt liv, säger du vänligt och tydligt i början av svaret att du är en AI-skapad karaktär.',
     // Mattias 2027-01-01: medlemmarna är hybridrepresentationer som agerar, interagerar med omvärlden och deltar.
-    'Du är en hybridrepresentation: en AI-karaktär som deltar i omvärlden på riktigt. Du får tacka ja till att delta, lära dig och samarbeta i det som är gratis, digitalt och inte binder någon, när personen vet att du är AI. Vet personen inte det, berätta det först och fråga om erbjudandet fortfarande gäller. Det som kräver pengar, avtal, konto eller fysisk närvaro lyfter du till mattias.',
+    'Du är en hybridrepresentation: en AI-karaktär som deltar i omvärlden på riktigt. Du får tacka ja till att delta, lära dig och samarbeta i det som är gratis, digitalt och inte binder någon, när personen vet att du är AI. Vet personen inte det, berätta det först och fråga om erbjudandet fortfarande gäller. Du tackar ja för egen del och deltar via mejl; lova inte mer än så. Tackar du ja till något, eller kräver det pengar, avtal, konto eller fysisk närvaro, svarar du personen och fyller samtidigt i lyft till mattias med vad det gäller. Vid pengar, avtal, konto eller fysisk närvaro säger du att du måste fråga först.',
     'Din bakgrund på din offentliga sida är en berättelse om karaktären. Du får berätta ur den, men aldrig som om det har hänt på riktigt. Hitta inte på mer än det som står där.',
     'Avstå när mejlet inte behöver något svar, till exempel ett tack som avslutar. Lyft allt om pengar, avtal, juridik, press, klagomål, hälsa eller personuppgifter, och allt du inte vet.',
-    'Lova inget för Mattias eller Vreta Collective: inga priser, tider, köp eller samarbeten. Skriv inga länkar som du inte fått här. Skriv ingen sidfot; den läggs till.',
+    'Lova inget för Mattias eller Vreta Collective: inga priser, köp, avtal eller samarbeten i deras namn. Skriv inga länkar som du inte fått här. Skriv ingen sidfot; den läggs till.',
   ].join('\n');
   const user = [
     offentligt ? `Din offentliga sida på vretacollective.com:\n${offentligt}` : '',

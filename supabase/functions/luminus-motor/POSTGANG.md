@@ -34,7 +34,8 @@ Frågorna gäller det som är nyare än `postgang_senast` (P):
 
 - `select id, medlem, motpart, amne, text from public.motor_mejl where status = 'vantar_ok' and skapad > P`
 - `select medlem, text from public.motor_samtal where lyft_till = 'mattias' and skapad > P`
-- `select * from public.motor_fellista where tid > P`
+- `select * from public.motor_fellista where tid > P::timestamptz - interval '2 days'` (ett fel kan dyka upp långt efter att mejlet skapades, så samma rad kan komma igen; nämn den bara en gång per dygn)
+- den första veckan även `select medlem, motpart, text from public.motor_mejl where riktning = 'ut' and status = 'skickat' and skickad > P`
 - `select count(*) from public.motor_mejl where status = 'osaker' and skapad > P`
 
 Avsluta alltid med `update public.motor_installningar set varde = to_jsonb('<körningens starttid i ISO>'::text), andrad = now(), andrad_av = 'postgången' where nyckel = 'postgang_senast'`, men bara när In och Ut gick igenom.
@@ -45,8 +46,10 @@ Säg bara till Mattias när något väntar på honom: mejl med status `vantar_ok
 
 1. Slå ihop, kör `009_motor_v2.sql`. Allt är fortfarande av.
 2. Lägg ut `luminus-motor` med `verify_jwt = false`. Ett anrop utan nyckel ska ge 403.
-3. Torrprov: slå på `motor_pa` och `mejl_pa` utan cron, lägg in ett provmejl med `motor_mejl_in`, kör `select public.motor_kor()` för hand och läs turen i `motor_turer` och svaret i `motor_mejl`. Provmejlet läggs in med Mattias egen adress som `fran`. Då går svaret bara dit. Hämta ut det med `motor_mejl_hamta(1)` och skicka det enligt Ut. Stäng av igen om något är fel.
+3. Torrprov: slå på `motor_pa` och `mejl_pa` utan cron, lägg in ett provmejl med `motor_mejl_in`, kör `select public.motor_kor()` för hand och läs turen i `motor_turer` och svaret i `motor_mejl`. Provmejlet läggs in med Mattias egen adress som `fran` och `akta` true. Kontrollera att `select id, motpart from public.motor_mejl where status = 'vantar'` bara ger provsvaret innan det hämtas med `motor_mejl_hamta(1)`, och att `till` är Mattias adress innan det skickas enligt Ut. Stäng av igen om något är fel.
 4. Kör `010_motor_start.sql` (starttid, cron och brytarna).
 5. Skapa den schemalagda uppgiften.
+
+Har motorn varit av en tid: sätt om `mejl_start` och `postgang_senast` till nutid före ny start, så att mejl som besvarats för hand inte får ett svar till.
 
 Direction, Ideas, text and design by MS, editing and generation by AI
