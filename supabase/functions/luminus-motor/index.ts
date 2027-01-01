@@ -4,7 +4,7 @@
 // (motor_ingang_ok). Funktionen läggs ut med verify_jwt = false, eftersom nyckeln prövas här.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, modeller, sidtext, beslutUr } from "./logik.js";
+import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, kandaModeller, kanSvara, sidtext, beslutUr } from "./logik.js";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const iso = (t = Date.now()) => new Date(t).toISOString();
@@ -49,11 +49,19 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
       await lagg("motor_samtal", { id, trad: s.trad, avsandare: medlem, mottagare: s.avsandare, text: h.text, led, tur_id: turId }, "id");
       return "svar till kollega";
     }
+    if (k.collection === "kanban") {
+      const s: any = await kor(sb.from("docs").select("data").eq("collection", "kanban").eq("id", k.id).single());
+      const fran = s.data?.begaran?.fran;
+      if (!fran) throw new Error("svara: kortet har ingen begäran");
+      await lagg("motor_samtal", { id, trad: `kort--${k.id}`, avsandare: medlem, mottagare: fran, text: h.text, led, tur_id: turId }, "id");
+      return "svar på begäran";
+    }
     if (k.collection !== "comments") throw new Error("svara: ingen tråd att svara i");
     const c: any = await kor(sb.from("docs").select("data").eq("collection", "comments").eq("id", k.id).single());
     await lagg("docs", { collection: "comments", id, owner: null, data: { ...bas, author: medlem, post: c.data.post, text: h.text, tid: iso() } }, "collection,id");
     return "kommentar";
   }
+  if (h.typ === "begar") return await kor(sb.rpc("motor_begar", { p_kort: h.kort, p_medlem: medlem, p_till: h.till, p_text: h.text, p_led: led }));
   if (h.typ === "meddela") {
     await lagg("motor_samtal", { id, trad: handelse.trad ?? [medlem, h.till].sort().join("--"), avsandare: medlem, mottagare: h.till, text: h.text, fraga: !!h.fraga, led, tur_id: turId }, "id");
     return "meddelande";
@@ -83,17 +91,18 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
   throw new Error(`okänd handling ${h.typ}`);
 }
 
-async function kontext(medlem: string, profil: any, handelse: any, inst: any) {
+async function kontext(medlem: string, profil: any, handelse: any, inst: any, kollegor: string[]) {
   const k = handelse.kalla ?? {};
   if (handelse.typ === "mejl") {
     const mejl: any = await kor(sb.from("motor_mejl").select("amne, text, motpart, skapad").eq("id", k.id).eq("medlem", medlem).single());
     const trad: any = await kor(sb.from("motor_mejl").select("riktning, text, skapad").eq("medlem", medlem).eq("motpart", mejl.motpart)
       .lt("skapad", mejl.skapad).in("status", ["mottaget", "skickat"]).order("skapad", { ascending: false }).limit(4));
-    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)) }), kort: [], minnen: [] };
+    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)) }), kort: [], minnen: [], svarbar: true };
   }
   const kortRader: any = await kor(sb.from("docs").select("id, data").eq("collection", "kanban").eq("data->>agare", medlem).neq("data->>status", "klar").limit(20));
   const kort = kortRader.map((x: any) => ({ id: x.id, titel: x.data?.titel, status: x.data?.status, forfaller: x.data?.forfaller }));
   let kallaText = "";
+  let begaran: any = null;
   if (k.collection === "motor_samtal") {
     const s: any = await kor(sb.from("motor_samtal").select("trad").eq("id", k.id).single());
     const rader: any = await kor(sb.from("motor_samtal").select("avsandare, text").eq("trad", s.trad).order("skapad", { ascending: false }).limit(6)); // M12
@@ -101,9 +110,11 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any) {
   } else if (["comments", "kanban"].includes(k.collection)) {
     const src: any = await kor(sb.from("docs").select("data").eq("collection", k.collection).eq("id", k.id).maybeSingle());
     kallaText = JSON.stringify(src?.data ?? {});
+    begaran = src?.data?.begaran;
   }
   const minnen: any = await kor(sb.rpc("motor_minnen", { p_medlem: medlem, p_sok: `${handelse.orsak ?? ""} ${kallaText.slice(0, 200)}`, p_antal: 8 }));
-  return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true }), kort, minnen };
+  const svarbar = kanSvara(handelse, begaran);
+  return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true, svarbar, kollegor }), kort, minnen, svarbar };
 }
 
 async function tur(msg: any, inst: Record<string, unknown>) {
@@ -117,8 +128,9 @@ async function tur(msg: any, inst: Record<string, unknown>) {
   try {
     const pr: any = await kor(sb.from("docs").select("data").eq("collection", "profilregler").eq("id", medlem).single());
     const profil = pr.data;
-    const reg: any = await kor(sb.from("docs").select("id").eq("collection", "profilregler"));
-    const ctx = await kontext(medlem, profil, handelse, inst);
+    const reg: any = await kor(sb.from("docs").select("id, mandat:data->mandat").eq("collection", "profilregler"));
+    const kollegor = reg.filter((x: any) => x.id !== medlem && x.mandat?.pilot && x.mandat.pilot_steg <= Number(inst.pilot_steg ?? 0)).map((x: any) => x.id);
+    const ctx = await kontext(medlem, profil, handelse, inst, kollegor);
     // Ett beslut som redan är godkänt av koden men inte hann utföras klart används igen, i stället för att fråga modellen på nytt.
     const tidigare: any = await kor(sb.from("motor_turer").select("handling, modell").eq("handelse_id", msg.msg_id).eq("medlem", medlem).eq("utfall", "fel").order("id", { ascending: false }));
     let beslut = tidigare.find((t: any) => t.handling?.beslut)?.handling.beslut;
@@ -126,7 +138,8 @@ async function tur(msg: any, inst: Record<string, unknown>) {
     const ny = !beslut;
     if (ny) {
       const tecken = new TextEncoder().encode(ctx.system + ctx.user + JSON.stringify(VERKTYG)).length;
-      for (const m of modeller(handelse)) if (await kor(sb.rpc("motor_reservera", { p_tur: turId, p_hogst_usd: hogstaKostnad(m, tecken) }))) { modell = m; break; }
+      const lista = kandaModeller(await kor(sb.rpc("motor_modeller", { p_medlem: medlem, p_typ: handelse.typ ?? "" })));
+      for (const m of lista) if (await kor(sb.rpc("motor_reservera", { p_tur: turId, p_hogst_usd: hogstaKostnad(m, tecken) }))) { modell = m; break; }
       if (!modell) { await satt({ klar: iso(), utfall: "stoppad", fel: "månadens kostnadstak är nått" }); await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id })); return { msg: msg.msg_id, tak: true }; }
       const apiKey = Deno.env.get("ANTHROPIC_API_KEY") ?? Deno.env.get("ANTHROPIC_KEY") ?? Deno.env.get("CLAUDE_API_KEY");
       if (!apiKey) throw new Error("nyckel till modellen saknas");
@@ -141,7 +154,7 @@ async function tur(msg: any, inst: Record<string, unknown>) {
       beslut = beslutUr(out);
     }
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
-      pagaendeKort: ctx.kort.filter((x: any) => x.status === "pagar").length });
+      svarbar: ctx.svarbar, egnaKort: ctx.kort.map((x: any) => x.id), pagaendeKort: ctx.kort.filter((x: any) => x.status === "pagar").length });
     const logg = { val: beslut?.val ?? null, skal: beslut?.skal ?? null, minnen: ctx.minnen.map((m: any) => m.id) };
     if (g.fel.length) { await satt({ ...logg, val: null, handling: { avvisat: beslut ?? null } }); throw new Error(g.fel.join("; ")); }
     await satt({ ...logg, handling: { beslut } });
@@ -152,6 +165,7 @@ async function tur(msg: any, inst: Record<string, unknown>) {
     for (const h of g.vantarOk) await kor(sb.from("motor_vantar_ok").insert({ medlem, tur_id: turId, handling: h, skal: beslut.skal }));
     const vantar = g.vantarOk.length > 0 || gjort.includes("mejl vantar_ok");
     await satt({ klar: iso(), handling: { beslut, gjort }, extern: gjort.some((x) => x.startsWith("mejl")), utfall: vantar ? "vantar_ok" : "klar" });
+    if (logg.minnen.length) await kor(sb.rpc("motor_minnen_anvanda", { p_ids: logg.minnen }));
     await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id }));
     return { msg: msg.msg_id, val: beslut.val, gjort };
   } catch (e) {

@@ -12,3 +12,5 @@ $P -f tests/db/stubbar.sql
 grep -v '^create extension if not exists pgmq' supabase/007_motor_grund.sql | $P >/dev/null
 $P -f supabase/009_motor_v2.sql >/dev/null; $P -f supabase/009_motor_v2.sql >/dev/null 2>&1
 $P -f tests/db/motor-v2.sql
+$P -f supabase/011_motor_pilot.sql >/dev/null 2>&1; $P -f supabase/011_motor_pilot.sql >/dev/null 2>&1
+$P -f tests/db/motor-pilot.sql
