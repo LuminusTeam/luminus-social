@@ -275,7 +275,7 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Arbetet för bärande sten och trä, med Webb Yates Engineers",
@@ -294,7 +294,7 @@
      "folkbildning"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
@@ -314,8 +314,8 @@
      "design"
     ],
     "kanaler": [],
-    "status": "att verifiera",
-    "linkedin": false,
+    "status": "offentlig profil",
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Arbetet på AKT II",

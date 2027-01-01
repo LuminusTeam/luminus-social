@@ -271,7 +271,7 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Boken Generative Scribing",
@@ -291,7 +291,7 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Boken Visual Meetings",
@@ -311,7 +311,7 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Boken The Back of the Napkin",

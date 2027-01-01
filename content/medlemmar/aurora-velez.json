@@ -274,7 +274,7 @@
      "vatten"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
@@ -295,7 +295,7 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Sjövikstorget i Stockholm",
@@ -315,7 +315,7 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Bishan-Ang Mo Kio Park i Singapore",

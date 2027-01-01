@@ -269,8 +269,8 @@
      "handritad data"
     ],
     "kanaler": [],
-    "status": "att verifiera",
-    "linkedin": false,
+    "status": "offentlig profil",
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Dear Data, gjort med Stefanie Posavec",
@@ -289,8 +289,8 @@
      "illustration"
     ],
     "kanaler": [],
-    "status": "att verifiera",
-    "linkedin": false,
+    "status": "offentlig profil",
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Handritade datateckningar i The New York Times",
@@ -309,8 +309,8 @@
      "kod"
     ],
     "kanaler": [],
-    "status": "att verifiera",
-    "linkedin": false,
+    "status": "offentlig profil",
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Boken Data Sketches, skriven med Shirley Wu",

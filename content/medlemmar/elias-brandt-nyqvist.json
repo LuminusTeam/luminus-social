@@ -282,7 +282,7 @@
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Boken The Anarchist's Tool Chest",
+      "verk": "Boken The Anarchist’s Design Book",
       "insikt": "Få och bra verktyg gör hantverkaren fri.",
       "typ": "verkstad",
       "bidrag": "En verktygskista i ek med bara det som verkligen används."
@@ -319,7 +319,7 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Boken Dutch Tool Chests",

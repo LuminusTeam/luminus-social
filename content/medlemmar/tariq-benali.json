@@ -273,11 +273,11 @@
      "arkitektur"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Återuppbyggnaden av Neues Museum i Berlin",
+      "verk": "Återuppbyggnaden av Neues Museum i Berlin, med Julian Harrap",
       "insikt": "Lagren från olika tider får synas bredvid varandra.",
       "typ": "vreta",
       "bidrag": "Ateljén byggs om så att de gamla väggarna syns."
@@ -293,8 +293,8 @@
      "byggnadsvård"
     ],
     "kanaler": [],
-    "status": "att verifiera",
-    "linkedin": false,
+    "status": "offentlig profil",
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Restaureringar av gemensamma lagerhus i södra Marocko",
@@ -313,11 +313,11 @@
      "återbruk"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Historiska museet i Ningbo",
+      "verk": "Ningbo Museum",
       "insikt": "Gamla tegelpannor kan berätta vad som stod där förut.",
       "typ": "vreta",
       "bidrag": "En murad vägg av rivet tegel från trakten."

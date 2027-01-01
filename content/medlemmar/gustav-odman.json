@@ -285,22 +285,22 @@
     ]
    },
    {
-    "namn": "Karl-Magnus Melin",
-    "land": "Sverige",
-    "svensk": true,
+    "namn": "François Calame",
+    "land": "Frankrike",
+    "svensk": false,
     "domaner": [
      "timmermanskonst",
-     "byggnadsvård"
+     "etnologi"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Undersökningar av medeltida timmerkonstruktioner",
-      "insikt": "Man förstår ett gammalt verktyg först när man har använt det.",
+      "verk": "Carpenters Without Borders och återskapandet av en takstol från Notre-Dame",
+      "insikt": "Ett hantverk lever när många händer bygger samtidigt.",
       "typ": "kompetens",
-      "bidrag": "Ett prov i att hugga en knut med äldre verktyg."
+      "bidrag": "En byggvecka där en liten takstol huggs för hand."
      }
     ]
    },
@@ -313,7 +313,7 @@
      "folkbildning"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {

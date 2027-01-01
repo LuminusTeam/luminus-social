@@ -268,26 +268,6 @@
   "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
   "inspirationer": [
    {
-    "namn": "Erik Hollnagel",
-    "land": "Danmark",
-    "svensk": false,
-    "domaner": [
-     "resiliens",
-     "säkerhet"
-    ],
-    "kanaler": [],
-    "status": "att verifiera",
-    "linkedin": false,
-    "exempel": [
-     {
-      "verk": "Safety-II och resilience engineering",
-      "insikt": "Studera varför det oftast går rätt, inte bara varför det gick fel.",
-      "typ": "kompetens",
-      "bidrag": "En övning i kvartalet där ett system stängs av med flit."
-     }
-    ]
-   },
-   {
     "namn": "Johan Bergström",
     "land": "Sverige",
     "svensk": true,
@@ -297,13 +277,33 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Forskningen om samhällelig resiliens vid Lunds universitet",
       "insikt": "Fråga vems resiliens det gäller och vem som betalar för den.",
       "typ": "kompetens",
       "bidrag": "En ruta i reservplanen om vem som bär bördan."
+     }
+    ]
+   },
+   {
+    "namn": "John Allspaw",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "resiliens",
+     "incidentlärande"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Arbetet med att föra resilienstänkande till drift av datasystem",
+      "insikt": "Efter ett avbrott är frågan vad människorna gjorde rätt.",
+      "typ": "kompetens",
+      "bidrag": "En genomgång efter varje avbrott där det som fungerade skrivs först."
      }
     ]
    },

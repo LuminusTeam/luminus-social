@@ -277,7 +277,7 @@
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Vedbränd keramik ur egenbyggda ugnar",
+      "verk": "Vedbränd keramik",
       "insikt": "Elden är medskapare, och resultatet måste få överraska.",
       "typ": "verkstad",
       "bidrag": "Provbränning av lokal lera i en liten vedugn."
@@ -294,7 +294,7 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Stora tunnväggiga skulpturer i stengods",
@@ -313,7 +313,7 @@
      "sodabränning"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {

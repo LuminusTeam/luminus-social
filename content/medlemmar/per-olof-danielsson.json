@@ -293,7 +293,7 @@
      "planskisser"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
@@ -305,22 +305,22 @@
     ]
    },
    {
-    "namn": "Nigel Dunnett",
+    "namn": "Noel Kingsbury",
     "land": "Storbritannien",
     "svensk": false,
     "domaner": [
-     "ängar",
-     "stadsodling"
+     "perenner",
+     "naturlik plantering"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Planteringarna vid Barbican i London",
-      "insikt": "En äng kan komponeras utan att tappa det vilda.",
+      "verk": "Böckerna om naturlik plantering, flera av dem med Piet Oudolf",
+      "insikt": "Den som skriver ned vad som överlever hjälper nästa trädgårdsmästare.",
       "typ": "vreta",
-      "bidrag": "En ängsblandning för tre blomningar."
+      "bidrag": "En logg över vilka perenner som klarar vintern på Vreta."
      }
     ]
    }

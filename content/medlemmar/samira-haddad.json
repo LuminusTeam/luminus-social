@@ -275,8 +275,8 @@
      "ansvar"
     ],
     "kanaler": [],
-    "status": "att verifiera",
-    "linkedin": false,
+    "status": "offentlig profil",
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Studien Actionable Auditing, skriven med Joy Buolamwini",
@@ -288,7 +288,7 @@
    },
    {
     "namn": "Virginia Dignum",
-    "land": "Nederländerna/Sverige",
+    "land": "Nederländerna/Portugal, verksam i Sverige",
     "svensk": false,
     "domaner": [
      "ansvarsfull AI",
@@ -296,7 +296,7 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Boken Responsible Artificial Intelligence",
@@ -316,10 +316,10 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
-      "verk": "Artikeln Datasheets for Datasets",
+      "verk": "Artikeln Datasheets for Datasets, skriven med sex medförfattare",
       "insikt": "Data ska ha en innehållsförteckning.",
       "typ": "sajt",
       "bidrag": "Ett datablad för varje samling i databasen."
