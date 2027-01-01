@@ -95,7 +95,22 @@ def profilregel(o, alla=None):
     d['spegel_i_teamet'] = spegel_i_teamet(o, alla)
     d.update(namn=o['namn'], roll=o['roll'], team=o['team'], karaktar=o['karaktar'], element=o['element'],
              elementfordelning=o['fordelning'])
+    if o.get('epost'):
+        d['epost'] = o['epost']
     return d
+
+
+# Bokstäver som NFKD inte delar upp. Samma tabell finns i tests/medlemsregister.test.cjs.
+BOKSTAVSBYTE = {'ø': 'o', 'Ø': 'O', 'æ': 'ae', 'Æ': 'AE', 'ł': 'l', 'Ł': 'L', 'ß': 'ss', 'đ': 'd', 'Đ': 'D', 'þ': 'th', 'Þ': 'Th', 'ð': 'd', 'Ð': 'D', 'ı': 'i', 'œ': 'oe', 'Œ': 'OE'}
+
+
+def epostadress(namn):
+    """fornamn.efternamn@vretacollective.com: gemener, utan diakritiska tecken, bindestreck blir punkt."""
+    import unicodedata
+    for a, b in BOKSTAVSBYTE.items():
+        namn = namn.replace(a, b)
+    s = ''.join(c for c in unicodedata.normalize('NFKD', namn) if not unicodedata.combining(c)).lower()
+    return re.sub(r'[^a-z0-9]+', '.', s).strip('.') + '@vretacollective.com'
 
 
 def sql():
@@ -227,6 +242,13 @@ def main(a):
         m, team = byggd_team(text)
         if m.group(2) != dumpa(team):
             print('Sajtens TEAM skiljer sig från content/medlemmar. Kör: python3 tools/medlemmar/synka.py --sajt')
+            return 1
+        alla = las()
+        fel = [o['id'] for o in alla if o['medlem'] and o.get('epost') != epostadress(o['namn'])]
+        fel += [o['id'] for o in alla if not o['medlem'] and o.get('epost')]
+        ep = [o['epost'] for o in alla if o.get('epost')]
+        if fel or len(set(ep)) != len(ep):
+            print('Mejladresserna följer inte regeln eller finns två gånger: ' + ', '.join(fel))
             return 1
         print('Sajten stämmer med medlemsregistret')
     elif a[0] == '--sql':
