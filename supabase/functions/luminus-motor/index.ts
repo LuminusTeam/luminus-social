@@ -69,7 +69,7 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
   if (h.typ === "vackarklocka") {
     const finns: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("tid", h.tid).eq("arende", h.arende).limit(1));
     const vantar: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").limit(3));
-    if (!finns.length && vantar.length >= 3) throw new Error("väckarklocka: tre väntar redan");
+    if (!finns.length && vantar.length >= 3) return "väckarklocka hoppad: tre väntar redan";
     if (!finns.length) await kor(sb.from("motor_vackarklockor").insert({ medlem, tid: h.tid, arende: h.arende, koppling: handelse.kalla ?? {} }));
     return "väckarklocka";
   }
@@ -131,9 +131,9 @@ async function tur(msg: any, inst: Record<string, unknown>) {
       const r = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST", signal: AbortSignal.timeout(60000),
         headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model: modell, max_tokens: MAX_UT, system: ctx.system, tools: [VERKTYG], tool_choice: { type: "tool", name: "tur" }, messages: [{ role: "user", content: ctx.user }] }),
+        body: JSON.stringify({ model: modell, max_tokens: MAX_UT, system: ctx.system, tools: [VERKTYG], tool_choice: { type: "auto" }, messages: [{ role: "user", content: ctx.user }] }),
       });
-      if (!r.ok) throw new Error(`modellen svarade ${r.status}`);
+      if (!r.ok) throw new Error(`modellen svarade ${r.status}: ${(await r.text()).slice(0, 300)}`);
       const out = await r.json();
       await satt({ modell, kostnad_usd: kostnad(out.usage, modell) });
       beslut = (out.content ?? []).find((c: any) => c.type === "tool_use")?.input;

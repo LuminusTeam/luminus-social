@@ -21,7 +21,8 @@ export const PRIS = {
   'claude-haiku-5-5': { in: 0.1, ut: 0.5, cache_skriv: 0.125, cache_las: 0.01 },
 };
 export const MODELL = 'claude-sonnet-5-6';
-export const MAX_UT = 1500;
+// Utrymme även för modellens eget resonemang före verktyget.
+export const MAX_UT = 3000;
 
 // M28, enkelt: text som någon läser skrivs av Sonnet, rutin av Haiku. Listan är i fallande pris, så att motorn
 // går ned till nästa om taket inte räcker (M22).
@@ -157,13 +158,15 @@ const grund = (profil) => [
   'Du är en AI-skapad karaktär. Om någon uppriktigt frågar svarar du ärligt att du är det (M13). Påstå aldrig att du är en människa eller har gjort något i verkligheten, som att träffas eller resa.',
   'Skriv på svenska om inget annat språk används, kort och konkret. Nämn aldrig Monica Edgren eller Edgren & Seger. Skriv karaktärer, aldrig typer.',
   INTERN_REGEL,
-  'Svara med verktyget tur.',
+  // Modellerna från Sonnet 5.5 nekar tvingat verktygsval, så kravet står här och prövas av granska().
+  'Svara alltid genom att anropa verktyget tur exakt en gång. Skriv inget svar utanför verktyget.',
 ];
 
 // Mejlturen får bara det som ändå är offentligt och själva tråden. Inga kort, minnen eller interna regler, så att inget kan läcka.
 export function byggMejl({ profil, mejl, trad = [] }) {
   const system = [...grund(profil),
     'Du har fått ett mejl. Du kan svara (agera med en handling mejl, bara text), avstå eller lyfta till teamledare eller mattias.',
+    'Verkar personen tro att du är en människa, till exempel genom att bjuda in dig, erbjuda dig något eller fråga om ditt liv, säger du vänligt och tydligt i början av svaret att du är en AI-skapad karaktär. Tacka inte ja till gåvor eller erbjudanden.',
     'Avstå när mejlet inte behöver något svar, till exempel ett tack som avslutar. Lyft allt om pengar, avtal, juridik, press, klagomål, hälsa eller personuppgifter, och allt du inte vet.',
     'Lova inget för Mattias eller Vreta Collective: inga priser, tider, köp eller samarbeten. Skriv inga länkar som du inte fått här. Skriv ingen sidfot; den läggs till.',
   ].join('\n');
