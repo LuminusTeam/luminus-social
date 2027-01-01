@@ -48,8 +48,8 @@ function kontroll(html, filer) {
   }
   // Mejladressen (Mattias 2027-01-01, "Skapa en mejladress för var och en av medlemmarna"): fornamn.efternamn@vretacollective.com,
   // gemener utan diakritiska tecken, och varje adress finns bara en gång.
-  const BYTE = { 'ø': 'o', 'Ø': 'O', 'æ': 'ae', 'Æ': 'AE', 'ł': 'l', 'Ł': 'L', 'ß': 'ss', 'đ': 'd', 'Đ': 'D', 'þ': 'th', 'Þ': 'Th' }; // samma tabell som BOKSTAVSBYTE i synka.py
-  const adr = (n) => n.replace(/[øØæÆłŁßđĐþÞ]/g, (c) => BYTE[c]).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '') + '@vretacollective.com';
+  const BYTE = { 'ø': 'o', 'Ø': 'O', 'æ': 'ae', 'Æ': 'AE', 'ł': 'l', 'Ł': 'L', 'ß': 'ss', 'đ': 'd', 'Đ': 'D', 'þ': 'th', 'Þ': 'Th', 'ð': 'd', 'Ð': 'D', 'ı': 'i', 'œ': 'oe', 'Œ': 'OE' }; // samma tabell som BOKSTAVSBYTE i synka.py
+  const adr = (n) => n.replace(/[øØæÆłŁßđĐþÞðÐıœŒ]/g, (c) => BYTE[c]).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '') + '@vretacollective.com';
   for (const o of alla) {
     if (o.medlem && o.epost !== adr(o.namn)) fel.push(o.id + ': mejladressen saknas eller följer inte regeln');
     if (!o.medlem && o.epost) fel.push(o.id + ': har mejladress men är inte medlem');

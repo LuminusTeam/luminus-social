@@ -101,7 +101,7 @@ def profilregel(o, alla=None):
 
 
 # Bokstäver som NFKD inte delar upp. Samma tabell finns i tests/medlemsregister.test.cjs.
-BOKSTAVSBYTE = {'ø': 'o', 'Ø': 'O', 'æ': 'ae', 'Æ': 'AE', 'ł': 'l', 'Ł': 'L', 'ß': 'ss', 'đ': 'd', 'Đ': 'D', 'þ': 'th', 'Þ': 'Th'}
+BOKSTAVSBYTE = {'ø': 'o', 'Ø': 'O', 'æ': 'ae', 'Æ': 'AE', 'ł': 'l', 'Ł': 'L', 'ß': 'ss', 'đ': 'd', 'Đ': 'D', 'þ': 'th', 'Þ': 'Th', 'ð': 'd', 'Ð': 'D', 'ı': 'i', 'œ': 'oe', 'Œ': 'OE'}
 
 
 def epostadress(namn):
@@ -109,7 +109,7 @@ def epostadress(namn):
     import unicodedata
     for a, b in BOKSTAVSBYTE.items():
         namn = namn.replace(a, b)
-    s = unicodedata.normalize('NFKD', namn).encode('ascii', 'ignore').decode().lower()
+    s = ''.join(c for c in unicodedata.normalize('NFKD', namn) if not unicodedata.combining(c)).lower()
     return re.sub(r'[^a-z0-9]+', '.', s).strip('.') + '@vretacollective.com'
 
 
