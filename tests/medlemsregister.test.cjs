@@ -36,6 +36,13 @@ function kontroll(html, filer) {
     if (rk[0] !== o.karaktar || JSON.stringify(rk.slice(1, 1 + n.length)) !== JSON.stringify(n) || JSON.stringify(r.radgivare) !== JSON.stringify(rk.slice(1, 5))) fel.push(o.id + ': rangordningen, rådgivarna och sajtens rådgivare stämmer inte');
     if ((r.skuggor || []).some((s) => rk.slice(0, 5).includes(s))) fel.push(o.id + ': en skugga står bland de fem första');
   }
+  // Mandatet (motorn, M17–M21): nivå 3 för de nio teamledarna i piloten, nivå 4 för övriga, och kod i drift och radering kräver alltid ok.
+  const ledare = alla.filter((o) => o.medlem && o.regler && o.regler.mandat && o.regler.mandat.roll_i_motorn === 'teamledare').map((o) => o.id).sort();
+  if (ledare.join() !== ['aurora-velez', 'bjarke', 'eon', 'flora', 'ingrid-mwangi-berg', 'kelda', 'linde', 'mykel', 'polly'].join()) fel.push('teamledarna i motorn är inte de nio i piloten');
+  for (const o of alla.filter((x) => x.medlem)) {
+    const m = (o.regler || {}).mandat;
+    if (!m || ![3, 4].includes(m.niva) || (m.niva === 3) !== (m.roll_i_motorn === 'teamledare') || !['kod_i_drift', 'radering'].every((k) => (m.kraver_ok || []).includes(k))) fel.push(o.id + ': mandatet saknas eller är fel');
+  }
   const ordning = alla.map((o) => o.ordning);
   if (new Set(ordning).size !== ordning.length) fel.push('två filer har samma ordning');
   const paSajten = alla.filter((o) => o.sajt).sort((a, b) => a.ordning - b.ordning);
@@ -72,6 +79,7 @@ const fall = [
   ['saknad teammedlem', mut((t) => { t.teams[0].members.pop(); }), filer],
   ['fil som saknas', html, filer.slice(1)],
   ['karaktär i fel element', html, filer.map(([n, x]) => [n, n === 'eon.json' ? x.replace('"element": "Luft"', '"element": "Jord"') : x])],
+  ['mandat utan ok för radering', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.mandat.kraver_ok = ['kod_i_drift']; return [n, JSON.stringify(o)]; })],
   ['rådgivare som inte stämmer', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.radgivare = o.regler.radgivare.slice().reverse(); return [n, JSON.stringify(o)]; })],
 ];
 const missade = fall.filter(([, h, f]) => kontroll(h, f).length === 0).map(([n]) => n);

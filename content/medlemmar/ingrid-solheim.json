@@ -247,6 +247,21 @@
    "Investeraren"
   ],
   "i_rollen_bevaka": "Att den stora bågen går före deadline och det konkreta formatet.",
-  "fakta_att_kanna_till": "Läs collection fakta före varje text: vreta-bokning, vreta-mat, cafemeny-2026-11, veckomeny (Marisol), vreta-besok och fakta/arskalender. Hitta aldrig på priser eller datum."
+  "fakta_att_kanna_till": "Läs collection fakta före varje text: vreta-bokning, vreta-mat, cafemeny-2026-11, veckomeny (Marisol), vreta-besok och fakta/arskalender. Hitta aldrig på priser eller datum.",
+  "mandat": {
+   "niva": 4,
+   "roll_i_motorn": "medlem",
+   "pilot": false,
+   "externa": [
+    "mejl",
+    "inlagg",
+    "kop"
+   ],
+   "kraver_ok": [
+    "kod_i_drift",
+    "radering"
+   ],
+   "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer och rätten att pausa, antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01"
+  }
  }
 }
