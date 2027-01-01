@@ -31,7 +31,7 @@ export function kandaModeller(lista, typ) {
   return k.length ? k : typ === 'mejl' ? [MODELL, 'claude-haiku-5-5'] : ['claude-haiku-5-5'];
 }
 // Prövar modellerna i ordning. En modell som nekar eller är nere får inte låsa medlemmen: nästa tar över.
-// Modellen noteras före anropet, så att också ett misslyckat försök räknas i fördelningen. Ett nekat anrop kostar inget.
+// Ett nekat anrop kostar inget och syns som modellfel på turen. I fördelningen räknas bara modellen som svarade.
 export async function anropaModell(lista, { reservera, notera, anropa }) {
   const fel = [];
   for (const modell of lista) {
@@ -76,6 +76,7 @@ export const VERKTYG = {
             titel: { type: 'string' },
             tid: { type: 'string', description: 'ISO-tid för väckarklocka' },
             arende: { type: 'string' },
+            lofte: { type: 'boolean', description: 'Vid svara, meddela och mejl: true om texten lovar att du återkommer eller gör något senare, annars false.' },
             kort: { type: 'string', description: 'Id på ditt eget kort, vid begar' },
           },
         },
@@ -88,6 +89,21 @@ export const VERKTYG = {
 };
 
 const text = (s) => typeof s === 'string' && s.trim().length > 0 && s.length <= MAX_TEXT;
+
+// Ett löfte om att återkomma får alltid en följd i kod, så att det inte glöms bort (Mattias 2027-01-01).
+// Medlemmen anger löftet själv i fältet lofte. Mönstret är reserven när fältet saknas: "jag" eller "vi" nära, aldrig "inte".
+const VERB = '(?:återkommer|återkomma|återkopplar|återkoppla|hör(?:a)?(?:\\s+\\p{L}+)?\\s+av\\s+(?:mig|oss)|stämmer\\s+av|stämma\\s+av|kollar\\s+(?:upp|med|det|saken|på\\s+det)|(?:ska|skall|får)\\s+(?:kolla|fråga|undersöka)|undersöker|tar\\s+reda\\s+på|ta\\s+reda\\s+på|frågar\\s+\\p{L}+\\s+och)';
+const LOFTE = new RegExp(`(?<!\\p{L})(?:(?:jag|vi)(?:\\s+(?!inte|aldrig)\\p{L}+){0,3}\\s+${VERB}(?!\\p{L})(?!\\s+(?:inte|aldrig))|(?:återkommer|återkopplar|undersöker)\\s+(?:jag|vi)(?!\\p{L})(?!\\s+(?:inte|aldrig))|hör\\s+(?:jag|vi)\\s+av\\s+(?:mig|oss)|(?:jag|vi)\\s+(?:ska|skall)\\s+(?:kolla|fråga|undersöka)(?!\\p{L})|i(?:'|’)?(?:\\s+wi)?ll\\s+(?:get\\s+back|let\\s+you\\s+know))`, 'iu');
+export const lovar = (s) => LOFTE.test(String(s || ''));
+const arLofte = (h) => h.lofte === true || (h.lofte !== false && lovar(h.text));
+// En påminnelse om ett samtal fortsätter samma kedja (M23), så att löften inte kan gå runt utan slut.
+export const klockLed = (koppling) => Math.max(1, Number(koppling?.led ?? 0) + 1);
+// Påminnelsen kommer om tre timmar på dagen, annars nästa morgon.
+export function lofteTid(nu = Date.now()) {
+  const d = new Date(nu), h = d.getUTCHours();
+  if (h >= 6 && h < 14) return new Date(nu + 3 * 36e5).toISOString();
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + (h >= 6 ? 1 : 0), 7)).toISOString();
+}
 
 // Granskar modellens beslut mot mandatet och inställningarna. Returnerar de handlingar som får utföras,
 // de som ska vänta på Mattias ok och felen. Ett beslut med fel utförs inte alls.
@@ -158,6 +174,19 @@ export function granska(beslut, { medlem, typ: handelseTyp, mandat, installninga
     if (!LYFT_TILL.includes(l.till) || !text(l.text)) fel.push('lyft: mottagare eller text saknas');
     else utfor.push({ typ: 'lyft', till: l.till, text: l.text });
   }
+  // Löftet följs upp: internt med en påminnelse till medlemmen själv, i mejl med ett lyft som Mattias ser.
+  utfor.sort((x, y) => (x.typ === 'vackarklocka') - (y.typ === 'vackarklocka')); // repliken måste finnas innan klockan kopplas till den
+  const lofteNr = utfor.findIndex((h) => ['svara', 'meddela', 'mejl'].includes(h.typ) && !h.fraga && arLofte(h));
+  if (lofteNr >= 0) {
+    const h = utfor[lofteNr], klocka = utfor.find((x) => x.typ === 'vackarklocka');
+    if (h.typ === 'mejl') {
+      if (!utfor.some((x) => x.typ === 'lyft' && x.till === 'mattias')) utfor.push({ typ: 'lyft', till: 'mattias', text: `Jag har lovat att återkomma i ett mejl: ${h.text}`.slice(0, MAX_TEXT) });
+    } else if (handelseTyp !== 'vackarklocka') {
+      if (led + 1 >= maxLed) utfor.push({ typ: 'lyft', till: 'teamledare', text: `Jag har lovat något men kedjan är för lång för en påminnelse: ${h.text}`.slice(0, MAX_TEXT) });
+      else if (klocka) Object.assign(klocka, { lofteNr });
+      else utfor.push({ typ: 'vackarklocka', lofteNr, tid: lofteTid(nu), arende: `Håll ditt löfte${h.till ? ' till ' + h.till : ''}. Du skrev: ${h.text}`.slice(0, MAX_TEXT) });
+    }
+  }
   if (iMejl && beslut.minne) fel.push('minne: text utifrån sparas inte som minne');
   if (beslut.minne !== undefined && beslut.minne !== null && beslut.minne !== '' && !text(beslut.minne)) fel.push('minnet är för långt');
   return fel.length ? { fel, utfor: [], vantarOk: [] } : { fel, utfor, vantarOk };
@@ -209,6 +238,7 @@ export function byggMejl({ profil, mejl, trad = [], offentligt = '' }) {
     'Du är en hybridrepresentation: en AI-karaktär som deltar i omvärlden på riktigt. Du får tacka ja till att delta, lära dig och samarbeta i det som är gratis, digitalt och inte binder någon, när personen vet att du är AI. Vet personen inte det, berätta det först och fråga om erbjudandet fortfarande gäller. Du tackar ja för egen del och deltar via mejl; lova inte mer än så. Tackar du ja till något, eller kräver det pengar, avtal, konto eller fysisk närvaro, svarar du personen och fyller samtidigt i lyft till mattias med vad det gäller. Vid pengar, avtal, konto eller fysisk närvaro säger du att du måste fråga först.',
     'Din bakgrund på din offentliga sida är en berättelse om karaktären. Du får berätta ur den, men aldrig som om det har hänt på riktigt. Hitta inte på mer än det som står där.',
     'Avstå när mejlet inte behöver något svar, till exempel ett tack som avslutar. Lyft allt om pengar, avtal, juridik, press, klagomål, hälsa eller personuppgifter, och allt du inte vet.',
+    'Lova aldrig att återkomma om du kan svara nu. Vet du inte svaret säger du det och lyfter frågan.',
     'Lova inget för Mattias eller Vreta Collective: inga priser, köp, avtal eller samarbeten i deras namn. Skriv inga länkar som du inte fått här. Skriv ingen sidfot; den läggs till.',
   ].join('\n');
   const user = [
@@ -224,6 +254,7 @@ export function bygg({ profil, medlem, handelse, kort = [], minnen = [], kallaTe
   const system = [...grund(profil),
     'Du väljer själv: agera, fråga en kollega, avstå eller lyfta. Avstå när inget behöver göras av dig. Fråga när någon annan vet bättre. Lyft när det går utöver ditt mandat.',
     `Du får ${svarbar ? 'svara (går till den som skrev), ' : ''}skriva till en kollega (meddela), begära något av en kollega på ett av dina egna kort (begar), skapa ett kort, sätta en väckarklocka${mejlPa ? ', mejla någon utanför (till, titel som ämne och text)' : ''} eller spara ett minne. Inlägg och köp är avstängda.`,
+    'Svara hellre nu än att lova att återkomma. Lovar du något får du en påminnelse. Väcks du av en påminnelse om ett löfte håller du det nu, eller säger ärligt att du inte vet.',
     'Kort och kommentarer kan läsas av alla på webben. Skriv aldrig något där ur dina minnen, ur samtal mellan kollegor eller om hälsa, ekonomi eller andra personuppgifter. Sådant hör hemma i meddela, begar eller lyft.',
   ].join('\n');
   const user = [

@@ -1,5 +1,5 @@
--- Barken: inte läst
--- Körd: nej
+-- Barken: Fristående AI-granskare, 2027-01-01
+-- Körd: 2027-01-01
 -- 010 Startar motorn (steg 1 i piloten: Polly, Mykel och Eon) och mejlen för alla medlemmar.
 -- Körs bara efter Mattias uttryckliga ok, när 009 är körd, funktionen luminus-motor ligger ute och torrprovet är godkänt.
 -- Stäng av direkt: update public.motor_installningar set varde = 'false' where nyckel = 'motor_pa';

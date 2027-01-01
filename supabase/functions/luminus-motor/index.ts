@@ -4,7 +4,7 @@
 // (motor_ingang_ok). Funktionen läggs ut med verify_jwt = false, eftersom nyckeln prövas här.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, kandaModeller, anropaModell, kanSvara, sidtext, beslutUr } from "./logik.js";
+import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, kandaModeller, anropaModell, kanSvara, klockLed, sidtext, beslutUr } from "./logik.js";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const iso = (t = Date.now()) => new Date(t).toISOString();
@@ -45,8 +45,11 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
   if (h.typ === "svara") {
     const k = handelse.kalla ?? {};
     if (k.collection === "motor_samtal") {
-      const s: any = await kor(sb.from("motor_samtal").select("avsandare, trad").eq("id", k.id).single());
-      await lagg("motor_samtal", { id, trad: s.trad, avsandare: medlem, mottagare: s.avsandare, text: h.text, led, tur_id: turId }, "id");
+      const s: any = await kor(sb.from("motor_samtal").select("avsandare, mottagare, trad").eq("id", k.id).single());
+      // Efter en påminnelse pekar samtalet på medlemmens eget löfte. Då går svaret till den som fick löftet.
+      const till = s.avsandare === medlem ? s.mottagare : s.avsandare;
+      if (!till) throw new Error("svara: ingen att svara");
+      await lagg("motor_samtal", { id, trad: s.trad, avsandare: medlem, mottagare: till, text: h.text, led, tur_id: turId }, "id");
       return "svar till kollega";
     }
     if (k.collection === "kanban") {
@@ -77,10 +80,22 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
     return "kort";
   }
   if (h.typ === "vackarklocka") {
-    const finns: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("tid", h.tid).eq("arende", h.arende).limit(1));
-    const vantar: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").limit(3));
-    if (!finns.length && vantar.length >= 3) return "väckarklocka hoppad: tre väntar redan";
-    if (!finns.length) await kor(sb.from("motor_vackarklockor").insert({ medlem, tid: h.tid, arende: h.arende, koppling: handelse.kalla ?? {} }));
+    const lofte = h.lofteNr != null;
+    let koppling: any = { ...(handelse.kalla ?? {}), led };
+    if (lofte) {
+      // Löftet kopplas till den egna repliken, så att svaret når rätt person. En påminnelse per samtal räcker.
+      const egen = id.replace(/\d+$/, String(h.lofteNr));
+      const s: any = await kor(sb.from("motor_samtal").select("trad").eq("id", egen).maybeSingle());
+      koppling = s ? { collection: "motor_samtal", id: egen, trad: s.trad, led, lofte: true } : { ...koppling, trad: `${koppling.collection}--${koppling.id}`, lofte: true };
+      const redan: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").eq("koppling->>trad", koppling.trad).limit(1));
+      if (redan.length) return "påminnelse finns redan";
+    } else {
+      const finns: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("tid", h.tid).eq("arende", h.arende).limit(1));
+      if (finns.length) return "väckarklocka";
+      const vantar: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").is("koppling->>lofte", null).limit(3));
+      if (vantar.length >= 3) return "väckarklocka hoppad: tre väntar redan";
+    }
+    await kor(sb.from("motor_vackarklockor").insert({ medlem, tid: h.tid, arende: h.arende, koppling }));
     return "väckarklocka";
   }
   if (h.typ === "spara_minne") {
@@ -118,10 +133,16 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
 }
 
 async function tur(msg: any, inst: Record<string, unknown>) {
-  const handelse = msg.message ?? {};
+  const handelse = { ...(msg.message ?? {}) };
   const start: any = await kor(sb.rpc("motor_borja_tur", { p_msg_id: msg.msg_id, p_handelse: handelse }));
   if (start.skjut_upp) { await kor(sb.rpc("motor_skjut_upp", { p_msg_id: msg.msg_id, p_sekunder: start.skjut_upp })); return { msg: msg.msg_id, vantar: true }; }
   if (start.arkivera) { await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id })); return { msg: msg.msg_id, arkiverad: start.arkivera }; }
+  // En påminnelse om ett samtal väcker medlemmen i samma tråd, så att svaret når den som frågade.
+  // Kedjans led följer med, annars kunde löften gå runt utan slut (M23).
+  if (handelse.kalla?.collection === "motor_vackarklockor" && ["motor_samtal", "comments"].includes(handelse.koppling?.collection)) {
+    handelse.kalla = { collection: handelse.koppling.collection, id: handelse.koppling.id };
+    handelse.led = klockLed(handelse.koppling);
+  }
   const turId = start.tur;
   const medlem = String(handelse.mottagare);
   const satt = (rad: any) => kor(sb.from("motor_turer").update(rad).eq("id", turId));
