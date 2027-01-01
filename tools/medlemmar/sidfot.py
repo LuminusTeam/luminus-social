@@ -44,23 +44,49 @@ def initialer(namn):
     return (delar[0][0] + (delar[-1][0] if len(delar) > 1 else '')).upper()
 
 
+BILD = ROT / 'public' / 'img' / 'sidfot'
+KONTROLL = False
+MORK = {'Etern', 'Källan', 'Lunden', 'Myllan', 'Frukten'}  # teamfärger som kräver ljus text
+
+
+def fyrkant(o):
+    """Kvadratisk bild (168×168, visas i 84×84) så att mejlprogram utan object-fit inte trycker ihop ansiktet.
+    Beskärs med tyngd mot övre delen, där ansiktet sitter i porträtten."""
+    foto = (o.get('sajt') or {}).get('photo')
+    if not foto:
+        return None
+    ut = BILD / f"{o['id']}.jpg"
+    kalla = ROT / 'public' / foto.lstrip('/')
+    if not ut.exists() and not KONTROLL:
+        from PIL import Image
+        im = Image.open(kalla).convert('RGB')
+        w, h = im.size
+        sida = min(w, h)
+        x = (w - sida) // 2
+        y = max(0, min(h - sida, int((h - sida) * 0.25)))
+        im = im.crop((x, y, x + sida, y + sida)).resize((168, 168), Image.LANCZOS)
+        BILD.mkdir(parents=True, exist_ok=True)
+        im.save(ut, 'JPEG', quality=82, optimize=True, progressive=True)
+    return f"/img/sidfot/{o['id']}.jpg"
+
+
 def sidfot(o):
     team = o['team'][0] if o['team'] else ''
     farg = FARG.get(team, GULD)
-    foto = (o.get('sajt') or {}).get('photo')
+    foto = fyrkant(o)
     sida = f"{SAJT}/medlem/{o['id']}/"
     if foto:
         bild = (f'<img src="{SAJT}{e(foto)}" width="84" height="84" alt="Porträtt av {e(o["namn"])}, AI-karaktär" '
-                f'style="display:block;width:84px;height:84px;border-radius:12px;border:3px solid {farg};object-fit:cover">')
+                f'style="display:block;width:84px;height:84px;border-radius:12px;border:3px solid {farg}">')
     else:
         bild = (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-                f'<td width="84" height="84" align="center" valign="middle" style="width:84px;height:84px;border-radius:12px;'
-                f'background:{farg};color:{BG};font-family:{FONT};font-size:28px;font-weight:800;letter-spacing:1px">'
+                f'<td width="84" height="84" bgcolor="{farg}" align="center" valign="middle" style="width:84px;height:84px;border-radius:12px;'
+                f'background:{farg};color:{INK if team in MORK else BG};font-family:{FONT};font-size:28px;font-weight:800;letter-spacing:1px">'
                 f'{e(initialer(o["namn"]))}</td></tr></table>')
     lag = ' · '.join('Team ' + e(t) for t in o['team'])
     return f'''<!-- Sidfot för {e(o["namn"])} · Vreta Collective · {AI_RAD} -->
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560" style="width:560px;max-width:100%;background:{BG};border-radius:14px;border-collapse:separate">
- <tr><td colspan="2" height="6" style="height:6px;line-height:6px;font-size:0;background:{farg};border-radius:14px 14px 0 0">&nbsp;</td></tr>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560" bgcolor="{BG}" style="width:560px;max-width:100%;background:{BG};border-radius:14px;border-collapse:separate">
+ <tr><td colspan="2" height="6" bgcolor="{farg}" style="height:6px;line-height:6px;font-size:0;background:{farg};border-radius:14px 14px 0 0">&nbsp;</td></tr>
  <tr>
   <td width="108" valign="top" style="padding:18px 0 18px 20px">{bild}</td>
   <td valign="top" style="padding:18px 20px 18px 16px;font-family:{FONT};color:{INK}">
@@ -68,12 +94,12 @@ def sidfot(o):
    <div style="font-size:13px;line-height:18px;color:{MUTE};padding-top:2px">{e(o["roll"])}</div>
    <div style="font-size:11px;line-height:16px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:{ACC.get(team, GULD)};padding-top:8px">{lag}</div>
    <div style="font-size:13px;line-height:20px;padding-top:8px">
-    <a href="mailto:{e(o["epost"])}" style="color:{INK};text-decoration:none">{e(o["epost"])}</a><br>
-    <a href="{e(sida)}" style="color:{GULD};text-decoration:none">vretacollective.com/medlem/{e(o["id"])}</a>
+    <a href="mailto:{e(o["epost"])}" style="color:{INK};text-decoration:none;overflow-wrap:anywhere">{e(o["epost"]).replace("@", "<wbr>@")}</a><br>
+    <a href="{e(sida)}" style="color:{GULD};text-decoration:none">Min sida på vretacollective.com</a>
    </div>
   </td>
  </tr>
- <tr><td colspan="2" style="padding:10px 20px 14px 20px;border-top:1px solid {RULE};font-family:{FONT};font-size:10px;line-height:14px;color:{MUTE}">
+ <tr><td colspan="2" style="padding:10px 20px 14px 20px;border-top:1px solid {RULE};font-family:{FONT};font-size:11px;line-height:16px;color:{MUTE}">
   <span style="font-weight:800;letter-spacing:2px;color:{INK}">VRETA COLLECTIVE</span> &nbsp;·&nbsp; Vreta, Uppsala &nbsp;·&nbsp;
   {e(o["namn"])} är en AI-skapad karaktär.<br>{AI_RAD}
  </td></tr>
@@ -84,7 +110,7 @@ def sidfot(o):
 def sida(titel, kropp):
     return f'''<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>{e(titel)} · Vreta Collective</title></head>
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light only"><title>{e(titel)} · Vreta Collective</title></head>
 <body style="margin:0;padding:24px;background:#F4EEE3;font-family:{FONT};color:#1E1B2E">
 {kropp}
 </body></html>
@@ -105,14 +131,25 @@ def bygg():
 
 
 def main(a):
-    filer = bygg()
     if a[:1] == ['--kontroll']:
+        global KONTROLL
+        KONTROLL = True
+        filer = bygg()
+        from PIL import Image
+        for o in sorted(KALLA.glob('*.json')):
+            d = json.loads(o.read_text(encoding='utf-8'))
+            if d.get('medlem') and (d.get('sajt') or {}).get('photo'):
+                b = BILD / f"{d['id']}.jpg"
+                if not b.exists() or Image.open(b).size != (168, 168):
+                    print(f"{d['id']}: sidfotsbilden saknas eller är inte 168×168. Kör: python3 tools/medlemmar/sidfot.py")
+                    return 1
         fel = [n for n, t in filer.items() if not (UT / n).exists() or (UT / n).read_text(encoding='utf-8') != t]
         if fel:
             print('Sidfötterna skiljer sig från registret: ' + ', '.join(fel[:10]) + '. Kör: python3 tools/medlemmar/sidfot.py')
             return 1
         print(f'Sidfötterna stämmer med registret ({len(filer) - 1} st)')
         return 0
+    filer = bygg()
     UT.mkdir(parents=True, exist_ok=True)
     for n, t in filer.items():
         (UT / n).write_text(t, encoding='utf-8')

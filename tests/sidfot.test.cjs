@@ -24,9 +24,24 @@ for (const o of alla) {
   if (!t.includes('mailto:' + o.epost)) fel(o.id + ': mejladressen saknas');
   if (!t.includes(`/medlem/${o.id}/`) || !fs.existsSync(path.join(ROT, 'public/medlem', o.id, 'index.html'))) fel(o.id + ': medlemssidan saknas');
   const foto = (o.sajt || {}).photo;
-  if (foto && (!t.includes(foto) || !fs.existsSync(path.join(ROT, 'public', foto)))) fel(o.id + ': fotot saknas');
+  if (foto && (!t.includes(`/img/sidfot/${o.id}.jpg`) || !fs.existsSync(path.join(ROT, 'public/img/sidfot', o.id + '.jpg')))) fel(o.id + ': fotot saknas');
+  if (/\btyp(er|par)?\b/i.test(t.replace(/<[^>]+>/g, ' '))) fel(o.id + ': ordet typ om karaktärer');
   if (/Monica Edgren|Edgren & Seger/.test(t)) fel(o.id + ': förbjudet namn');
   n++;
 }
-if (ok) console.log(`OK  ${n} sidfötter med foto eller initialer, mejladress, medlemssida och AI-märkning`);
-process.exit(ok ? 0 : 1);
+// Mobilbredd (granskningen av PR 164): ingen sidfot får bli bredare än en 390 px bred skärm.
+(async () => {
+  let pw; try { pw = require('playwright'); } catch (e) { console.log('--  playwright saknas, mobilbredden provas inte'); }
+  if (pw) {
+    const chrome = ['/usr/bin/google-chrome'].find((x) => fs.existsSync(x));
+    const b = await pw.chromium.launch(chrome ? { executablePath: chrome } : {});
+    const p = await b.newPage({ viewport: { width: 390, height: 800 } });
+    await p.route(/^https?:/, (r) => r.abort());
+    await p.goto('file://' + path.join(ROT, 'public/sidfot/index.html'));
+    const breda = await p.$$eval('body > div > table', (ts) => ts.filter((t) => t.getBoundingClientRect().width > 390 - 48 + 1).length);
+    await b.close();
+    if (breda) fel(breda + ' sidfötter är bredare än skärmen i 390 px'); else console.log('OK  alla sidfötter ryms i 390 px');
+  }
+  if (ok) console.log(`OK  ${n} sidfötter med foto eller initialer, mejladress, medlemssida och AI-märkning`);
+  process.exit(ok ? 0 : 1);
+})();
