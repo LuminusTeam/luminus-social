@@ -254,6 +254,7 @@
    "niva": 3,
    "roll_i_motorn": "teamledare",
    "pilot": true,
+   "pilot_steg": 1,
    "externa": [
     "mejl",
     "inlagg",
@@ -263,7 +264,7 @@
     "kod_i_drift",
     "radering"
    ],
-   "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer och rätten att pausa, antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01"
+   "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
  }
 }

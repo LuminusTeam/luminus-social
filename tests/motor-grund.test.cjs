@@ -20,9 +20,19 @@ function kontroll(s) {
   if (/\b(delete\s+from|drop\s+(table|column|function|view)|truncate)\b/i.test(kod)) fel.push('SQL:en raderar');
   if (/create\s+trigger/i.test(kod) || /cron\.schedule/i.test(kod)) fel.push('SQL:en startar något av sig självt');
   if (!/omfang in \('alla', 'team', 'medlem'\)/.test(kod)) fel.push('pausen täcker inte medlem, team och allt');
-  if (!/motor_turer_en_per_handelse/.test(kod)) fel.push('samma händelse kan ge två turer');
   if (!/synlighet in \('egen', 'team', 'organisation'\)/.test(kod)) fel.push('minnets synlighet saknas');
-  if (!/revoke all on function public\.motor_far_kora/.test(kod)) fel.push('motor_far_kora är öppen');
+  if (!/revoke all on function public\.motor_far_kora\(text\) from public, anon, authenticated/.test(kod)) fel.push('motor_far_kora är öppen');
+  const vyer = [...kod.matchAll(/create or replace view public\.(\w+)( with \(security_invoker = true\))?/g)];
+  for (const v of vyer) if (!v[2]) fel.push('vyn ' + v[1] + ' saknar security_invoker');
+  if (vyer.length && !new RegExp('revoke all on ' + vyer.map((v) => 'public\\.' + v[1]).join(', ') + ' from anon, authenticated').test(kod)) fel.push('vyerna är öppna');
+  const fn = [...kod.matchAll(/security definer([^\n]*)/g)];
+  for (const f of fn) if (!/set search_path = public, pg_temp/.test(f[1])) fel.push('security definer utan search_path');
+  if (/\bgrant\b/i.test(kod) || /create\s+policy/i.test(kod)) fel.push('SQL:en öppnar rättigheter eller regler');
+  if (!/create unique index if not exists motor_turer_en_per_handelse/.test(kod)) fel.push('samma händelse kan ge två turer');
+  if (/update\s+public\.motor_installningar/i.test(kod)) fel.push('SQL:en ändrar inställningarna i efterhand');
+  if (/net\.http_(post|get)|extensions\.http/i.test(kod)) fel.push('SQL:en gör anrop ut');
+  if (!/mandat,pilot\}'\)::boolean/.test(kod) || !/mandat,pilot_steg/.test(kod)) fel.push('motor_far_kora kräver inte piloten ur medlemsregistret');
+  if (/\('pilot', /.test(kod)) fel.push('piloten står på två ställen');
   return fel;
 }
 
@@ -35,6 +45,16 @@ const mut = [
   ['utan radnivåskydd', sql.replace('alter table public.motor_paus enable row level security;', '')],
   ['radering', sql + '\ndelete from public.minne;'],
   ['trigger', sql + '\ncreate trigger x after insert on public.docs for each row execute function public.motor_far_kora();'],
+  ['utan security_invoker', sql.replace('create or replace view public.motor_kostnad_manad with (security_invoker = true)', 'create or replace view public.motor_kostnad_manad')],
+  ['utan search_path', sql.replace('security definer set search_path = public, pg_temp', 'security definer')],
+  ['grant till anon', sql + '\ngrant select on public.motor_turer to anon;'],
+  ['policy', sql + '\ncreate policy x on public.motor_turer for select using (true);'],
+  ['icke-unikt index', sql.replace('create unique index if not exists motor_turer_en_per_handelse', 'create index if not exists motor_turer_en_per_handelse')],
+  ['påslagen i efterhand', sql + "\nupdate public.motor_installningar set varde = 'true' where nyckel = 'motor_pa';"],
+  ['anrop ut', sql + "\nselect net.http_post(url := 'https://x');"],
+  ['spärr bara för anon', sql.replace('revoke all on function public.motor_far_kora(text) from public, anon, authenticated', 'revoke all on function public.motor_far_kora(text) from anon')],
+  ['utan pilotkrav', sql.replace("coalesce((d.data #>> '{mandat,pilot}')::boolean, false)", 'true')],
+  ['pilot på två ställen', sql.replace("('pilot_steg', '1'),", "('pilot_steg', '1'),\n  ('pilot', '[]'),")],
 ];
 const missade = mut.filter(([, m]) => kontroll(m).length === 0).map(([n]) => n);
 if (missade.length) { ok = false; console.log('FEL mutationer fångades inte: ' + missade.join(', ')); } else console.log('OK  alla mutationer fångas');

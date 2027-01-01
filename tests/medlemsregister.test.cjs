@@ -41,7 +41,10 @@ function kontroll(html, filer) {
   if (ledare.join() !== ['aurora-velez', 'bjarke', 'eon', 'flora', 'ingrid-mwangi-berg', 'kelda', 'linde', 'mykel', 'polly'].join()) fel.push('teamledarna i motorn är inte de nio i piloten');
   for (const o of alla.filter((x) => x.medlem)) {
     const m = (o.regler || {}).mandat;
-    if (!m || ![3, 4].includes(m.niva) || (m.niva === 3) !== (m.roll_i_motorn === 'teamledare') || !['kod_i_drift', 'radering'].every((k) => (m.kraver_ok || []).includes(k))) fel.push(o.id + ': mandatet saknas eller är fel');
+    const tl = m && m.roll_i_motorn === 'teamledare';
+    const externaOk = m && Array.isArray(m.externa) && m.externa.every((x) => (tl ? ['mejl', 'inlagg', 'kop'] : ['mejl', 'inlagg']).includes(x));
+    if (!m || ![3, 4].includes(m.niva) || (m.niva === 3) !== tl || m.pilot !== tl || (tl ? ![1, 2].includes(m.pilot_steg) : m.pilot_steg !== null)
+        || !externaOk || !['kod_i_drift', 'radering'].every((k) => (m.kraver_ok || []).includes(k)) || !(m.kalla || '').trim()) fel.push(o.id + ': mandatet saknas eller är fel');
   }
   const ordning = alla.map((o) => o.ordning);
   if (new Set(ordning).size !== ordning.length) fel.push('två filer har samma ordning');
@@ -79,6 +82,9 @@ const fall = [
   ['saknad teammedlem', mut((t) => { t.teams[0].members.pop(); }), filer],
   ['fil som saknas', html, filer.slice(1)],
   ['karaktär i fel element', html, filer.map(([n, x]) => [n, n === 'eon.json' ? x.replace('"element": "Luft"', '"element": "Jord"') : x])],
+  ['pilot för en vanlig medlem', html, filer.map(([n, x]) => { if (n !== 'siri-dahl.json') return [n, x]; const o = JSON.parse(x); o.regler.mandat.pilot = true; return [n, JSON.stringify(o)]; })],
+  ['radering som extern handling', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.mandat.externa.push('radering'); return [n, JSON.stringify(o)]; })],
+  ['mandat utan källa', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.mandat.kalla = ''; return [n, JSON.stringify(o)]; })],
   ['mandat utan ok för radering', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.mandat.kraver_ok = ['kod_i_drift']; return [n, JSON.stringify(o)]; })],
   ['rådgivare som inte stämmer', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.radgivare = o.regler.radgivare.slice().reverse(); return [n, JSON.stringify(o)]; })],
 ];

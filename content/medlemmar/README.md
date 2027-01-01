@@ -23,7 +23,11 @@ Databasen synkas efter varje sammanslagning som ändrar registret: agenten expor
 | `namn`, `roll`, `team`, `karaktar`, `element`, `fordelning` | Gemensamt för sajten och profilreglerna |
 | `medlem` | `true` för alla som motorn väcker. `false` för Mattias (verklig person) och Virelai |
 | `sajt` | Det som bara visas på sajten: foto, avsnitten i profilen, rådgivare (`profil.nasta`) |
-| `regler` | Det som bara finns i profilreglerna: rangordning, skuggor, spegel, arketyper, gåva, bevaka |
+| `regler` | Det som bara finns i profilreglerna: rangordning, skuggor, spegel, arketyper, gåva, bevaka, mandat |
+
+### Mandatet (`regler.mandat`)
+
+Motorns mandat per medlem, enligt konstitutionens mandatnivåer (lägre nummer är mer grundläggande: 0 axiom, 1 konstitution, 2 system, 3 organisering, 4 drift). Teamledarna har nivå 3 och får alltså besluta om organiseringen i sitt team. Övriga har nivå 4. `pilot` och `pilot_steg` är den enda källan för vem som ingår i motorns pilot (steg 1: Polly, Mykel och Eon; steg 2: alla nio teamledare). Bara teamledaren köper, inom teamets budget. Kod i drift och radering kräver alltid Mattias ok.
 
 Spegeln i teamet räknas fram ur filerna. Bakgrunden står bara på sajten, och databasen får ingen kopia av den.
 
