@@ -76,6 +76,7 @@ export const VERKTYG = {
             titel: { type: 'string' },
             tid: { type: 'string', description: 'ISO-tid för väckarklocka' },
             arende: { type: 'string' },
+            lofte: { type: 'boolean', description: 'Vid svara, meddela och mejl: true om texten lovar att du återkommer eller gör något senare, annars false.' },
             kort: { type: 'string', description: 'Id på ditt eget kort, vid begar' },
           },
         },
@@ -90,8 +91,13 @@ export const VERKTYG = {
 const text = (s) => typeof s === 'string' && s.trim().length > 0 && s.length <= MAX_TEXT;
 
 // Ett löfte om att återkomma får alltid en följd i kod, så att det inte glöms bort (Mattias 2027-01-01).
-const LOFTE = /(?<!\p{L})(återkommer|hör av mig|stämmer av|kollar (?:upp|med)|tar reda på|(?:ska|skall) (?:kolla|fråga|undersöka|ta reda på|stämma av)|get back to you|let you know)(?!\p{L})/iu;
+// Medlemmen anger löftet själv i fältet lofte. Mönstret är reserven när fältet saknas: "jag" eller "vi" nära, aldrig "inte".
+const VERB = '(?:återkommer|återkomma|återkopplar|återkoppla|hör(?:a)?(?:\\s+\\p{L}+)?\\s+av\\s+(?:mig|oss)|stämmer\\s+av|stämma\\s+av|kollar\\s+(?:upp|med|det|saken|på\\s+det)|(?:ska|skall|får)\\s+(?:kolla|fråga|undersöka)|undersöker|tar\\s+reda\\s+på|ta\\s+reda\\s+på|frågar\\s+\\p{L}+\\s+och)';
+const LOFTE = new RegExp(`(?<!\\p{L})(?:(?:jag|vi)(?:\\s+(?!inte|aldrig)\\p{L}+){0,3}\\s+${VERB}(?!\\p{L})(?!\\s+(?:inte|aldrig))|(?:återkommer|återkopplar|undersöker)\\s+(?:jag|vi)(?!\\p{L})(?!\\s+(?:inte|aldrig))|hör\\s+(?:jag|vi)\\s+av\\s+(?:mig|oss)|(?:jag|vi)\\s+(?:ska|skall)\\s+(?:kolla|fråga|undersöka)(?!\\p{L})|i(?:'|’)?(?:\\s+wi)?ll\\s+(?:get\\s+back|let\\s+you\\s+know))`, 'iu');
 export const lovar = (s) => LOFTE.test(String(s || ''));
+const arLofte = (h) => h.lofte === true || (h.lofte !== false && lovar(h.text));
+// En påminnelse om ett samtal fortsätter samma kedja (M23), så att löften inte kan gå runt utan slut.
+export const klockLed = (koppling) => Math.max(1, Number(koppling?.led ?? 0) + 1);
 // Påminnelsen kommer om tre timmar på dagen, annars nästa morgon.
 export function lofteTid(nu = Date.now()) {
   const d = new Date(nu), h = d.getUTCHours();
@@ -168,11 +174,18 @@ export function granska(beslut, { medlem, typ: handelseTyp, mandat, installninga
     if (!LYFT_TILL.includes(l.till) || !text(l.text)) fel.push('lyft: mottagare eller text saknas');
     else utfor.push({ typ: 'lyft', till: l.till, text: l.text });
   }
-  // Löftet följs upp: internt med en påminnelse till medlemmen själv, i mejl med ett lyft som syns för Mattias.
-  const lofte = utfor.find((h) => ['svara', 'meddela', 'mejl'].includes(h.typ) && !h.fraga && lovar(h.text));
-  if (lofte && iMejl && !utfor.some((h) => h.typ === 'lyft')) utfor.push({ typ: 'lyft', till: 'mattias', text: `Jag har lovat att återkomma i ett mejl: ${lofte.text}`.slice(0, MAX_TEXT) });
-  else if (lofte && !iMejl && handelseTyp !== 'vackarklocka' && !utfor.some((h) => h.typ === 'vackarklocka')) {
-    utfor.push({ typ: 'vackarklocka', lofte: true, tid: lofteTid(nu), arende: `Håll ditt löfte${lofte.till ? ' till ' + lofte.till : ''}. Du skrev: ${lofte.text}`.slice(0, MAX_TEXT) });
+  // Löftet följs upp: internt med en påminnelse till medlemmen själv, i mejl med ett lyft som Mattias ser.
+  utfor.sort((x, y) => (x.typ === 'vackarklocka') - (y.typ === 'vackarklocka')); // repliken måste finnas innan klockan kopplas till den
+  const lofteNr = utfor.findIndex((h) => ['svara', 'meddela', 'mejl'].includes(h.typ) && !h.fraga && arLofte(h));
+  if (lofteNr >= 0) {
+    const h = utfor[lofteNr], klocka = utfor.find((x) => x.typ === 'vackarklocka');
+    if (h.typ === 'mejl') {
+      if (!utfor.some((x) => x.typ === 'lyft' && x.till === 'mattias')) utfor.push({ typ: 'lyft', till: 'mattias', text: `Jag har lovat att återkomma i ett mejl: ${h.text}`.slice(0, MAX_TEXT) });
+    } else if (handelseTyp !== 'vackarklocka') {
+      if (led + 1 >= maxLed) utfor.push({ typ: 'lyft', till: 'teamledare', text: `Jag har lovat något men kedjan är för lång för en påminnelse: ${h.text}`.slice(0, MAX_TEXT) });
+      else if (klocka) Object.assign(klocka, { lofteNr });
+      else utfor.push({ typ: 'vackarklocka', lofteNr, tid: lofteTid(nu), arende: `Håll ditt löfte${h.till ? ' till ' + h.till : ''}. Du skrev: ${h.text}`.slice(0, MAX_TEXT) });
+    }
   }
   if (iMejl && beslut.minne) fel.push('minne: text utifrån sparas inte som minne');
   if (beslut.minne !== undefined && beslut.minne !== null && beslut.minne !== '' && !text(beslut.minne)) fel.push('minnet är för långt');
