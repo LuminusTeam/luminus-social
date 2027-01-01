@@ -265,5 +265,88 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Imogen Heap",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "musikteknik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Mycelia for Music",
+      "insikt": "Musiker ska äga sin data, som svampens nätverk.",
+      "typ": "sajt",
+      "bidrag": "Låtar på musiksidan får tydliga uppgifter om vem som gjort vad."
+     },
+     {
+      "verk": "Mi.mu-handskarna",
+      "insikt": "Kroppen kan styra ljudet.",
+      "typ": "verkstad",
+      "bidrag": "Prov med rörelsestyrda effekter i studion."
+     },
+     {
+      "verk": "Arbetet med musik och teknik",
+      "insikt": "Instrumentet är aldrig färdigt.",
+      "typ": "vreta",
+      "bidrag": "Öppen studiokväll."
+     }
+    ]
+   },
+   {
+    "namn": "Rick Beato",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "musik",
+     "musikteori"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Videorna om musikteori",
+      "insikt": "Förstå varför en låt fungerar.",
+      "typ": "kompetens",
+      "bidrag": "Musikteori för banden."
+     }
+    ]
+   },
+   {
+    "namn": "Cherie Hu",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "musikteknik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Water & Music",
+      "insikt": "Musik och teknik formas tillsammans.",
+      "typ": "sajt",
+      "bidrag": "Låtinfo med vem som spelat."
+     }
+    ]
+   }
+  ]
  }
 }

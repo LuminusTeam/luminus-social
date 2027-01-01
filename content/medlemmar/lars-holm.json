@@ -262,5 +262,88 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Amy Edmondson",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "psykologisk trygghet",
+     "team"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "The Fearless Organization",
+      "insikt": "Trygghet är förutsättningen för lärande.",
+      "typ": "kompetens",
+      "bidrag": "Mätning av psykologisk trygghet i teamen."
+     },
+     {
+      "verk": "Right Kind of Wrong",
+      "insikt": "Smarta misslyckanden ska firas.",
+      "typ": "sajt",
+      "bidrag": "En rad Veckans smarta miss i Varpen."
+     },
+     {
+      "verk": "Forskningen om teaming",
+      "insikt": "Team bildas i arbetet.",
+      "typ": "vreta",
+      "bidrag": "Tillfälliga team för julmarknaden."
+     }
+    ]
+   },
+   {
+    "namn": "Simon Sinek",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "ledarskap"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "The Infinite Game",
+      "insikt": "Spela för att fortsätta spela.",
+      "typ": "kompetens",
+      "bidrag": "Långsiktighetsövning för coacher."
+     }
+    ]
+   },
+   {
+    "namn": "Adam Grant",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "organisationspsykologi"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Think Again",
+      "insikt": "Omprövning är styrka.",
+      "typ": "sajt",
+      "bidrag": "Omprövningsrad i reflektionsrutan."
+     }
+    ]
+   }
+  ]
  }
 }

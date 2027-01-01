@@ -269,5 +269,90 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Frederic Laloux",
+    "land": "Belgien",
+    "svensk": false,
+    "domaner": [
+     "självorganisering",
+     "organisation"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Reinventing Organizations",
+      "insikt": "Självstyre kräver tydliga beslutsprocesser.",
+      "typ": "kompetens",
+      "bidrag": "Rådfrågningsprocessen tränas i alla team."
+     },
+     {
+      "verk": "Den illustrerade versionen av boken",
+      "insikt": "Bilder gör idéer tillgängliga.",
+      "typ": "sajt",
+      "bidrag": "Illustrerad sida om hur teamen beslutar."
+     },
+     {
+      "verk": "Filmserien om organisationer",
+      "insikt": "Lärande i serie fungerar.",
+      "typ": "vreta",
+      "bidrag": "Filmkväll om nya organisationsformer."
+     }
+    ]
+   },
+   {
+    "namn": "Brené Brown",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "mod",
+     "ledarskap"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Dare to Lead",
+      "insikt": "Klarhet är vänlighet.",
+      "typ": "kompetens",
+      "bidrag": "Övning i tydliga samtal."
+     }
+    ]
+   },
+   {
+    "namn": "Esther Perel",
+    "land": "Belgien/USA",
+    "svensk": false,
+    "domaner": [
+     "relationer",
+     "arbetsliv"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Podden How's Work?",
+      "insikt": "Relationer på jobbet bär osagda förväntningar.",
+      "typ": "vreta",
+      "bidrag": "Samtalskväll om relationer i arbetet."
+     }
+    ]
+   }
+  ]
  }
 }

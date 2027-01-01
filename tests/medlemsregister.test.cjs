@@ -56,6 +56,12 @@ function kontroll(html, filer) {
   }
   const ep = alla.filter((o) => o.epost).map((o) => o.epost);
   if (new Set(ep).size !== ep.length) fel.push('två medlemmar har samma mejladress');
+  // Förebilden (Mattias 2027-01-01, "Identifiera förebild för samtliga"): varje medlem har minst en, med namn, land, domän och exempel.
+  for (const o of alla.filter((x) => x.medlem)) {
+    const f = (o.inspiration || {}).inspirationer || [];
+    if (!f.length || f.some((i) => !i.namn || !i.land || !(i.domaner || []).length || !['verifierad', 'offentlig profil', 'att verifiera'].includes(i.status)
+      || !(i.exempel || []).length || i.exempel.some((e) => !e.verk || !e.insikt || !e.bidrag))) fel.push(o.id + ': förebilden saknas eller är ofullständig');
+  }
   const ordning = alla.map((o) => o.ordning);
   if (new Set(ordning).size !== ordning.length) fel.push('två filer har samma ordning');
   const paSajten = alla.filter((o) => o.sajt).sort((a, b) => a.ordning - b.ordning);
@@ -100,6 +106,8 @@ const fall = [
   ['fel mejladress', html, filer.map(([n, x]) => { if (n !== 'leila-osman.json') return [n, x]; const o = JSON.parse(x); o.epost = 'leila@vretacollective.com'; return [n, JSON.stringify(o)]; })],
   ['icke-medlem med mejladress', html, filer.map(([n, x]) => { if (n !== 'virelai.json') return [n, x]; const o = JSON.parse(x); o.epost = 'virelai@vretacollective.com'; return [n, JSON.stringify(o)]; })],
   ['två med samma mejladress', html, filer.map(([n, x]) => { if (n !== 'leila-osman.json') return [n, x]; const o = JSON.parse(x); o.namn = 'Polly'; o.epost = 'polly@vretacollective.com'; return [n, JSON.stringify(o)]; })],
+  ['medlem utan förebild', html, filer.map(([n, x]) => { if (n !== 'hedda-jonsson.json') return [n, x]; const o = JSON.parse(x); delete o.inspiration; return [n, JSON.stringify(o)]; })],
+  ['förebild utan exempel', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.inspiration.inspirationer[0].exempel = []; return [n, JSON.stringify(o)]; })],
   ['rådgivare som inte stämmer', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.radgivare = o.regler.radgivare.slice().reverse(); return [n, JSON.stringify(o)]; })],
 ];
 const missade = fall.filter(([, h, f]) => kontroll(h, f).length === 0).map(([n]) => n);

@@ -262,5 +262,91 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Skye McAlpine",
+    "land": "Storbritannien/Italien",
+    "svensk": false,
+    "domaner": [
+     "dukning",
+     "servis",
+     "måltider"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken A Table for Friends",
+      "insikt": "Bordet är där gemenskapen syns.",
+      "typ": "vreta",
+      "bidrag": "Dukningsverkstad före långbordsmiddagen."
+     },
+     {
+      "verk": "Serviserna i hennes egen kollektion",
+      "insikt": "Ett bord kan blanda gammalt och nytt.",
+      "typ": "verkstad",
+      "bidrag": "Insamling av gamla serviser till Vretas långbord."
+     },
+     {
+      "verk": "Matlagning för många gäster",
+      "insikt": "Värdskap är förberedelse.",
+      "typ": "sajt",
+      "bidrag": "Värdguide för den som håller i en middag på Vreta."
+     }
+    ]
+   },
+   {
+    "namn": "Priya Parker",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "möten",
+     "värdskap"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "The Art of Gathering",
+      "insikt": "Ett möte behöver ett skarpt syfte.",
+      "typ": "vreta",
+      "bidrag": "Syftesrad på varje inbjudan."
+     }
+    ]
+   },
+   {
+    "namn": "Tareq Taylor",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "mat",
+     "värdskap"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Matlagningen för vänner",
+      "insikt": "Mat är omsorg.",
+      "typ": "vreta",
+      "bidrag": "Gemensam matlagningskväll."
+     }
+    ]
+   }
+  ]
  }
 }

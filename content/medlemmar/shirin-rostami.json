@@ -256,5 +256,91 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "India Mahdavi",
+    "land": "Frankrike",
+    "svensk": false,
+    "domaner": [
+     "inredning",
+     "färg",
+     "design"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Det rosa rummet på Sketch i London",
+      "insikt": "Färg kan vara arkitektur.",
+      "typ": "vreta",
+      "bidrag": "Färgsättning av musikrummet."
+     },
+     {
+      "verk": "Pallen Bishop",
+      "insikt": "Ett föremål kan bära ett rum.",
+      "typ": "verkstad",
+      "bidrag": "Pall i ek från verkstaden."
+     },
+     {
+      "verk": "Arbetet med färg och glädje",
+      "insikt": "Glädje är en designprincip.",
+      "typ": "sajt",
+      "bidrag": "Färgpalett för Karavanens sida."
+     }
+    ]
+   },
+   {
+    "namn": "Patricia Urquiola",
+    "land": "Spanien/Italien",
+    "svensk": false,
+    "domaner": [
+     "design",
+     "inredning"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Formgivningen för Cassina",
+      "insikt": "Mönster och textil ger värme.",
+      "typ": "verkstad",
+      "bidrag": "Textilprov i musikrummet."
+     }
+    ]
+   },
+   {
+    "namn": "Jessica Walsh",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "färg",
+     "grafisk design"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "&Walsh",
+      "insikt": "Färg är känsla.",
+      "typ": "sajt",
+      "bidrag": "Färgpalett för Karavanen."
+     }
+    ]
+   }
+  ]
  }
 }

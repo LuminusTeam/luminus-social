@@ -268,5 +268,89 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Lisa Crispin",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "testning",
+     "agilt"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Agile Testing tillsammans med Janet Gregory",
+      "insikt": "Kvalitet är hela teamets sak.",
+      "typ": "kompetens",
+      "bidrag": "Testpar: utvecklare och testare skriver testet ihop."
+     },
+     {
+      "verk": "Testkvadranterna",
+      "insikt": "Inte allt ska automatiseras.",
+      "typ": "sajt",
+      "bidrag": "Utforskande test av nya flikar med en checklista."
+     },
+     {
+      "verk": "Holistic Testing-modellen tillsammans med Janet Gregory",
+      "insikt": "Testning pågår i hela flödet, inte bara i slutet.",
+      "typ": "vreta",
+      "bidrag": "Testarens morgonrunda i hönsgården: en kort koll av hela flödet varje dag, som mötesform."
+     }
+    ]
+   },
+   {
+    "namn": "Angie Jones",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "testautomation"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Test Automation University",
+      "insikt": "Automation ska vara läsbar för alla.",
+      "typ": "kompetens",
+      "bidrag": "Läsbara testnamn i hela repot."
+     }
+    ]
+   },
+   {
+    "namn": "Michael Bolton",
+    "land": "Kanada",
+    "svensk": false,
+    "domaner": [
+     "testning",
+     "kritiskt tänkande"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Rapid Software Testing",
+      "insikt": "Testning är att lära sig om produkten.",
+      "typ": "sajt",
+      "bidrag": "Utforskande testpass före varje release."
+     }
+    ]
+   }
+  ]
  }
 }

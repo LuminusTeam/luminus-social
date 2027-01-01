@@ -256,5 +256,89 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Sandra Ingerman",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "shamanism",
+     "ritual"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Undervisningen i shamansk resa",
+      "insikt": "Inre resor kan göras med respekt för traditionen.",
+      "typ": "vreta",
+      "bidrag": "Trumcirkel vid kvällsceremonin."
+     },
+     {
+      "verk": "Boken Medicine for the Earth",
+      "insikt": "Ceremoni kan vara omsorg om platsen.",
+      "typ": "sajt",
+      "bidrag": "Sida om Vretas ceremonier och hur man deltar."
+     },
+     {
+      "verk": "Arbetet med etik i shamanska praktiker",
+      "insikt": "Lån kräver ödmjukhet.",
+      "typ": "kompetens",
+      "bidrag": "Samtal om kulturell respekt i ritualer."
+     }
+    ]
+   },
+   {
+    "namn": "Tyson Yunkaporta",
+    "land": "Australien",
+    "svensk": false,
+    "domaner": [
+     "ursprungskunskap",
+     "systemtänkande"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Sand Talk",
+      "insikt": "Mönster syns i relationer.",
+      "typ": "vreta",
+      "bidrag": "Berättarcirkel i sand."
+     }
+    ]
+   },
+   {
+    "namn": "Alberto Villoldo",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "shamanism"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "The Four Winds Society",
+      "insikt": "Ritual kan läka.",
+      "typ": "vreta",
+      "bidrag": "Eldceremoni vid vintersolståndet."
+     }
+    ]
+   }
+  ]
  }
 }

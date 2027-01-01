@@ -269,5 +269,191 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Lotta Agaton",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "inredning",
+     "styling"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Inredningsstylingen och butiken Lotta Agaton",
+      "insikt": "Ett rum berättar innan någon säger något.",
+      "typ": "vreta",
+      "bidrag": "Styling av ateljén inför julmarknaden."
+     },
+     {
+      "verk": "Böckerna om att inreda",
+      "insikt": "Färre saker, tydligare röst.",
+      "typ": "sajt",
+      "bidrag": "Bildmanér för vri.earth med en rumsbild per sida."
+     },
+     {
+      "verk": "Stylingen för tidningar och varumärken",
+      "insikt": "Ljuset är det första materialet.",
+      "typ": "verkstad",
+      "bidrag": "Ljusprov i orangeriet för fotograferingar."
+     }
+    ]
+   },
+   {
+    "namn": "Frida Ramstedt",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "inredning",
+     "styling"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Trendenser och Handbok för inredning",
+      "insikt": "Regler för proportion ger frihet.",
+      "typ": "sajt",
+      "bidrag": "Stylingguide för bilder på vri.earth."
+     }
+    ]
+   },
+   {
+    "namn": "Kelly Wearstler",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "inredning"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Interiörerna med material och färg",
+      "insikt": "Kontrast skapar liv.",
+      "typ": "verkstad",
+      "bidrag": "Materialbibliotek i ateljén."
+     }
+    ]
+   },
+   {
+    "namn": "Jenny Puronne",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "foto",
+     "porträtt",
+     "fotokonst",
+     "bildbehandling"
+    ],
+    "kanaler": [
+     {
+      "typ": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jennypuronne/"
+     },
+     {
+      "typ": "Instagram",
+      "url": "https://www.instagram.com/jennypuronne.photoartist/"
+     },
+     {
+      "typ": "Facebook",
+      "url": "https://www.facebook.com/jennypuronne.photoartist"
+     },
+     {
+      "typ": "YouTube",
+      "url": "https://www.youtube.com/c/JennyPuronne"
+     },
+     {
+      "typ": "Webbplats",
+      "url": "https://www.jennypuronne.com/"
+     },
+     {
+      "typ": "Svenska Fotoskolan",
+      "url": "https://svenskafotoskolan.se/"
+     },
+     {
+      "typ": "Svenska Fotoskolan på Instagram",
+      "url": "https://www.instagram.com/svenskafotoskolan"
+     },
+     {
+      "typ": "Svenska Fotoskolan på Facebook",
+      "url": "https://www.facebook.com/groups/svenskafotoskolan"
+     }
+    ],
+    "status": "verifierad",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Fineartporträtten med blommor och texturer",
+      "insikt": "Ett porträtt blir ett konstverk när bakgrunden bär lika mycket som ansiktet.",
+      "typ": "sajt",
+      "bidrag": "Bildmanér för teamporträtten med texturer från Vretas trädgård."
+     }
+    ],
+    "tillagd": "Mattias 2026-12-04: inspiratör för Blomman"
+   },
+   {
+    "namn": "Tess (Therese) Andersson",
+    "land": "Åland",
+    "svensk": false,
+    "domaner": [
+     "foto",
+     "porträtt",
+     "dokumentärt",
+     "Åland"
+    ],
+    "kanaler": [
+     {
+      "typ": "Webbplats",
+      "url": "https://www.blick.ax/"
+     },
+     {
+      "typ": "LinkedIn",
+      "url": "https://www.linkedin.com/in/therese-andersson-b0a76723/"
+     }
+    ],
+    "status": "verifierad",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Bilderna från Mercy Ships Race i Mariehamn",
+      "insikt": "Rörelse och väder får synas, då känns bilden varm.",
+      "typ": "vreta",
+      "bidrag": "Fotodokumentation av en arbetsdag på Vreta i allt väder, publicerad som reportage."
+     }
+    ],
+    "tillagd": "Mattias 2026-12-04: inspiratör för Blomman"
+   }
+  ]
  }
 }
