@@ -7,6 +7,8 @@
   var TEAMS = ['Etern', 'Källan', 'Myceliet', 'Blomman', 'Lunden', 'Barken', 'Pollen'];
   var COLS = [['backlog', 'Backlog'], ['planerad', 'Planerad'], ['ko', 'Kö'], ['pagar', 'Pågår'], ['blockerad', 'Blockerad'], ['klar', 'Klar']];
   // Kort med en status som tavlan inte känner till (t.ex. redo) visas under Övrigt, så att inget kort försvinner.
+  // Ägaren är en person, ett team, en koloni eller Hiven (regel kanban-v1 punkt 10 och 14).
+  function agareNamn(a) { if (a === 'hive') return 'Hiven'; if (a.indexOf('team:') === 0) return 'Team ' + a.slice(5); if (a.indexOf('koloni:') === 0) return 'Kolonin ' + a.slice(7).replace(/-/g, ' '); return Object.prototype.hasOwnProperty.call(P, a) ? name(a) : a; }
   function kolFor(k) { return COLS.some(function (c) { return c[0] === k.status; }) ? k.status : 'ovrigt'; }
   var TEAM_ID = { Etern: 'etern', 'Källan': 'kallan', Myceliet: 'myceliet', Blomman: 'blomman', Lunden: 'lunden', Barken: 'barken', Pollen: 'pollen' };
   var DAY = 864e5;
@@ -16,7 +18,7 @@
   st.textContent = [
     '@keyframes vp-pulse{0%{box-shadow:0 0 0 0 rgba(154,120,50,.55)}70%{box-shadow:0 0 0 10px rgba(154,120,50,0)}100%{box-shadow:0 0 0 0 rgba(154,120,50,0)}}',
     '@keyframes vp-weave{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}',
-    '.vp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:start}',
+    '.vp-cols{display:grid;grid-template-columns:repeat(var(--vp-n,6),minmax(0,1fr));gap:14px;align-items:start}',
     '@media (max-width:1000px){.vp-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}',
     '.vp-col{background:var(--bg-alt);padding:10px;min-height:120px;border-top:3px solid var(--rule)}',
     '.vp-col[data-col=pagar]{border-top-color:var(--gold)}.vp-col[data-col=klar]{border-top-color:var(--vatten)}.vp-col[data-col=blockerad]{border-top-color:var(--eld)}.vp-col[data-col=planerad]{border-top-color:var(--luft)}.vp-col[data-col=ko]{border-top-color:var(--etern)}',
@@ -251,7 +253,7 @@
   /* ---------- kanban 2.0 ---------- */
   var level = { kind: 'varpen', id: '' };
   function cardsFor() {
-    if (level.kind === 'team') return KB.filter(function (k) { return k.team === level.id || lista(k.personer).some(function (id) { return teamOf(P[id]) === level.id; }); });
+    if (level.kind === 'team') return KB.filter(function (k) { return k.team === level.id || k.agare === 'team:' + level.id || lista(k.personer).some(function (id) { return teamOf(P[id]) === level.id; }); });
     if (level.kind === 'person') return KB.filter(function (k) { return lista(k.personer).indexOf(level.id) >= 0; });
     return KB.slice();
   }
@@ -263,7 +265,7 @@
       '<h4>' + esc(k.titel) + '</h4>' +
       '<div class="faces">' + faces + '</div>' +
       '<div class="vp-meta"><span>' + esc(k.kapacitet || '') + '</span><span>Värde ' + (k.varde || '–') + '/5</span><span>Komplexitet ' + (k.komplexitet || '–') + '/5</span>' + (dep ? '<span>' + dep + ' beroende' + (dep > 1 ? 'n' : '') + '</span>' : '') + (k.dator ? '<span>Dator</span>' : '') + (k.status === 'pagar' && k.pagar_sedan ? '<span>Pågår sedan ' + esc(fmtDate(k.pagar_sedan)) + '</span>' : '') + '</div>' +
-      '<div class="vp-detail"><p style="margin:0 0 6px">' + esc(k.syfte || '') + '</p><p class="hint" style="margin:0 0 4px">Ansvarig: ' + esc(k.ansvarig || '') + '</p>' + (k.agare ? '<p class="hint" style="margin:0 0 4px">Ägare: ' + esc(P[k.agare] ? name(k.agare) : k.agare) + '</p>' : '') + (k.lyft && k.lyft.av ? '<p class="hint" style="margin:0 0 4px">Lyft av ' + esc(k.lyft.av) + (k.lyft.skal ? ': ' + esc(k.lyft.skal) : '') + '</p>' : '') +
+      '<div class="vp-detail"><p style="margin:0 0 6px">' + esc(k.syfte || '') + '</p><p class="hint" style="margin:0 0 4px">Ansvarig: ' + esc(k.ansvarig || '') + '</p>' + (typeof k.agare === 'string' && k.agare ? '<p class="hint" style="margin:0 0 4px">Ägare: ' + esc(agareNamn(k.agare)) + '</p>' : '') + (k.lyft && k.lyft.av ? '<p class="hint" style="margin:0 0 4px">Lyft av ' + esc(k.lyft.av) + (k.lyft.skal ? ': ' + esc(k.lyft.skal) : '') + '</p>' : '') +
       (lista(k.beroenden).length ? '<p class="hint" style="margin:0 0 4px">Beroenden: ' + esc(lista(k.beroenden).join('; ')) + '</p>' : '') +
       (lista(k.verktyg).length ? '<p class="hint" style="margin:0 0 4px">Verktyg: ' + esc(lista(k.verktyg).join(', ')) + '</p>' : '') +
       (k.uppskattning ? '<p class="hint" style="margin:0 0 4px">Uppskattning: ' + esc([k.uppskattning.tid, k.uppskattning.token, k.uppskattning.kostnad].filter(Boolean).join(' · ')) + '</p>' : '') +
@@ -279,7 +281,7 @@
       '<optgroup label="Person">' + people.map(function (p) { return '<option value="person:' + p.id + '"' + (level.kind === 'person' && level.id === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</optgroup></select>' +
       '<span class="hint">' + cards.length + ' kort · ' + counts.pagar + ' pågår</span></div>';
     var kol = COLS.concat(cards.some(function (k) { return kolFor(k) === 'ovrigt'; }) ? [['ovrigt', 'Övrigt']] : []);
-    var cols = '<div class="vp-cols">' + kol.map(function (c) { var cs = cards.filter(function (k) { return kolFor(k) === c[0]; }); return '<div class="vp-col" data-col="' + c[0] + '"><span class="label">' + c[1] + ' · ' + cs.length + '</span><div style="margin-top:8px">' + (cs.length ? cs.map(card).join('') : '<p class="hint">Tomt.</p>') + '</div></div>'; }).join('') + '</div>';
+    var cols = '<div class="vp-cols" style="--vp-n:' + kol.length + '">' + kol.map(function (c) { var cs = cards.filter(function (k) { return kolFor(k) === c[0]; }); return '<div class="vp-col" data-col="' + c[0] + '"><span class="label">' + c[1] + ' · ' + cs.length + '</span><div style="margin-top:8px">' + (cs.length ? cs.map(card).join('') : '<p class="hint">Tomt.</p>') + '</div></div>'; }).join('') + '</div>';
     return '<div class="teamhero" style="display:block"><span class="label">Kanban · R21</span><h1 style="font-size:48px;margin:6px 0 10px">' + esc(title) + '</h1>' +
       '<p style="font-size:19px;max-width:760px"><i>Plan och genomförande hålls isär. Samma kort syns på Varpens tavla, teamets tavla och personens tavla. Kort som pågår lyser. Varpen uppdaterar tavlan vid avstämningarna kl 07, 11, 14 och 17.</i></p>' + lev + '</div>' + cols +
       '<p class="hint" style="margin-top:18px">Prioritet 1 är högst. Klicka på ett kort för syfte, beroenden, verktyg och uppskattning.</p>';
