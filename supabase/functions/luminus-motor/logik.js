@@ -115,13 +115,14 @@ export function granska(beslut, { medlem, typ: handelseTyp, mandat, installninga
       }
       if (typ === 'vackarklocka') {
         const t = Date.parse(h.tid);
-        if (!Number.isFinite(t) || t <= nu || t > nu + 30 * 864e5 || !text(h.arende)) { fel.push('vackarklocka: tid eller ärende är fel'); continue; }
+        if (!Number.isFinite(t) || t < nu + 36e5 || t > nu + 30 * 864e5 || !text(h.arende)) { fel.push('vackarklocka: tid eller ärende är fel'); continue; }
       }
       utfor.push(h);
     }
   } else if (handlingar.length) fel.push(`${beslut.val} med handlingar`);
   if (beslut.val === 'fraga' && iMejl) fel.push('fråga: går inte att göra utifrån ett mejl, lyft i stället');
   else if (beslut.val === 'fraga') {
+    if (led >= maxLed) fel.push('kedjan är för lång, avstå eller lyft i stället');
     const f = beslut.fraga || {};
     if (!register.has(f.till) || f.till === medlem || !text(f.text)) fel.push('fråga: mottagare eller text saknas');
     else utfor.push({ typ: 'meddela', till: f.till, text: f.text, fraga: true });

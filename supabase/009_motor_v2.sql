@@ -119,14 +119,15 @@ create table if not exists public.motor_mejl (
   amne text not null default '',
   text text not null default '',
   html text,
-  resend_id text unique,
+  resend_id text,
   message_id text,
   svar_pa text,
   status text not null check (status in ('mottaget', 'autosvar', 'osaker', 'vantar', 'skickas', 'skickat', 'vantar_ok', 'stoppat', 'fel')),
   skal text,
   hamtad timestamptz,
   skickad timestamptz,
-  tur_id bigint references public.motor_turer (id)
+  tur_id bigint references public.motor_turer (id),
+  unique (resend_id, medlem)
 );
 alter table public.motor_mejl enable row level security;
 revoke all on public.motor_mejl from anon, authenticated;
@@ -176,7 +177,7 @@ declare
 begin
   if v_medlem is null then return jsonb_build_object('arkivera', 'mottagare saknas'); end if;
   perform pg_advisory_xact_lock(hashtext('motor_tur:' || p_msg_id));
-  if public.motor_pausad(v_medlem) then return jsonb_build_object('skjut_upp', 600); end if;
+  if public.motor_pausad(v_medlem) then return jsonb_build_object('skjut_upp', 3600); end if;
   v_far := case when p_handelse ->> 'typ' = 'mejl' then public.motor_far_mejla(v_medlem) else public.motor_far_kora(v_medlem) end;
   if exists (select 1 from public.motor_turer where handelse_id = p_msg_id and medlem = v_medlem and utfall in ('klar', 'vantar_ok', 'stoppad')) then
     return jsonb_build_object('arkivera', 'redan gjord');
@@ -229,39 +230,48 @@ revoke all on function public.motor_reservera(bigint, numeric) from public, anon
 create or replace function public.motor_mejl_in(p jsonb)
 returns text language plpgsql security definer set search_path = public, pg_temp as $$
 declare
-  v_medlem text;
+  r record;
   v_motpart text := lower(trim(p ->> 'fran'));
-  v_id text := 'in-' || md5(coalesce(p ->> 'resend_id', ''));
-  v_status text := 'mottaget';
   v_amne text := left(coalesce(p ->> 'amne', ''), 300);
-  v_ny text;
+  v_text text := left(coalesce(p ->> 'text', ''), 20000);
+  v_stopp text := '^\s*(stopp|stop|avregistrera|unsubscribe|sluta mejla|mejla mig inte)[\s.!]*(\n|$)';
+  v_grund text := 'mottaget';
+  v_skal text; v_status text; v_id text; v_ny text; v_ut text;
 begin
   if coalesce(p ->> 'resend_id', '') = '' then return 'fel: resend_id saknas'; end if;
-  select d.id into v_medlem from public.docs d
-   where d.collection = 'profilregler' and lower(d.data ->> 'epost') = any (select lower(trim(x)) from jsonb_array_elements_text(p -> 'till') x)
-   order by d.id limit 1;
-  if v_medlem is null then return 'ingen medlem'; end if;
   if v_motpart is null or v_motpart !~ '^[^@\s<>,;]+@[^@\s<>,;]+\.[a-z]{2,}$' then return 'fel: avsändaren är ogiltig'; end if;
   -- Autosvar, studsar och våra egna adresser väcker ingen, så att två automater inte svarar varandra.
-  if coalesce((p ->> 'autosvar')::boolean, false) or v_motpart ~ '^(no-?reply|noreply|mailer-daemon|postmaster|bounce)'
+  if coalesce((p ->> 'autosvar')::boolean, false) or v_motpart ~ '^(no-?reply|mailer-daemon|postmaster|bounce)'
      or v_motpart like '%@vretacollective.com' or v_amne ~* '^\s*(ooo\M|out of office|autosvar|automatiskt svar|automatic reply|auto:|undeliver|delivery status)' then
-    v_status := 'autosvar';
+    v_grund := 'autosvar';
   elsif not coalesce((p ->> 'akta')::boolean, false) then
-    v_status := 'osaker'; -- avsändaren kunde inte styrkas (SPF eller DKIM), så ingen svarar av sig själv
+    v_grund := 'osaker'; v_skal := 'avsändaren kunde inte styrkas';
   end if;
-  insert into public.motor_mejl (id, riktning, medlem, motpart, amne, text, resend_id, message_id, svar_pa, status)
-  values (v_id, 'in', v_medlem, v_motpart, v_amne, left(coalesce(p ->> 'text', ''), 20000), p ->> 'resend_id', p ->> 'message_id', p ->> 'svar_pa', v_status)
-  on conflict do nothing returning id into v_ny;
-  if v_ny is null then return 'redan mottaget'; end if;
-  if (p ->> 'text') ~* '^\s*(stopp|stop|avregistrera|unsubscribe|sluta mejla|mejla mig inte)[\s.!]*(\n|$)' then
-    insert into public.motor_mejl_sparr (motpart, skal) values (v_motpart, 'bad själv om det') on conflict do nothing;
-    return 'spärrad på egen begäran';
-  end if;
-  if v_status = 'mottaget' then -- är mejlen avstängd väntar händelsen i kön tills den slås på
-    perform public.motor_lagg_i_kon(jsonb_build_object('typ', 'mejl', 'orsak', 'mejl till dig', 'mottagare', v_medlem,
-      'kalla', jsonb_build_object('collection', 'motor_mejl', 'id', v_id), 'led', 1), 'mejl:' || v_id);
-  end if;
-  return v_status || ': ' || v_medlem;
+  -- Ett mejl till flera medlemmar läggs hos var och en, högst fem.
+  for r in select d.id from public.docs d where d.collection = 'profilregler' and jsonb_typeof(p -> 'till') = 'array'
+             and lower(d.data ->> 'epost') = any (select lower(trim(x)) from jsonb_array_elements_text(p -> 'till') x) order by d.id limit 5 loop
+    v_status := v_grund; v_ny := null;
+    v_id := 'in-' || md5((p ->> 'resend_id') || ':' || r.id);
+    perform pg_advisory_xact_lock(hashtext('motor_mejl_in:' || v_motpart));
+    -- En avsändare kan väcka tio turer per dygn. Resten sparas och syns, men kostar inget.
+    if v_status = 'mottaget' and (select count(*) from public.motor_mejl m where m.motpart = v_motpart and m.riktning = 'in' and m.status = 'mottaget' and m.skapad > now() - interval '24 hours') >= 10 then
+      v_status := 'osaker'; v_skal := 'fler än tio mejl på ett dygn';
+    end if;
+    insert into public.motor_mejl (id, riktning, medlem, motpart, amne, text, resend_id, message_id, svar_pa, status, skal)
+    values (v_id, 'in', r.id, v_motpart, v_amne, v_text, p ->> 'resend_id', p ->> 'message_id', p ->> 'svar_pa', v_status, v_skal)
+    on conflict do nothing returning id into v_ny;
+    if v_ny is null then v_ut := concat_ws(', ', v_ut, 'redan mottaget'); continue; end if;
+    if v_text ~* v_stopp or v_amne ~* v_stopp then
+      insert into public.motor_mejl_sparr (motpart, skal) values (v_motpart, 'bad själv om det') on conflict do nothing;
+      v_ut := concat_ws(', ', v_ut, 'spärrad på egen begäran'); continue;
+    end if;
+    if v_status = 'mottaget' then -- är mejlen avstängd väntar händelsen i kön tills den slås på
+      perform public.motor_lagg_i_kon(jsonb_build_object('typ', 'mejl', 'orsak', 'mejl till dig', 'mottagare', r.id,
+        'kalla', jsonb_build_object('collection', 'motor_mejl', 'id', v_id), 'led', 1), 'mejl:' || v_id);
+    end if;
+    v_ut := concat_ws(', ', v_ut, v_status || ': ' || r.id);
+  end loop;
+  return coalesce(v_ut, 'ingen medlem');
 end $$;
 revoke all on function public.motor_mejl_in(jsonb) from public, anon, authenticated;
 
@@ -270,19 +280,19 @@ create or replace function public.motor_mejl_ut(p_id text, p_tur bigint, p_medle
 returns text language plpgsql security definer set search_path = public, pg_temp as $$
 declare v_in public.motor_mejl; v_motpart text; v_status text := 'vantar'; v_skal text;
 begin
-  if not public.motor_far_mejla(p_medlem) then return 'stoppat'; end if;
+  -- Ett fel här gör turen misslyckad, så att händelsen ligger kvar i kön i stället för att se klar ut.
+  if not public.motor_far_mejla(p_medlem) then raise exception 'mejlen är avstängd eller medlemmen pausad'; end if;
   if p_svar_pa is not null then
     select * into v_in from public.motor_mejl where id = p_svar_pa and riktning = 'in' and medlem = p_medlem;
-    if v_in.id is null then return 'stoppat'; end if;
+    if v_in.id is null then raise exception 'mejlet tillhör inte medlemmen'; end if;
     v_motpart := v_in.motpart;
   else
     v_motpart := lower(trim(p_motpart));
   end if;
   if exists (select 1 from public.motor_mejl_sparr where motpart = v_motpart) then
     v_status := 'stoppat'; v_skal := 'mottagaren vill inte ha mejl';
-  elsif not exists (select 1 from public.motor_mejl where motpart = v_motpart and riktning = 'in' and status = 'mottaget')
-        and coalesce(public.motor_inst('mejl_forsta_kontakt') #>> '{}', 'ok_kravs') <> 'fritt' then
-    v_status := 'vantar_ok'; v_skal := 'första kontakten med den här personen';
+  elsif p_svar_pa is null and coalesce(public.motor_inst('mejl_forsta_kontakt') #>> '{}', 'ok_kravs') <> 'fritt' then
+    v_status := 'vantar_ok'; v_skal := 'nytt mejl som inte är ett svar';
   end if;
   insert into public.motor_mejl (id, riktning, medlem, motpart, amne, text, html, svar_pa, status, skal, tur_id)
   values (p_id, 'ut', p_medlem, v_motpart, left(coalesce(nullif(trim(p_amne), ''), case when v_in.amne ~* '^(re|sv):' then v_in.amne else 'Re: ' || coalesce(v_in.amne, '') end), 300),
@@ -305,6 +315,16 @@ declare
   n int := 0;
 begin
   perform pg_advisory_xact_lock(hashtext('motor_mejl_hamta'));
+  -- Hämtade men aldrig kvitterade (postgången föll) lämnas ut igen. Resend känner igen idempotencyKey i 24 timmar,
+  -- så samma mejl går inte två gånger. Äldre än 23 timmar stannar de i fellistan.
+  for r in select m.* from public.motor_mejl m where m.riktning = 'ut' and m.status = 'skickas'
+             and m.hamtad between now() - interval '23 hours' and now() - interval '30 minutes'
+             and public.motor_far_mejla(m.medlem) and not exists (select 1 from public.motor_mejl_sparr s where s.motpart = m.motpart)
+           order by m.skapad limit least(greatest(p_antal, 1), 50) loop
+    n := n + 1;
+    return query select r.id, (d.data ->> 'namn') || ' (AI-karaktär, Vreta Collective) <' || (d.data ->> 'epost') || '>', r.motpart, r.amne, r.text, r.html, r.svar_pa
+      from public.docs d where d.collection = 'profilregler' and d.id = r.medlem;
+  end loop;
   for r in select m.* from public.motor_mejl m where m.riktning = 'ut' and m.status = 'vantar' order by m.skapad for update loop
     exit when n >= least(greatest(p_antal, 1), 50);
     continue when not public.motor_far_mejla(r.medlem);
@@ -362,6 +382,7 @@ returns trigger language plpgsql security definer set search_path = public, pg_t
 declare v_mottagare text; v_typ text; v_orsak text; v_version text;
 begin
   if not coalesce(public.motor_inst('motor_pa') = 'true'::jsonb, false) then return new; end if;
+  if new.owner is not null then return new; end if; -- skrivet av en inloggad besökare, aldrig av en medlem
   if new.collection = 'comments' and tg_op = 'INSERT' then
     if not exists (select 1 from public.docs r where r.collection = 'profilregler' and r.id = new.data ->> 'author') then return new; end if;
     select p.data ->> 'author' into v_mottagare from public.docs p where p.collection = 'posts' and p.id = new.data ->> 'post';
@@ -474,3 +495,26 @@ begin
   return 'väckt';
 end $$;
 revoke all on function public.motor_kor() from public, anon, authenticated;
+
+-- 12. Motorn (service role) får uttryckliga rättigheter, eftersom nya tabeller inte alltid får dem av sig själva.
+grant select, insert, update on public.motor_handelse_nycklar, public.motor_mejl, public.motor_mejl_sparr, public.motor_samtal, public.motor_installningar, public.motor_paus, public.motor_turer, public.motor_vackarklockor, public.motor_vantar_ok, public.motor_fellista to service_role;
+grant execute on function public.motor_inst(text),
+  public.motor_lagg_i_kon(jsonb, text, int),
+  public.motor_las(int, int),
+  public.motor_arkivera(bigint),
+  public.motor_skjut_upp(bigint, int),
+  public.motor_minnen(text, text, int),
+  public.motor_pausad(text),
+  public.motor_far_mejla(text),
+  public.motor_borja_tur(bigint, jsonb),
+  public.motor_reservera(bigint, numeric),
+  public.motor_mejl_in(jsonb),
+  public.motor_mejl_ut(text, bigint, text, text, text, text, text, text),
+  public.motor_mejl_hamta(int),
+  public.motor_mejl_klar(text, text, text),
+  public.motor_mejl_godkann(text, text),
+  public.motor_ingar(text),
+  public.motor_vackarklockor_till_kon(),
+  public.motor_forsenade_kort_till_kon(),
+  public.motor_ingang_ok(text),
+  public.motor_kor() to service_role;

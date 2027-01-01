@@ -20,7 +20,7 @@ function kontroll(s) {
   for (const [, r] of kod.matchAll(/security definer([^\n]*)/g)) if (!/set search_path = public, pg_temp/.test(r)) fel.push('security definer utan search_path');
   if (!/\('mejl_pa', 'false'/.test(kod) || !/\('mejl_forsta_kontakt', '"ok_kravs"'/.test(kod)) fel.push('mejlen är inte av från början');
   if (/update\s+public\.motor_installningar/i.test(kod) || /cron\.schedule/i.test(kod)) fel.push('SQL:en startar något');
-  if (/\b(delete\s+from|drop\s+(table|column|function|view)|truncate|create\s+policy|grant\s)/i.test(kod)) fel.push('SQL:en raderar eller öppnar');
+  if (/\b(delete\s+from|drop\s+(table|column|function|view)|truncate|create\s+policy)/i.test(kod) || [...kod.matchAll(/\bgrant\b[^;]*;/gi)].some(([x]) => !/ to service_role;$/.test(x))) fel.push('SQL:en raderar eller öppnar');
   return fel;
 }
 
@@ -52,6 +52,7 @@ function kontroll(s) {
   ok('kopOchInlaggAv', ['kop', 'inlagg'].every((typ) => a({ typ, text: 'x' }).fel.length));
   ok('kraverOk', ['kod_i_drift', 'radering'].every((typ) => { const r = a({ typ, text: 'x' }); return r.vantarOk.length === 1 && !r.utfor.length; }));
   ok('kedjan', a({ typ: 'meddela', till: 'eon', text: 'x' }, { led: 5 }).fel.length && !a({ typ: 'meddela', till: 'eon', text: 'x' }, { led: 4 }).fel.length);
+  ok('fragaKedjan', g({ val: 'fraga', fraga: { till: 'eon', text: 'x' } }, { led: 5 }).fel.length && !g({ val: 'fraga', fraga: { till: 'eon', text: 'x' } }, { led: 4 }).fel.length);
   ok('treKort', a({ typ: 'skapa_kort', titel: 'x' }, { pagaendeKort: 3 }).fel.length);
   ok('skalKravs', m.granska({ val: 'avsta' }, { medlem: 'polly', mandat, installningar: inst, register }).fel.length);
 

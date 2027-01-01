@@ -68,6 +68,8 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
   }
   if (h.typ === "vackarklocka") {
     const finns: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("tid", h.tid).eq("arende", h.arende).limit(1));
+    const vantar: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").limit(3));
+    if (!finns.length && vantar.length >= 3) throw new Error("väckarklocka: tre väntar redan");
     if (!finns.length) await kor(sb.from("motor_vackarklockor").insert({ medlem, tid: h.tid, arende: h.arende, koppling: handelse.kalla ?? {} }));
     return "väckarklocka";
   }
@@ -167,7 +169,10 @@ Deno.serve(async (req) => {
     const inst = Object.fromEntries(rader.map((r: any) => [r.nyckel, r.varde]));
     if (inst.motor_pa !== true) return Response.json({ motor_pa: false, turer: [] });
     const msgs: any = await kor(sb.rpc("motor_las", { p_antal: 5, p_synlighet_s: 300 }));
-    const turer = await Promise.all((msgs ?? []).map((m: any) => tur(m, inst).catch((e) => ({ msg: m.msg_id, fel: String(e.message) }))));
-    return Response.json({ motor_pa: true, turer });
+    const arbete = Promise.all((msgs ?? []).map((m: any) => tur(m, inst).catch((e) => ({ msg: m.msg_id, fel: String(e.message) })))).then((t) => { console.log(JSON.stringify(t)); return t; });
+    // Databasens anrop väntar bara fem sekunder. Turerna körs klart i bakgrunden; utfallet står i motor_turer.
+    const er = (globalThis as any).EdgeRuntime;
+    if (er?.waitUntil) { er.waitUntil(arbete); return Response.json({ motor_pa: true, startade: (msgs ?? []).length }); }
+    return Response.json({ motor_pa: true, turer: await arbete });
   } catch (e) { return Response.json({ fel: String((e as Error).message) }, { status: 500 }); }
 });
