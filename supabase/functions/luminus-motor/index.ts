@@ -31,7 +31,7 @@ async function sidfot(medlem: string): Promise<string> {
 }
 
 // Varje handling har ett fast id ur händelsen och ordningen, så att ett nytt försök inte gör samma sak två gånger.
-async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: number, id: string) {
+async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: number, id: string, inst: any) {
   const led = handelse.led ?? 1;
   const bas = { kalla: "motor", tur: turId, led, ai: AI };
   const team = [].concat(profil.team ?? []);
@@ -90,6 +90,8 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
       const redan: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").eq("koppling->>trad", koppling.trad).limit(1));
       if (redan.length) return "påminnelse finns redan";
     } else {
+      // En klocka som hör till ett samtal fortsätter kedjan. Ryms inget svar när den ringer sätts den inte.
+      if (["motor_samtal", "comments"].includes(koppling.collection) && klockLed(koppling) >= Number(inst.max_led ?? 5)) return "väckarklocka hoppad: kedjan är slut";
       const finns: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("tid", h.tid).eq("arende", h.arende).limit(1));
       if (finns.length) return "väckarklocka";
       const vantar: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").is("koppling->>lofte", null).limit(3));
@@ -188,8 +190,8 @@ async function tur(msg: any, inst: Record<string, unknown>) {
     await satt({ ...logg, handling: { beslut, modellfel } });
     const gjort: string[] = [];
     let i = 0;
-    for (const h of g.utfor) gjort.push(await utfor(medlem, profil, h, handelse, turId, `mo-${msg.msg_id}-${i++}`));
-    if (beslut.minne) gjort.push(await utfor(medlem, profil, { typ: "spara_minne", text: beslut.minne }, handelse, turId, `mo-${msg.msg_id}-m`));
+    for (const h of g.utfor) gjort.push(await utfor(medlem, profil, h, handelse, turId, `mo-${msg.msg_id}-${i++}`, inst));
+    if (beslut.minne) gjort.push(await utfor(medlem, profil, { typ: "spara_minne", text: beslut.minne }, handelse, turId, `mo-${msg.msg_id}-m`, inst));
     for (const h of g.vantarOk) await kor(sb.from("motor_vantar_ok").insert({ medlem, tur_id: turId, handling: h, skal: beslut.skal }));
     const vantar = g.vantarOk.length > 0 || gjort.includes("mejl vantar_ok");
     await satt({ klar: iso(), handling: { beslut, gjort, modellfel }, extern: gjort.some((x) => x.startsWith("mejl")), utfall: vantar ? "vantar_ok" : "klar" });

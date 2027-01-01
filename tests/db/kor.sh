@@ -14,3 +14,5 @@ $P -f supabase/009_motor_v2.sql >/dev/null; $P -f supabase/009_motor_v2.sql >/de
 $P -f tests/db/motor-v2.sql
 $P -f supabase/011_motor_pilot.sql >/dev/null 2>&1; $P -f supabase/011_motor_pilot.sql >/dev/null 2>&1
 $P -f tests/db/motor-pilot.sql
+$P -f supabase/012_motor_steg2.sql >/dev/null 2>&1; $P -f supabase/012_motor_steg2.sql >/dev/null
+$P -f tests/db/motor-steg2.sql

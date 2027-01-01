@@ -176,12 +176,14 @@ export function granska(beslut, { medlem, typ: handelseTyp, mandat, installninga
   }
   // Löftet följs upp: internt med en påminnelse till medlemmen själv, i mejl med ett lyft som Mattias ser.
   utfor.sort((x, y) => (x.typ === 'vackarklocka') - (y.typ === 'vackarklocka')); // repliken måste finnas innan klockan kopplas till den
-  const lofteNr = utfor.findIndex((h) => ['svara', 'meddela', 'mejl'].includes(h.typ) && !h.fraga && arLofte(h));
-  if (lofteNr >= 0) {
-    const h = utfor[lofteNr], klocka = utfor.find((x) => x.typ === 'vackarklocka');
+  const loften = utfor.map((h, nr) => ({ h, nr })).filter(({ h }) => ['svara', 'meddela', 'mejl'].includes(h.typ) && !h.fraga && arLofte(h));
+  for (const { h, nr: lofteNr } of loften) {
     if (h.typ === 'mejl') {
-      if (!utfor.some((x) => x.typ === 'lyft' && x.till === 'mattias')) utfor.push({ typ: 'lyft', till: 'mattias', text: `Jag har lovat att återkomma i ett mejl: ${h.text}`.slice(0, MAX_TEXT) });
+      // Ett lyft till teamledaren ur ett mejl hamnar hos Mattias i databasen, så där behövs inget till.
+      if (!utfor.some((x) => x.typ === 'lyft' && x.till !== 'hiven')) utfor.push({ typ: 'lyft', till: 'mattias', text: `Jag har lovat att återkomma i ett mejl: ${h.text}`.slice(0, MAX_TEXT) });
     } else if (handelseTyp !== 'vackarklocka') {
+      // Medlemmens egen klocka får bära löftet bara om den ringer snart. Annars gäller den något annat och lämnas i fred.
+      const klocka = loften.length === 1 && utfor.find((x) => x.typ === 'vackarklocka' && Date.parse(x.tid) <= nu + 36 * 36e5);
       if (led + 1 >= maxLed) utfor.push({ typ: 'lyft', till: 'teamledare', text: `Jag har lovat något men kedjan är för lång för en påminnelse: ${h.text}`.slice(0, MAX_TEXT) });
       else if (klocka) Object.assign(klocka, { lofteNr });
       else utfor.push({ typ: 'vackarklocka', lofteNr, tid: lofteTid(nu), arende: `Håll ditt löfte${h.till ? ' till ' + h.till : ''}. Du skrev: ${h.text}`.slice(0, MAX_TEXT) });
