@@ -87,8 +87,11 @@ for p in PERS:
 for x,l in sorted(band.items()):
     N.append({'id':'band-'+slug(x),'g':'musik','b':1,'t':(x,x)})
     for a in l: E.append((a,'band-'+slug(x),1,[],'band',None))
+sedda_latar=set()
 for m in MUSIK:
-    k='lat-'+slug(m['titel'])+'-'+m['person']; N.append({'id':k,'g':'musik','t':(m['titel'],m['titel']),'ljud':m['fil'],'v':m['langd']}); E.append((m['person'],k,1,[],'lat',None))
+    k='lat-'+slug(m['titel'])+'-'+m['person']
+    if k in sedda_latar: continue  # samma sång i två tagningar (musik.json) ger en punkt
+    sedda_latar.add(k); N.append({'id':k,'g':'musik','t':(m['titel'],m['titel']),'ljud':m['fil'],'v':m['langd']}); E.append((m['person'],k,1,[],'lat',None))
 # --- arbetsprov som redan visas i profilen
 for p in PERS:
     if p['prov']:

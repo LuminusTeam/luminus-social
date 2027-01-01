@@ -1,0 +1,191 @@
+{
+ "id": "mattias-seger",
+ "ordning": 2,
+ "namn": "Mattias Seger",
+ "roll": "Metodägare och mastercoach för Luminusprofilen",
+ "team": [
+  "Etern"
+ ],
+ "karaktar": "Visionären",
+ "element": "Luft",
+ "fordelning": {
+  "Luft": 41,
+  "Eld": 23,
+  "Vatten": 19,
+  "Jord": 17
+ },
+ "sajt": {
+  "photo": "/img/d47f8c32a610ee666e9dec0f1aaf819b.jpg",
+  "watercolor": "/img/2b338998ec370944d9fc11d03d1994c5.jpg",
+  "sections": [
+   {
+    "title": "Bakgrund",
+    "items": [
+     {
+      "text": null,
+      "label": "Ursprung"
+     },
+     {
+      "text": null,
+      "label": "Bor i"
+     },
+     {
+      "text": null,
+      "label": "Utbildning"
+     }
+    ]
+   },
+   {
+    "title": "Tidigare jobb",
+    "items": [
+     {
+      "text": "Över 20 år som rådgivare, managementkonsult och coach inom ledarutveckling",
+      "label": null
+     },
+     {
+      "text": "Lång erfarenhet av IT vid sidan av ledarskap, coachning och entreprenörskap",
+      "label": null
+     },
+     {
+      "text": "Medgrundare av Enterprise Movement, som arbetar med organisationsutveckling och business agility i Europa, Nordamerika och Sydostasien",
+      "label": null
+     }
+    ]
+   },
+   {
+    "title": "Achievements",
+    "items": [
+     {
+      "text": "Har utformat och startat ledarutvecklingsprogram i många olika branscher",
+      "label": null
+     },
+     {
+      "text": "Startade Regenerative Voices, en global katalog som lyfter regenerativa förebilder",
+      "label": null
+     },
+     {
+      "text": "Skriver bokserien Systemic Actions",
+      "label": null
+     }
+    ]
+   },
+   {
+    "title": "Livet utanför rollen",
+    "items": [
+     {
+      "text": "Systemtänkande, ledarutveckling och idrott. Livemusik, långfärdsskridskor, vandring, kajak, trädgård, snickeri och matlagning.",
+      "label": "Intressen"
+     },
+     {
+      "text": null,
+      "label": "Stil"
+     },
+     {
+      "text": "Livemusik och konserter.",
+      "label": "Musik"
+     },
+     {
+      "text": "Lagar gärna själv och upptäcker kulturer genom deras mat.",
+      "label": "Favoritmat"
+     },
+     {
+      "text": null,
+      "label": "Favoritplatser"
+     },
+     {
+      "text": "svenska och engelska.",
+      "label": "Språk"
+     }
+    ]
+   },
+   {
+    "title": "Familj och livsstil",
+    "items": [
+     {
+      "text": null,
+      "label": "Familj"
+     },
+     {
+      "text": "Reser för att uppleva kulturer, traditioner och mat.",
+      "label": "Resor"
+     },
+     {
+      "text": null,
+      "label": "Vardag"
+     },
+     {
+      "text": "Utvecklar Luminusprofilen och skriver bokserien Systemic Actions.",
+      "label": "På Vreta"
+     },
+     {
+      "text": null,
+      "label": "Ceremonier"
+     }
+    ]
+   },
+   {
+    "title": "Det personliga",
+    "items": [
+     {
+      "text": null,
+      "label": "Husdjur"
+     },
+     {
+      "text": null,
+      "label": "Favoritfilmer och serier"
+     },
+     {
+      "text": null,
+      "label": "Favoritförfattare och böcker"
+     },
+     {
+      "text": "Lär sig snabbt och har gott minne.",
+      "label": "En hemlig talang"
+     },
+     {
+      "text": null,
+      "label": "Det här visste du inte om mig"
+     },
+     {
+      "text": null,
+      "label": "Favoritlek/favoritspel"
+     },
+     {
+      "text": null,
+      "label": "Andra favoritlekar och spel"
+     },
+     {
+      "text": "Spelar inget instrument. Musiken upplever han helst live.",
+      "label": "Musicerande"
+     },
+     {
+      "text": "Jodah, the Unifier – Visionären · Luft: Jodah samlar alla legender till en helhet, som metodägaren som håller samman Luminusprofilens tjugo karaktärer.",
+      "label": "Commander"
+     }
+    ]
+   },
+   {
+    "title": "Om Virelai",
+    "items": []
+   }
+  ],
+  "placeholder": false,
+  "profil": {
+   "starkast": "Visionären",
+   "nasta": [
+    "Uppskattaren",
+    "Äventyraren",
+    "Magikern"
+   ]
+  },
+  "summary": "Metodägare och mastercoach för Luminusprofilen, med stående plats i Team Etern.",
+  "special": false,
+  "eyebrow": null,
+  "band": null,
+  "prov": null,
+  "provtext": null,
+  "nyanstalld": null
+ },
+ "medlem": false,
+ "regler": null
+}

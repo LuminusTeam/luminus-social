@@ -1,0 +1,65 @@
+// Medlemsregistret: en fil per medarbetare i content/medlemmar/ är den enda källan (Mattias 2027-01-01:
+// "Skapa en källa för alla medarbetare som de olika sajterna, registren etc hämtar sin info ifrån" och
+// "På så vis kan det aldrig bli missmatch mellan olika platser").
+// Provet stoppar bygget om sajten skiljer sig från källan, om en fil är trasig eller om ett team saknar en medlem.
+// AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const ROT = path.join(__dirname, '..');
+const KALLA = path.join(ROT, 'content/medlemmar');
+
+function team(html) {
+  const m = html.match(/const TEAM = (\{.*?\});\n/s);
+  return JSON.parse(m[1]);
+}
+
+function kontroll(html, filer) {
+  const fel = [];
+  const T = team(html);
+  const alla = filer.map(([namn, text]) => {
+    let o;
+    try { o = JSON.parse(text); } catch (e) { fel.push(namn + ': ogiltig JSON'); return null; }
+    if (o.id + '.json' !== namn) fel.push(namn + ': id stämmer inte med filnamnet');
+    for (const k of ['namn', 'roll', 'team', 'karaktar', 'element', 'ordning']) if ((o.medlem || !['karaktar', 'element'].includes(k)) && (o[k] == null || o[k] === '')) fel.push(namn + ': saknar ' + k);
+    return o;
+  }).filter(Boolean);
+  const ordning = alla.map((o) => o.ordning);
+  if (new Set(ordning).size !== ordning.length) fel.push('två filer har samma ordning');
+  const paSajten = alla.filter((o) => o.sajt).sort((a, b) => a.ordning - b.ordning);
+  if (paSajten.map((o) => o.id).join() !== T.people.map((p) => p.id).join()) fel.push('sajtens personer är inte samma som registrets, i samma ordning');
+  for (const o of paSajten) {
+    const p = T.people.find((x) => x.id === o.id);
+    if (!p) continue;
+    if (p.name !== o.namn || p.role !== o.roll || p.character !== o.karaktar || p.element !== o.element || JSON.stringify(p.teams) !== JSON.stringify(o.team)) fel.push(o.id + ': sajten skiljer sig från registret');
+    if (p.profil && JSON.stringify(p.profil.fordelning) !== JSON.stringify(o.fordelning)) fel.push(o.id + ': elementfördelningen skiljer sig');
+  }
+  for (const t of T.teams) {
+    const namn = new Set([t.lead, ...t.members.map((m) => m.name)]);
+    const tnamn = t.name.split(' ').pop();
+    for (const o of alla) if (o.medlem && o.team.includes(tnamn) && !namn.has(o.namn)) fel.push(`${o.namn} saknas i teamlistan för ${tnamn}`);
+  }
+  return fel;
+}
+
+let ok = true;
+const html = fs.readFileSync(path.join(ROT, 'public/index.html'), 'utf8');
+const filer = fs.readdirSync(KALLA).filter((f) => f.endsWith('.json')).map((f) => [f, fs.readFileSync(path.join(KALLA, f), 'utf8')]);
+const fel = kontroll(html, filer);
+if (fel.length) { ok = false; console.log('FEL ' + fel.slice(0, 10).join('; ')); } else console.log('OK  sajten stämmer med medlemsregistret');
+
+try { execFileSync('python3', [path.join(ROT, 'tools/medlemmar/synka.py'), '--kontroll'], { stdio: 'pipe' }); console.log('OK  synka.py --kontroll'); }
+catch (e) { ok = false; console.log('FEL synka.py --kontroll: ' + String(e.stdout || e.message).trim()); }
+
+// Provet måste fånga fel: ändra en roll på sajten, ta bort en fil och ta bort en teammedlem.
+const T = team(html);
+const mut = (f) => { const t = JSON.parse(JSON.stringify(T)); f(t); return html.replace(/const TEAM = \{.*?\};\n/s, () => 'const TEAM = ' + JSON.stringify(t) + ';\n'); };
+const fall = [
+  ['ändrad roll', mut((t) => { t.people[1].role += ' x'; }), filer],
+  ['borttagen person på sajten', mut((t) => { t.people.splice(2, 1); }), filer],
+  ['saknad teammedlem', mut((t) => { t.teams[0].members.pop(); }), filer],
+  ['fil som saknas', html, filer.slice(1)],
+];
+const missade = fall.filter(([, h, f]) => kontroll(h, f).length === 0).map(([n]) => n);
+if (missade.length) { ok = false; console.log('FEL mutationer fångades inte: ' + missade.join(', ')); } else console.log('OK  alla mutationer fångas');
+process.exit(ok ? 0 : 1);
