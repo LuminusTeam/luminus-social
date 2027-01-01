@@ -4,7 +4,7 @@
 // (motor_ingang_ok). Funktionen läggs ut med verify_jwt = false, eftersom nyckeln prövas här.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, kandaModeller, kanSvara, sidtext, beslutUr } from "./logik.js";
+import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, kandaModeller, anropaModell, kanSvara, sidtext, beslutUr } from "./logik.js";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const iso = (t = Date.now()) => new Date(t).toISOString();
@@ -61,17 +61,17 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
     await lagg("docs", { collection: "comments", id, owner: null, data: { ...bas, author: medlem, post: c.data.post, text: h.text, tid: iso() } }, "collection,id");
     return "kommentar";
   }
-  if (h.typ === "begar") return await kor(sb.rpc("motor_begar", { p_kort: h.kort, p_medlem: medlem, p_till: h.till, p_text: h.text, p_led: led }));
+  if (h.typ === "begar") return await kor(sb.rpc("motor_begar", { p_id: id, p_kort: h.kort, p_medlem: medlem, p_till: h.till, p_text: h.text, p_led: led, p_tur: turId }));
   if (h.typ === "meddela") {
     await lagg("motor_samtal", { id, trad: handelse.trad ?? [medlem, h.till].sort().join("--"), avsandare: medlem, mottagare: h.till, text: h.text, fraga: !!h.fraga, led, tur_id: turId }, "id");
     return "meddelande";
   }
   if (h.typ === "lyft") {
-    await lagg("motor_samtal", { id, trad: `lyft--${medlem}`, avsandare: medlem, lyft_till: h.till, team, text: h.text, led, tur_id: turId }, "id");
+    await lagg("motor_samtal", { id, trad: `lyft--${medlem}--${handelse.typ === "mejl" ? "mejl" : h.till}`, avsandare: medlem, lyft_till: h.till, team, text: h.text, led, tur_id: turId }, "id");
     return "lyft";
   }
   if (h.typ === "skapa_kort") {
-    await lagg("docs", { collection: "kanban", id: `k-${id}`, owner: null, data: { ...bas, id: `k-${id}`, titel: h.titel, syfte: h.text ?? "", agare: medlem, ansvarig: profil.namn,
+    await lagg("docs", { collection: "kanban", id: `k-${id}`, owner: null, data: { kalla: "motor", tur: turId, ai: AI, id: `k-${id}`, titel: h.titel, syfte: h.text ?? "", agare: medlem, ansvarig: profil.namn,
       team: team[0] ?? null, personer: [medlem], status: "planerad", skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: 2, komplexitet: 1, kapacitet: "S", prioritet: 0,
       logg: [{ av: profil.namn, tid: iso(), andring: "Nytt kort från motorn." }] } }, "collection,id");
     return "kort";
@@ -105,7 +105,7 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
   let begaran: any = null;
   if (k.collection === "motor_samtal") {
     const s: any = await kor(sb.from("motor_samtal").select("trad").eq("id", k.id).single());
-    const rader: any = await kor(sb.from("motor_samtal").select("avsandare, text").eq("trad", s.trad).order("skapad", { ascending: false }).limit(6)); // M12
+    const rader: any = await kor(sb.from("motor_samtal").select("avsandare, text").eq("trad", s.trad).or(`avsandare.eq.${medlem},mottagare.eq.${medlem}`).order("skapad", { ascending: false }).limit(6)); // M12
     kallaText = rader.reverse().map((r: any) => `${r.avsandare}: ${r.text}`).join("\n");
   } else if (["comments", "kanban"].includes(k.collection)) {
     const src: any = await kor(sb.from("docs").select("data").eq("collection", k.collection).eq("id", k.id).maybeSingle());
@@ -134,38 +134,46 @@ async function tur(msg: any, inst: Record<string, unknown>) {
     // Ett beslut som redan är godkänt av koden men inte hann utföras klart används igen, i stället för att fråga modellen på nytt.
     const tidigare: any = await kor(sb.from("motor_turer").select("handling, modell").eq("handelse_id", msg.msg_id).eq("medlem", medlem).eq("utfall", "fel").order("id", { ascending: false }));
     let beslut = tidigare.find((t: any) => t.handling?.beslut)?.handling.beslut;
-    let modell: string | null = null;
+    let modellfel: string[] = []; // modeller som nekade innan en annan tog över
     const ny = !beslut;
     if (ny) {
       const tecken = new TextEncoder().encode(ctx.system + ctx.user + JSON.stringify(VERKTYG)).length;
-      const lista = kandaModeller(await kor(sb.rpc("motor_modeller", { p_medlem: medlem, p_typ: handelse.typ ?? "" })));
-      for (const m of lista) if (await kor(sb.rpc("motor_reservera", { p_tur: turId, p_hogst_usd: hogstaKostnad(m, tecken) }))) { modell = m; break; }
-      if (!modell) { await satt({ klar: iso(), utfall: "stoppad", fel: "månadens kostnadstak är nått" }); await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id })); return { msg: msg.msg_id, tak: true }; }
+      const lista = kandaModeller(await kor(sb.rpc("motor_modeller", { p_medlem: medlem, p_typ: handelse.typ ?? "" })), handelse.typ);
       const apiKey = Deno.env.get("ANTHROPIC_API_KEY") ?? Deno.env.get("ANTHROPIC_KEY") ?? Deno.env.get("CLAUDE_API_KEY");
       if (!apiKey) throw new Error("nyckel till modellen saknas");
-      const r = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST", signal: AbortSignal.timeout(110000),
-        headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model: modell, max_tokens: MAX_UT, system: ctx.system, tools: [VERKTYG], tool_choice: { type: "auto" }, messages: [{ role: "user", content: ctx.user }] }),
+      const signal = AbortSignal.timeout(110000); // gemensam för alla försök, så att turen hinner klart
+      const svar: any = await anropaModell(lista, {
+        reservera: (m: string) => kor(sb.rpc("motor_reservera", { p_tur: turId, p_hogst_usd: hogstaKostnad(m, tecken) })),
+        notera: satt,
+        anropa: async (m: string) => {
+          const r = await fetch("https://api.anthropic.com/v1/messages", {
+            method: "POST", signal,
+            headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+            body: JSON.stringify({ model: m, max_tokens: MAX_UT, system: ctx.system, tools: [VERKTYG], tool_choice: { type: "auto" }, messages: [{ role: "user", content: ctx.user }] }),
+          });
+          return r.ok ? { ok: true, out: await r.json() } : { ok: false, fel: `modellen svarade ${r.status}: ${(await r.text()).slice(0, 200)}` };
+        },
       });
-      if (!r.ok) throw new Error(`modellen svarade ${r.status}: ${(await r.text()).slice(0, 300)}`);
-      const out = await r.json();
-      await satt({ modell, kostnad_usd: kostnad(out.usage, modell) });
+      modellfel = svar.fel;
+      if (!svar.modell) { await satt({ klar: iso(), utfall: "stoppad", fel: "månadens kostnadstak är nått" }); await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id })); return { msg: msg.msg_id, tak: true }; }
+      const out = svar.out;
+      await satt({ kostnad_usd: kostnad(out.usage, svar.modell) });
       beslut = beslutUr(out);
     }
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
       svarbar: ctx.svarbar, egnaKort: ctx.kort.map((x: any) => x.id), pagaendeKort: ctx.kort.filter((x: any) => x.status === "pagar").length });
     const logg = { val: beslut?.val ?? null, skal: beslut?.skal ?? null, minnen: ctx.minnen.map((m: any) => m.id) };
     if (g.fel.length) { await satt({ ...logg, val: null, handling: { avvisat: beslut ?? null } }); throw new Error(g.fel.join("; ")); }
-    await satt({ ...logg, handling: { beslut } });
+    await satt({ ...logg, handling: { beslut, modellfel } });
     const gjort: string[] = [];
     let i = 0;
     for (const h of g.utfor) gjort.push(await utfor(medlem, profil, h, handelse, turId, `mo-${msg.msg_id}-${i++}`));
     if (beslut.minne) gjort.push(await utfor(medlem, profil, { typ: "spara_minne", text: beslut.minne }, handelse, turId, `mo-${msg.msg_id}-m`));
     for (const h of g.vantarOk) await kor(sb.from("motor_vantar_ok").insert({ medlem, tur_id: turId, handling: h, skal: beslut.skal }));
     const vantar = g.vantarOk.length > 0 || gjort.includes("mejl vantar_ok");
-    await satt({ klar: iso(), handling: { beslut, gjort }, extern: gjort.some((x) => x.startsWith("mejl")), utfall: vantar ? "vantar_ok" : "klar" });
-    if (logg.minnen.length) await kor(sb.rpc("motor_minnen_anvanda", { p_ids: logg.minnen }));
+    await satt({ klar: iso(), handling: { beslut, gjort, modellfel }, extern: gjort.some((x) => x.startsWith("mejl")), utfall: vantar ? "vantar_ok" : "klar" });
+    // Räkningen av minnen är statistik. Den får aldrig göra en klar tur till ett fel, för då skulle turen köras om.
+    if (logg.minnen.length) await kor(sb.rpc("motor_minnen_anvanda", { p_ids: logg.minnen })).catch((e) => console.error("minnen", e.message));
     await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id }));
     return { msg: msg.msg_id, val: beslut.val, gjort };
   } catch (e) {

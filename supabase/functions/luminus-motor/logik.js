@@ -26,9 +26,24 @@ export const MODELL = 'claude-sonnet-5-6';
 export const MAX_UT = 3000;
 
 // Modellerna och deras ordning kommer ur databasen (motor_modeller, M28). Bara modeller med känt pris används (M22).
-export function kandaModeller(lista) {
+export function kandaModeller(lista, typ) {
   const k = (Array.isArray(lista) ? lista : []).filter((m) => PRIS[m]);
-  return k.length ? k : ['claude-haiku-5-5'];
+  return k.length ? k : typ === 'mejl' ? [MODELL, 'claude-haiku-5-5'] : ['claude-haiku-5-5'];
+}
+// Prövar modellerna i ordning. En modell som nekar eller är nere får inte låsa medlemmen: nästa tar över.
+// Modellen noteras före anropet, så att också ett misslyckat försök räknas i fördelningen. Ett nekat anrop kostar inget.
+export async function anropaModell(lista, { reservera, notera, anropa }) {
+  const fel = [];
+  for (const modell of lista) {
+    if (!(await reservera(modell))) continue;
+    await notera({ modell });
+    const r = await anropa(modell);
+    if (r.ok) return { modell, out: r.out, fel };
+    fel.push(`${modell}: ${r.fel}`);
+    await notera({ kostnad_usd: 0 });
+  }
+  if (fel.length) throw new Error(fel.join(' | '));
+  return { modell: null, fel };
 }
 // Det går bara att svara när det finns någon att svara: en kommentar, ett meddelande eller en begäran på ett kort.
 export function kanSvara(handelse, begaran) {
@@ -209,6 +224,7 @@ export function bygg({ profil, medlem, handelse, kort = [], minnen = [], kallaTe
   const system = [...grund(profil),
     'Du väljer själv: agera, fråga en kollega, avstå eller lyfta. Avstå när inget behöver göras av dig. Fråga när någon annan vet bättre. Lyft när det går utöver ditt mandat.',
     `Du får ${svarbar ? 'svara (går till den som skrev), ' : ''}skriva till en kollega (meddela), begära något av en kollega på ett av dina egna kort (begar), skapa ett kort, sätta en väckarklocka${mejlPa ? ', mejla någon utanför (till, titel som ämne och text)' : ''} eller spara ett minne. Inlägg och köp är avstängda.`,
+    'Kort och kommentarer kan läsas av alla på webben. Skriv aldrig något där ur dina minnen, ur samtal mellan kollegor eller om hälsa, ekonomi eller andra personuppgifter. Sådant hör hemma i meddela, begar eller lyft.',
   ].join('\n');
   const user = [
     `Händelse: ${handelse.typ} (${handelse.orsak || ''})`,
