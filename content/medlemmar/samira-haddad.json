@@ -244,6 +244,21 @@
    "Utforskaren"
   ],
   "i_rollen_gava": "Följer en fråga hela vägen från den som ställde den till den som fattade beslutet, och visar var motiveringen inte bär.",
-  "i_rollen_bevaka": "Att granskningen blir ett sätt att stå utanför i stället för att hjälpa arbetet framåt."
+  "i_rollen_bevaka": "Att granskningen blir ett sätt att stå utanför i stället för att hjälpa arbetet framåt.",
+  "mandat": {
+   "niva": 4,
+   "roll_i_motorn": "medlem",
+   "pilot": false,
+   "pilot_steg": null,
+   "externa": [
+    "mejl",
+    "inlagg"
+   ],
+   "kraver_ok": [
+    "kod_i_drift",
+    "radering"
+   ],
+   "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
+  }
  }
 }

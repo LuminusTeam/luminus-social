@@ -24,7 +24,7 @@ SAJT_ORDNING = ['photo', 'watercolor', 'sections', 'placeholder', 'profil', 'sum
                 'band', 'prov', 'provtext', 'nyanstalld']
 
 # Fält som varje medarbetare ska ha (medlem = true). Mattias och Virelai är särskilda.
-REGLER_KRAV = ['radgivare', 'skuggor', 'spegel', 'ordforande', 'rangordning',
+REGLER_KRAV = ['mandat', 'radgivare', 'skuggor', 'spegel', 'ordforande', 'rangordning',
                'arketyper_rang', 'i_rollen_gava', 'i_rollen_bevaka', 'regler', 'leva_i_rollen',
                'fakta_att_kanna_till', 'version']
 SAJT_SEKTIONER = {
