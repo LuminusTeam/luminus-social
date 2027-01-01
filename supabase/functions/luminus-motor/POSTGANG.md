@@ -50,6 +50,8 @@ Säg bara till Mattias när något väntar på honom: mejl med status `vantar_ok
 4. Kör `010_motor_start.sql` (starttid, cron och brytarna).
 5. Skapa den schemalagda uppgiften.
 
+Uppdatering till piloten: kör `011_motor_pilot.sql` först och lägg sedan ut `luminus-motor`. I omvänd ordning faller varje tur.
+
 Har motorn varit av en tid: sätt om `mejl_start` och `postgang_senast` till nutid före ny start, så att mejl som besvarats för hand inte får ett svar till.
 
 Direction, Ideas, text and design by MS, editing and generation by AI

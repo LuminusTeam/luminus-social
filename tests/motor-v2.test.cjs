@@ -6,6 +6,7 @@ const path = require('path');
 const { pathToFileURL } = require('url');
 const rot = path.join(__dirname, '..');
 const sql = fs.readFileSync(path.join(rot, 'supabase/009_motor_v2.sql'), 'utf8');
+const pilot = fs.readFileSync(path.join(rot, 'supabase/011_motor_pilot.sql'), 'utf8');
 const start = fs.readFileSync(path.join(rot, 'supabase/010_motor_start.sql'), 'utf8');
 
 function kontroll(s) {
@@ -71,6 +72,20 @@ function kontroll(s) {
   ok('inetInterntIMejltur', !/INTERN/.test(b.user + b.system));
   const f = m.mejlform('Hej <script>\n\nTack', profil, '<table></table>');
   ok('mejlform', !/<script>/.test(f.html) && /AI-skapad karaktär/.test(f.html) && /AI-skapad karaktär/.test(f.text) && /STOPP/.test(f.text));
+  ok('svaraBaraNarDetGar', a({ typ: 'svara', text: 'x' }, { svarbar: false }).fel.length && !a({ typ: 'svara', text: 'x' }).fel.length);
+  ok('begarBaraEgetKort', a({ typ: 'begar', text: 'x', till: 'eon', kort: 'k-1' }, { egnaKort: ['k-2'] }).fel.length && a({ typ: 'begar', text: 'x', till: 'eon', kort: 'k-1' }, { egnaKort: ['k-1'] }).utfor.length === 1
+    && a({ typ: 'begar', text: 'x', till: 'polly', kort: 'k-1' }, { egnaKort: ['k-1'] }).fel.length);
+  ok('kanSvara', m.kanSvara({ kalla: { collection: 'motor_samtal' } }) && !m.kanSvara({ kalla: { collection: 'motor_vackarklockor' } }) && !m.kanSvara({ mottagare: 'eon', kalla: { collection: 'kanban' } }, { fran: 'polly', till: 'mykel' })
+    && m.kanSvara({ mottagare: 'eon', kalla: { collection: 'kanban' } }, { fran: 'polly', till: 'eon' }));
+  ok('kandaModeller', m.kandaModeller(['okänd', 'claude-opus-5-6']).join() === 'claude-opus-5-6' && m.kandaModeller(null).join() === 'claude-haiku-5-5' && m.kandaModeller(null, 'mejl')[0] === 'claude-sonnet-5-6');
+  const prov = async (trasiga, utanTak = []) => { const n = []; try { return { ...(await m.anropaModell(['a', 'b', 'c'], { reservera: async (x) => !utanTak.includes(x), notera: async (r) => n.push(r), anropa: async (x) => trasiga.includes(x) ? { ok: false, fel: '404' } : { ok: true, out: x } })), n }; } catch (e) { return { kast: e.message, n }; } };
+  const m1 = await prov(['a']), m2 = await prov(['a', 'b', 'c']), m3 = await prov([], ['a', 'b', 'c']), m4 = await prov([], ['a']);
+  ok('modellfelTarNasta', m1.modell === 'b' && m1.fel.length === 1 && JSON.stringify(m1.n) === '[{"modell":"a"},{"kostnad_usd":0},{"modell":"b"}]');
+  ok('allaModellerNere', /a: 404.*c: 404/.test(m2.kast)); ok('taketStoppar', m3.modell === null && !m3.n.length && m4.modell === 'b');
+  ok('offentligaKort', /kan läsas av alla/.test(m.bygg({ profil, medlem: 'x', handelse: { typ: 'kort' } }).system));
+  const ix = fs.readFileSync(path.join(rot, 'supabase/functions/luminus-motor/index.ts'), 'utf8');
+  ok('mejllyftEgenTrad', /"mejl" \? "mejl" : h\.till/.test(ix) && /avsandare\.eq\.\$\{medlem\},mottagare\.eq/.test(ix));
+  ok('pilotSql', kontroll(pilot).filter((x) => !/mejlen är inte av/.test(x)).length === 0);
   ok('hogstaKostnad', m.hogstaKostnad('claude-sonnet-5-6', 10000) >= m.kostnad({ input_tokens: 0, cache_creation_input_tokens: 10000, output_tokens: 1500 }, 'claude-sonnet-5-6'));
   const allt = Object.values(ut).every(Boolean);
   console.log(JSON.stringify({ ok: allt, ...ut }));
