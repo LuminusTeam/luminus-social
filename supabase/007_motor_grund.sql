@@ -1,5 +1,5 @@
--- Barken: inte läst
--- Körd: nej
+-- Barken: Fristående AI-granskare, 2027-01-01
+-- Körd: 2027-01-01
 -- 007 Motorn för Vretas medlemmar: grunden (kravspec v3 2027-01-01, gapanalysen samma dag, steg 1).
 -- Körs först efter Mattias ok (kod i drift kräver ok).
 -- Inget körs av sig självt efter den här migrationen: motorn är avstängd (motor_installningar.motor_pa = false),
