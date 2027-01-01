@@ -285,5 +285,123 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Fyrishov",
+   "Botaniska trädgårdens orangeri",
+   "Uppsala konstmuseum"
+  ],
+  "evenemang": [
+   "salone",
+   "stockholm-design-week",
+   "ystad-jazz"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Lissabon",
+   "Portugal",
+   "Ledig vecka – Keramikverkstäder"
+  ],
+  [
+   "ledig",
+   "2027-04-26T00:00:00+02:00",
+   "2027-05-02T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-24T00:00:00+02:00",
+   "2027-05-30T23:59:00+02:00",
+   "Kullaberg",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Aten",
+   "Grekland",
+   "Ledig vecka – Ljus och kaféer"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-26T00:00:00+02:00",
+   "2027-08-01T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-08-30T00:00:00+02:00",
+   "2027-09-05T23:59:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "ledig",
+   "2027-09-20T00:00:00+02:00",
+   "2027-09-26T23:59:00+02:00",
+   "Palermo",
+   "Italien",
+   "Ledig vecka – Kaféljus efter solnedgången"
+  ],
+  [
+   "ledig",
+   "2027-10-04T00:00:00+02:00",
+   "2027-10-10T23:59:00+02:00",
+   "Tiveden",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

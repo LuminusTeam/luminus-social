@@ -341,5 +341,155 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Södermalm – Mariatorget och klubbarna",
+   "Örebro – slottet och Svartån",
+   "Vretas damm – i vintermörkret"
+  ],
+  "evenemang": [
+   "storsjoyran",
+   "fordefestivalen",
+   "musikhjalpen"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-25T00:00:00+01:00",
+   "2027-01-31T23:59:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-15T00:00:00+01:00",
+   "2027-02-21T23:59:00+01:00",
+   "Örebro",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Örebro"
+  ],
+  [
+   "ledig",
+   "2027-03-22T00:00:00+01:00",
+   "2027-03-28T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Småland",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-05T00:00:00+02:00",
+   "2027-04-11T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-31T00:00:00+02:00",
+   "2027-06-06T23:59:00+02:00",
+   "Örebro",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Örebro"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Berlin",
+   "Tyskland",
+   "Ledig vecka – Nattåg till festival"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-08-30T00:00:00+02:00",
+   "2027-09-05T23:59:00+02:00",
+   "Köpenhamn",
+   "Danmark",
+   "Ledig vecka – Festivalvecka"
+  ],
+  [
+   "ledig",
+   "2027-09-27T00:00:00+02:00",
+   "2027-10-03T23:59:00+02:00",
+   "Örebro",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Örebro"
+  ],
+  [
+   "ledig",
+   "2027-10-04T00:00:00+02:00",
+   "2027-10-10T23:59:00+02:00",
+   "Upplandsleden",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Örebro",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

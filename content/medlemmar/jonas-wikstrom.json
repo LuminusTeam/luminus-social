@@ -345,5 +345,171 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Dannemora gruva",
+   "Ekoln",
+   "Fjäderholmarna"
+  ],
+  "evenemang": [
+   "stockholm-design-week",
+   "flow",
+   "osterlen-konstrunda"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-23T00:00:00+01:00",
+   "2026-11-29T23:59:00+01:00",
+   "Wien",
+   "Österrike",
+   "Ledig vecka – Höststad med museer"
+  ],
+  [
+   "hogtid",
+   "2026-12-13T08:00:00+01:00",
+   "2026-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Sundsvall",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Sundsvall"
+  ],
+  [
+   "hogtid",
+   "2026-12-24T08:00:00+01:00",
+   "2026-12-24T23:00:00+01:00",
+   "Sundsvall",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Berlin",
+   "Tyskland",
+   "Ledig vecka – Storstadsvecka med jazz"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Paris",
+   "Frankrike",
+   "Ledig vecka – Storstadsvecka"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-19T00:00:00+02:00",
+   "2027-04-25T23:59:00+02:00",
+   "Amsterdam",
+   "Nederländerna",
+   "Ledig vecka – Storstadsvecka"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Dannemora gruva",
+   "Sverige",
+   "Ledig vecka – Vecka vid Dannemora gruva"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Sundsvall",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Sundsvall"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Sundsvall",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Köpenhamn",
+   "Danmark",
+   "Ledig vecka – Stadsvecka vid vattnet"
+  ],
+  [
+   "ledig",
+   "2027-08-09T00:00:00+02:00",
+   "2027-08-15T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Ekoln",
+   "Sverige",
+   "Ledig vecka – Vecka vid Ekoln"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ]
+ ]
 }

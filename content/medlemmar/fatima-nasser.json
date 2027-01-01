@@ -354,5 +354,147 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Botaniska trädgården i Uppsala",
+   "Stadsträdgården i Uppsala",
+   "Wiks slott"
+  ],
+  "evenemang": [
+   "storsjoyran",
+   "jokkmokks-marknad",
+   "womad"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-23T00:00:00+01:00",
+   "2026-11-29T23:59:00+01:00",
+   "Dalsland",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka i höstfärgerna"
+  ],
+  [
+   "ledig",
+   "2026-12-07T00:00:00+01:00",
+   "2026-12-13T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga med husbil"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Östhammar",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Skåne och Öresundskusten",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka söderut"
+  ],
+  [
+   "hogtid",
+   "2027-02-08T08:00:00+01:00",
+   "2027-02-08T23:00:00+01:00",
+   "Östhammar",
+   "Sverige",
+   "Ramadan inleds (fastan pågår till omkring 9 mars)"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga med husbil"
+  ],
+  [
+   "ledig",
+   "2027-03-08T00:00:00+01:00",
+   "2027-03-14T23:59:00+01:00",
+   "Irbid",
+   "Jordanien",
+   "Ledig vecka – Hos familjen i Irbid"
+  ],
+  [
+   "hogtid",
+   "2027-03-09T08:00:00+01:00",
+   "2027-03-11T23:00:00+01:00",
+   "Östhammar",
+   "Sverige",
+   "Eid al-Fitr (omkring)"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Östhammar",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "hogtid",
+   "2027-05-16T08:00:00+02:00",
+   "2027-05-18T23:00:00+02:00",
+   "Östhammar",
+   "Sverige",
+   "Eid al-Adha (omkring)"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Höga kusten",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka längs kusten"
+  ],
+  [
+   "ledig",
+   "2027-06-07T00:00:00+02:00",
+   "2027-06-13T23:59:00+02:00",
+   "Gotland",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka på Gotland"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Irbid",
+   "Jordanien",
+   "Ledig vecka – Sommarvecka hos familjen i Irbid"
+  ],
+  [
+   "ledig",
+   "2027-08-09T00:00:00+02:00",
+   "2027-08-15T23:59:00+02:00",
+   "Gotland",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka på Gotland"
+  ],
+  [
+   "ledig",
+   "2027-09-06T00:00:00+02:00",
+   "2027-09-12T23:59:00+02:00",
+   "Botaniska trädgården i Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka vid Botaniska trädgården i Uppsala"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Vättern",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka vid Vättern"
+  ]
+ ]
 }

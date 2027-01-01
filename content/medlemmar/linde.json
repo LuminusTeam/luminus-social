@@ -350,5 +350,171 @@
     ]
    }
   ]
- }
+ },
+ "favoriter": {
+  "smultron": [
+   "Fårö",
+   "Stadsträdgården i Uppsala",
+   "Lövstabruk"
+  ],
+  "evenemang": [
+   "falun-folk",
+   "olands-skordefest",
+   "fordefestivalen"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-23T00:00:00+01:00",
+   "2026-11-29T23:59:00+01:00",
+   "Gotland",
+   "Sverige",
+   "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2026-12-13T08:00:00+01:00",
+   "2026-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Visby",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Visby"
+  ],
+  [
+   "hogtid",
+   "2026-12-24T08:00:00+01:00",
+   "2026-12-24T23:00:00+01:00",
+   "Visby",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Idre",
+   "Sverige",
+   "Ledig vecka – Stugvecka vid fjället"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Hälsingland",
+   "Sverige",
+   "Ledig vecka – Stugvecka med bastu"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-19T00:00:00+02:00",
+   "2027-04-25T23:59:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Fårö",
+   "Sverige",
+   "Ledig vecka – Vecka vid Fårö"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Visby",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Visby"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Visby",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "ledig",
+   "2027-08-09T00:00:00+02:00",
+   "2027-08-15T23:59:00+02:00",
+   "Stockholms skärgård",
+   "Sverige",
+   "Ledig vecka – Segelbåt med vänner"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Stadsträdgården i Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka vid Stadsträdgården i Uppsala"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Svamp och stuga"
+  ]
+ ]
 }
