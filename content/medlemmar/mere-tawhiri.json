@@ -256,5 +256,215 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Sandra Ingerman",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "shamanism",
+     "ritual"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Undervisningen i shamansk resa",
+      "insikt": "Inre resor kan göras med respekt för traditionen.",
+      "typ": "vreta",
+      "bidrag": "Trumcirkel vid kvällsceremonin."
+     },
+     {
+      "verk": "Boken Medicine for the Earth",
+      "insikt": "Ceremoni kan vara omsorg om platsen.",
+      "typ": "sajt",
+      "bidrag": "Sida om Vretas ceremonier och hur man deltar."
+     },
+     {
+      "verk": "Arbetet med etik i shamanska praktiker",
+      "insikt": "Lån kräver ödmjukhet.",
+      "typ": "kompetens",
+      "bidrag": "Samtal om kulturell respekt i ritualer."
+     }
+    ]
+   },
+   {
+    "namn": "Tyson Yunkaporta",
+    "land": "Australien",
+    "svensk": false,
+    "domaner": [
+     "ursprungskunskap",
+     "systemtänkande"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Sand Talk",
+      "insikt": "Mönster syns i relationer.",
+      "typ": "vreta",
+      "bidrag": "Berättarcirkel i sand."
+     }
+    ]
+   },
+   {
+    "namn": "Alberto Villoldo",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "shamanism"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "The Four Winds Society",
+      "insikt": "Ritual kan läka.",
+      "typ": "vreta",
+      "bidrag": "Eldceremoni vid vintersolståndet."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Rotorua – sjöarna och de varma källorna",
+   "Uppsala – Fyrisåns stränder",
+   "Vretas skog – lyssnar efter fåglar"
+  ],
+  "evenemang": [
+   "lafolk",
+   "urkult",
+   "kaustinen"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Rotorua",
+   "Aotearoa Nya Zeeland",
+   "Ledig vecka – Hos familjen i Rotorua"
+  ],
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Rotorua",
+   "Aotearoa Nya Zeeland",
+   "Ledig vecka – Hos familjen i Rotorua"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-04-05T00:00:00+02:00",
+   "2027-04-11T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Öland",
+   "Sverige",
+   "Ledig vecka – Cykelvecka"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Jotunheimen",
+   "Norge",
+   "Ledig vecka – Vandring"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Halland",
+   "Sverige",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "ledig",
+   "2027-08-09T00:00:00+02:00",
+   "2027-08-15T23:59:00+02:00",
+   "Dalsland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "ledig",
+   "2027-09-27T00:00:00+02:00",
+   "2027-10-03T23:59:00+02:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vandring"
+  ],
+  [
+   "ledig",
+   "2027-10-18T00:00:00+02:00",
+   "2027-10-24T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

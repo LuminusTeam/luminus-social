@@ -264,5 +264,189 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Edmund de Waal",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "porslin",
+     "keramik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Porslinsinstallationerna och boken The White Road",
+      "insikt": "Upprepning med små skillnader gör en servis levande.",
+      "typ": "vreta",
+      "bidrag": "En servis till caféet där ingen kopp är exakt lik en annan."
+     }
+    ]
+   },
+   {
+    "namn": "Ingegerd Råman",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "keramik",
+     "glas"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Bruksföremål i keramik och glas",
+      "insikt": "Det enkla kräver mest arbete.",
+      "typ": "verkstad",
+      "bidrag": "En kanna utan en enda onödig linje."
+     }
+    ]
+   },
+   {
+    "namn": "Magdalene Odundo",
+    "land": "Kenya/Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "keramik",
+     "kärl"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Handbyggda, polerade kärl i rött och svart",
+      "insikt": "Ett kärl kan ha en hållning, som en människa.",
+      "typ": "verkstad",
+      "bidrag": "En serie kärl som får namn efter sin hållning."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Botaniska trädgården",
+   "Uppsala konstmuseum",
+   "Gustavianum"
+  ],
+  "evenemang": [
+   "osterlen-konstrunda",
+   "salone",
+   "stockholm-design-week"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Härjedalen",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Härjedalen",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-15T00:00:00+01:00",
+   "2027-03-21T23:59:00+01:00",
+   "Leeuwarden",
+   "Nederländerna",
+   "Ledig vecka – Keramikmuseer"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Kullaberg",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Kullaberg",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Bornholm",
+   "Danmark",
+   "Ledig vecka – Ugnar och tekannor"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-26T00:00:00+02:00",
+   "2027-08-01T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-08-16T00:00:00+02:00",
+   "2027-08-22T23:59:00+02:00",
+   "Dalsland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "ledig",
+   "2027-09-27T00:00:00+02:00",
+   "2027-10-03T23:59:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Svamp och stuga"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Jingdezhen",
+   "Kina",
+   "Ledig vecka – Hos familjen i Jingdezhen"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

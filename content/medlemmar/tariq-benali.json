@@ -259,5 +259,189 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "David Chipperfield",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "ombyggnad",
+     "arkitektur"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Återuppbyggnaden av Neues Museum i Berlin, med Julian Harrap",
+      "insikt": "Lagren från olika tider får synas bredvid varandra.",
+      "typ": "vreta",
+      "bidrag": "Ateljén byggs om så att de gamla väggarna syns."
+     }
+    ]
+   },
+   {
+    "namn": "Salima Naji",
+    "land": "Marocko",
+    "svensk": false,
+    "domaner": [
+     "lerbyggande",
+     "byggnadsvård"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Restaureringar av gemensamma lagerhus i södra Marocko",
+      "insikt": "Att restaurera är att hålla ett hantverk vid liv.",
+      "typ": "kompetens",
+      "bidrag": "En kurs i lerputs för torpet."
+     }
+    ]
+   },
+   {
+    "namn": "Wang Shu",
+    "land": "Kina",
+    "svensk": false,
+    "domaner": [
+     "arkitektur",
+     "återbruk"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Ningbo Museum",
+      "insikt": "Gamla tegelpannor kan berätta vad som stod där förut.",
+      "typ": "vreta",
+      "bidrag": "En murad vägg av rivet tegel från trakten."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Ulva kvarn",
+   "Walmstedtska gården",
+   "Österbybruk"
+  ],
+  "evenemang": [
+   "stockholm-design-week",
+   "salone",
+   "osterlen-konstrunda"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-22T00:00:00+01:00",
+   "2027-03-28T23:59:00+02:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Fès",
+   "Marocko",
+   "Ledig vecka – Hos släkten"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-31T00:00:00+02:00",
+   "2027-06-06T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-07T00:00:00+02:00",
+   "2027-06-13T23:59:00+02:00",
+   "Öregrund",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-08-30T00:00:00+02:00",
+   "2027-09-05T23:59:00+02:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "ledig",
+   "2027-09-27T00:00:00+02:00",
+   "2027-10-03T23:59:00+02:00",
+   "Skåne",
+   "Sverige",
+   "Ledig vecka – Höstcykling"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Lissabon",
+   "Portugal",
+   "Ledig vecka – Kamera och gamla fönster"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

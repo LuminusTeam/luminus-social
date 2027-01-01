@@ -260,5 +260,189 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Kate Orff",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "landskapsarkitektur",
+     "vatten"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Living Breakwaters utanför Staten Island",
+      "insikt": "Vattenskydd kan samtidigt bli livsmiljö.",
+      "typ": "vreta",
+      "bidrag": "En strandkant vid dammen som både håller jorden och ger djuren skydd."
+     }
+    ]
+   },
+   {
+    "namn": "Thorbjörn Andersson",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "landskapsarkitektur",
+     "torg"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Sjövikstorget i Stockholm",
+      "insikt": "En plats vid vattnet fungerar när man kan sitta länge.",
+      "typ": "vreta",
+      "bidrag": "Sittplatser vid dammen på tre olika höjder."
+     }
+    ]
+   },
+   {
+    "namn": "Herbert Dreiseitl",
+    "land": "Tyskland",
+    "svensk": false,
+    "domaner": [
+     "dagvatten",
+     "stadslandskap"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Bishan-Ang Mo Kio Park i Singapore",
+      "insikt": "Ett vattendrag får plats att svämma över när parken ritas för det.",
+      "typ": "vreta",
+      "bidrag": "En översvämningsyta vid dammen som också är äng."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Årike Fyris",
+   "Uppsala kungsäng",
+   "Hågadalen"
+  ],
+  "evenemang": [
+   "osterlen-konstrunda",
+   "stockholm-design-week",
+   "olands-skordefest"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Medellín",
+   "Colombia",
+   "Ledig vecka – Hos familjen i Medellín"
+  ],
+  [
+   "ledig",
+   "2027-02-08T00:00:00+01:00",
+   "2027-02-14T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "ledig",
+   "2027-04-26T00:00:00+02:00",
+   "2027-05-02T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Småland",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-10T00:00:00+02:00",
+   "2027-05-16T23:59:00+02:00",
+   "Dalälven",
+   "Sverige",
+   "Ledig vecka – Vandring längs vatten"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-06-28T00:00:00+02:00",
+   "2027-07-04T23:59:00+02:00",
+   "Färnebofjärden",
+   "Sverige",
+   "Ledig vecka – Kanotvecka"
+  ],
+  [
+   "ledig",
+   "2027-07-26T00:00:00+02:00",
+   "2027-08-01T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "ledig",
+   "2027-08-23T00:00:00+02:00",
+   "2027-08-29T23:59:00+02:00",
+   "Dalsland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Vandring vid strandlinjen"
+  ],
+  [
+   "ledig",
+   "2027-10-18T00:00:00+02:00",
+   "2027-10-24T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

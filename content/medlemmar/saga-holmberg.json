@@ -258,5 +258,261 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Anders Bjarby",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "AI",
+     "spel",
+     "berättande"
+    ],
+    "kanaler": [
+     {
+      "typ": "LinkedIn",
+      "url": "https://www.linkedin.com/in/andersbjarby"
+     }
+    ],
+    "status": "verifierad",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Den helt AI-genererade podden Whispering Pines with Dante Emberwood",
+      "insikt": "En berättarröst kan bli en värld.",
+      "typ": "sajt",
+      "bidrag": "Interaktiv berättelse om Vreta där besökaren väljer väg."
+     },
+     {
+      "verk": "Artikeln om att uppleva historien på nytt med generativ AI",
+      "insikt": "Historia blir levande när man får fråga den.",
+      "typ": "vreta",
+      "bidrag": "Historievandring på Vreta med berättelser från platsen."
+     },
+     {
+      "verk": "Texten Never ending game",
+      "insikt": "Upplevelsen ska inbjuda till nästa gång.",
+      "typ": "sajt",
+      "bidrag": "Daglig gåta i Adventskalendern."
+     }
+    ]
+   },
+   {
+    "namn": "Jane McGonigal",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "spel"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "SuperBetter",
+      "insikt": "Spel kan bygga motståndskraft.",
+      "typ": "vreta",
+      "bidrag": "Utmaningsspel under fikaveckan."
+     }
+    ]
+   },
+   {
+    "namn": "Nancy Duarte",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "berättande",
+     "presentation"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Resonate",
+      "insikt": "Berättelser rör sig mellan vad som är och vad som kan bli.",
+      "typ": "kompetens",
+      "bidrag": "Berättarverkstad för Lunden."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Fjällnora",
+   "Mariakyrkan i Sigtuna",
+   "Furuvik"
+  ],
+  "evenemang": [
+   "olands-skordefest",
+   "fordefestivalen",
+   "urkult"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-23T00:00:00+01:00",
+   "2026-11-29T23:59:00+01:00",
+   "Jämtlandsfjällen",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2026-12-13T08:00:00+01:00",
+   "2026-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Härnösand",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Härnösand"
+  ],
+  [
+   "hogtid",
+   "2026-12-24T08:00:00+01:00",
+   "2026-12-24T23:00:00+01:00",
+   "Härnösand",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-04T00:00:00+01:00",
+   "2027-01-10T23:59:00+01:00",
+   "Åre",
+   "Sverige",
+   "Ledig vecka – Skidvecka med friluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-02-08T00:00:00+01:00",
+   "2027-02-14T23:59:00+01:00",
+   "Sälen",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-15T00:00:00+01:00",
+   "2027-03-21T23:59:00+01:00",
+   "Kebnekaise-trakten",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Dalslands kanal",
+   "Sverige",
+   "Ledig vecka – Kanotvecka"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Kebnekaise-trakten",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Härnösand",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Härnösand"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Härnösand",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Fryken i Värmland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-08-23T00:00:00+02:00",
+   "2027-08-29T23:59:00+02:00",
+   "Sarek",
+   "Sverige",
+   "Ledig vecka – Vandring"
+  ],
+  [
+   "ledig",
+   "2027-09-06T00:00:00+02:00",
+   "2027-09-12T23:59:00+02:00",
+   "Fjällnora",
+   "Sverige",
+   "Ledig vecka – Vecka vid Fjällnora"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ]
+ ]
 }

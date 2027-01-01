@@ -256,5 +256,207 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Tim Spector",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "mat",
+     "hälsa"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "ZOE och tanken om 30 växter i veckan",
+      "insikt": "Mångfald på tallriken som i marken.",
+      "typ": "vreta",
+      "bidrag": "30-växterskalender i caféet."
+     },
+     {
+      "verk": "Boken Food for Life",
+      "insikt": "Maten styr magen.",
+      "typ": "sajt",
+      "bidrag": "Matsida om fermentering."
+     },
+     {
+      "verk": "Arbetet med tarmhälsa",
+      "insikt": "Fermentering är kulturarv.",
+      "typ": "verkstad",
+      "bidrag": "Fermenteringsverkstad."
+     }
+    ]
+   },
+   {
+    "namn": "Wanjira Mathai",
+    "land": "Kenya",
+    "svensk": false,
+    "domaner": [
+     "miljö",
+     "ledarskap"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Arbetet med Green Belt-arvet och trädplantering",
+      "insikt": "Träd bär framtid.",
+      "typ": "vreta",
+      "bidrag": "Trädplantering med besökare."
+     }
+    ]
+   },
+   {
+    "namn": "Dan Buettner",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "livsstil"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Blue Zones",
+      "insikt": "Gemenskap ger hälsa.",
+      "typ": "vreta",
+      "bidrag": "Långbordsmiddag varje vecka."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Kisumu – Victoriasjöns strand",
+   "Bäckby – kolonilotten",
+   "Vretas kök – där hon hjälper Marisol ibland"
+  ],
+  "evenemang": [
+   "fordefestivalen",
+   "storsjoyran",
+   "lafolk"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-25T00:00:00+01:00",
+   "2027-01-31T23:59:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-08T00:00:00+01:00",
+   "2027-03-14T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "ledig",
+   "2027-04-26T00:00:00+02:00",
+   "2027-05-02T23:59:00+02:00",
+   "Jylland",
+   "Danmark",
+   "Ledig vecka – Familjeresa med bil"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Kullaberg",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Kisumu",
+   "Kenya",
+   "Ledig vecka – Hos familjen i Kisumu"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Kisumu",
+   "Kenya",
+   "Ledig vecka – Hos familjen i Kisumu"
+  ],
+  [
+   "ledig",
+   "2027-08-23T00:00:00+02:00",
+   "2027-08-29T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Familjeresa med bil"
+  ],
+  [
+   "ledig",
+   "2027-09-06T00:00:00+02:00",
+   "2027-09-12T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Svamp och stuga"
+  ],
+  [
+   "ledig",
+   "2027-10-18T00:00:00+02:00",
+   "2027-10-24T23:59:00+02:00",
+   "Tiveden",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

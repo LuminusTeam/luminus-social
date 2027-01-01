@@ -259,5 +259,189 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Olafur Eliasson",
+    "land": "Danmark/Island",
+    "svensk": false,
+    "domaner": [
+     "ljus",
+     "rum"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "The Weather Project i turbinhallen på Tate i London",
+      "insikt": "Ljuset får människor att se varandra på nytt.",
+      "typ": "vreta",
+      "bidrag": "Ett ljusprov i orangeriet vid tre tider på dygnet."
+     }
+    ]
+   },
+   {
+    "namn": "Kai Piippo",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "ljusdesign",
+     "stadsljus"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Ljussättningar av byggnader och offentliga rum",
+      "insikt": "Mörkret mellan lamporna hör också till ljuset.",
+      "typ": "vreta",
+      "bidrag": "En ljusplan där stigen får vara halvmörk."
+     }
+    ]
+   },
+   {
+    "namn": "India Mahdavi",
+    "land": "Frankrike/Iran",
+    "svensk": false,
+    "domaner": [
+     "inredning",
+     "färg"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Den rosa matsalen Gallery på Sketch i London",
+      "insikt": "En enda färg kan bli en plats som alla minns.",
+      "typ": "vreta",
+      "bidrag": "Ett hörn i orangeriet i en enda färg."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Fyrishov",
+   "Botaniska trädgårdens orangeri",
+   "Uppsala konstmuseum"
+  ],
+  "evenemang": [
+   "salone",
+   "stockholm-design-week",
+   "ystad-jazz"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Lissabon",
+   "Portugal",
+   "Ledig vecka – Keramikverkstäder"
+  ],
+  [
+   "ledig",
+   "2027-04-26T00:00:00+02:00",
+   "2027-05-02T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-24T00:00:00+02:00",
+   "2027-05-30T23:59:00+02:00",
+   "Kullaberg",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Aten",
+   "Grekland",
+   "Ledig vecka – Ljus och kaféer"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-26T00:00:00+02:00",
+   "2027-08-01T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-08-30T00:00:00+02:00",
+   "2027-09-05T23:59:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "ledig",
+   "2027-09-20T00:00:00+02:00",
+   "2027-09-26T23:59:00+02:00",
+   "Palermo",
+   "Italien",
+   "Ledig vecka – Kaféljus efter solnedgången"
+  ],
+  [
+   "ledig",
+   "2027-10-04T00:00:00+02:00",
+   "2027-10-10T23:59:00+02:00",
+   "Tiveden",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

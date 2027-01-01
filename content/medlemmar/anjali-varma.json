@@ -261,5 +261,247 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Holly Herndon",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "AI",
+     "musik",
+     "röst"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Albumet PROTO",
+      "insikt": "En kör kan växa med teknik.",
+      "typ": "vreta",
+      "bidrag": "Röstverkstad där deltagarna bygger en kör."
+     },
+     {
+      "verk": "Holly+ och idén om delad röst",
+      "insikt": "Rösten är också en rättighet.",
+      "typ": "sajt",
+      "bidrag": "Rad om rösträttigheter på musiksidan."
+     },
+     {
+      "verk": "Arbetet med Spawn",
+      "insikt": "Tekniken lär sig av gemenskapen.",
+      "typ": "kompetens",
+      "bidrag": "Sångövningar i grupp för Solvarv."
+     }
+    ]
+   },
+   {
+    "namn": "Imogen Heap",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "musikteknik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Mycelia",
+      "insikt": "Musikers data ska vara deras egen.",
+      "typ": "sajt",
+      "bidrag": "Krediter på varje låt."
+     }
+    ]
+   },
+   {
+    "namn": "Arooj Aftab",
+    "land": "Pakistan/USA",
+    "svensk": false,
+    "domaner": [
+     "musik"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Albumen med sufipoesi",
+      "insikt": "Långsamhet ger rum.",
+      "typ": "vreta",
+      "bidrag": "Långsam konsert i orangeriet."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Västerås Vasaparken",
+   "Strömsholm",
+   "Wiks slott"
+  ],
+  "evenemang": [
+   "musikhjalpen",
+   "oya",
+   "lafolk"
+  ]
+ },
+ "arskalender": [
+  [
+   "hogtid",
+   "2026-11-08T08:00:00+01:00",
+   "2026-11-08T23:00:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Diwali"
+  ],
+  [
+   "ledig",
+   "2026-11-30T00:00:00+01:00",
+   "2026-12-06T23:59:00+01:00",
+   "Norge, Bergensbanan",
+   "Norge",
+   "Ledig vecka – Tågvecka"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Skåne och Köpenhamn",
+   "Danmark",
+   "Ledig vecka – Tågvecka med små städer"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-15T00:00:00+01:00",
+   "2027-02-21T23:59:00+01:00",
+   "Skåne och Köpenhamn",
+   "Danmark",
+   "Ledig vecka – Tågvecka med små städer"
+  ],
+  [
+   "ledig",
+   "2027-03-22T00:00:00+01:00",
+   "2027-03-28T23:59:00+02:00",
+   "Moseldalen",
+   "Tyskland",
+   "Ledig vecka – Tågvecka"
+  ],
+  [
+   "hogtid",
+   "2027-03-22T08:00:00+01:00",
+   "2027-03-22T23:00:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Holi"
+  ],
+  [
+   "ledig",
+   "2027-04-05T00:00:00+02:00",
+   "2027-04-11T23:59:00+02:00",
+   "Wien och Prag",
+   "Österrike",
+   "Ledig vecka – Tågvecka genom Europa"
+  ],
+  [
+   "hogtid",
+   "2027-04-14T08:00:00+02:00",
+   "2027-04-14T23:00:00+02:00",
+   "Västerås",
+   "Sverige",
+   "Vishu"
+  ],
+  [
+   "ledig",
+   "2027-05-10T00:00:00+02:00",
+   "2027-05-16T23:59:00+02:00",
+   "Strömsholm",
+   "Sverige",
+   "Ledig vecka – Vecka vid Strömsholm"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Alperna",
+   "Schweiz",
+   "Ledig vecka – Interrail i sommarvärmen"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Bretagne",
+   "Frankrike",
+   "Ledig vecka – Tågvecka"
+  ],
+  [
+   "ledig",
+   "2027-08-02T00:00:00+02:00",
+   "2027-08-08T23:59:00+02:00",
+   "Alperna",
+   "Schweiz",
+   "Ledig vecka – Interrail i sommarvärmen"
+  ],
+  [
+   "hogtid",
+   "2027-09-05T08:00:00+02:00",
+   "2027-09-05T23:00:00+02:00",
+   "Västerås",
+   "Sverige",
+   "Ganesh Chaturthi (omkring)"
+  ],
+  [
+   "ledig",
+   "2027-09-20T00:00:00+02:00",
+   "2027-09-26T23:59:00+02:00",
+   "Norge, Bergensbanan",
+   "Norge",
+   "Ledig vecka – Tågvecka"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Västerås"
+  ],
+  [
+   "hogtid",
+   "2027-10-29T08:00:00+02:00",
+   "2027-10-29T23:00:00+02:00",
+   "Västerås",
+   "Sverige",
+   "Diwali (omkring)"
+  ]
+ ]
 }

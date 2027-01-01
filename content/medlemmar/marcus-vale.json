@@ -255,5 +255,189 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Simon Stålenhag",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "bildberättande",
+     "science fiction"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Ur varselklotet",
+      "insikt": "Det främmande blir trovärdigt mitt i ett vanligt svenskt landskap.",
+      "typ": "inlagg",
+      "bidrag": "En målad berättelse om Vreta i en annan framtid."
+     }
+    ]
+   },
+   {
+    "namn": "James Gurney",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "illustration",
+     "färglära"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Boken Color and Light",
+      "insikt": "Det påhittade blir trovärdigt när ljuset stämmer.",
+      "typ": "kompetens",
+      "bidrag": "En övning i att måla samma modell i tre sorters ljus."
+     }
+    ]
+   },
+   {
+    "namn": "Fiona Staples",
+    "land": "Kanada",
+    "svensk": false,
+    "domaner": [
+     "serier",
+     "digitalt måleri"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Serien Saga, skriven av Brian K. Vaughan",
+      "insikt": "Ett ansikte kan bära mer handling än en explosion.",
+      "typ": "sajt",
+      "bidrag": "Porträttstudier till seriealbumet om Vreta."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Österbybruk",
+   "Forsmarks bruk",
+   "Biotopia i Uppsala"
+  ],
+  "evenemang": [
+   "glastonbury",
+   "sweden-rock",
+   "bokmassan"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-22T00:00:00+01:00",
+   "2027-03-28T23:59:00+02:00",
+   "Bristol",
+   "Storbritannien",
+   "Ledig vecka – Hos familjen i Bristol"
+  ],
+  [
+   "ledig",
+   "2027-04-26T00:00:00+02:00",
+   "2027-05-02T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Halland",
+   "Sverige",
+   "Ledig vecka – Motorcykelvecka till flygmuseum"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-08-09T00:00:00+02:00",
+   "2027-08-15T23:59:00+02:00",
+   "Jylland",
+   "Danmark",
+   "Ledig vecka – Motorcykelvecka"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Skåne",
+   "Sverige",
+   "Ledig vecka – Höstcykling"
+  ],
+  [
+   "ledig",
+   "2027-10-18T00:00:00+02:00",
+   "2027-10-24T23:59:00+02:00",
+   "Bristol",
+   "Storbritannien",
+   "Ledig vecka – Hos familjen i Bristol"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

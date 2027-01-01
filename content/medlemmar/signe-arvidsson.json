@@ -255,5 +255,220 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Karin Mamma Andersson",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "oljemåleri"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Målningar där interiör och landskap glider ihop",
+      "insikt": "Det ofärdiga ger betraktaren plats.",
+      "typ": "inlagg",
+      "bidrag": "En oljemålning i månaden från samma fönster."
+     }
+    ]
+   },
+   {
+    "namn": "Peter Doig",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "oljemåleri",
+     "landskap"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Målningen White Canoe",
+      "insikt": "Ett minne kan vara en bättre förlaga än ett foto.",
+      "typ": "verkstad",
+      "bidrag": "En målning av gölen gjord ur minnet."
+     }
+    ]
+   },
+   {
+    "namn": "Celia Paul",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "oljemåleri",
+     "porträtt"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Self-Portrait",
+      "insikt": "Att måla samma motiv länge är ett sätt att lyssna.",
+      "typ": "verkstad",
+      "bidrag": "Samma fönster målat en gång i veckan."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Norra Lunsen",
+   "Hågadalen",
+   "Bror Hjorths hus"
+  ],
+  "evenemang": [
+   "osterlen-konstrunda",
+   "jokkmokks-marknad",
+   "urkult"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-04T00:00:00+01:00",
+   "2027-01-10T23:59:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Norrbotten",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Norrbotten"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-03-29T00:00:00+02:00",
+   "2027-04-04T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Lofoten",
+   "Norge",
+   "Ledig vecka – Samma motiv i vårljus"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-24T00:00:00+02:00",
+   "2027-05-30T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Norrbotten",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Norrbotten"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-08-23T00:00:00+02:00",
+   "2027-08-29T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "ledig",
+   "2027-09-27T00:00:00+02:00",
+   "2027-10-03T23:59:00+02:00",
+   "Norrbotten",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Norrbotten"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Lofoten",
+   "Norge",
+   "Ledig vecka – Samma motiv i höstljus"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Norrbotten",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

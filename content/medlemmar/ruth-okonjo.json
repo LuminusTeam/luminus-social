@@ -259,5 +259,190 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Steve Webb",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "konstruktion",
+     "sten",
+     "trä"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Arbetet för bärande sten och trä, med Webb Yates Engineers",
+      "insikt": "Gamla bärande material kan ersätta stål och betong.",
+      "typ": "vreta",
+      "bidrag": "En provstomme i trä och återbrukad sten."
+     }
+    ]
+   },
+   {
+    "namn": "Roma Agrawal",
+    "land": "Storbritannien/Indien",
+    "svensk": false,
+    "domaner": [
+     "konstruktion",
+     "folkbildning"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Built",
+      "insikt": "Den som förklarar en bro får fler att vilja bygga.",
+      "typ": "sajt",
+      "bidrag": "En sida som visar krafterna i orangeriets stomme."
+     }
+    ]
+   },
+   {
+    "namn": "Hanif Kara",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "konstruktion",
+     "design"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Arbetet på AKT II",
+      "insikt": "Ingenjören gör mest nytta när hen är med från första skissen.",
+      "typ": "kompetens",
+      "bidrag": "Konstruktören med på första skissmötet för varje hus."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Linnéträdgården",
+   "Stadsträdgården",
+   "Sala silvergruva"
+  ],
+  "evenemang": [
+   "musikhjalpen",
+   "ystad-jazz",
+   "way-out-west"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Göteborg",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Göteborg"
+  ],
+  [
+   "ledig",
+   "2027-04-19T00:00:00+02:00",
+   "2027-04-25T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Porto",
+   "Portugal",
+   "Ledig vecka – Broar och byggnader"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-26T00:00:00+02:00",
+   "2027-08-01T23:59:00+02:00",
+   "Halland",
+   "Sverige",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "ledig",
+   "2027-08-02T00:00:00+02:00",
+   "2027-08-08T23:59:00+02:00",
+   "Höga kusten",
+   "Sverige",
+   "Ledig vecka – Broar från undersidan"
+  ],
+  [
+   "ledig",
+   "2027-09-06T00:00:00+02:00",
+   "2027-09-12T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Svamp och stuga"
+  ],
+  [
+   "ledig",
+   "2027-10-04T00:00:00+02:00",
+   "2027-10-10T23:59:00+02:00",
+   "Göteborg",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Göteborg"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

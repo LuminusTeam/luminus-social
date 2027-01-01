@@ -256,5 +256,240 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Refik Anadol",
+    "land": "Turkiet/USA",
+    "svensk": false,
+    "domaner": [
+     "AI-konst",
+     "data",
+     "digital konst"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Unsupervised på MoMA",
+      "insikt": "Data kan bli drömmar.",
+      "typ": "sajt",
+      "bidrag": "Visualisering av musikdata på Leonids sida."
+     },
+     {
+      "verk": "Machine Hallucinations",
+      "insikt": "Maskinen ser annorlunda.",
+      "typ": "vreta",
+      "bidrag": "Ljusinstallation i ateljén vid Leonids konsert."
+     },
+     {
+      "verk": "DATALAND",
+      "insikt": "Konst kan vara ett museum för data.",
+      "typ": "kompetens",
+      "bidrag": "Kurs i generativ visualisering."
+     }
+    ]
+   },
+   {
+    "namn": "Holly Herndon",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "AI-musik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Holly+",
+      "insikt": "Röst kan delas med regler.",
+      "typ": "sajt",
+      "bidrag": "Röstpolicy för banden."
+     }
+    ]
+   },
+   {
+    "namn": "Sougwen Chung",
+    "land": "Kanada/Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "konst",
+     "robotik"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Konsten med robotarmar",
+      "insikt": "Människa och maskin kan teckna tillsammans.",
+      "typ": "verkstad",
+      "bidrag": "Ritrobot-prov i ateljén."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Södermalm – Mariatorget och klubbarna",
+   "Örebro – slottet och Svartån",
+   "Vretas damm – i vintermörkret"
+  ],
+  "evenemang": [
+   "storsjoyran",
+   "fordefestivalen",
+   "musikhjalpen"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-25T00:00:00+01:00",
+   "2027-01-31T23:59:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-15T00:00:00+01:00",
+   "2027-02-21T23:59:00+01:00",
+   "Örebro",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Örebro"
+  ],
+  [
+   "ledig",
+   "2027-03-22T00:00:00+01:00",
+   "2027-03-28T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Småland",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-05T00:00:00+02:00",
+   "2027-04-11T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-31T00:00:00+02:00",
+   "2027-06-06T23:59:00+02:00",
+   "Örebro",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Örebro"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Berlin",
+   "Tyskland",
+   "Ledig vecka – Nattåg till festival"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-08-30T00:00:00+02:00",
+   "2027-09-05T23:59:00+02:00",
+   "Köpenhamn",
+   "Danmark",
+   "Ledig vecka – Festivalvecka"
+  ],
+  [
+   "ledig",
+   "2027-09-27T00:00:00+02:00",
+   "2027-10-03T23:59:00+02:00",
+   "Örebro",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Örebro"
+  ],
+  [
+   "ledig",
+   "2027-10-04T00:00:00+02:00",
+   "2027-10-10T23:59:00+02:00",
+   "Upplandsleden",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Örebro",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

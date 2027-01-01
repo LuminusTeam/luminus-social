@@ -261,5 +261,238 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Marques Brownlee",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "prylar",
+     "teknik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Recensionerna på kanalen MKBHD",
+      "insikt": "En pryl ska bära sin egen tyngd.",
+      "typ": "verkstad",
+      "bidrag": "Utvärdering av studions utrustning."
+     },
+     {
+      "verk": "Podden Waveform",
+      "insikt": "Teknik är vardagsprat.",
+      "typ": "sajt",
+      "bidrag": "Prylsida för musikerna på luminusloom.net."
+     },
+     {
+      "verk": "Jämförelserna av telefoner",
+      "insikt": "Detaljer avgör.",
+      "typ": "kompetens",
+      "bidrag": "Kurs i mobilinspelning."
+     }
+    ]
+   },
+   {
+    "namn": "Justine Ezarik",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "prylar"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Teknikvideorna",
+      "insikt": "Prylar ska vara roliga.",
+      "typ": "sajt",
+      "bidrag": "Prylguide för musiker."
+     }
+    ]
+   },
+   {
+    "namn": "Allie K. Miller",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "AI"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "AI-spaningarna",
+      "insikt": "Prova verktygen på riktiga uppgifter.",
+      "typ": "kompetens",
+      "bidrag": "AI i studion – en genomgång."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Gävle",
+   "Älvkarleby",
+   "Hälleskogsbrännan"
+  ],
+  "evenemang": [
+   "fordefestivalen",
+   "glastonbury",
+   "womad"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-23T00:00:00+01:00",
+   "2026-11-29T23:59:00+01:00",
+   "Jämtlandsfjällen",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Gävle"
+  ],
+  [
+   "hogtid",
+   "2026-12-24T08:00:00+01:00",
+   "2026-12-24T23:00:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Nochebuena"
+  ],
+  [
+   "hogtid",
+   "2026-12-25T08:00:00+01:00",
+   "2026-12-25T23:00:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Juldagen"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-04T00:00:00+01:00",
+   "2027-01-10T23:59:00+01:00",
+   "Gävle",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-08T00:00:00+01:00",
+   "2027-02-14T23:59:00+01:00",
+   "Sälen",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-15T00:00:00+01:00",
+   "2027-03-21T23:59:00+01:00",
+   "Kebnekaise-trakten",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "hogtid",
+   "2027-03-26T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Gävle",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Dalslands kanal",
+   "Sverige",
+   "Ledig vecka – Kanotvecka"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Kebnekaise-trakten",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-07T00:00:00+02:00",
+   "2027-06-13T23:59:00+02:00",
+   "Sarek",
+   "Sverige",
+   "Ledig vecka – Vandring"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Fryken i Värmland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "ledig",
+   "2027-08-23T00:00:00+02:00",
+   "2027-08-29T23:59:00+02:00",
+   "Sarek",
+   "Sverige",
+   "Ledig vecka – Vandring"
+  ],
+  [
+   "ledig",
+   "2027-09-06T00:00:00+02:00",
+   "2027-09-12T23:59:00+02:00",
+   "Gävle",
+   "Sverige",
+   "Ledig vecka – Vecka vid Gävle"
+  ],
+  [
+   "hogtid",
+   "2027-09-18T08:00:00+02:00",
+   "2027-09-18T23:00:00+02:00",
+   "Gävle",
+   "Sverige",
+   "Fiestas Patrias"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Norrlandskusten",
+   "Sverige",
+   "Ledig vecka – Fiske och tält"
+  ]
+ ]
 }

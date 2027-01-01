@@ -255,5 +255,189 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Sigrid Calon",
+    "land": "Nederländerna",
+    "svensk": false,
+    "domaner": [
+     "risografi",
+     "mönster"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Risotryckta boken To the Extend of, byggd på ett enkelt rutnät",
+      "insikt": "Ett enkelt rutnät och få färger ger oändliga varianter.",
+      "typ": "verkstad",
+      "bidrag": "Ett risotryckt häfte per årstid."
+     }
+    ]
+   },
+   {
+    "namn": "Nathalie Du Pasquier",
+    "land": "Frankrike/Italien",
+    "svensk": false,
+    "domaner": [
+     "mönster",
+     "måleri"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Mönstren för Memphisgruppen",
+      "insikt": "Ett mönster får gärna bråka med rummet.",
+      "typ": "verkstad",
+      "bidrag": "Ett tryckt omslagspapper med ett mönster som krockar."
+     }
+    ]
+   },
+   {
+    "namn": "Kelli Anderson",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "papper",
+     "grafisk form"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken This Book Is a Planetarium",
+      "insikt": "Papper kan vara en maskin.",
+      "typ": "verkstad",
+      "bidrag": "Ett vikbart kort som blir en liten högtalare."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Vaksala torg",
+   "Uppsala konstmuseum",
+   "Pumphuset"
+  ],
+  "evenemang": [
+   "way-out-west",
+   "flow",
+   "osterlen-konstrunda"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Nijmegen",
+   "Nederländerna",
+   "Ledig vecka – Små tryckerier"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Österlen",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Hamburg",
+   "Tyskland",
+   "Ledig vecka – Tryckerier och arkadhallar"
+  ],
+  [
+   "ledig",
+   "2027-08-02T00:00:00+02:00",
+   "2027-08-08T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "ledig",
+   "2027-09-20T00:00:00+02:00",
+   "2027-09-26T23:59:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Svamp och stuga"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Busan",
+   "Sydkorea",
+   "Ledig vecka – Hos familjen i Busan"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

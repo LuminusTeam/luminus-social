@@ -261,5 +261,221 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Deborah Raji",
+    "land": "Nigeria/Kanada/USA",
+    "svensk": false,
+    "domaner": [
+     "AI-granskning",
+     "ansvar"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Studien Actionable Auditing, skriven med Joy Buolamwini",
+      "insikt": "En granskning är bara värd något om den leder till ändring.",
+      "typ": "sajt",
+      "bidrag": "En öppen logg över vad granskningarna har ändrat."
+     }
+    ]
+   },
+   {
+    "namn": "Virginia Dignum",
+    "land": "Nederländerna/Portugal, verksam i Sverige",
+    "svensk": false,
+    "domaner": [
+     "ansvarsfull AI",
+     "etik"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Boken Responsible Artificial Intelligence",
+      "insikt": "Ansvaret ligger alltid hos människor och inte hos systemet.",
+      "typ": "sajt",
+      "bidrag": "Ett namn på den som ansvarar för varje automatiskt beslut."
+     }
+    ]
+   },
+   {
+    "namn": "Timnit Gebru",
+    "land": "Etiopien/USA",
+    "svensk": false,
+    "domaner": [
+     "AI-etik",
+     "dokumentation"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Artikeln Datasheets for Datasets, skriven med sex medförfattare",
+      "insikt": "Data ska ha en innehållsförteckning.",
+      "typ": "sajt",
+      "bidrag": "Ett datablad för varje samling i databasen."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Gustavianum",
+   "Engelska parken i Uppsala",
+   "Årike Fyris"
+  ],
+  "evenemang": [
+   "ystad-jazz",
+   "bokmassan",
+   "ars-electronica"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-15T00:00:00+01:00",
+   "2027-02-21T23:59:00+01:00",
+   "Prag",
+   "Tjeckien",
+   "Ledig vecka – Tåg till en schackturnering"
+  ],
+  [
+   "ledig",
+   "2027-03-15T00:00:00+01:00",
+   "2027-03-21T23:59:00+01:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-05T00:00:00+02:00",
+   "2027-04-11T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Gotland",
+   "Sverige",
+   "Ledig vecka – Cykelvecka"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-06-28T00:00:00+02:00",
+   "2027-07-04T23:59:00+02:00",
+   "Färnebofjärden",
+   "Sverige",
+   "Ledig vecka – Kanotvecka"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "ledig",
+   "2027-08-02T00:00:00+02:00",
+   "2027-08-08T23:59:00+02:00",
+   "Dalsland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-09-06T00:00:00+02:00",
+   "2027-09-12T23:59:00+02:00",
+   "Hamburg",
+   "Tyskland",
+   "Ledig vecka – Tåg till en schackturnering"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Malmö",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

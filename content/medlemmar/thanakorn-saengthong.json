@@ -256,5 +256,214 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Brett Adcock",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "robotik",
+     "humanoider"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Figure AI och de humanoida robotarna",
+      "insikt": "Robotar ska passa i människans värld.",
+      "typ": "kompetens",
+      "bidrag": "Spaning om robotar i hem och jordbruk."
+     },
+     {
+      "verk": "Takten i robotutvecklingen",
+      "insikt": "Det som tog tio år tar nu två.",
+      "typ": "sajt",
+      "bidrag": "Teknikrad i veckobrevet."
+     },
+     {
+      "verk": "Robotar i fabriker",
+      "insikt": "Repetition är robotens styrka.",
+      "typ": "vreta",
+      "bidrag": "Diskussion: vad på Vreta ska aldrig automatiseras?"
+     }
+    ]
+   },
+   {
+    "namn": "Andrew Ng",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "AI"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "The Batch",
+      "insikt": "Små AI-projekt ger lärande.",
+      "typ": "kompetens",
+      "bidrag": "Litet AI-projekt i Pollen."
+     }
+    ]
+   },
+   {
+    "namn": "Marc Raibert",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "robotik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boston Dynamics och AI Institute",
+      "insikt": "Rörelse är intelligens.",
+      "typ": "kompetens",
+      "bidrag": "Robotikspaning för Pollen."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Khon Kaen – nattmarknaden",
+   "Bålsta – Mälarstranden",
+   "Vretas tipi – musikkvällarna"
+  ],
+  "evenemang": [
+   "lafolk",
+   "way-out-west",
+   "oya"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-25T00:00:00+01:00",
+   "2027-01-31T23:59:00+01:00",
+   "Bålsta",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-02-15T00:00:00+01:00",
+   "2027-02-21T23:59:00+01:00",
+   "Riga",
+   "Lettland",
+   "Ledig vecka – Spontan resa med familjen"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "ledig",
+   "2027-04-12T00:00:00+02:00",
+   "2027-04-18T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Bålsta",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-10T00:00:00+02:00",
+   "2027-05-16T23:59:00+02:00",
+   "Öland",
+   "Sverige",
+   "Ledig vecka – Cykelvecka"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Bålsta",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Khon Kaen",
+   "Thailand",
+   "Ledig vecka – Hos familjen i Khon Kaen"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Khon Kaen",
+   "Thailand",
+   "Ledig vecka – Hos familjen i Khon Kaen"
+  ],
+  [
+   "ledig",
+   "2027-08-30T00:00:00+02:00",
+   "2027-09-05T23:59:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "ledig",
+   "2027-09-27T00:00:00+02:00",
+   "2027-10-03T23:59:00+02:00",
+   "Öland",
+   "Sverige",
+   "Ledig vecka – Spontan resa med familjen"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Tiveden",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Bålsta",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

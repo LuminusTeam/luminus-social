@@ -255,5 +255,190 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "David Macaulay",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "sektioner",
+     "teknisk illustration",
+     "byggnader"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Böckerna Mill och The Way Things Work, den senare med Neil Ardley",
+      "insikt": "När man ritar hur något byggs, steg för steg, förstår fler hur det fungerar.",
+      "typ": "sajt",
+      "bidrag": "En genomskärning av huset och ateljén."
+     }
+    ]
+   },
+   {
+    "namn": "Momoyo Kaijima",
+    "land": "Japan",
+    "svensk": false,
+    "domaner": [
+     "sektioner",
+     "arkitektur"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Graphic Anatomy av Atelier Bow-Wow",
+      "insikt": "En sektion blir levande när man ritar in vardagen.",
+      "typ": "sajt",
+      "bidrag": "En sektion av orangeriet med människor och växter."
+     }
+    ]
+   },
+   {
+    "namn": "Francis D.K. Ching",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "arkitekturteckning",
+     "undervisning"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Architecture: Form, Space and Order",
+      "insikt": "En tydlig teckning kräver att man har förstått först.",
+      "typ": "kompetens",
+      "bidrag": "Ett ritblad som förklarar orangeriets stomme."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Årike Fyris",
+   "Botaniska trädgården",
+   "Linnéträdgården"
+  ],
+  "evenemang": [
+   "ystad-jazz",
+   "olands-skordefest",
+   "osterlen-konstrunda"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Guadalajara",
+   "Mexiko",
+   "Ledig vecka – Hos familjen i Guadalajara"
+  ],
+  [
+   "ledig",
+   "2027-02-08T00:00:00+01:00",
+   "2027-02-14T23:59:00+01:00",
+   "Härjedalen",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-22T00:00:00+01:00",
+   "2027-03-28T23:59:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-04-05T00:00:00+02:00",
+   "2027-04-11T23:59:00+02:00",
+   "Upplandsleden",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Andalusien",
+   "Spanien",
+   "Ledig vecka – Gårdar och vattenvägar"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-06-28T00:00:00+02:00",
+   "2027-07-04T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Småland",
+   "Sverige",
+   "Ledig vecka – Sommarstuga hos vänner"
+  ],
+  [
+   "ledig",
+   "2027-08-30T00:00:00+02:00",
+   "2027-09-05T23:59:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "ledig",
+   "2027-09-20T00:00:00+02:00",
+   "2027-09-26T23:59:00+02:00",
+   "Göta kanal",
+   "Sverige",
+   "Ledig vecka – Kanaler och slussar"
+  ],
+  [
+   "ledig",
+   "2027-10-18T00:00:00+02:00",
+   "2027-10-24T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

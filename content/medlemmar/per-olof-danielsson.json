@@ -259,5 +259,221 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Peter Korn",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "sandbäddar",
+     "perenner"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Odlingen i sandbäddar",
+      "insikt": "Mager jord ger ofta tåligare växter.",
+      "typ": "vreta",
+      "bidrag": "En sandbädd med ängsväxter bredvid den vanliga rabatten."
+     }
+    ]
+   },
+   {
+    "namn": "Piet Oudolf",
+    "land": "Nederländerna",
+    "svensk": false,
+    "domaner": [
+     "perenner",
+     "planskisser"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Planteringarna på High Line i New York",
+      "insikt": "En växt ska vara vacker också när den vissnar.",
+      "typ": "vreta",
+      "bidrag": "En vinterståndare-lista för ängen."
+     }
+    ]
+   },
+   {
+    "namn": "Noel Kingsbury",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "perenner",
+     "naturlik plantering"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Böckerna om naturlik plantering, flera av dem med Piet Oudolf",
+      "insikt": "Den som skriver ned vad som överlever hjälper nästa trädgårdsmästare.",
+      "typ": "vreta",
+      "bidrag": "En logg över vilka perenner som klarar vintern på Vreta."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Uppsala kungsäng",
+   "Hjälstaviken",
+   "Linnés Hammarby"
+  ],
+  "evenemang": [
+   "olands-skordefest",
+   "falun-folk",
+   "osterlen-konstrunda"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-08T00:00:00+01:00",
+   "2027-02-14T23:59:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-03-08T00:00:00+01:00",
+   "2027-03-14T23:59:00+01:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Vreta",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-19T00:00:00+02:00",
+   "2027-04-25T23:59:00+02:00",
+   "Gotland",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Gotland"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Vreta",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Öland",
+   "Sverige",
+   "Ledig vecka – Ängsstigar i vårljus"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Vreta",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-06-28T00:00:00+02:00",
+   "2027-07-04T23:59:00+02:00",
+   "Gotland",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Gotland"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Halland",
+   "Sverige",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Vreta",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-08-23T00:00:00+02:00",
+   "2027-08-29T23:59:00+02:00",
+   "Gotland",
+   "Sverige",
+   "Ledig vecka – Ängsstigar i sensommar"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Gotland",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Gotland"
+  ],
+  [
+   "ledig",
+   "2027-10-04T00:00:00+02:00",
+   "2027-10-10T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Vreta",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Gotland",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Vreta",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

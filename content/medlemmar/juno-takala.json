@@ -262,5 +262,311 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Ingegerd Råman",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "glas",
+     "keramik",
+     "form"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Glas och keramik med stram, funktionell form, bland annat för Orrefors",
+      "insikt": "Det enkla kräver mest av handen.",
+      "typ": "verkstad",
+      "bidrag": "Önskan: drejskiva och keramikugn på Vreta."
+     },
+     {
+      "verk": "Föremål för vardagsbruk",
+      "insikt": "Ett kärl ska användas, inte ställas undan.",
+      "typ": "vreta",
+      "bidrag": "Illustrerad serie skålar till caféet."
+     },
+     {
+      "verk": "Formspråket i glas",
+      "insikt": "Ljuset genom materialet är en teckning.",
+      "typ": "sajt",
+      "bidrag": "Illustrationer med transparens i designsystemet."
+     }
+    ]
+   },
+   {
+    "namn": "Carina Seth Andersson",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "glas",
+     "keramik"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Glas- och keramikformgivningen",
+      "insikt": "Form och funktion i samma linje.",
+      "typ": "verkstad",
+      "bidrag": "Önskan: glasblåsningskurs."
+     }
+    ]
+   },
+   {
+    "namn": "Jessica Hische",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "typografi",
+     "illustration"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Bokstäverna och bilderböckerna",
+      "insikt": "Handritade bokstäver har röst.",
+      "typ": "sajt",
+      "bidrag": "Handritad rubrik för vri.earth."
+     }
+    ]
+   },
+   {
+    "namn": "Jenny Puronne",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "foto",
+     "fotokonst",
+     "undervisning"
+    ],
+    "kanaler": [
+     {
+      "typ": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jennypuronne/"
+     },
+     {
+      "typ": "Instagram",
+      "url": "https://www.instagram.com/jennypuronne.photoartist/"
+     },
+     {
+      "typ": "Facebook",
+      "url": "https://www.facebook.com/jennypuronne.photoartist"
+     },
+     {
+      "typ": "YouTube",
+      "url": "https://www.youtube.com/c/JennyPuronne"
+     },
+     {
+      "typ": "Webbplats",
+      "url": "https://www.jennypuronne.com/"
+     },
+     {
+      "typ": "Svenska Fotoskolan",
+      "url": "https://svenskafotoskolan.se/"
+     },
+     {
+      "typ": "Svenska Fotoskolan på Instagram",
+      "url": "https://www.instagram.com/svenskafotoskolan"
+     },
+     {
+      "typ": "Svenska Fotoskolan på Facebook",
+      "url": "https://www.facebook.com/groups/svenskafotoskolan"
+     }
+    ],
+    "status": "verifierad",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Svenska Fotoskolan",
+      "insikt": "Den som undervisar måste sätta ord på vad ljuset gör.",
+      "typ": "kompetens",
+      "bidrag": "Kvällskurs i ljus och komposition för teamet i ateljén."
+     }
+    ],
+    "tillagd": "Mattias 2026-12-04: inspiratör för Blomman"
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Lövstabruk",
+   "Österbybruk",
+   "Gräsö"
+  ],
+  "evenemang": [
+   "bokmassan",
+   "flow",
+   "osterlen-konstrunda"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-30T00:00:00+01:00",
+   "2026-12-06T23:59:00+01:00",
+   "Vättern",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka vid Vättern"
+  ],
+  [
+   "hogtid",
+   "2026-12-06T08:00:00+01:00",
+   "2026-12-06T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Itsenäisyyspäivä"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Joensuu",
+   "Finland",
+   "Ledig vecka – Hos familjen i Joensuu"
+  ],
+  [
+   "hogtid",
+   "2026-12-24T08:00:00+01:00",
+   "2026-12-24T23:00:00+01:00",
+   "Joensuu",
+   "Finland",
+   "Joulu"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-25T00:00:00+01:00",
+   "2027-01-31T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterstuga med husbil"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Skåne och Öresundskusten",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka söderut"
+  ],
+  [
+   "ledig",
+   "2027-03-08T00:00:00+01:00",
+   "2027-03-14T23:59:00+01:00",
+   "Bohuslän",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka i Bohuslän"
+  ],
+  [
+   "ledig",
+   "2027-04-26T00:00:00+02:00",
+   "2027-05-02T23:59:00+02:00",
+   "Joensuu",
+   "Finland",
+   "Ledig vecka – Hos familjen i Joensuu"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Vappu"
+  ],
+  [
+   "hogtid",
+   "2027-05-01T08:00:00+02:00",
+   "2027-05-02T23:00:00+02:00",
+   "Joensuu",
+   "Finland",
+   "Ortodox påsk"
+  ],
+  [
+   "ledig",
+   "2027-05-24T00:00:00+02:00",
+   "2027-05-30T23:59:00+02:00",
+   "Österbybruk",
+   "Sverige",
+   "Ledig vecka – Vecka vid Österbybruk"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Joensuu",
+   "Finland",
+   "Ledig vecka – Hos familjen i Joensuu"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Joensuu",
+   "Finland",
+   "Juhannus"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Joensuu",
+   "Finland",
+   "Ledig vecka – Sommarvecka hos familjen i Joensuu"
+  ],
+  [
+   "ledig",
+   "2027-08-16T00:00:00+02:00",
+   "2027-08-22T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka i skärgården"
+  ],
+  [
+   "ledig",
+   "2027-09-20T00:00:00+02:00",
+   "2027-09-26T23:59:00+02:00",
+   "Gräsö",
+   "Sverige",
+   "Ledig vecka – Vecka vid Gräsö"
+  ],
+  [
+   "ledig",
+   "2027-10-04T00:00:00+02:00",
+   "2027-10-10T23:59:00+02:00",
+   "Dalsland",
+   "Sverige",
+   "Ledig vecka – Husbilsvecka i höstfärgerna"
+  ]
+ ]
 }

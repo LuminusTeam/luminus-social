@@ -256,5 +256,224 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Michael Meade",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "myter",
+     "berättande"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Mosaic Multicultural Foundation",
+      "insikt": "Myter bär en gemenskap.",
+      "typ": "vreta",
+      "bidrag": "Myteaftnar vid elden."
+     },
+     {
+      "verk": "Boken The Genius Myth",
+      "insikt": "Varje människa har en egen gåva.",
+      "typ": "sajt",
+      "bidrag": "Berättelser om gåvor i teamet."
+     },
+     {
+      "verk": "Podden Living Myth",
+      "insikt": "Gamla berättelser svarar på nya frågor.",
+      "typ": "kompetens",
+      "bidrag": "Berättarteknik för Karavanen."
+     }
+    ]
+   },
+   {
+    "namn": "Wade Davis",
+    "land": "Kanada",
+    "svensk": false,
+    "domaner": [
+     "antropologi",
+     "myter"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "The Wayfinders",
+      "insikt": "Varje kultur är ett svar.",
+      "typ": "vreta",
+      "bidrag": "Berättarkväll med kora."
+     }
+    ]
+   },
+   {
+    "namn": "Mo Ibrahim",
+    "land": "Sudan/Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "ledarskap",
+     "Afrika"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Mo Ibrahim Foundation",
+      "insikt": "Gott styre bygger framtid.",
+      "typ": "kompetens",
+      "bidrag": "Samtal om ledarskap i Afrika."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Ségou – Nigerflodens strand",
+   "Tensta – torget och biblioteket",
+   "Vretas tipi – elden en vinterkväll"
+  ],
+  "evenemang": [
+   "ystad-jazz",
+   "fordefestivalen",
+   "kaustinen"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Ségou",
+   "Mali",
+   "Ledig vecka – Hos familjen i Ségou"
+  ],
+  [
+   "ledig",
+   "2027-01-25T00:00:00+01:00",
+   "2027-01-31T23:59:00+01:00",
+   "Ségou",
+   "Mali",
+   "Ledig vecka – Hos familjen i Ségou"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Ségou",
+   "Mali",
+   "Ledig vecka – Hos familjen i Ségou"
+  ],
+  [
+   "ledig",
+   "2027-02-08T00:00:00+01:00",
+   "2027-02-14T23:59:00+01:00",
+   "Ségou",
+   "Mali",
+   "Ledig vecka – Hos familjen i Ségou"
+  ],
+  [
+   "ledig",
+   "2027-03-08T00:00:00+01:00",
+   "2027-03-14T23:59:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-04-05T00:00:00+02:00",
+   "2027-04-11T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Upplandsleden",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "ledig",
+   "2027-06-07T00:00:00+02:00",
+   "2027-06-13T23:59:00+02:00",
+   "Färnebofjärden",
+   "Sverige",
+   "Ledig vecka – Kanotvecka"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Stockholms skärgård",
+   "Sverige",
+   "Ledig vecka – Långsam vecka vid vattnet"
+  ],
+  [
+   "ledig",
+   "2027-08-23T00:00:00+02:00",
+   "2027-08-29T23:59:00+02:00",
+   "Dalsland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka med tält"
+  ],
+  [
+   "ledig",
+   "2027-09-20T00:00:00+02:00",
+   "2027-09-26T23:59:00+02:00",
+   "Värmland",
+   "Sverige",
+   "Ledig vecka – Svamp och stuga"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Upplandsleden",
+   "Sverige",
+   "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

@@ -260,5 +260,244 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Anders Bjarby",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "AI",
+     "ljud",
+     "poddar"
+    ],
+    "kanaler": [
+     {
+      "typ": "LinkedIn",
+      "url": "https://www.linkedin.com/in/andersbjarby"
+     }
+    ],
+    "status": "verifierad",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Den automatgenererade podden Whispering Pines",
+      "insikt": "Ljudet bär världen.",
+      "typ": "sajt",
+      "bidrag": "Ljudberättelser från Vreta på musiksidan."
+     },
+     {
+      "verk": "Poddarna Hook, Line & Coder och AIvision",
+      "insikt": "Experimentet är budskapet.",
+      "typ": "verkstad",
+      "bidrag": "Ljudlabb i studion för poddproduktion."
+     },
+     {
+      "verk": "Workshopparna om AI",
+      "insikt": "Visa, prova, gör.",
+      "typ": "kompetens",
+      "bidrag": "Ljudtekniska workshops för alla band."
+     }
+    ]
+   },
+   {
+    "namn": "Rick Rubin",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "produktion"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "The Creative Act",
+      "insikt": "Lyssna mer än du gör.",
+      "typ": "kompetens",
+      "bidrag": "Lyssnarpass i studion."
+     }
+    ]
+   },
+   {
+    "namn": "Andrew Huang",
+    "land": "Kanada",
+    "svensk": false,
+    "domaner": [
+     "musikproduktion"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Videorna om musikproduktion",
+      "insikt": "Begränsningar föder kreativitet.",
+      "typ": "verkstad",
+      "bidrag": "Ljudlabb med begränsade verktyg."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Malmö – Möllevången",
+   "Uppsala – Kungsgärdet och Ekonomikumparken",
+   "Vretas ateljé – studiohörnan"
+  ],
+  "evenemang": [
+   "lafolk",
+   "kaustinen",
+   "oya"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "ledig",
+   "2027-02-01T00:00:00+01:00",
+   "2027-02-07T23:59:00+01:00",
+   "Köpenhamn",
+   "Danmark",
+   "Ledig vecka – Hos storasyster"
+  ],
+  [
+   "ledig",
+   "2027-03-08T00:00:00+01:00",
+   "2027-03-14T23:59:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-19T00:00:00+02:00",
+   "2027-04-25T23:59:00+02:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-31T00:00:00+02:00",
+   "2027-06-06T23:59:00+02:00",
+   "Öland",
+   "Sverige",
+   "Ledig vecka – Cykelvecka"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Malmö",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Halland",
+   "Sverige",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-08-30T00:00:00+02:00",
+   "2027-09-05T23:59:00+02:00",
+   "Berlin",
+   "Tyskland",
+   "Ledig vecka – Tåg, hörlurar och klubbar"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Malmö",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Malmö"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Malmö",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

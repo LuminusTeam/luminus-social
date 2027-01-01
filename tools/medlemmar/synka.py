@@ -18,6 +18,10 @@ import json, re, sys, pathlib
 ROT = pathlib.Path(__file__).resolve().parents[2]
 KALLA = ROT / 'content' / 'medlemmar'
 INDEX = ROT / 'public' / 'index.html'
+INSPIRATION = ROT / 'public' / 'data' / 'inspiration-kallor.json'
+FAVORITER = ROT / 'public' / 'data' / 'favoriter.json'
+ARSKALENDER = ROT / 'public' / 'data' / 'arskalender.json'
+EVENEMANG = ROT / 'content' / 'evenemang.json'
 TEAM_RE = re.compile(r'(const TEAM = )(\{.*?\})(;\n)', re.S)
 
 SAJT_ORDNING = ['photo', 'watercolor', 'sections', 'placeholder', 'profil', 'summary', 'special', 'eyebrow',
@@ -73,6 +77,42 @@ def byggd_team(text):
     m, team = team_block(text)
     team['people'] = [sajtperson(o) for o in las() if o['sajt'] is not None]
     return m, team
+
+
+def inspirationsfil():
+    """Sajtens public/data/inspiration-kallor.json, byggd ur registret. Den första förebilden är huvudförebilden."""
+    ut = []
+    for o in las():
+        if not o['medlem'] or not (o.get('inspiration') or {}).get('inspirationer'):
+            continue
+        i = o['inspiration']
+        forsta = i['inspirationer'][0]
+        ut.append({'id': o['id'], 'data': {
+            'person': o['id'], 'namn': o['namn'], 'team': o['team'], 'karaktar': o['karaktar'], 'element': o['element'],
+            'inspiration': {k: v for k, v in forsta.items() if k not in ('linkedin', 'exempel')}, 'exempel': forsta['exempel'],
+            'rytm': i['rytm'], 'kalla': i['kalla'],
+            'ai': 'Direction, Ideas, text and design by MS, editing and generation by AI', 'inspirationer': i['inspirationer']}})
+    return json.dumps(ut, ensure_ascii=False)
+
+
+def favoriterfil():
+    """Smultronställen och årliga favoriter per medlem, plus evenemangslistan i content/evenemang.json."""
+    e = json.loads(EVENEMANG.read_text(encoding='utf-8'))
+    ut = {'ai': 'Direction, Ideas, text and design by MS, editing and generation by AI', 'not': e['not'],
+          'evenemang': e['evenemang'],
+          'personer': {o['id']: o['favoriter'] for o in las() if o['medlem'] and o.get('favoriter')}}
+    return json.dumps(ut, ensure_ascii=False, indent=1) + '\n'
+
+
+def arskalenderfil():
+    """Årskalendern per medlem: [[typ, start, slut, ort, land, titel], …]."""
+    return json.dumps({o['id']: o['arskalender'] for o in las() if o['medlem'] and o.get('arskalender')},
+                      ensure_ascii=False, separators=(',', ':'))
+
+
+def datafiler():
+    return [(INSPIRATION, inspirationsfil(), 'Förebilderna'), (FAVORITER, favoriterfil(), 'Favoriterna'),
+            (ARSKALENDER, arskalenderfil(), 'Årskalendern')]
 
 
 def dumpa(team):
@@ -206,6 +246,12 @@ def komplett():
                 b.append(k)
         if o.get('fordelning') and sum(o['fordelning'].values()) != 100:
             b.append('fordelning (summa %d)' % sum(o['fordelning'].values()))
+        if len((o.get('inspiration') or {}).get('inspirationer') or []) < 3:
+            b.append('inspiration (färre än tre förebilder)')
+        fav = o.get('favoriter') or {}
+        b += [f'favoriter.{k}' for k in ('smultron', 'evenemang') if len(fav.get(k) or []) != 3]
+        if len(o.get('arskalender') or []) < 12:
+            b.append('arskalender')
         r = o.get('regler') or {}
         b += [f'regler.{k}' for k in REGLER_KRAV if not r.get(k)]
         s = o.get('sajt')
@@ -236,6 +282,8 @@ def main(a):
         text = INDEX.read_text(encoding='utf-8')
         m, team = byggd_team(text)
         INDEX.write_text(text[:m.start(2)] + dumpa(team) + text[m.end(2):], encoding='utf-8')
+        for fil, innehall, _ in datafiler():
+            fil.write_text(innehall, encoding='utf-8')
         print('Sajten uppdaterad:', len(team['people']), 'personer')
     elif a[0] == '--kontroll':
         text = INDEX.read_text(encoding='utf-8')
@@ -243,6 +291,10 @@ def main(a):
         if m.group(2) != dumpa(team):
             print('Sajtens TEAM skiljer sig från content/medlemmar. Kör: python3 tools/medlemmar/synka.py --sajt')
             return 1
+        for fil, innehall, namn in datafiler():
+            if fil.read_text(encoding='utf-8') != innehall:
+                print(namn + ' på sajten skiljer sig från content/medlemmar. Kör: python3 tools/medlemmar/synka.py --sajt')
+                return 1
         alla = las()
         fel = [o['id'] for o in alla if o['medlem'] and o.get('epost') != epostadress(o['namn'])]
         fel += [o['id'] for o in alla if not o['medlem'] and o.get('epost')]

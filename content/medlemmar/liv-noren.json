@@ -262,5 +262,221 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Johan Bergström",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "resiliens",
+     "riskhantering"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Forskningen om samhällelig resiliens vid Lunds universitet",
+      "insikt": "Fråga vems resiliens det gäller och vem som betalar för den.",
+      "typ": "kompetens",
+      "bidrag": "En ruta i reservplanen om vem som bär bördan."
+     }
+    ]
+   },
+   {
+    "namn": "John Allspaw",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "resiliens",
+     "incidentlärande"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Arbetet med att föra resilienstänkande till drift av datasystem",
+      "insikt": "Efter ett avbrott är frågan vad människorna gjorde rätt.",
+      "typ": "kompetens",
+      "bidrag": "En genomgång efter varje avbrott där det som fungerade skrivs först."
+     }
+    ]
+   },
+   {
+    "namn": "Sidney Dekker",
+    "land": "Nederländerna/Australien",
+    "svensk": false,
+    "domaner": [
+     "säkerhet",
+     "lärande"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Just Culture",
+      "insikt": "Människor berättar om fel när svaret är nyfikenhet.",
+      "typ": "kompetens",
+      "bidrag": "En mall för händelser utan skuldfråga."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Ekoln",
+   "Fjällnora",
+   "Färnebofjärden nationalpark"
+  ],
+  "evenemang": [
+   "falun-folk",
+   "bokmassan",
+   "kaustinen"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-04T00:00:00+01:00",
+   "2027-01-10T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Skridskovecka"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Falun",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Falun"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Västerås",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-26T00:00:00+02:00",
+   "2027-05-02T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Vårvecka i stugan"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-10T00:00:00+02:00",
+   "2027-05-16T23:59:00+02:00",
+   "Öland",
+   "Sverige",
+   "Ledig vecka – Cykelvecka"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Västerås",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-06-28T00:00:00+02:00",
+   "2027-07-04T23:59:00+02:00",
+   "Dalsland",
+   "Sverige",
+   "Ledig vecka – Kanotvecka"
+  ],
+  [
+   "ledig",
+   "2027-07-26T00:00:00+02:00",
+   "2027-08-01T23:59:00+02:00",
+   "Falun",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Falun"
+  ],
+  [
+   "hogtid",
+   "2027-08-13T08:00:00+02:00",
+   "2027-08-13T23:00:00+02:00",
+   "Västerås",
+   "Sverige",
+   "Kräftskiva"
+  ],
+  [
+   "ledig",
+   "2027-08-16T00:00:00+02:00",
+   "2027-08-22T23:59:00+02:00",
+   "Öregrund",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "ledig",
+   "2027-09-27T00:00:00+02:00",
+   "2027-10-03T23:59:00+02:00",
+   "Trondheim",
+   "Norge",
+   "Ledig vecka – Tågvecka"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Roslagen",
+   "Sverige",
+   "Ledig vecka – Höststuga"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Falun",
+   "Sverige",
+   "Julafton"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Västerås",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

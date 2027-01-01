@@ -11,7 +11,7 @@ k.prenumererar_veckor = s.includes("sub('reflektion_vecka', function (a) { REFV 
 k.ruta_bredvid_milstolpar = s.indexOf('<span class="label">Reflektioner</span>') > s.indexOf('<span class="label">Milstolpar</span>');
 k.text_escapas = /reflektionsruta[\s\S]*esc\(nu\.sammanfattning/.test(s) && /reflektionsruta[\s\S]*esc\(r\.text/.test(s);
 k.tomt_lage = s.includes('Reflektionerna fylls på efter varje avstämning och varje kväll.');
-k.laddar_inspiration = s.includes("fetch('/data/inspiration-kallor.json')") && JSON.parse(fs.readFileSync('public/data/inspiration-kallor.json', 'utf8')).length === 75;
+k.laddar_inspiration = s.includes("fetch('/data/inspiration-kallor.json')") && JSON.parse(fs.readFileSync('public/data/inspiration-kallor.json', 'utf8')).length === 112;
 
 // Kör funktionen fristående med två veckor och tre rader för en person och en rad för en annan.
 const start = s.indexOf('  function veckoNamn(v)');
@@ -49,8 +49,11 @@ k.profil_inspiration = ctx.window.luminusProfil && ctx.window.luminusProfil.insp
 const tre = ctx.window.luminusProfil.inspiration({ id: 'kelda', name: 'Kelda' });
 k.tre_forebilder = tre.includes('följer 3 förebilder') && tre.includes('B &lt;x&gt;') && tre.includes('följs på LinkedIn') && tre.includes('inte verifierade');
 k.rad_markerar_overifierad = ctx.reflektionsruta({ id: 'kelda' }).includes('(inte verifierad)') && ctx.reflektionsruta({ id: 'kelda' }).includes('(LinkedIn)');
-// Minst tre förebilder per person; Mattias kan lägga till fler inspiratörer (fältet tillagd), 2026-12-04.
-k.data_tre_per_person = JSON.parse(fs.readFileSync('public/data/inspiration-kallor.json', 'utf8')).every((r) => r.data.inspirationer.length >= 3 && r.data.inspirationer.slice(3).every((i) => i.tillagd) && r.data.inspirationer.some((i) => i.linkedin));
+// De 75 från 2026-12-03 har minst tre förebilder; fler än tre ska vara märkta tillagd. De 37 som kom senare har en huvudförebild (2027-01-01).
+const KALLOR = JSON.parse(fs.readFileSync('public/data/inspiration-kallor.json', 'utf8'));
+const FORSTA = KALLOR.filter((r) => r.data.kalla.startsWith('Mattias 2026-12-03'));
+k.data_tre_per_person = FORSTA.length === 75 && FORSTA.every((r) => r.data.inspirationer.length >= 3 && r.data.inspirationer.slice(3).every((i) => i.tillagd) && r.data.inspirationer.some((i) => i.linkedin));
+k.data_alla_har_forebild = KALLOR.every((r) => r.data.inspirationer.length >= 1);
 k.ok = Object.values(k).every(Boolean);
 console.log(JSON.stringify(k));
 process.exit(k.ok ? 0 : 1);

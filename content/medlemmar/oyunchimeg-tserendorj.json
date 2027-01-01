@@ -260,5 +260,213 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Daniel Christian Wahl",
+    "land": "Tyskland/Spanien",
+    "svensk": false,
+    "domaner": [
+     "regenerativa kulturer"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Designing Regenerative Cultures",
+      "insikt": "Frågor är viktigare än svar.",
+      "typ": "vreta",
+      "bidrag": "Frågekväll om Vretas framtid."
+     },
+     {
+      "verk": "Arbetet med bioregioner",
+      "insikt": "Platsen formar kulturen.",
+      "typ": "sajt",
+      "bidrag": "Bioregionskarta över Uppland."
+     },
+     {
+      "verk": "Föreläsningarna om regenerering",
+      "insikt": "Varje system kan lära.",
+      "typ": "kompetens",
+      "bidrag": "Kurs i regenerativ design."
+     }
+    ]
+   },
+   {
+    "namn": "Paul Polman",
+    "land": "Nederländerna",
+    "svensk": false,
+    "domaner": [
+     "hållbart ledarskap"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Net Positive",
+      "insikt": "Företag ska lämna mer än de tar.",
+      "typ": "sajt",
+      "bidrag": "Net positive-mål för Vreta."
+     }
+    ]
+   },
+   {
+    "namn": "Charles Eisenstein",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "gåvoekonomi"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Sacred Economics",
+      "insikt": "Gåvor bygger gemenskap.",
+      "typ": "vreta",
+      "bidrag": "Gåvomarknad på Vreta."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Khovd – bergen i Altai",
+   "Sala – Silvergruvan och Mellandammen",
+   "Vretas orangeri – akustiken för röster"
+  ],
+  "evenemang": [
+   "tonder",
+   "womad",
+   "musikhjalpen"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2027-01-11T00:00:00+01:00",
+   "2027-01-17T23:59:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Ledig vecka – Vinterstuga"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Vinterfriluftsliv"
+  ],
+  [
+   "ledig",
+   "2027-03-29T00:00:00+02:00",
+   "2027-04-04T23:59:00+02:00",
+   "Sala",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ],
+  [
+   "ledig",
+   "2027-04-05T00:00:00+02:00",
+   "2027-04-11T23:59:00+02:00",
+   "Upplandsleden",
+   "Sverige",
+   "Ledig vecka – Vårvandring"
+  ],
+  [
+   "hogtid",
+   "2027-04-30T08:00:00+02:00",
+   "2027-04-30T23:00:00+02:00",
+   "Sala",
+   "Sverige",
+   "Valborgsmässoafton"
+  ],
+  [
+   "ledig",
+   "2027-05-03T00:00:00+02:00",
+   "2027-05-09T23:59:00+02:00",
+   "Tallinn",
+   "Estland",
+   "Ledig vecka – Körfestival"
+  ],
+  [
+   "ledig",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
+   "Öregrund",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "hogtid",
+   "2027-06-25T08:00:00+02:00",
+   "2027-06-25T23:00:00+02:00",
+   "Öregrund",
+   "Sverige",
+   "Midsommarafton"
+  ],
+  [
+   "ledig",
+   "2027-07-05T00:00:00+02:00",
+   "2027-07-11T23:59:00+02:00",
+   "Khovd",
+   "Mongoliet",
+   "Ledig vecka – Hos familjen i Khovd"
+  ],
+  [
+   "ledig",
+   "2027-07-12T00:00:00+02:00",
+   "2027-07-18T23:59:00+02:00",
+   "Khovd",
+   "Mongoliet",
+   "Ledig vecka – Hos familjen i Khovd"
+  ],
+  [
+   "ledig",
+   "2027-08-09T00:00:00+02:00",
+   "2027-08-15T23:59:00+02:00",
+   "Öregrund",
+   "Sverige",
+   "Ledig vecka – Sommarstuga"
+  ],
+  [
+   "ledig",
+   "2027-09-06T00:00:00+02:00",
+   "2027-09-12T23:59:00+02:00",
+   "Dalarna",
+   "Sverige",
+   "Ledig vecka – Svamp och stuga"
+  ],
+  [
+   "ledig",
+   "2027-10-11T00:00:00+02:00",
+   "2027-10-17T23:59:00+02:00",
+   "Riga",
+   "Lettland",
+   "Ledig vecka – Körvecka"
+  ],
+  [
+   "hogtid",
+   "2027-12-31T08:00:00+01:00",
+   "2027-12-31T23:00:00+01:00",
+   "Sala",
+   "Sverige",
+   "Nyårsafton"
+  ]
+ ]
 }

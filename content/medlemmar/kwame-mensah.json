@@ -265,5 +265,231 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
- }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Mikko Hyppönen",
+    "land": "Finland",
+    "svensk": false,
+    "domaner": [
+     "säkerhet"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Boken If It's Smart, It's Vulnerable",
+      "insikt": "Allt uppkopplat är en dörr.",
+      "typ": "vreta",
+      "bidrag": "Inventering av uppkopplade prylar på Vreta."
+     },
+     {
+      "verk": "Hyppönens lag",
+      "insikt": "Smart betyder sårbart.",
+      "typ": "sajt",
+      "bidrag": "Säkerhetsrubrik i varje PR-mall."
+     },
+     {
+      "verk": "Föredragen om nätfiske och utpressning",
+      "insikt": "Människan är första försvarslinjen.",
+      "typ": "kompetens",
+      "bidrag": "Kort övning i att känna igen nätfiske för alla."
+     }
+    ]
+   },
+   {
+    "namn": "Troy Hunt",
+    "land": "Australien",
+    "svensk": false,
+    "domaner": [
+     "säkerhet",
+     "dataintrång"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Have I Been Pwned",
+      "insikt": "Läckor händer; beredskap är allt.",
+      "typ": "sajt",
+      "bidrag": "Lösenordslös inloggning på alla sajter."
+     }
+    ]
+   },
+   {
+    "namn": "Rachel Tobac",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "social manipulation",
+     "säkerhet"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Demonstrationerna av social manipulation",
+      "insikt": "Människan är dörren.",
+      "typ": "kompetens",
+      "bidrag": "Övning i att stå emot telefonbedrägeri."
+     }
+    ]
+   }
+  ]
+ },
+ "favoriter": {
+  "smultron": [
+   "Tyresta nationalpark",
+   "Fjällnora",
+   "Skansen"
+  ],
+  "evenemang": [
+   "olands-skordefest",
+   "sweden-rock",
+   "kelburn"
+  ]
+ },
+ "arskalender": [
+  [
+   "ledig",
+   "2026-11-23T00:00:00+01:00",
+   "2026-11-29T23:59:00+01:00",
+   "Cypern",
+   "Cypern",
+   "Ledig vecka – Höstvärme"
+  ],
+  [
+   "ledig",
+   "2026-12-21T00:00:00+01:00",
+   "2026-12-27T23:59:00+01:00",
+   "Kumasi",
+   "Ghana",
+   "Ledig vecka – Hos familjen i Kumasi"
+  ],
+  [
+   "hogtid",
+   "2026-12-25T08:00:00+01:00",
+   "2026-12-25T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Juldagen"
+  ],
+  [
+   "hogtid",
+   "2026-12-31T08:00:00+01:00",
+   "2026-12-31T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Nyårsafton"
+  ],
+  [
+   "ledig",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
+   "Kanarieöarna",
+   "Spanien",
+   "Ledig vecka – Värmevecka, all inclusive"
+  ],
+  [
+   "ledig",
+   "2027-02-22T00:00:00+01:00",
+   "2027-02-28T23:59:00+01:00",
+   "Kreta",
+   "Grekland",
+   "Ledig vecka – Värmevecka, all inclusive"
+  ],
+  [
+   "ledig",
+   "2027-03-01T00:00:00+01:00",
+   "2027-03-07T23:59:00+01:00",
+   "Algarve",
+   "Portugal",
+   "Ledig vecka – Vårvecka i solen"
+  ],
+  [
+   "hogtid",
+   "2027-03-06T08:00:00+01:00",
+   "2027-03-06T23:00:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Ghanas självständighetsdag"
+  ],
+  [
+   "hogtid",
+   "2027-03-26T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Stockholm",
+   "Sverige",
+   "Påsk"
+  ],
+  [
+   "ledig",
+   "2027-04-19T00:00:00+02:00",
+   "2027-04-25T23:59:00+02:00",
+   "Mallorca",
+   "Spanien",
+   "Ledig vecka – Vårvecka i solen"
+  ],
+  [
+   "ledig",
+   "2027-05-17T00:00:00+02:00",
+   "2027-05-23T23:59:00+02:00",
+   "Algarve",
+   "Portugal",
+   "Ledig vecka – Vårvecka i solen"
+  ],
+  [
+   "ledig",
+   "2027-06-14T00:00:00+02:00",
+   "2027-06-20T23:59:00+02:00",
+   "Bornholm",
+   "Danmark",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "ledig",
+   "2027-07-19T00:00:00+02:00",
+   "2027-07-25T23:59:00+02:00",
+   "Kumasi",
+   "Ghana",
+   "Ledig vecka – Sommarvecka hos familjen i Kumasi"
+  ],
+  [
+   "ledig",
+   "2027-08-09T00:00:00+02:00",
+   "2027-08-15T23:59:00+02:00",
+   "Bornholm",
+   "Danmark",
+   "Ledig vecka – Sommarvecka vid havet"
+  ],
+  [
+   "ledig",
+   "2027-09-13T00:00:00+02:00",
+   "2027-09-19T23:59:00+02:00",
+   "Fjällnora",
+   "Sverige",
+   "Ledig vecka – Vecka vid Fjällnora"
+  ],
+  [
+   "ledig",
+   "2027-10-25T00:00:00+02:00",
+   "2027-10-31T23:59:00+01:00",
+   "Stockholm",
+   "Sverige",
+   "Ledig vecka – Vecka hemma med släkt, vänner och fest"
+  ]
+ ]
 }
