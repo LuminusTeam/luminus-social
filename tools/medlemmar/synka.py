@@ -95,7 +95,16 @@ def profilregel(o, alla=None):
     d['spegel_i_teamet'] = spegel_i_teamet(o, alla)
     d.update(namn=o['namn'], roll=o['roll'], team=o['team'], karaktar=o['karaktar'], element=o['element'],
              elementfordelning=o['fordelning'])
+    if o.get('epost'):
+        d['epost'] = o['epost']
     return d
+
+
+def epostadress(namn):
+    """fornamn.efternamn@vretacollective.com: gemener, utan diakritiska tecken, bindestreck blir punkt."""
+    import unicodedata
+    s = unicodedata.normalize('NFKD', namn).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '.', s).strip('.') + '@vretacollective.com'
 
 
 def sql():
