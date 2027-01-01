@@ -284,6 +284,46 @@
       "bidrag": "Ett eget tapetmönster för torpet med växter från tomten."
      }
     ]
+   },
+   {
+    "namn": "Beata Heuman",
+    "land": "Sverige/Storbritannien",
+    "svensk": true,
+    "domaner": [
+     "inredning",
+     "mönster"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Every Room Should Sing",
+      "insikt": "Ett rum får gärna vara lekfullt så länge det går att bo i.",
+      "typ": "vreta",
+      "bidrag": "En lekfull detalj i varje rum i torpet."
+     }
+    ]
+   },
+   {
+    "namn": "Ilse Crawford",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "inredning",
+     "välbefinnande"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Boken A Frame for Life",
+      "insikt": "Börja med hur människan mår i rummet.",
+      "typ": "vreta",
+      "bidrag": "En lista över vad gästen ska känna i varje rum."
+     }
+    ]
    }
   ]
  },

@@ -273,14 +273,54 @@
      "arkitektur"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Återuppbyggnaden av Neues Museum i Berlin",
+      "verk": "Återuppbyggnaden av Neues Museum i Berlin, med Julian Harrap",
       "insikt": "Lagren från olika tider får synas bredvid varandra.",
       "typ": "vreta",
       "bidrag": "Ateljén byggs om så att de gamla väggarna syns."
+     }
+    ]
+   },
+   {
+    "namn": "Salima Naji",
+    "land": "Marocko",
+    "svensk": false,
+    "domaner": [
+     "lerbyggande",
+     "byggnadsvård"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Restaureringar av gemensamma lagerhus i södra Marocko",
+      "insikt": "Att restaurera är att hålla ett hantverk vid liv.",
+      "typ": "kompetens",
+      "bidrag": "En kurs i lerputs för torpet."
+     }
+    ]
+   },
+   {
+    "namn": "Wang Shu",
+    "land": "Kina",
+    "svensk": false,
+    "domaner": [
+     "arkitektur",
+     "återbruk"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Ningbo Museum",
+      "insikt": "Gamla tegelpannor kan berätta vad som stod där förut.",
+      "typ": "vreta",
+      "bidrag": "En murad vägg av rivet tegel från trakten."
      }
     ]
    }

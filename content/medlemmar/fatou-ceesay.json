@@ -283,6 +283,46 @@
       "bidrag": "En torr provbädd med medelhavsväxter vid orangeriet."
      }
     ]
+   },
+   {
+    "namn": "Ulf Nordfjell",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "trädgårdsdesign",
+     "växtval"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Utställningsträdgårdarna på Chelsea Flower Show",
+      "insikt": "Nordisk natur och stram form klär varandra.",
+      "typ": "vreta",
+      "bidrag": "En plantering där fikon möter svenska ängsväxter."
+     }
+    ]
+   },
+   {
+    "namn": "James Basson",
+    "land": "Storbritannien/Frankrike",
+    "svensk": false,
+    "domaner": [
+     "torrträdgård",
+     "medelhavsväxter"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Malta-trädgården på Chelsea 2017",
+      "insikt": "En trädgård kan vara vacker även när den ser vild ut.",
+      "typ": "vreta",
+      "bidrag": "En torr bädd vid orangeriets södra vägg."
+     }
+    ]
    }
   ]
  },

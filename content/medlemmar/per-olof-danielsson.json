@@ -283,6 +283,46 @@
       "bidrag": "En sandbädd med ängsväxter bredvid den vanliga rabatten."
      }
     ]
+   },
+   {
+    "namn": "Piet Oudolf",
+    "land": "Nederländerna",
+    "svensk": false,
+    "domaner": [
+     "perenner",
+     "planskisser"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Planteringarna på High Line i New York",
+      "insikt": "En växt ska vara vacker också när den vissnar.",
+      "typ": "vreta",
+      "bidrag": "En vinterståndare-lista för ängen."
+     }
+    ]
+   },
+   {
+    "namn": "Noel Kingsbury",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "perenner",
+     "naturlik plantering"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Böckerna om naturlik plantering, flera av dem med Piet Oudolf",
+      "insikt": "Den som skriver ned vad som överlever hjälper nästa trädgårdsmästare.",
+      "typ": "vreta",
+      "bidrag": "En logg över vilka perenner som klarar vintern på Vreta."
+     }
+    ]
    }
   ]
  },

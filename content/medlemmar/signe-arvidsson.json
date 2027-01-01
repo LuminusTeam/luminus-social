@@ -268,7 +268,7 @@
      "oljemåleri"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
@@ -276,6 +276,46 @@
       "insikt": "Det ofärdiga ger betraktaren plats.",
       "typ": "inlagg",
       "bidrag": "En oljemålning i månaden från samma fönster."
+     }
+    ]
+   },
+   {
+    "namn": "Peter Doig",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "oljemåleri",
+     "landskap"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Målningen White Canoe",
+      "insikt": "Ett minne kan vara en bättre förlaga än ett foto.",
+      "typ": "verkstad",
+      "bidrag": "En målning av gölen gjord ur minnet."
+     }
+    ]
+   },
+   {
+    "namn": "Celia Paul",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "oljemåleri",
+     "porträtt"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Self-Portrait",
+      "insikt": "Att måla samma motiv länge är ett sätt att lyssna.",
+      "typ": "verkstad",
+      "bidrag": "Samma fönster målat en gång i veckan."
      }
     ]
    }

@@ -283,6 +283,46 @@
       "bidrag": "En kurs i bilning och traditionella sammanfogningar."
      }
     ]
+   },
+   {
+    "namn": "François Calame",
+    "land": "Frankrike",
+    "svensk": false,
+    "domaner": [
+     "timmermanskonst",
+     "etnologi"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Carpenters Without Borders och återskapandet av en takstol från Notre-Dame",
+      "insikt": "Ett hantverk lever när många händer bygger samtidigt.",
+      "typ": "kompetens",
+      "bidrag": "En byggvecka där en liten takstol huggs för hand."
+     }
+    ]
+   },
+   {
+    "namn": "Roy Underhill",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "handverktyg",
+     "folkbildning"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Tv-serien The Woodwright’s Shop",
+      "insikt": "Den som visar med glädje lär ut mer än den som visar felfritt.",
+      "typ": "sajt",
+      "bidrag": "Korta filmer från snickarbänken, misstagen inräknade."
+     }
+    ]
    }
   ]
  },

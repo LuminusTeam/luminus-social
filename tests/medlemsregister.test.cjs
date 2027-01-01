@@ -56,10 +56,10 @@ function kontroll(html, filer) {
   }
   const ep = alla.filter((o) => o.epost).map((o) => o.epost);
   if (new Set(ep).size !== ep.length) fel.push('två medlemmar har samma mejladress');
-  // Förebilden (Mattias 2027-01-01, "Identifiera förebild för samtliga"): varje medlem har minst en, med namn, land, domän och exempel.
+  // Förebilden (Mattias 2027-01-01, "Identifiera förebild för samtliga"): varje medlem, även nya, har minst tre (Mattias 2027-01-01: "Allt som gäller de 75 skall gälla alla 112 plus alla nya"), med namn, land, domän och exempel.
   for (const o of alla.filter((x) => x.medlem)) {
     const f = (o.inspiration || {}).inspirationer || [];
-    if (!f.length || f.some((i) => !i.namn || !i.land || !(i.domaner || []).length || !['verifierad', 'offentlig profil', 'att verifiera'].includes(i.status)
+    if (f.length < 3 || new Set(f.map((i) => i.namn)).size !== f.length || f.some((i) => !i.namn || !i.land || !(i.domaner || []).length || !['verifierad', 'offentlig profil', 'att verifiera'].includes(i.status)
       || !(i.exempel || []).length || i.exempel.some((e) => !e.verk || !e.insikt || !e.bidrag))) fel.push(o.id + ': förebilden saknas eller är ofullständig');
   }
   // Årskalendern och favoriterna (Mattias 2027-01-01, "Detta skall finnas för varje medlem"): alla har dem, och sajtens filer är byggda ur registret.
@@ -122,6 +122,7 @@ const fall = [
   ['kalender med fel tidszon', html, filer.map(([n, x]) => { if (n !== 'omar-haddadi.json') return [n, x]; const o = JSON.parse(x); const e = o.arskalender.find((y) => y[1].endsWith('+02:00')); e[1] = e[1].replace('+02:00', '+01:00'); return [n, JSON.stringify(o)]; })],
   ['två lediga veckor som krockar', html, filer.map(([n, x]) => { if (n !== 'omar-haddadi.json') return [n, x]; const o = JSON.parse(x); o.arskalender.push(o.arskalender.find((y) => y[0] === 'ledig')); return [n, JSON.stringify(o)]; })],
   ['medlem med två smultronställen', html, filer.map(([n, x]) => { if (n !== 'kelda.json') return [n, x]; const o = JSON.parse(x); o.favoriter.smultron.pop(); return [n, JSON.stringify(o)]; })],
+  ['medlem med två förebilder', html, filer.map(([n, x]) => { if (n !== 'omar-haddadi.json') return [n, x]; const o = JSON.parse(x); o.inspiration.inspirationer.length = 2; return [n, JSON.stringify(o)]; })],
   ['förebild utan exempel', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.inspiration.inspirationer[0].exempel = []; return [n, JSON.stringify(o)]; })],
   ['rådgivare som inte stämmer', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.radgivare = o.regler.radgivare.slice().reverse(); return [n, JSON.stringify(o)]; })],
 ];

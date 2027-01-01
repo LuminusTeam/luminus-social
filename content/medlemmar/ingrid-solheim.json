@@ -288,6 +288,46 @@
       "bidrag": "Korta scener där två medlemmar vill olika saker."
      }
     ]
+   },
+   {
+    "namn": "Ruben Östlund",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "film",
+     "manus"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Filmen Triangle of Sadness",
+      "insikt": "En pinsam tystnad kan bära en hel scen.",
+      "typ": "sajt",
+      "bidrag": "En kort scen där ingen säger det alla tänker."
+     }
+    ]
+   },
+   {
+    "namn": "Céline Sciamma",
+    "land": "Frankrike",
+    "svensk": false,
+    "domaner": [
+     "film",
+     "manus"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Filmen Porträtt av en kvinna i brand",
+      "insikt": "Blickar kan ersätta repliker.",
+      "typ": "sajt",
+      "bidrag": "Ett manus på en sida utan dialog."
+     }
+    ]
    }
   ]
  },

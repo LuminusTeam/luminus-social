@@ -278,10 +278,50 @@
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Maison Latapie och hållningen att aldrig riva i onödan",
-      "insikt": "Ett växthus kan ge ett hus mer plats för små medel.",
+      "verk": "Maison Latapie, ritat med Jean-Philippe Vassal",
+      "insikt": "Ett enkelt hus kan ge mycket rum för pengarna.",
       "typ": "vreta",
       "bidrag": "Orangeriet planeras som vinterrum, inte bara som växthus."
+     }
+    ]
+   },
+   {
+    "namn": "Diébédo Francis Kéré",
+    "land": "Burkina Faso/Tyskland",
+    "svensk": false,
+    "domaner": [
+     "arkitektur",
+     "lokala material"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Grundskolan i Gando",
+      "insikt": "Ett hus blir bättre när de som ska använda det bygger med.",
+      "typ": "vreta",
+      "bidrag": "En byggdag där gästerna är med och reser en vägg."
+     }
+    ]
+   },
+   {
+    "namn": "Marina Tabassum",
+    "land": "Bangladesh",
+    "svensk": false,
+    "domaner": [
+     "arkitektur",
+     "ljus"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Bait Ur Rouf-moskén i Dhaka",
+      "insikt": "Dagsljuset kan vara husets viktigaste material.",
+      "typ": "vreta",
+      "bidrag": "En ljusstudie av orangeriet timme för timme."
      }
     ]
    }

@@ -269,14 +269,54 @@
      "mönster"
     ],
     "kanaler": [],
-    "status": "att verifiera",
-    "linkedin": false,
+    "status": "offentlig profil",
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Risotryckta boken To the Extend of, byggd på ett enkelt rutnät",
       "insikt": "Ett enkelt rutnät och få färger ger oändliga varianter.",
       "typ": "verkstad",
       "bidrag": "Ett risotryckt häfte per årstid."
+     }
+    ]
+   },
+   {
+    "namn": "Nathalie Du Pasquier",
+    "land": "Frankrike/Italien",
+    "svensk": false,
+    "domaner": [
+     "mönster",
+     "måleri"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Mönstren för Memphisgruppen",
+      "insikt": "Ett mönster får gärna bråka med rummet.",
+      "typ": "verkstad",
+      "bidrag": "Ett tryckt omslagspapper med ett mönster som krockar."
+     }
+    ]
+   },
+   {
+    "namn": "Kelli Anderson",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "papper",
+     "grafisk form"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken This Book Is a Planetarium",
+      "insikt": "Papper kan vara en maskin.",
+      "typ": "verkstad",
+      "bidrag": "Ett vikbart kort som blir en liten högtalare."
      }
     ]
    }

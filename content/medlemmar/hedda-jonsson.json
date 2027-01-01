@@ -283,6 +283,46 @@
       "bidrag": "En väv i ull från gårdar nära Vreta."
      }
     ]
+   },
+   {
+    "namn": "Britta Marakatt-Labba",
+    "land": "Sverige, Sápmi",
+    "svensk": true,
+    "domaner": [
+     "broderi",
+     "samisk berättelse"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Broderiet Historjá",
+      "insikt": "En tråd kan bära ett helt folks historia.",
+      "typ": "verkstad",
+      "bidrag": "En lång väv som får en bit till varje år."
+     }
+    ]
+   },
+   {
+    "namn": "Jenny Dean",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "växtfärgning",
+     "färgväxter"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Wild Colour",
+      "insikt": "Samma växt ger olika färg i olika jord.",
+      "typ": "vreta",
+      "bidrag": "En färgprovskarta över Vretas växter."
+     }
+    ]
    }
   ]
  },

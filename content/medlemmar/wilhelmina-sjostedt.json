@@ -279,6 +279,46 @@
       "bidrag": "En planschserie över Vretas växter."
      }
     ]
+   },
+   {
+    "namn": "Rachel Ignotofsky",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "vetenskaplig illustration",
+     "folkbildning"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Women in Science",
+      "insikt": "En vacker bild får fler att läsa fakta.",
+      "typ": "sajt",
+      "bidrag": "Illustrerade faktakort om dammens liv."
+     }
+    ]
+   },
+   {
+    "namn": "Lizzie Harper",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "botanisk illustration",
+     "fältskiss"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Botaniska illustrationer i akvarell",
+      "insikt": "Räkna bladen innan du målar dem.",
+      "typ": "verkstad",
+      "bidrag": "Ett skissblock för växter i rätt antal blad."
+     }
+    ]
    }
   ]
  },

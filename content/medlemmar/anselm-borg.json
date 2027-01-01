@@ -270,13 +270,53 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Wild World, en handritad världskarta med djur",
       "insikt": "En karta kan berätta vem som bor på platsen, inte bara var vägarna går.",
       "typ": "vreta",
       "bidrag": "En handritad djurkarta över Vreta."
+     }
+    ]
+   },
+   {
+    "namn": "Kate McLean-MacKenzie",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "sinneskartor",
+     "kartografi"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Doftkartor över städer",
+      "insikt": "En karta kan visa det man känner och inte bara det man ser.",
+      "typ": "vreta",
+      "bidrag": "En doftkarta över Vreta, årstid för årstid."
+     }
+    ]
+   },
+   {
+    "namn": "David Imus",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "kartografi",
+     "reliefkartor"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "The Essential Geography of the United States of America",
+      "insikt": "Varje namn på kartan förtjänar att placeras för hand.",
+      "typ": "sajt",
+      "bidrag": "En karta över Vreta där varje namn är placerat för hand."
      }
     ]
    }

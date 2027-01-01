@@ -271,13 +271,53 @@
     ],
     "kanaler": [],
     "status": "att verifiera",
-    "linkedin": false,
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Boken Generative Scribing",
       "insikt": "Den som ritar lyssnar på det som är på väg att sägas.",
       "typ": "kompetens",
       "bidrag": "Ritade protokoll från teamens stormöten."
+     }
+    ]
+   },
+   {
+    "namn": "David Sibbet",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "grafisk facilitering",
+     "grupprocesser"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Boken Visual Meetings",
+      "insikt": "En grupp tänker bättre när tankarna syns på väggen.",
+      "typ": "kompetens",
+      "bidrag": "En bildmall för Varpens avstämningar."
+     }
+    ]
+   },
+   {
+    "namn": "Dan Roam",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "visuellt tänkande",
+     "presentation"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Boken The Back of the Napkin",
+      "insikt": "Den som kan rita problemet har kommit halvvägs.",
+      "typ": "kompetens",
+      "bidrag": "En övning där varje förslag ritas på en servett."
      }
     ]
    }

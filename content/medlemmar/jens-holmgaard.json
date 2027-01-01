@@ -277,10 +277,50 @@
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Boken Skogsträdgården, skriven med Annevi Sjöberg",
+      "verk": "Boken Skogsträdgården",
       "insikt": "Skogens skikt ger plats för mat på flera höjder.",
       "typ": "vreta",
       "bidrag": "En skiktkarta över skogsträdgården."
+     }
+    ]
+   },
+   {
+    "namn": "Martin Crawford",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "skogsträdgård",
+     "perenner"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Creating a Forest Garden",
+      "insikt": "En skogsträdgård planeras i årtionden, inte i säsonger.",
+      "typ": "vreta",
+      "bidrag": "En tjugoårsplan för skogsträdgården."
+     }
+    ]
+   },
+   {
+    "namn": "Eric Toensmeier",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "perenna grödor",
+     "kolinlagring"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken The Carbon Farming Solution",
+      "insikt": "Fleråriga grödor ger mat och binder kol samtidigt.",
+      "typ": "vreta",
+      "bidrag": "En lista över fleråriga grödor som tål Upplands vintrar."
      }
     ]
    }

@@ -261,22 +261,62 @@
   "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
   "inspirationer": [
    {
-    "namn": "Shepard Fairey",
-    "land": "USA",
+    "namn": "Morag Myerscough",
+    "land": "Storbritannien",
     "svensk": false,
     "domaner": [
-     "screentryck",
-     "affischer"
+     "supergrafik",
+     "offentliga rum"
     ],
     "kanaler": [],
-    "status": "att verifiera",
+    "status": "offentlig profil",
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Obey Giant och affischen Hope",
-      "insikt": "Få färger och en tydlig blick räcker långt.",
+      "verk": "Färgstarka installationer som förvandlar offentliga platser",
+      "insikt": "Stark färg och få ord kan göra en gångväg till en plats.",
+      "typ": "vreta",
+      "bidrag": "En målad portal vid grinden, gjord av teamet tillsammans."
+     }
+    ]
+   },
+   {
+    "namn": "Lakwena Maciver",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "målade budskap",
+     "färg"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Målade basketplaner och väggar med ord",
+      "insikt": "Några få ord i stark färg kan lyfta en hel plats.",
+      "typ": "vreta",
+      "bidrag": "En målad skylt med ett enda ord vid grinden."
+     }
+    ]
+   },
+   {
+    "namn": "Camille Walala",
+    "land": "Frankrike/Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "grafiska mönster",
+     "stadsrum"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Storskaliga mönster på husfasader",
+      "insikt": "Ett mönster kan få människor att stanna och le.",
       "typ": "verkstad",
-      "bidrag": "En screentryckt affischserie i teamens färger."
+      "bidrag": "Ett mönster i screentryck för verkstadsdörren."
      }
     ]
    }

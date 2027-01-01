@@ -283,6 +283,46 @@
       "bidrag": "En serie skålar i färsk ek som torkar till sin egen form."
      }
     ]
+   },
+   {
+    "namn": "Eleanor Lakelin",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "svarvning",
+     "skulptur"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Kärl och skulpturer i trä",
+      "insikt": "Trädets sår kan bli föremålets vackraste del.",
+      "typ": "verkstad",
+      "bidrag": "En skål där sprickan får vara kvar."
+     }
+    ]
+   },
+   {
+    "namn": "Giuseppe Penone",
+    "land": "Italien",
+    "svensk": false,
+    "domaner": [
+     "skulptur",
+     "träd"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Skulpturerna där det unga trädet tas fram ur en bjälke",
+      "insikt": "Inuti varje bjälke finns trädet som det en gång var.",
+      "typ": "verkstad",
+      "bidrag": "En bjälke där årsringarna följs in till kärnan."
+     }
+    ]
    }
   ]
  },

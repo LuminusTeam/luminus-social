@@ -277,10 +277,50 @@
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Vedbränd keramik ur egenbyggda ugnar",
+      "verk": "Vedbränd keramik",
       "insikt": "Elden är medskapare, och resultatet måste få överraska.",
       "typ": "verkstad",
       "bidrag": "Provbränning av lokal lera i en liten vedugn."
+     }
+    ]
+   },
+   {
+    "namn": "Eva Hild",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "keramisk skulptur",
+     "form"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Stora tunnväggiga skulpturer i stengods",
+      "insikt": "Tomrummet är lika viktigt som väggen.",
+      "typ": "verkstad",
+      "bidrag": "Ett prov där formen byggs runt ett tomrum."
+     }
+    ]
+   },
+   {
+    "namn": "Lisa Hammond",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "keramik",
+     "sodabränning"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Arbetet med Clay College i Stoke-on-Trent",
+      "insikt": "Ett hantverk överlever när någon lär ut det från grunden.",
+      "typ": "kompetens",
+      "bidrag": "En lärlingsvecka vid ugnen."
      }
     ]
    }

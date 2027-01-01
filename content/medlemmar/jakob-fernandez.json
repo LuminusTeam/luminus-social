@@ -269,14 +269,54 @@
      "handritad data"
     ],
     "kanaler": [],
-    "status": "att verifiera",
-    "linkedin": false,
+    "status": "offentlig profil",
+    "linkedin": true,
     "exempel": [
      {
       "verk": "Dear Data, gjort med Stefanie Posavec",
       "insikt": "Små vardagliga data blir mänskliga när de ritas för hand.",
       "typ": "sajt",
       "bidrag": "Ett handritat vykort om teamets vecka."
+     }
+    ]
+   },
+   {
+    "namn": "Mona Chalabi",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "datajournalistik",
+     "illustration"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Handritade datateckningar i The New York Times",
+      "insikt": "En handritad siffra känns mänskligare än en tryckt.",
+      "typ": "sajt",
+      "bidrag": "Handritade diagram på statistiksidan."
+     }
+    ]
+   },
+   {
+    "namn": "Nadieh Bremer",
+    "land": "Nederländerna",
+    "svensk": false,
+    "domaner": [
+     "datavisualisering",
+     "kod"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Boken Data Sketches, skriven med Shirley Wu",
+      "insikt": "Visa skisserna, så förstår läsaren vägen dit.",
+      "typ": "sajt",
+      "bidrag": "En sida som visar hur en av sajtens grafer växte fram."
      }
     ]
    }
