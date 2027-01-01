@@ -192,6 +192,11 @@
     "datum": "2026-12-28",
     "kalla": "Mattias 2026-12-28: sajten gäller",
     "andring": "karaktärsnamn enligt B-092 v1.1; elementfördelning enligt sajten"
+   },
+   {
+    "datum": "2027-01-01",
+    "kalla": "Granskning av medlemsregistret (Barken) 2027-01-01",
+    "andring": "Rangordningen följer sajtens rådgivare: de står närmast efter ordföranden, och rådgivarna i profilreglerna är plats 2–5."
    }
   ],
   "regler": "Hela profilen: projektdokumentet 00 Styrning/Luminusprofiler i teamet – beteenderegler v2 (2026-11-04).md och regler/luminusprofiler-v1 (R17, v2).",
@@ -202,21 +207,22 @@
   ],
   "version": "2.0",
   "radgivare": [
+   "Äventyraren",
+   "Charmören",
    "Befälhavaren",
-   "Forskaren",
-   "Krigaren",
-   "Rebellen"
+   "Forskaren"
   ],
   "ordforande": "Hantverkaren",
   "rangordning": [
    "Hantverkaren",
+   "Äventyraren",
+   "Charmören",
    "Befälhavaren",
    "Forskaren",
    "Krigaren",
    "Rebellen",
    "Strategen",
    "Gycklaren",
-   "Äventyraren",
    "Förvaltaren",
    "Magikern",
    "Den Vise",
@@ -225,7 +231,6 @@
    "Visionären",
    "Värden",
    "Analytikern",
-   "Charmören",
    "Samverkaren",
    "Omsorgsgivaren",
    "Helaren"

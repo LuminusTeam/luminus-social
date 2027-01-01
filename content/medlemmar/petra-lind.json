@@ -8,11 +8,11 @@
   "Barken"
  ],
  "karaktar": "Uppskattaren",
- "element": "Luft",
+ "element": "Vatten",
  "fordelning": {
-  "Luft": 36,
+  "Luft": 26,
   "Eld": 25,
-  "Vatten": 26,
+  "Vatten": 36,
   "Jord": 13
  },
  "sajt": {
@@ -156,7 +156,7 @@
       "label": "Musicerande"
      },
      {
-      "text": "Krark, the Thumbless – Uppskattaren · Luft: Krark lever på slantsinglingar – den som testar vet att slumpen måste prövas om och om igen.",
+      "text": "Krark, the Thumbless – Uppskattaren · Vatten: Krark lever på slantsinglingar – den som testar vet att slumpen måste prövas om och om igen.",
       "label": "Commander"
      }
     ]
@@ -190,6 +190,16 @@
     "datum": "2026-12-28",
     "kalla": "Mattias 2026-12-28: sajten gäller",
     "andring": "karaktärsnamn enligt B-092 v1.1; element Vatten → Luft (sajten); elementfördelning enligt sajten"
+   },
+   {
+    "datum": "2027-01-01",
+    "kalla": "Granskning av medlemsregistret (Barken) 2027-01-01",
+    "andring": "Rangordningen följer sajtens rådgivare: de står närmast efter ordföranden, och rådgivarna i profilreglerna är plats 2–5."
+   },
+   {
+    "datum": "2027-01-01",
+    "kalla": "Mattias 2027-01-01: Vatten, vänd fördelningen",
+    "andring": "Element Vatten, fördelning Vatten 36 och Luft 26, så att Uppskattaren ligger i sitt elements kvadrant (B-093)."
    }
   ],
   "regler": "Hela profilen: projektdokumentet 00 Styrning/Luminusprofiler i teamet – beteenderegler v2 (2026-11-04).md och regler/luminusprofiler-v1 (R17, v2).",
@@ -200,27 +210,27 @@
   ],
   "version": "2.0",
   "radgivare": [
-   "Samverkaren",
-   "Analytikern",
-   "Värden",
-   "Härskaren"
+   "Gycklaren",
+   "Helaren",
+   "Charmören",
+   "Samverkaren"
   ],
   "ordforande": "Uppskattaren",
   "rangordning": [
    "Uppskattaren",
+   "Gycklaren",
+   "Helaren",
+   "Charmören",
    "Samverkaren",
    "Analytikern",
    "Värden",
    "Härskaren",
    "Omsorgsgivaren",
-   "Helaren",
    "Den Vise",
-   "Gycklaren",
    "Förvaltaren",
    "Hantverkaren",
    "Forskaren",
    "Magikern",
-   "Charmören",
    "Visionären",
    "Strategen",
    "Rebellen",

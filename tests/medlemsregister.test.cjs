@@ -24,6 +24,18 @@ function kontroll(html, filer) {
     for (const k of ['namn', 'roll', 'team', 'karaktar', 'element', 'ordning']) if ((o.medlem || !['karaktar', 'element'].includes(k)) && (o[k] == null || o[k] === '')) fel.push(namn + ': saknar ' + k);
     return o;
   }).filter(Boolean);
+  // Hjulet (B-092, B-093): karaktären ligger i sitt elements kvadrant, och elementet är det största i fördelningen.
+  const EL = { Luft: ['Gycklaren', 'Charmören', 'Visionären', 'Magikern', 'Den Vise'], Eld: ['Äventyraren', 'Krigaren', 'Befälhavaren', 'Rebellen', 'Hantverkaren'],
+    Jord: ['Strategen', 'Förvaltaren', 'Analytikern', 'Forskaren', 'Härskaren'], Vatten: ['Omsorgsgivaren', 'Helaren', 'Samverkaren', 'Värden', 'Uppskattaren'] };
+  for (const o of alla.filter((x) => x.medlem)) {
+    const e = Object.keys(EL).find((k) => EL[k].includes(o.karaktar));
+    const storst = Object.entries(o.fordelning || {}).sort((x, y) => y[1] - x[1])[0];
+    if (e !== o.element || !storst || storst[0] !== o.element) fel.push(`${o.id}: ${o.karaktar} hör till ${e}, men elementet är ${o.element} och störst i fördelningen är ${storst && storst[0]}`);
+    // En rangordning: sajtens rådgivare står närmast efter ordföranden, och profilreglernas rådgivare är plats 2–5.
+    const r = o.regler || {}, rk = r.rangordning || [], n = (o.sajt && o.sajt.profil && o.sajt.profil.nasta) || [];
+    if (rk[0] !== o.karaktar || JSON.stringify(rk.slice(1, 1 + n.length)) !== JSON.stringify(n) || JSON.stringify(r.radgivare) !== JSON.stringify(rk.slice(1, 5))) fel.push(o.id + ': rangordningen, rådgivarna och sajtens rådgivare stämmer inte');
+    if ((r.skuggor || []).some((s) => rk.slice(0, 5).includes(s))) fel.push(o.id + ': en skugga står bland de fem första');
+  }
   const ordning = alla.map((o) => o.ordning);
   if (new Set(ordning).size !== ordning.length) fel.push('två filer har samma ordning');
   const paSajten = alla.filter((o) => o.sajt).sort((a, b) => a.ordning - b.ordning);
@@ -59,6 +71,8 @@ const fall = [
   ['borttagen person på sajten', mut((t) => { t.people.splice(2, 1); }), filer],
   ['saknad teammedlem', mut((t) => { t.teams[0].members.pop(); }), filer],
   ['fil som saknas', html, filer.slice(1)],
+  ['karaktär i fel element', html, filer.map(([n, x]) => [n, n === 'eon.json' ? x.replace('"element": "Luft"', '"element": "Jord"') : x])],
+  ['rådgivare som inte stämmer', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.regler.radgivare = o.regler.radgivare.slice().reverse(); return [n, JSON.stringify(o)]; })],
 ];
 const missade = fall.filter(([, h, f]) => kontroll(h, f).length === 0).map(([n]) => n);
 if (missade.length) { ok = false; console.log('FEL mutationer fångades inte: ' + missade.join(', ')); } else console.log('OK  alla mutationer fångas');
