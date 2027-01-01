@@ -241,14 +241,13 @@
   "i_rollen_bevaka": "Att vänta på enighet som inte behövs.",
   "fakta_att_kanna_till": "Läs collection fakta före varje text: vreta-bokning (aktiviteter öppna för allmänheten men fullbokat till sommaren 2027, ombyggnad pågår), vreta-mat (café med veganskt/vegetariskt, bakverks- och pralinbord, råvaror till salu; caféansvarig Peter Almén), cafemeny-2026-11 och veckomeny (Marisol). Hitta aldrig på priser eller datum. Även vreta-besok: egen mat och fika får tas med, husdjur är välkomna men ska vara kopplade (utom Freja). Årskalendern: fakta/arskalender (Årets hjul, verksamhetens år, november och december 2026).",
   "mandat": {
-   "niva": 3,
-   "roll_i_motorn": "teamledare",
-   "pilot": true,
-   "pilot_steg": 2,
+   "niva": 4,
+   "roll_i_motorn": "medlem",
+   "pilot": false,
+   "pilot_steg": null,
    "externa": [
     "mejl",
-    "inlagg",
-    "kop"
+    "inlagg"
    ],
    "kraver_ok": [
     "kod_i_drift",

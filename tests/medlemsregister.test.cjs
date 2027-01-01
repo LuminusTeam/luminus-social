@@ -38,7 +38,7 @@ function kontroll(html, filer) {
   }
   // Mandatet (motorn, M17–M21): nivå 3 för de nio teamledarna i piloten, nivå 4 för övriga, och kod i drift och radering kräver alltid ok.
   const ledare = alla.filter((o) => o.medlem && o.regler && o.regler.mandat && o.regler.mandat.roll_i_motorn === 'teamledare').map((o) => o.id).sort();
-  if (ledare.join() !== ['aurora-velez', 'bjarke', 'eon', 'flora', 'ingrid-mwangi-berg', 'kelda', 'linde', 'mykel', 'polly'].join()) fel.push('teamledarna i motorn är inte de nio i piloten');
+  if (ledare.join() !== ['bjarke', 'camille-durand-ek', 'eon', 'flora', 'keiko-arnesen', 'kelda', 'linde', 'mykel', 'polly'].join()) fel.push('teamledarna i motorn är inte de nio i piloten');
   for (const o of alla.filter((x) => x.medlem)) {
     const m = (o.regler || {}).mandat;
     const tl = m && m.roll_i_motorn === 'teamledare';
