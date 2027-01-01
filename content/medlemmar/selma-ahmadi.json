@@ -256,5 +256,90 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Refik Anadol",
+    "land": "Turkiet/USA",
+    "svensk": false,
+    "domaner": [
+     "AI-konst",
+     "data",
+     "digital konst"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Unsupervised på MoMA",
+      "insikt": "Data kan bli drömmar.",
+      "typ": "sajt",
+      "bidrag": "Visualisering av musikdata på Leonids sida."
+     },
+     {
+      "verk": "Machine Hallucinations",
+      "insikt": "Maskinen ser annorlunda.",
+      "typ": "vreta",
+      "bidrag": "Ljusinstallation i ateljén vid Leonids konsert."
+     },
+     {
+      "verk": "DATALAND",
+      "insikt": "Konst kan vara ett museum för data.",
+      "typ": "kompetens",
+      "bidrag": "Kurs i generativ visualisering."
+     }
+    ]
+   },
+   {
+    "namn": "Holly Herndon",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "AI-musik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Holly+",
+      "insikt": "Röst kan delas med regler.",
+      "typ": "sajt",
+      "bidrag": "Röstpolicy för banden."
+     }
+    ]
+   },
+   {
+    "namn": "Sougwen Chung",
+    "land": "Kanada/Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "konst",
+     "robotik"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Konsten med robotarmar",
+      "insikt": "Människa och maskin kan teckna tillsammans.",
+      "typ": "verkstad",
+      "bidrag": "Ritrobot-prov i ateljén."
+     }
+    ]
+   }
+  ]
  }
 }

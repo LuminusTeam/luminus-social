@@ -261,5 +261,95 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Joakim Jardenberg",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "internet",
+     "medier",
+     "sociala medier"
+    ],
+    "kanaler": [
+     {
+      "typ": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jardenberg"
+     }
+    ],
+    "status": "verifierad",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Bygget av Aftonbladet.se tillsammans med Bosse Hedin",
+      "insikt": "Webben belönar den som vågar först.",
+      "typ": "sajt",
+      "bidrag": "Snabba nyheter från Vreta på startsidan."
+     },
+     {
+      "verk": "Mindpark och arbetet för ett fritt internet",
+      "insikt": "Öppenhet är en strategi.",
+      "typ": "sajt",
+      "bidrag": "Öppna RSS-flöden för alla sajter."
+     },
+     {
+      "verk": "Halva tiden till pro bono-arbete",
+      "insikt": "Generositet bygger nätverk.",
+      "typ": "vreta",
+      "bidrag": "Gratis workshop i sociala medier för föreningar i trakten."
+     }
+    ]
+   },
+   {
+    "namn": "Rand Fishkin",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "marknadsföring",
+     "publik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "SparkToro och texterna om publik",
+      "insikt": "Hitta var publiken redan finns.",
+      "typ": "sajt",
+      "bidrag": "Publikanalys för nyhetsbrevet."
+     }
+    ]
+   },
+   {
+    "namn": "Gary Vaynerchuk",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "sociala medier"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Innehållsstrategin med många format",
+      "insikt": "Ett innehåll, många format.",
+      "typ": "sajt",
+      "bidrag": "Klipp av reportagen för sociala medier."
+     }
+    ]
+   }
+  ]
  }
 }

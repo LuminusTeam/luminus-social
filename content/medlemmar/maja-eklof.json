@@ -266,5 +266,90 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Cassie Kozyrkov",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "beslutsintelligens",
+     "data"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Begreppet decision intelligence",
+      "insikt": "Data är till för ett beslut, inte för sin egen skull.",
+      "typ": "sajt",
+      "bidrag": "Varje mått i databasen får fältet: vilket beslut stödjer det?"
+     },
+     {
+      "verk": "Texterna om statistik för alla",
+      "insikt": "Ett test börjar med en standardåtgärd.",
+      "typ": "kompetens",
+      "bidrag": "Kort kurs i att formulera nollhypoteser för Myceliet."
+     },
+     {
+      "verk": "Arbetet som beslutsforskare på Google",
+      "insikt": "Ansvar för beslut ska vara namngivet.",
+      "typ": "sajt",
+      "bidrag": "Kortet visar vem som fattade beslutet."
+     }
+    ]
+   },
+   {
+    "namn": "Hannah Fry",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "matematik",
+     "algoritmer"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Hello World",
+      "insikt": "Algoritmer behöver en människa i loopen.",
+      "typ": "sajt",
+      "bidrag": "Mänsklig kontroll i flödesmotorn."
+     }
+    ]
+   },
+   {
+    "namn": "Allie K. Miller",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "AI",
+     "företag"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Spaningarna om AI i arbetslivet",
+      "insikt": "AI-värde syns i arbetsflöden, inte i demos.",
+      "typ": "sajt",
+      "bidrag": "AI-stöd för sökning i databasen."
+     }
+    ]
+   }
+  ]
  }
 }

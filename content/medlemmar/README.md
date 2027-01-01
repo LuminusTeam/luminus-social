@@ -34,3 +34,7 @@ Spegeln i teamet räknas fram ur filerna. Bakgrunden står bara på sajten, och 
 Alla medarbetare är AI-skapade karaktärer utom Mattias Seger. Inga uppgifter om pilotdeltagare eller kunder läggs här.
 
 Direction, Ideas, text and design by MS, editing and generation by AI
+
+## Förebilder
+
+Fältet `inspiration` håller medlemmens förebilder. Den första i `inspirationer` är huvudförebilden. Sajtens `public/data/inspiration-kallor.json` byggs härifrån med `synka.py --sajt` och ändras aldrig för hand. `status` är `att verifiera` tills uppgifterna är kontrollerade mot en källa, och då visar sajten det.

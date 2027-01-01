@@ -267,5 +267,124 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Rory Sutherland",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "beteendeekonomi",
+     "reklam"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Boken Alchemy",
+      "insikt": "Det ologiska fungerar ofta bäst.",
+      "typ": "sajt",
+      "bidrag": "Nyhetsbrevet testar en lekfull ämnesrad i månaden."
+     },
+     {
+      "verk": "Arbetet på Ogilvy",
+      "insikt": "Uppfattningen är en del av produkten.",
+      "typ": "vreta",
+      "bidrag": "Väntan i caféet görs trevligare med en fråga på bordet."
+     },
+     {
+      "verk": "Föredragen om beteendevetenskap",
+      "insikt": "Små signaler bär stort förtroende.",
+      "typ": "sajt",
+      "bidrag": "Tackraden efter kommentar skrivs om med värme."
+     }
+    ]
+   },
+   {
+    "namn": "Jerry Silfwer",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "PR",
+     "kommunikation"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Doctor Spin och Spin Factory",
+      "insikt": "Berättelser sprids genom människor.",
+      "typ": "sajt",
+      "bidrag": "Delningsvänliga citat i reportagen."
+     }
+    ]
+   },
+   {
+    "namn": "Ann Handley",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "innehåll",
+     "skrivande"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Everybody Writes",
+      "insikt": "Bra text är omtanke om läsaren.",
+      "typ": "kompetens",
+      "bidrag": "Skrivfika för Pollen."
+     }
+    ]
+   },
+   {
+    "namn": "Anders Bjarby",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "AI",
+     "innehåll",
+     "poddar"
+    ],
+    "kanaler": [
+     {
+      "typ": "LinkedIn",
+      "url": "https://www.linkedin.com/in/andersbjarby"
+     }
+    ],
+    "status": "verifierad",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Podden AIvision",
+      "insikt": "Samtal om AI blir begripliga när de låter som vardag.",
+      "typ": "sajt",
+      "bidrag": "Kort ljudintro till varje veckas reportage på sajten."
+     }
+    ],
+    "tillagd": "Mattias 2026-12-04: inspiratör för Blomman"
+   }
+  ]
  }
 }

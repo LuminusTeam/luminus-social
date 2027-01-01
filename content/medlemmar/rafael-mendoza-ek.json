@@ -255,5 +255,32 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "David Macaulay",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "sektioner",
+     "teknisk illustration",
+     "byggnader"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Böckerna Mill och The Way Things Work",
+      "insikt": "När man ritar hur något byggs, steg för steg, förstår fler hur det fungerar.",
+      "typ": "sajt",
+      "bidrag": "En genomskärning av huset och ateljén."
+     }
+    ]
+   }
+  ]
  }
 }

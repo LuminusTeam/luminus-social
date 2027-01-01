@@ -266,5 +266,124 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Ilse Crawford",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "design",
+     "välbefinnande",
+     "inredning"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Studioilse och design för välbefinnande",
+      "insikt": "Design ska få människor att må bättre.",
+      "typ": "vreta",
+      "bidrag": "Tyst rum på Vreta formgivet för vila."
+     },
+     {
+      "verk": "A Frame for Life",
+      "insikt": "Hemmet är en ram för livet.",
+      "typ": "sajt",
+      "bidrag": "Luminus designsystem får en princip om vila och andrum."
+     },
+     {
+      "verk": "Samarbetet med IKEA",
+      "insikt": "God design kan nå många.",
+      "typ": "verkstad",
+      "bidrag": "Liten serie möbler i ek från Vretas verkstad."
+     }
+    ]
+   },
+   {
+    "namn": "Johan Ronnestam",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "kreativitet",
+     "varumärke"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Föredragen om kreativitet",
+      "insikt": "Idéer kräver mod att visa halvfärdigt.",
+      "typ": "kompetens",
+      "bidrag": "Idéverkstad med halvfärdiga skisser."
+     }
+    ]
+   },
+   {
+    "namn": "Jony Ive",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "design"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "LoveFrom",
+      "insikt": "Omsorg syns i detaljerna.",
+      "typ": "sajt",
+      "bidrag": "Detaljgranskning av designsystemet."
+     }
+    ]
+   },
+   {
+    "namn": "Anders Bjarby",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "AI",
+     "berättande",
+     "kreativ ledning"
+    ],
+    "kanaler": [
+     {
+      "typ": "LinkedIn",
+      "url": "https://www.linkedin.com/in/andersbjarby"
+     }
+    ],
+    "status": "verifierad",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Den helt AI-genererade podden Whispering Pines",
+      "insikt": "En hel värld kan hållas ihop av en enda tydlig röst.",
+      "typ": "sajt",
+      "bidrag": "En berättarröst för Vreta Collective som binder ihop flödet, reportagen och adventskalendern."
+     }
+    ],
+    "tillagd": "Mattias 2026-12-04: inspiratör för Blomman"
+   }
+  ]
  }
 }

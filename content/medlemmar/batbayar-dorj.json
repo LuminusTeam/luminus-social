@@ -256,5 +256,89 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Paul Hawken",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "regenerering",
+     "klimat"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Drawdown",
+      "insikt": "Lösningarna finns redan.",
+      "typ": "sajt",
+      "bidrag": "Lista över Vretas klimatlösningar."
+     },
+     {
+      "verk": "Regeneration",
+      "insikt": "Livet ska stå i centrum.",
+      "typ": "vreta",
+      "bidrag": "Planteringsdag för träd."
+     },
+     {
+      "verk": "Arbetet med att samla lösningar",
+      "insikt": "Hopp kräver handling.",
+      "typ": "kompetens",
+      "bidrag": "Workshop i regenerativ planering."
+     }
+    ]
+   },
+   {
+    "namn": "Kate Raworth",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "munkekonomi"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Doughnut Economics Action Lab",
+      "insikt": "Lokala munkar ger handling.",
+      "typ": "vreta",
+      "bidrag": "Munkverkstad med grannar."
+     }
+    ]
+   },
+   {
+    "namn": "Christiana Figueres",
+    "land": "Costa Rica",
+    "svensk": false,
+    "domaner": [
+     "klimat",
+     "optimism"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "The Future We Choose",
+      "insikt": "Envis optimism är ett val.",
+      "typ": "vreta",
+      "bidrag": "Optimismkväll om klimatet."
+     }
+    ]
+   }
+  ]
  }
 }

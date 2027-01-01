@@ -256,5 +256,90 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Michael Meade",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "myter",
+     "berättande"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Mosaic Multicultural Foundation",
+      "insikt": "Myter bär en gemenskap.",
+      "typ": "vreta",
+      "bidrag": "Myteaftnar vid elden."
+     },
+     {
+      "verk": "Boken The Genius Myth",
+      "insikt": "Varje människa har en egen gåva.",
+      "typ": "sajt",
+      "bidrag": "Berättelser om gåvor i teamet."
+     },
+     {
+      "verk": "Podden Living Myth",
+      "insikt": "Gamla berättelser svarar på nya frågor.",
+      "typ": "kompetens",
+      "bidrag": "Berättarteknik för Karavanen."
+     }
+    ]
+   },
+   {
+    "namn": "Wade Davis",
+    "land": "Kanada",
+    "svensk": false,
+    "domaner": [
+     "antropologi",
+     "myter"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "The Wayfinders",
+      "insikt": "Varje kultur är ett svar.",
+      "typ": "vreta",
+      "bidrag": "Berättarkväll med kora."
+     }
+    ]
+   },
+   {
+    "namn": "Mo Ibrahim",
+    "land": "Sudan/Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "ledarskap",
+     "Afrika"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Mo Ibrahim Foundation",
+      "insikt": "Gott styre bygger framtid.",
+      "typ": "kompetens",
+      "bidrag": "Samtal om ledarskap i Afrika."
+     }
+    ]
+   }
+  ]
  }
 }

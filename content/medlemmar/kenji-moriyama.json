@@ -256,5 +256,90 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Hella Jongerius",
+    "land": "Nederländerna",
+    "svensk": false,
+    "domaner": [
+     "keramik",
+     "färg",
+     "form"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "B-set-servisen för Royal Tichelaar Makkum",
+      "insikt": "Det oregelbundna är vackert.",
+      "typ": "verkstad",
+      "bidrag": "Önskan: keramikverkstad med drejskiva och ugn på Vreta."
+     },
+     {
+      "verk": "Färgarbetet för Vitra",
+      "insikt": "Färg skiftar med ljuset.",
+      "typ": "sajt",
+      "bidrag": "Färgsystemet testas i dagsljus och lampljus."
+     },
+     {
+      "verk": "Utställningen Breathing Colour",
+      "insikt": "Material och ljus hör ihop.",
+      "typ": "vreta",
+      "bidrag": "Servis för caféet bränd på Vreta."
+     }
+    ]
+   },
+   {
+    "namn": "John Maeda",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "design",
+     "teknik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Design in Tech-rapporterna",
+      "insikt": "Design och kod hör ihop.",
+      "typ": "sajt",
+      "bidrag": "Designrad i varje teknisk PR."
+     }
+    ]
+   },
+   {
+    "namn": "Florian Gadsby",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "keramik"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Drejvideorna",
+      "insikt": "Repetition ger precision.",
+      "typ": "verkstad",
+      "bidrag": "Drejkurs på Vreta."
+     }
+    ]
+   }
+  ]
  }
 }

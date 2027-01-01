@@ -265,5 +265,88 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Jennifer Garvey Berger",
+    "land": "Nya Zeeland",
+    "svensk": false,
+    "domaner": [
+     "vuxenutveckling",
+     "ledarskap"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Changing on the Job",
+      "insikt": "Utveckling sker i jobbet, inte bredvid.",
+      "typ": "kompetens",
+      "bidrag": "Programmet får utvecklingsuppgifter i vardagen."
+     },
+     {
+      "verk": "Unlocking Leadership Mindtraps",
+      "insikt": "Fällor är mänskliga, inte fel.",
+      "typ": "sajt",
+      "bidrag": "Kursmodul om tankefällor i Lunden."
+     },
+     {
+      "verk": "Cultivating Leadership",
+      "insikt": "Komplexitet kräver experiment.",
+      "typ": "vreta",
+      "bidrag": "Små experiment på Vreta som kurssteg."
+     }
+    ]
+   },
+   {
+    "namn": "Barbara Oakley",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "lärande"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Learning How to Learn",
+      "insikt": "Fokuserat och diffust tänkande behövs båda.",
+      "typ": "kompetens",
+      "bidrag": "Pauser inbyggda i programmen."
+     }
+    ]
+   },
+   {
+    "namn": "Robert Kegan",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "vuxenutveckling"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Immunity to Change",
+      "insikt": "Motstånd skyddar något viktigt.",
+      "typ": "kompetens",
+      "bidrag": "Övning med motståndskarta."
+     }
+    ]
+   }
+  ]
  }
 }

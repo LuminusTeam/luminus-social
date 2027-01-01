@@ -256,5 +256,88 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Ernst Götsch",
+    "land": "Schweiz/Brasilien",
+    "svensk": false,
+    "domaner": [
+     "syntropisk odling",
+     "skogsträdgård"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Syntropisk odling på gården i Bahia",
+      "insikt": "Odlingen kan efterlikna skogens följd.",
+      "typ": "vreta",
+      "bidrag": "Skogsträdgård på Vreta i flera skikt."
+     },
+     {
+      "verk": "Arbetet med beskärning och succession",
+      "insikt": "Att beskära är att ge energi.",
+      "typ": "verkstad",
+      "bidrag": "Beskärningsverktyg i verkstaden."
+     },
+     {
+      "verk": "Agenda Gotsch",
+      "insikt": "Kunskap ska spridas fritt.",
+      "typ": "sajt",
+      "bidrag": "Skogsträdgårdsdagbok på vri.earth."
+     }
+    ]
+   },
+   {
+    "namn": "Andrew Millison",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "permakultur"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Permakulturvideorna",
+      "insikt": "Vatten formar landskapet.",
+      "typ": "vreta",
+      "bidrag": "Svale-diken i odlingen."
+     }
+    ]
+   },
+   {
+    "namn": "Geoff Lawton",
+    "land": "Australien",
+    "svensk": false,
+    "domaner": [
+     "permakultur"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Permakulturutbildningarna",
+      "insikt": "Vatten först.",
+      "typ": "vreta",
+      "bidrag": "Vattenplan för odlingen."
+     }
+    ]
+   }
+  ]
  }
 }

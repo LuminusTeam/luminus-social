@@ -255,5 +255,31 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sin förebilds flöde och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
+  "inspirationer": [
+   {
+    "namn": "Patrick Dougherty",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "pilskulptur",
+     "landskapskonst"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Stickwork, stora skulpturer av flätade grenar",
+      "insikt": "Ett verk får vara tillfälligt och gå tillbaka till jorden.",
+      "typ": "vreta",
+      "bidrag": "En flätad koja av vide från dammen."
+     }
+    ]
+   }
+  ]
  }
 }

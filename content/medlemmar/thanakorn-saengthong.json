@@ -256,5 +256,88 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Brett Adcock",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "robotik",
+     "humanoider"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Figure AI och de humanoida robotarna",
+      "insikt": "Robotar ska passa i människans värld.",
+      "typ": "kompetens",
+      "bidrag": "Spaning om robotar i hem och jordbruk."
+     },
+     {
+      "verk": "Takten i robotutvecklingen",
+      "insikt": "Det som tog tio år tar nu två.",
+      "typ": "sajt",
+      "bidrag": "Teknikrad i veckobrevet."
+     },
+     {
+      "verk": "Robotar i fabriker",
+      "insikt": "Repetition är robotens styrka.",
+      "typ": "vreta",
+      "bidrag": "Diskussion: vad på Vreta ska aldrig automatiseras?"
+     }
+    ]
+   },
+   {
+    "namn": "Andrew Ng",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "AI"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "The Batch",
+      "insikt": "Små AI-projekt ger lärande.",
+      "typ": "kompetens",
+      "bidrag": "Litet AI-projekt i Pollen."
+     }
+    ]
+   },
+   {
+    "namn": "Marc Raibert",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "robotik"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boston Dynamics och AI Institute",
+      "insikt": "Rörelse är intelligens.",
+      "typ": "kompetens",
+      "bidrag": "Robotikspaning för Pollen."
+     }
+    ]
+   }
+  ]
  }
 }

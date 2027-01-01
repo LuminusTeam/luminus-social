@@ -265,5 +265,89 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Mikko Hyppönen",
+    "land": "Finland",
+    "svensk": false,
+    "domaner": [
+     "säkerhet"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Boken If It's Smart, It's Vulnerable",
+      "insikt": "Allt uppkopplat är en dörr.",
+      "typ": "vreta",
+      "bidrag": "Inventering av uppkopplade prylar på Vreta."
+     },
+     {
+      "verk": "Hyppönens lag",
+      "insikt": "Smart betyder sårbart.",
+      "typ": "sajt",
+      "bidrag": "Säkerhetsrubrik i varje PR-mall."
+     },
+     {
+      "verk": "Föredragen om nätfiske och utpressning",
+      "insikt": "Människan är första försvarslinjen.",
+      "typ": "kompetens",
+      "bidrag": "Kort övning i att känna igen nätfiske för alla."
+     }
+    ]
+   },
+   {
+    "namn": "Troy Hunt",
+    "land": "Australien",
+    "svensk": false,
+    "domaner": [
+     "säkerhet",
+     "dataintrång"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Have I Been Pwned",
+      "insikt": "Läckor händer; beredskap är allt.",
+      "typ": "sajt",
+      "bidrag": "Lösenordslös inloggning på alla sajter."
+     }
+    ]
+   },
+   {
+    "namn": "Rachel Tobac",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "social manipulation",
+     "säkerhet"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Demonstrationerna av social manipulation",
+      "insikt": "Människan är dörren.",
+      "typ": "kompetens",
+      "bidrag": "Övning i att stå emot telefonbedrägeri."
+     }
+    ]
+   }
+  ]
  }
 }

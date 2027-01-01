@@ -18,6 +18,7 @@ import json, re, sys, pathlib
 ROT = pathlib.Path(__file__).resolve().parents[2]
 KALLA = ROT / 'content' / 'medlemmar'
 INDEX = ROT / 'public' / 'index.html'
+INSPIRATION = ROT / 'public' / 'data' / 'inspiration-kallor.json'
 TEAM_RE = re.compile(r'(const TEAM = )(\{.*?\})(;\n)', re.S)
 
 SAJT_ORDNING = ['photo', 'watercolor', 'sections', 'placeholder', 'profil', 'summary', 'special', 'eyebrow',
@@ -73,6 +74,22 @@ def byggd_team(text):
     m, team = team_block(text)
     team['people'] = [sajtperson(o) for o in las() if o['sajt'] is not None]
     return m, team
+
+
+def inspirationsfil():
+    """Sajtens public/data/inspiration-kallor.json, byggd ur registret. Den första förebilden är huvudförebilden."""
+    ut = []
+    for o in las():
+        if not o['medlem'] or not (o.get('inspiration') or {}).get('inspirationer'):
+            continue
+        i = o['inspiration']
+        forsta = i['inspirationer'][0]
+        ut.append({'id': o['id'], 'data': {
+            'person': o['id'], 'namn': o['namn'], 'team': o['team'], 'karaktar': o['karaktar'], 'element': o['element'],
+            'inspiration': {k: v for k, v in forsta.items() if k not in ('linkedin', 'exempel')}, 'exempel': forsta['exempel'],
+            'rytm': i['rytm'], 'kalla': i['kalla'],
+            'ai': 'Direction, Ideas, text and design by MS, editing and generation by AI', 'inspirationer': i['inspirationer']}})
+    return json.dumps(ut, ensure_ascii=False)
 
 
 def dumpa(team):
@@ -206,6 +223,8 @@ def komplett():
                 b.append(k)
         if o.get('fordelning') and sum(o['fordelning'].values()) != 100:
             b.append('fordelning (summa %d)' % sum(o['fordelning'].values()))
+        if not (o.get('inspiration') or {}).get('inspirationer'):
+            b.append('inspiration')
         r = o.get('regler') or {}
         b += [f'regler.{k}' for k in REGLER_KRAV if not r.get(k)]
         s = o.get('sajt')
@@ -236,12 +255,16 @@ def main(a):
         text = INDEX.read_text(encoding='utf-8')
         m, team = byggd_team(text)
         INDEX.write_text(text[:m.start(2)] + dumpa(team) + text[m.end(2):], encoding='utf-8')
+        INSPIRATION.write_text(inspirationsfil(), encoding='utf-8')
         print('Sajten uppdaterad:', len(team['people']), 'personer')
     elif a[0] == '--kontroll':
         text = INDEX.read_text(encoding='utf-8')
         m, team = byggd_team(text)
         if m.group(2) != dumpa(team):
             print('Sajtens TEAM skiljer sig från content/medlemmar. Kör: python3 tools/medlemmar/synka.py --sajt')
+            return 1
+        if INSPIRATION.read_text(encoding='utf-8') != inspirationsfil():
+            print('Förebilderna på sajten skiljer sig från content/medlemmar. Kör: python3 tools/medlemmar/synka.py --sajt')
             return 1
         alla = las()
         fel = [o['id'] for o in alla if o['medlem'] and o.get('epost') != epostadress(o['namn'])]

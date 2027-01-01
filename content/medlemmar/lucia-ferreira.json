@@ -262,5 +262,90 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Luke Wroblewski",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "mobil design",
+     "UX"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Mobile First",
+      "insikt": "Den lilla skärmen tvingar fram det viktiga.",
+      "typ": "sajt",
+      "bidrag": "Flödets flikar byggs mobil först."
+     },
+     {
+      "verk": "Mönstren för formulär och inmatning",
+      "insikt": "Varje fält kostar.",
+      "typ": "sajt",
+      "bidrag": "Kommentarsfältet får större tryckyta på mobil."
+     },
+     {
+      "verk": "Arbetet med AI i gränssnitt",
+      "insikt": "Fråga i stället för meny.",
+      "typ": "sajt",
+      "bidrag": "Sökruta som förstår vanliga frågor om Vreta."
+     }
+    ]
+   },
+   {
+    "namn": "Ethan Mollick",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "AI",
+     "arbete"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "One Useful Thing på Substack",
+      "insikt": "Prova AI på riktiga uppgifter, inte demos.",
+      "typ": "sajt",
+      "bidrag": "AI-stöd i kommentarsfältet för besökare."
+     }
+    ]
+   },
+   {
+    "namn": "Josh Clark",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "gränssnitt",
+     "AI-design"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Big Medium och Sentient Design",
+      "insikt": "Gränssnitt kan anpassa sig efter användaren.",
+      "typ": "sajt",
+      "bidrag": "Flöde som anpassar sig efter läsarens val."
+     }
+    ]
+   }
+  ]
  }
 }

@@ -262,5 +262,88 @@
    ],
    "kalla": "Konstitutionen avsnitt 3 och 11 (mandatnivåer, där lägre nummer är mer grundläggande, och rätten att pausa; antagna för piloten enligt rekommendationen till fråga 3) och kravspecen v3, 2027-01-01. Köp görs av teamledaren inom teamets budget (M29)."
   }
+ },
+ "inspiration": {
+  "rytm": "kollar varje vecka sina tre förebilders flöden (minst en på LinkedIn) och delar ett inspirationsinlägg i fliken Inspiration med egna slutsatser, insikter och förslag till utvecklingsmötena",
+  "kalla": "Mattias 2026-12-03 05:02 och 05:32",
+  "inspirationer": [
+   {
+    "namn": "Teresa Torres",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "produktupptäckt",
+     "pilot"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "mojliga_kanaler": [
+     "LinkedIn",
+     "Substack",
+     "Instagram",
+     "Facebook",
+     "egen sajt/nyhetsbrev"
+    ],
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Continuous Discovery Habits",
+      "insikt": "Prata med en användare varje vecka.",
+      "typ": "kompetens",
+      "bidrag": "Veckointervju med en pilotdeltagare."
+     },
+     {
+      "verk": "Opportunity solution tree",
+      "insikt": "Möjligheter före lösningar.",
+      "typ": "sajt",
+      "bidrag": "Pilotkortet får ett träd över möjligheter."
+     },
+     {
+      "verk": "Arbetet med intervjuteknik",
+      "insikt": "Fråga om senast, inte om alltid.",
+      "typ": "vreta",
+      "bidrag": "Intervjubänk vid caféet."
+     }
+    ]
+   },
+   {
+    "namn": "Marty Cagan",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "produkt"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Inspired",
+      "insikt": "Upptäckt före leverans.",
+      "typ": "kompetens",
+      "bidrag": "Upptäcktsvecka för piloterna."
+     }
+    ]
+   },
+   {
+    "namn": "Melissa Perri",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "produkt"
+    ],
+    "kanaler": [],
+    "status": "offentlig profil",
+    "linkedin": true,
+    "exempel": [
+     {
+      "verk": "Escaping the Build Trap",
+      "insikt": "Mät resultat, inte leveranser.",
+      "typ": "sajt",
+      "bidrag": "Resultatmått för piloterna."
+     }
+    ]
+   }
+  ]
  }
 }
