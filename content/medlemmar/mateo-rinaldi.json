@@ -279,6 +279,46 @@
       "bidrag": "En liten kalkfresk i trapphuset på torpet."
      }
     ]
+   },
+   {
+    "namn": "David Novros",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "fresk",
+     "rum"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Fresker målade för bestämda rum",
+      "insikt": "Målningen och väggen ska tänkas samtidigt.",
+      "typ": "vreta",
+      "bidrag": "En provyta där putsen och färgen läggs samma dag."
+     }
+    ]
+   },
+   {
+    "namn": "Nicolas Party",
+    "land": "Schweiz",
+    "svensk": false,
+    "domaner": [
+     "väggmåleri",
+     "färg"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Stora väggmålningar i galleri- och museirum",
+      "insikt": "Färgen på väggen ändrar hur allt annat i rummet ser ut.",
+      "typ": "vreta",
+      "bidrag": "Tre färgprov på samma vägg under en vecka."
+     }
+    ]
    }
   ]
  },

@@ -246,8 +246,8 @@ def komplett():
                 b.append(k)
         if o.get('fordelning') and sum(o['fordelning'].values()) != 100:
             b.append('fordelning (summa %d)' % sum(o['fordelning'].values()))
-        if not (o.get('inspiration') or {}).get('inspirationer'):
-            b.append('inspiration')
+        if len((o.get('inspiration') or {}).get('inspirationer') or []) < 3:
+            b.append('inspiration (färre än tre förebilder)')
         fav = o.get('favoriter') or {}
         b += [f'favoriter.{k}' for k in ('smultron', 'evenemang') if len(fav.get(k) or []) != 3]
         if len(o.get('arskalender') or []) < 12:

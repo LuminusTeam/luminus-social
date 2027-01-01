@@ -283,6 +283,46 @@
       "bidrag": "En sandbädd med ängsväxter bredvid den vanliga rabatten."
      }
     ]
+   },
+   {
+    "namn": "Piet Oudolf",
+    "land": "Nederländerna",
+    "svensk": false,
+    "domaner": [
+     "perenner",
+     "planskisser"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Planteringarna på High Line i New York",
+      "insikt": "En växt ska vara vacker också när den vissnar.",
+      "typ": "vreta",
+      "bidrag": "En vinterståndare-lista för ängen."
+     }
+    ]
+   },
+   {
+    "namn": "Nigel Dunnett",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "ängar",
+     "stadsodling"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Planteringarna vid Barbican i London",
+      "insikt": "En äng kan komponeras utan att tappa det vilda.",
+      "typ": "vreta",
+      "bidrag": "En ängsblandning för tre blomningar."
+     }
+    ]
    }
   ]
  },

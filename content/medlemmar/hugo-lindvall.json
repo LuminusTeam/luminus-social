@@ -283,6 +283,46 @@
       "bidrag": "Gästhuset får ett fasadmaterial som finns i trakten."
      }
     ]
+   },
+   {
+    "namn": "Johan Celsing",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "arkitektur",
+     "tegel"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Nya krematoriet på Skogskyrkogården",
+      "insikt": "Ett nytt hus kan vara lågmält bredvid något äldre.",
+      "typ": "vreta",
+      "bidrag": "Ett gästhus som underordnar sig huvudbyggnaden."
+     }
+    ]
+   },
+   {
+    "namn": "Peter Zumthor",
+    "land": "Schweiz",
+    "svensk": false,
+    "domaner": [
+     "arkitektur",
+     "material"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Therme Vals",
+      "insikt": "Stämningen i ett rum kommer ur materialet, ljudet och ljuset.",
+      "typ": "vreta",
+      "bidrag": "Ett provrum där material bedöms med stängda ögon."
+     }
+    ]
    }
   ]
  },

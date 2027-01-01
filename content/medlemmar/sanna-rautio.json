@@ -283,6 +283,46 @@
       "bidrag": "Utekökets materiallista börjar i förrådet."
      }
     ]
+   },
+   {
+    "namn": "Barbara Buser",
+    "land": "Schweiz",
+    "svensk": false,
+    "domaner": [
+     "återbruk",
+     "ombyggnad"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Kopfbau Halle 118 i Winterthur",
+      "insikt": "Materialet kan få bestämma hur huset ser ut.",
+      "typ": "vreta",
+      "bidrag": "Ett utekök ritat efter de fönster som finns."
+     }
+    ]
+   },
+   {
+    "namn": "Lina Ghotmeh",
+    "land": "Libanon/Frankrike",
+    "svensk": false,
+    "domaner": [
+     "arkitektur",
+     "platsens minne"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Huset Stone Garden i Beirut",
+      "insikt": "Ett hus kan bära spår av handen och av platsens historia.",
+      "typ": "vreta",
+      "bidrag": "En putsad vägg där verktygsspåren får synas."
+     }
+    ]
    }
   ]
  },

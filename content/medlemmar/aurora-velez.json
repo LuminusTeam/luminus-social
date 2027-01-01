@@ -284,6 +284,46 @@
       "bidrag": "En strandkant vid dammen som både håller jorden och ger djuren skydd."
      }
     ]
+   },
+   {
+    "namn": "Thorbjörn Andersson",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "landskapsarkitektur",
+     "torg"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Sjövikstorget i Stockholm",
+      "insikt": "En plats vid vattnet fungerar när man kan sitta länge.",
+      "typ": "vreta",
+      "bidrag": "Sittplatser vid dammen på tre olika höjder."
+     }
+    ]
+   },
+   {
+    "namn": "Herbert Dreiseitl",
+    "land": "Tyskland",
+    "svensk": false,
+    "domaner": [
+     "dagvatten",
+     "stadslandskap"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Bishan-Ang Mo Kio Park i Singapore",
+      "insikt": "Ett vattendrag får plats att svämma över när parken ritas för det.",
+      "typ": "vreta",
+      "bidrag": "En översvämningsyta vid dammen som också är äng."
+     }
+    ]
    }
   ]
  },

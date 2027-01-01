@@ -286,6 +286,46 @@
       "bidrag": "En övning i kvartalet där ett system stängs av med flit."
      }
     ]
+   },
+   {
+    "namn": "Johan Bergström",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "resiliens",
+     "riskhantering"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Forskningen om samhällelig resiliens vid Lunds universitet",
+      "insikt": "Fråga vems resiliens det gäller och vem som betalar för den.",
+      "typ": "kompetens",
+      "bidrag": "En ruta i reservplanen om vem som bär bördan."
+     }
+    ]
+   },
+   {
+    "namn": "Sidney Dekker",
+    "land": "Nederländerna/Australien",
+    "svensk": false,
+    "domaner": [
+     "säkerhet",
+     "lärande"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Just Culture",
+      "insikt": "Människor berättar om fel när svaret är nyfikenhet.",
+      "typ": "kompetens",
+      "bidrag": "En mall för händelser utan skuldfråga."
+     }
+    ]
    }
   ]
  },

@@ -284,6 +284,46 @@
       "bidrag": "Orangeriet planeras som vinterrum, inte bara som växthus."
      }
     ]
+   },
+   {
+    "namn": "Diébédo Francis Kéré",
+    "land": "Burkina Faso/Tyskland",
+    "svensk": false,
+    "domaner": [
+     "arkitektur",
+     "lokala material"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Grundskolan i Gando",
+      "insikt": "Ett hus blir bättre när de som ska använda det bygger med.",
+      "typ": "vreta",
+      "bidrag": "En byggdag där gästerna är med och reser en vägg."
+     }
+    ]
+   },
+   {
+    "namn": "Marina Tabassum",
+    "land": "Bangladesh",
+    "svensk": false,
+    "domaner": [
+     "arkitektur",
+     "ljus"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Bait Ur Rouf-moskén i Dhaka",
+      "insikt": "Dagsljuset kan vara husets viktigaste material.",
+      "typ": "vreta",
+      "bidrag": "En ljusstudie av orangeriet timme för timme."
+     }
+    ]
    }
   ]
  },

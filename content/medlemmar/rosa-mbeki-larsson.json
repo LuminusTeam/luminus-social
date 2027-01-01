@@ -283,6 +283,46 @@
       "bidrag": "Ett lagningsbord där plaggens historier skrivs ned."
      }
     ]
+   },
+   {
+    "namn": "Katarina Brieditis",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "textil",
+     "återbruk"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Projektet Re Rag Rug, med Katarina Evans",
+      "insikt": "En begränsning, som bara gamla tröjor, gör att man uppfinner nytt.",
+      "typ": "verkstad",
+      "bidrag": "En matta av utslitna arbetskläder från Vreta."
+     }
+    ]
+   },
+   {
+    "namn": "Tom van Deijnen",
+    "land": "Nederländerna/Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "synlig lagning",
+     "stickning"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "The Visible Mending Programme",
+      "insikt": "En lagning får synas och vara plaggets stolthet.",
+      "typ": "verkstad",
+      "bidrag": "En lagningskväll i månaden."
+     }
+    ]
    }
   ]
  },

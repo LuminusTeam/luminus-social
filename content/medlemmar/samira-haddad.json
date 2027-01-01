@@ -285,6 +285,46 @@
       "bidrag": "En öppen logg över vad granskningarna har ändrat."
      }
     ]
+   },
+   {
+    "namn": "Virginia Dignum",
+    "land": "Nederländerna/Sverige",
+    "svensk": false,
+    "domaner": [
+     "ansvarsfull AI",
+     "etik"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Responsible Artificial Intelligence",
+      "insikt": "Ansvaret ligger alltid hos människor och inte hos systemet.",
+      "typ": "sajt",
+      "bidrag": "Ett namn på den som ansvarar för varje automatiskt beslut."
+     }
+    ]
+   },
+   {
+    "namn": "Timnit Gebru",
+    "land": "Etiopien/USA",
+    "svensk": false,
+    "domaner": [
+     "AI-etik",
+     "dokumentation"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Artikeln Datasheets for Datasets",
+      "insikt": "Data ska ha en innehållsförteckning.",
+      "typ": "sajt",
+      "bidrag": "Ett datablad för varje samling i databasen."
+     }
+    ]
    }
   ]
  },

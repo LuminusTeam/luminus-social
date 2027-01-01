@@ -283,6 +283,46 @@
       "bidrag": "Ateljén byggs om så att de gamla väggarna syns."
      }
     ]
+   },
+   {
+    "namn": "Salima Naji",
+    "land": "Marocko",
+    "svensk": false,
+    "domaner": [
+     "lerbyggande",
+     "byggnadsvård"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Restaureringar av gemensamma lagerhus i södra Marocko",
+      "insikt": "Att restaurera är att hålla ett hantverk vid liv.",
+      "typ": "kompetens",
+      "bidrag": "En kurs i lerputs för torpet."
+     }
+    ]
+   },
+   {
+    "namn": "Wang Shu",
+    "land": "Kina",
+    "svensk": false,
+    "domaner": [
+     "arkitektur",
+     "återbruk"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Historiska museet i Ningbo",
+      "insikt": "Gamla tegelpannor kan berätta vad som stod där förut.",
+      "typ": "vreta",
+      "bidrag": "En murad vägg av rivet tegel från trakten."
+     }
+    ]
    }
   ]
  },

@@ -279,6 +279,46 @@
       "bidrag": "Akvareller av orangeriet före, under och efter bygget."
      }
     ]
+   },
+   {
+    "namn": "Lars Lerin",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "akvarell",
+     "hus"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Akvarellerna från norra Norge",
+      "insikt": "Ljuset i ett fönster kan berätta om ett helt liv.",
+      "typ": "verkstad",
+      "bidrag": "En akvarell av varje hus på Vreta i skymning."
+     }
+    ]
+   },
+   {
+    "namn": "Alvaro Castagnet",
+    "land": "Uruguay",
+    "svensk": false,
+    "domaner": [
+     "akvarell",
+     "stad"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Stadsmotiv målade på plats",
+      "insikt": "Måla känslan först och detaljerna sist.",
+      "typ": "kompetens",
+      "bidrag": "En målarförmiddag på plats med en timmes gräns."
+     }
+    ]
    }
   ]
  },

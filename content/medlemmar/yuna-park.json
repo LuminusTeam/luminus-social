@@ -279,6 +279,46 @@
       "bidrag": "Ett risotryckt häfte per årstid."
      }
     ]
+   },
+   {
+    "namn": "Nathalie Du Pasquier",
+    "land": "Frankrike/Italien",
+    "svensk": false,
+    "domaner": [
+     "mönster",
+     "måleri"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Mönstren för Memphisgruppen",
+      "insikt": "Ett mönster får gärna bråka med rummet.",
+      "typ": "verkstad",
+      "bidrag": "Ett tryckt omslagspapper med ett mönster som krockar."
+     }
+    ]
+   },
+   {
+    "namn": "Kelli Anderson",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "papper",
+     "grafisk form"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken This Book Is a Planetarium",
+      "insikt": "Papper kan vara en maskin.",
+      "typ": "verkstad",
+      "bidrag": "Ett vikbart kort som blir en liten högtalare."
+     }
+    ]
    }
   ]
  },

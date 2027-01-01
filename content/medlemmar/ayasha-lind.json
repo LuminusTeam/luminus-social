@@ -284,6 +284,46 @@
       "bidrag": "En dag om fönsterrenovering inför orangeribygget."
      }
     ]
+   },
+   {
+    "namn": "Jögge Sundqvist",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "slöjd",
+     "trä"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Slöjda i trä",
+      "insikt": "Kniven och träet bestämmer formen tillsammans.",
+      "typ": "verkstad",
+      "bidrag": "En slöjdkväll med grönt trä från Vreta."
+     }
+    ]
+   },
+   {
+    "namn": "Robin Wall Kimmerer",
+    "land": "USA, Citizen Potawatomi Nation",
+    "svensk": false,
+    "domaner": [
+     "botanik",
+     "ursprungsfolks kunskap"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Braiding Sweetgrass",
+      "insikt": "Den som tar emot något av marken har också ett ansvar att ge tillbaka.",
+      "typ": "vreta",
+      "bidrag": "En skörderegel: lämna alltid kvar så att växten kommer igen."
+     }
+    ]
    }
   ]
  },

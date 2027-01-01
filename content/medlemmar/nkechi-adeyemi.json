@@ -279,6 +279,46 @@
       "bidrag": "En smidd skulptur av stål som blivit över."
      }
     ]
+   },
+   {
+    "namn": "El Anatsui",
+    "land": "Ghana/Nigeria",
+    "svensk": false,
+    "domaner": [
+     "skulptur",
+     "återbruk"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Väggverk av sammanfogade flaskkapsyler",
+      "insikt": "Det kastade kan bli monumentalt när många händer fogar ihop det.",
+      "typ": "verkstad",
+      "bidrag": "Ett gemensamt verk av skrot från Vreta."
+     }
+    ]
+   },
+   {
+    "namn": "Simone Leigh",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "skulptur",
+     "keramik"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Skulpturen Brick House",
+      "insikt": "Skala kan ge värdighet åt det som har varit osynligt.",
+      "typ": "verkstad",
+      "bidrag": "En figur i full skala vid infarten."
+     }
+    ]
    }
   ]
  },

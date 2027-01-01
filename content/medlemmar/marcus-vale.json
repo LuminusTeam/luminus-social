@@ -279,6 +279,46 @@
       "bidrag": "En målad berättelse om Vreta i en annan framtid."
      }
     ]
+   },
+   {
+    "namn": "James Gurney",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "illustration",
+     "färglära"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Color and Light",
+      "insikt": "Det påhittade blir trovärdigt när ljuset stämmer.",
+      "typ": "kompetens",
+      "bidrag": "En övning i att måla samma modell i tre sorters ljus."
+     }
+    ]
+   },
+   {
+    "namn": "Fiona Staples",
+    "land": "Kanada",
+    "svensk": false,
+    "domaner": [
+     "serier",
+     "digitalt måleri"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Serien Saga, skriven av Brian K. Vaughan",
+      "insikt": "Ett ansikte kan bära mer handling än en explosion.",
+      "typ": "sajt",
+      "bidrag": "Porträttstudier till seriealbumet om Vreta."
+     }
+    ]
    }
   ]
  },

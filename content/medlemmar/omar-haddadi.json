@@ -283,6 +283,46 @@
       "bidrag": "Ett ljusprov i orangeriet vid tre tider på dygnet."
      }
     ]
+   },
+   {
+    "namn": "Kai Piippo",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "ljusdesign",
+     "stadsljus"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Ljussättningar av byggnader och offentliga rum",
+      "insikt": "Mörkret mellan lamporna hör också till ljuset.",
+      "typ": "vreta",
+      "bidrag": "En ljusplan där stigen får vara halvmörk."
+     }
+    ]
+   },
+   {
+    "namn": "India Mahdavi",
+    "land": "Frankrike/Iran",
+    "svensk": false,
+    "domaner": [
+     "inredning",
+     "färg"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Den rosa matsalen Gallery på Sketch i London",
+      "insikt": "En enda färg kan bli en plats som alla minns.",
+      "typ": "vreta",
+      "bidrag": "Ett hörn i orangeriet i en enda färg."
+     }
+    ]
    }
   ]
  },

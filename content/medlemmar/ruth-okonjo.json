@@ -284,6 +284,46 @@
       "bidrag": "En provstomme i trä och återbrukad sten."
      }
     ]
+   },
+   {
+    "namn": "Roma Agrawal",
+    "land": "Storbritannien/Indien",
+    "svensk": false,
+    "domaner": [
+     "konstruktion",
+     "folkbildning"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Built",
+      "insikt": "Den som förklarar en bro får fler att vilja bygga.",
+      "typ": "sajt",
+      "bidrag": "En sida som visar krafterna i orangeriets stomme."
+     }
+    ]
+   },
+   {
+    "namn": "Hanif Kara",
+    "land": "Storbritannien",
+    "svensk": false,
+    "domaner": [
+     "konstruktion",
+     "design"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Arbetet på AKT II",
+      "insikt": "Ingenjören gör mest nytta när hen är med från första skissen.",
+      "typ": "kompetens",
+      "bidrag": "Konstruktören med på första skissmötet för varje hus."
+     }
+    ]
    }
   ]
  },

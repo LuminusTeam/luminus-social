@@ -279,6 +279,46 @@
       "bidrag": "En tecknad följetong från Vreta med ett avsnitt i veckan."
      }
     ]
+   },
+   {
+    "namn": "Liv Strömquist",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "serier",
+     "samhälle"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Kunskapens frukt",
+      "insikt": "En serie kan förklara ett svårt ämne med humor.",
+      "typ": "sajt",
+      "bidrag": "En serie i tre rutor som förklarar ett beslut på Vreta."
+     }
+    ]
+   },
+   {
+    "namn": "Taiyō Matsumoto",
+    "land": "Japan",
+    "svensk": false,
+    "domaner": [
+     "manga",
+     "stad"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Tekkonkinkreet",
+      "insikt": "Staden kan vara en huvudperson i berättelsen.",
+      "typ": "sajt",
+      "bidrag": "En serie där Vreta själv får berätta."
+     }
+    ]
    }
   ]
  },

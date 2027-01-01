@@ -288,6 +288,46 @@
       "bidrag": "En verktygskista i ek med bara det som verkligen används."
      }
     ]
+   },
+   {
+    "namn": "Peter Follansbee",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "handverktyg",
+     "snidad ek"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Joiner’s Work",
+      "insikt": "Kluven ek berättar själv var man ska hugga.",
+      "typ": "verkstad",
+      "bidrag": "En kista i kluven ek med enkel snidning."
+     }
+    ]
+   },
+   {
+    "namn": "Megan Fitzpatrick",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "möbelsnickeri",
+     "undervisning"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Dutch Tool Chests",
+      "insikt": "Ett första projekt ska vara något man använder varje dag.",
+      "typ": "kompetens",
+      "bidrag": "En kurs där var och en bygger sin egen verktygslåda."
+     }
+    ]
    }
   ]
  },

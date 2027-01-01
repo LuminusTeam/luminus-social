@@ -283,6 +283,46 @@
       "bidrag": "En materialbank som visar vad som finns i förråden."
      }
     ]
+   },
+   {
+    "namn": "Erik Stenberg",
+    "land": "Sverige",
+    "svensk": true,
+    "domaner": [
+     "återbruk",
+     "betong"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Forskningen om återbruk av betongelement vid KTH",
+      "insikt": "Ett gammalt hus är ett lager av färdiga delar.",
+      "typ": "vreta",
+      "bidrag": "En inventering av bjälkar och stål i förråden."
+     }
+    ]
+   },
+   {
+    "namn": "Jan Jongert",
+    "land": "Nederländerna",
+    "svensk": false,
+    "domaner": [
+     "återbruk",
+     "materialflöden"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Arbetet på Superuse Studios",
+      "insikt": "Rita med det som finns i närheten.",
+      "typ": "vreta",
+      "bidrag": "En skördekarta över material inom tre mil."
+     }
+    ]
    }
   ]
  },

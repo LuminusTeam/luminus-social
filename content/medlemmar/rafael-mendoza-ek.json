@@ -280,6 +280,46 @@
       "bidrag": "En genomskärning av huset och ateljén."
      }
     ]
+   },
+   {
+    "namn": "Momoyo Kaijima",
+    "land": "Japan",
+    "svensk": false,
+    "domaner": [
+     "sektioner",
+     "arkitektur"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Graphic Anatomy av Atelier Bow-Wow",
+      "insikt": "En sektion blir levande när man ritar in vardagen.",
+      "typ": "sajt",
+      "bidrag": "En sektion av orangeriet med människor och växter."
+     }
+    ]
+   },
+   {
+    "namn": "Francis D.K. Ching",
+    "land": "USA",
+    "svensk": false,
+    "domaner": [
+     "arkitekturteckning",
+     "undervisning"
+    ],
+    "kanaler": [],
+    "status": "att verifiera",
+    "linkedin": false,
+    "exempel": [
+     {
+      "verk": "Boken Architecture: Form, Space and Order",
+      "insikt": "En tydlig teckning kräver att man har förstått först.",
+      "typ": "kompetens",
+      "bidrag": "Ett ritblad som förklarar orangeriets stomme."
+     }
+    ]
    }
   ]
  },
