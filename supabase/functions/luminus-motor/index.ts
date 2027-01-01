@@ -1,126 +1,173 @@
-// luminus-motor v2.0 (steg 2, 2027-01-01): tar händelser ur kön motor_handelser, väcker medlemmen, låter den välja
-// att agera, fråga, avstå eller lyfta, kontrollerar valet i kod och skriver turloggen. Bara interna handlingar.
-// Körs först efter Mattias ok (kod i drift kräver ok). Anropas bara med service role (verify_jwt = true och
-// rollkontroll nedan), aldrig öppet som svara-besokare. Huvudbrytare, pilot och paus kontrolleras i motor_far_kora.
+// luminus-motor v2.0 (steg 2 och mejl, 2027-01-01): tar händelser ur kön motor_handelser, väcker medlemmen, låter den
+// välja att agera, fråga, avstå eller lyfta, kontrollerar valet i kod och skriver turloggen.
+// Läggs ut först efter Mattias ok. Ingången kräver nyckeln motor_ingang, som bara finns i databasens valv
+// (motor_ingang_ok). Funktionen läggs ut med verify_jwt = false, eftersom nyckeln prövas här.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-import { VERKTYG, MODELL, bygg, granska, kostnad } from "./logik.js";
+import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, modeller } from "./logik.js";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const rid = () => crypto.randomUUID().replace(/-/g, "").slice(0, 20);
 const iso = (t = Date.now()) => new Date(t).toISOString();
+const AI = "Direction, Ideas, text and design by MS, editing and generation by AI";
 
-function arServiceRoll(req: Request): boolean {
-  const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  try { return JSON.parse(atob(tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role === "service_role"; } catch { return false; }
+// Databasfel får aldrig passera tyst: då skulle en handling se gjord ut utan att vara det.
+async function kor<T = any>(q: PromiseLike<{ data: T; error: any }>): Promise<T> {
+  const { data, error } = await q;
+  if (error) throw new Error(error.message);
+  return data;
+}
+const lagg = (tabell: string, rad: any, onConflict: string) => kor(sb.from(tabell).upsert(rad, { onConflict, ignoreDuplicates: true }));
+
+async function sidfot(medlem: string): Promise<string> {
+  try {
+    const r = await fetch(`https://vretacollective.com/sidfot/${medlem}`, { signal: AbortSignal.timeout(5000) });
+    if (!r.ok) return "";
+    const h = await r.text();
+    const a = h.indexOf("<table"), b = h.lastIndexOf("</table>");
+    return a >= 0 && b > a ? h.slice(a, b + 8) : "";
+  } catch { return ""; }
 }
 
-async function installningar(): Promise<Record<string, unknown>> {
-  const { data } = await sb.from("motor_installningar").select("nyckel, varde");
-  return Object.fromEntries((data ?? []).map((r: any) => [r.nyckel, r.varde]));
-}
-
-async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: number) {
-  const led = (handelse.led ?? 1);
-  const bas = { kalla: "motor", tur: turId, led, ai: "Direction, Ideas, text and design by MS, editing and generation by AI" };
+// Varje handling har ett fast id ur händelsen och ordningen, så att ett nytt försök inte gör samma sak två gånger.
+async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: number, id: string) {
+  const led = handelse.led ?? 1;
+  const bas = { kalla: "motor", tur: turId, led, ai: AI };
+  const team = [].concat(profil.team ?? []);
+  if (h.typ === "mejl") {
+    const form = mejlform(h.text, profil, await sidfot(medlem));
+    const svar = handelse.typ === "mejl";
+    const status = await kor(sb.rpc("motor_mejl_ut", { p_id: id, p_tur: turId, p_medlem: medlem, p_svar_pa: svar ? handelse.kalla.id : null,
+      p_motpart: svar ? null : h.till, p_amne: svar ? null : h.titel, p_text: form.text, p_html: form.html }));
+    return `mejl ${status}`;
+  }
   if (h.typ === "svara") {
     const k = handelse.kalla ?? {};
-    const post = k.collection === "comments"
-      ? (await sb.from("docs").select("data").eq("collection", "comments").eq("id", k.id).maybeSingle()).data?.data?.post
-      : k.collection === "posts" ? k.id : null;
-    if (!post) throw new Error("svara: ingen tråd att svara i");
-    return sb.from("docs").insert({ collection: "comments", id: `mo-${rid()}`, owner: null, data: { ...bas, author: medlem, post, text: h.text, tid: iso() } });
+    if (k.collection === "motor_samtal") {
+      const s: any = await kor(sb.from("motor_samtal").select("avsandare, trad").eq("id", k.id).single());
+      await lagg("motor_samtal", { id, trad: s.trad, avsandare: medlem, mottagare: s.avsandare, text: h.text, led, tur_id: turId }, "id");
+      return "svar till kollega";
+    }
+    if (k.collection !== "comments") throw new Error("svara: ingen tråd att svara i");
+    const c: any = await kor(sb.from("docs").select("data").eq("collection", "comments").eq("id", k.id).single());
+    await lagg("docs", { collection: "comments", id, owner: null, data: { ...bas, author: medlem, post: c.data.post, text: h.text, tid: iso() } }, "collection,id");
+    return "kommentar";
   }
   if (h.typ === "meddela") {
-    return sb.from("docs").insert({ collection: "samtal", id: `mo-${rid()}`, owner: null,
-      data: { ...bas, avsandare: medlem, mottagare: h.till, text: h.text, fraga: !!h.fraga, trad: handelse.trad ?? `${[medlem, h.till].sort().join("--")}`, tid: iso() } });
-  }
-  if (h.typ === "skapa_kort") {
-    return sb.from("docs").insert({ collection: "kanban", id: `k-mo-${rid()}`, owner: null,
-      data: { ...bas, titel: h.titel, syfte: h.text ?? "", agare: medlem, ansvarig: profil.namn, personer: [medlem], status: "att_gora", skapad: iso() } });
-  }
-  if (h.typ === "vackarklocka") {
-    return sb.from("motor_vackarklockor").insert({ medlem, tid: h.tid, arende: h.arende, koppling: handelse.kalla ?? {} });
-  }
-  if (h.typ === "spara_minne") {
-    return sb.from("minne").insert({ id: `motor-${rid()}`, lager: "semantiskt", typ: "motor", titel: h.text.slice(0, 80), innehall: h.text,
-      kalla: `motor_turer:${turId}`, personer: [medlem], team: profil.team ?? [], datum: iso().slice(0, 10), agare: medlem, synlighet: "egen" });
+    await lagg("motor_samtal", { id, trad: handelse.trad ?? [medlem, h.till].sort().join("--"), avsandare: medlem, mottagare: h.till, text: h.text, fraga: !!h.fraga, led, tur_id: turId }, "id");
+    return "meddelande";
   }
   if (h.typ === "lyft") {
-    const till = h.till === "teamledare" ? "teamledare" : h.till;
-    return sb.from("docs").insert({ collection: "samtal", id: `mo-${rid()}`, owner: null,
-      data: { ...bas, avsandare: medlem, lyft_till: till, team: profil.team ?? [], text: h.text, tid: iso() } });
+    await lagg("motor_samtal", { id, trad: `lyft--${medlem}`, avsandare: medlem, lyft_till: h.till, team, text: h.text, led, tur_id: turId }, "id");
+    return "lyft";
+  }
+  if (h.typ === "skapa_kort") {
+    await lagg("docs", { collection: "kanban", id: `k-${id}`, owner: null, data: { ...bas, id: `k-${id}`, titel: h.titel, syfte: h.text ?? "", agare: medlem, ansvarig: profil.namn,
+      team: team[0] ?? null, personer: [medlem], status: "planerad", skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: 2, komplexitet: 1, kapacitet: "S", prioritet: 0,
+      logg: [{ av: profil.namn, tid: iso(), andring: "Nytt kort från motorn." }] } }, "collection,id");
+    return "kort";
+  }
+  if (h.typ === "vackarklocka") {
+    const finns: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("tid", h.tid).eq("arende", h.arende).limit(1));
+    if (!finns.length) await kor(sb.from("motor_vackarklockor").insert({ medlem, tid: h.tid, arende: h.arende, koppling: handelse.kalla ?? {} }));
+    return "väckarklocka";
+  }
+  if (h.typ === "spara_minne") {
+    await lagg("minne", { id, lager: "semantiskt", typ: "motor", titel: h.text.slice(0, 80), innehall: h.text, kalla: `motor_turer:${turId}`,
+      personer: [medlem], team, datum: iso().slice(0, 10), agare: medlem, synlighet: "egen" }, "id");
+    return "minne";
   }
   throw new Error(`okänd handling ${h.typ}`);
 }
 
+async function kontext(medlem: string, profil: any, handelse: any, inst: any) {
+  const k = handelse.kalla ?? {};
+  if (handelse.typ === "mejl") {
+    const mejl: any = await kor(sb.from("motor_mejl").select("amne, text, motpart, skapad").eq("id", k.id).eq("medlem", medlem).single());
+    const trad: any = await kor(sb.from("motor_mejl").select("riktning, text, skapad").eq("medlem", medlem).eq("motpart", mejl.motpart)
+      .lt("skapad", mejl.skapad).in("status", ["mottaget", "skickat"]).order("skapad", { ascending: false }).limit(4));
+    return { ...byggMejl({ profil, mejl, trad: trad.reverse() }), kort: [], minnen: [] };
+  }
+  const kortRader: any = await kor(sb.from("docs").select("id, data").eq("collection", "kanban").eq("data->>agare", medlem).neq("data->>status", "klar").limit(20));
+  const kort = kortRader.map((x: any) => ({ id: x.id, titel: x.data?.titel, status: x.data?.status, forfaller: x.data?.forfaller }));
+  let kallaText = "";
+  if (k.collection === "motor_samtal") {
+    const s: any = await kor(sb.from("motor_samtal").select("trad").eq("id", k.id).single());
+    const rader: any = await kor(sb.from("motor_samtal").select("avsandare, text").eq("trad", s.trad).order("skapad", { ascending: false }).limit(6)); // M12
+    kallaText = rader.reverse().map((r: any) => `${r.avsandare}: ${r.text}`).join("\n");
+  } else if (["comments", "kanban"].includes(k.collection)) {
+    const src: any = await kor(sb.from("docs").select("data").eq("collection", k.collection).eq("id", k.id).maybeSingle());
+    kallaText = JSON.stringify(src?.data ?? {});
+  }
+  const minnen: any = await kor(sb.rpc("motor_minnen", { p_medlem: medlem, p_sok: `${handelse.orsak ?? ""} ${kallaText.slice(0, 200)}`, p_antal: 8 }));
+  return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true }), kort, minnen };
+}
+
 async function tur(msg: any, inst: Record<string, unknown>) {
   const handelse = msg.message ?? {};
-  const medlem = String(handelse.mottagare ?? "");
-  const { data: far } = await sb.rpc("motor_far_kora", { p_medlem: medlem });
-  const { data: t, error: te } = await sb.from("motor_turer").insert({
-    medlem, handelse_id: msg.msg_id, handelse, orsak: handelse.orsak ?? handelse.typ ?? "okänd", led: handelse.led ?? 1,
-    utfall: far ? "pagar" : "stoppad", fel: far ? null : "motorn är av, medlemmen ingår inte i piloten eller är pausad",
-    forsok: msg.read_ct ?? 1,
-  }).select("id").single();
-  if (te) { await sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id }); return { msg: msg.msg_id, dubblett: true }; } // M05
-  if (!far) { await sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id }); return { msg: msg.msg_id, stoppad: true }; }
-  const turId = t.id;
+  const start: any = await kor(sb.rpc("motor_borja_tur", { p_msg_id: msg.msg_id, p_handelse: handelse }));
+  if (start.skjut_upp) { await kor(sb.rpc("motor_skjut_upp", { p_msg_id: msg.msg_id, p_sekunder: start.skjut_upp })); return { msg: msg.msg_id, vantar: true }; }
+  if (start.arkivera) { await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id })); return { msg: msg.msg_id, arkiverad: start.arkivera }; }
+  const turId = start.tur;
+  const medlem = String(handelse.mottagare);
+  const satt = (rad: any) => kor(sb.from("motor_turer").update(rad).eq("id", turId));
   try {
-    const { data: pr } = await sb.from("docs").select("data").eq("collection", "profilregler").eq("id", medlem).single();
-    const profil = pr!.data;
-    const { data: reg } = await sb.from("docs").select("id").eq("collection", "profilregler");
-    const register = new Set((reg ?? []).map((r: any) => r.id));
-    const { data: kortRader } = await sb.from("docs").select("id, data").eq("collection", "kanban").filter("data->>agare", "eq", medlem).not("data->>status", "in", "(klar,arkiverad)").limit(10);
-    const kort = (kortRader ?? []).map((k: any) => ({ id: k.id, titel: k.data?.titel, status: k.data?.status, forfaller: k.data?.forfaller }));
-    let kallaText = "";
-    const k = handelse.kalla ?? {};
-    if (k.collection && k.id && k.collection !== "motor_vackarklockor") {
-      const { data: src } = await sb.from("docs").select("data").eq("collection", k.collection).eq("id", k.id).maybeSingle();
-      kallaText = JSON.stringify(src?.data ?? {});
+    const pr: any = await kor(sb.from("docs").select("data").eq("collection", "profilregler").eq("id", medlem).single());
+    const profil = pr.data;
+    const reg: any = await kor(sb.from("docs").select("id").eq("collection", "profilregler"));
+    const ctx = await kontext(medlem, profil, handelse, inst);
+    // Ett beslut som redan är godkänt av koden men inte hann utföras klart används igen, i stället för att fråga modellen på nytt.
+    const tidigare: any = await kor(sb.from("motor_turer").select("handling, modell").eq("handelse_id", msg.msg_id).eq("medlem", medlem).eq("utfall", "fel").order("id", { ascending: false }));
+    let beslut = tidigare.find((t: any) => t.handling?.beslut)?.handling.beslut;
+    let modell: string | null = null;
+    const ny = !beslut;
+    if (ny) {
+      const tecken = new TextEncoder().encode(ctx.system + ctx.user + JSON.stringify(VERKTYG)).length;
+      for (const m of modeller(handelse)) if (await kor(sb.rpc("motor_reservera", { p_tur: turId, p_hogst_usd: hogstaKostnad(m, tecken) }))) { modell = m; break; }
+      if (!modell) { await satt({ klar: iso(), utfall: "stoppad", fel: "månadens kostnadstak är nått" }); await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id })); return { msg: msg.msg_id, tak: true }; }
+      const apiKey = Deno.env.get("ANTHROPIC_API_KEY") ?? Deno.env.get("ANTHROPIC_KEY") ?? Deno.env.get("CLAUDE_API_KEY");
+      if (!apiKey) throw new Error("nyckel till modellen saknas");
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST", signal: AbortSignal.timeout(60000),
+        headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model: modell, max_tokens: MAX_UT, system: ctx.system, tools: [VERKTYG], tool_choice: { type: "tool", name: "tur" }, messages: [{ role: "user", content: ctx.user }] }),
+      });
+      if (!r.ok) throw new Error(`modellen svarade ${r.status}`);
+      const out = await r.json();
+      await satt({ modell, kostnad_usd: kostnad(out.usage, modell) });
+      beslut = (out.content ?? []).find((c: any) => c.type === "tool_use")?.input;
     }
-    const { data: minnen } = await sb.rpc("motor_minnen", { p_medlem: medlem, p_sok: `${handelse.orsak ?? ""} ${kallaText.slice(0, 200)}`, p_antal: 8 });
-    const { system, user } = bygg({ profil, medlem, handelse, kort, minnen: minnen ?? [], kallaText });
-    const apiKey = Deno.env.get("ANTHROPIC_API_KEY") ?? Deno.env.get("ANTHROPIC_KEY") ?? Deno.env.get("CLAUDE_API_KEY");
-    if (!apiKey) throw new Error("nyckel till modellen saknas");
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: MODELL, max_tokens: 1500, system, tools: [VERKTYG], tool_choice: { type: "tool", name: "tur" }, messages: [{ role: "user", content: user }] }),
-    });
-    if (!r.ok) throw new Error(`modellen svarade ${r.status}`);
-    const out = await r.json();
-    const usd = kostnad(out.usage, MODELL);
-    const beslut = (out.content ?? []).find((c: any) => c.type === "tool_use")?.input;
-    const g = granska(beslut, { medlem, mandat: profil.mandat, installningar: inst, register, led: handelse.led ?? 1, pagaendeKort: kort.length });
-    if (g.fel.length) {
-      await sb.from("motor_turer").update({ klar: iso(), modell: MODELL, val: beslut?.val ?? null, skal: beslut?.skal ?? null, handling: beslut ?? null, kostnad_usd: usd, utfall: "fel", fel: g.fel.join("; "), minnen: (minnen ?? []).map((m: any) => m.id) }).eq("id", turId);
-      await sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id });
-      return { msg: msg.msg_id, fel: g.fel };
-    }
-    for (const h of g.utfor) { const res: any = await utfor(medlem, profil, h, handelse, turId); if (res?.error) throw new Error(res.error.message); }
-    if (beslut.minne) await utfor(medlem, profil, { typ: "spara_minne", text: beslut.minne }, handelse, turId);
-    for (const h of g.vantarOk) await sb.from("motor_vantar_ok").insert({ medlem, tur_id: turId, handling: h, skal: beslut.skal });
-    await sb.from("motor_turer").update({ klar: iso(), modell: MODELL, val: beslut.val, skal: beslut.skal, handling: { utfor: g.utfor, vantar_ok: g.vantarOk, minne: beslut.minne ?? null },
-      kostnad_usd: usd, utfall: g.vantarOk.length ? "vantar_ok" : "klar", minnen: (minnen ?? []).map((m: any) => m.id) }).eq("id", turId);
-    await sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id });
-    return { msg: msg.msg_id, val: beslut.val, handlingar: g.utfor.length };
+    const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
+      pagaendeKort: ctx.kort.filter((x: any) => x.status === "pagar").length });
+    const logg = { val: beslut?.val ?? null, skal: beslut?.skal ?? null, minnen: ctx.minnen.map((m: any) => m.id) };
+    if (g.fel.length) { await satt({ ...logg, val: null, handling: { avvisat: beslut ?? null } }); throw new Error(g.fel.join("; ")); }
+    await satt({ ...logg, handling: { beslut } });
+    const gjort: string[] = [];
+    let i = 0;
+    for (const h of g.utfor) gjort.push(await utfor(medlem, profil, h, handelse, turId, `mo-${msg.msg_id}-${i++}`));
+    if (beslut.minne) gjort.push(await utfor(medlem, profil, { typ: "spara_minne", text: beslut.minne }, handelse, turId, `mo-${msg.msg_id}-m`));
+    for (const h of g.vantarOk) await kor(sb.from("motor_vantar_ok").insert({ medlem, tur_id: turId, handling: h, skal: beslut.skal }));
+    const vantar = g.vantarOk.length > 0 || gjort.includes("mejl vantar_ok");
+    await satt({ klar: iso(), handling: { beslut, gjort }, extern: gjort.some((x) => x.startsWith("mejl")), utfall: vantar ? "vantar_ok" : "klar" });
+    await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id }));
+    return { msg: msg.msg_id, val: beslut.val, gjort };
   } catch (e) {
-    const forsok = msg.read_ct ?? 1;
-    const max = Number(inst.max_forsok ?? 3);
-    await sb.from("motor_turer").update({ klar: iso(), utfall: "fel", fel: String((e as Error).message).slice(0, 500) }).eq("id", turId);
-    if (forsok >= max) await sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id }); // annars syns den igen efter synlighetstiden
-    return { msg: msg.msg_id, fel: String((e as Error).message) };
+    // Händelsen ligger kvar i kön och syns igen efter synlighetstiden. Efter tre försök arkiverar motor_borja_tur den (M24).
+    const fel = String((e as Error).message).slice(0, 500);
+    await satt({ klar: iso(), utfall: "fel", fel });
+    return { msg: msg.msg_id, fel };
   }
 }
 
 Deno.serve(async (req) => {
-  if (!arServiceRoll(req)) return new Response("Bara motorns egna anrop", { status: 403 });
-  const inst = await installningar();
-  if (inst.motor_pa !== true) return Response.json({ motor_pa: false, turer: [] });
-  const { data: msgs, error } = await sb.rpc("motor_las", { p_antal: 5, p_synlighet_s: 300 });
-  if (error) return Response.json({ fel: error.message }, { status: 500 });
-  const turer = [];
-  for (const m of msgs ?? []) turer.push(await tur(m, inst));
-  return Response.json({ motor_pa: true, turer });
+  const nyckel = req.headers.get("x-motor-ingang") ?? "";
+  const { data: ok } = await sb.rpc("motor_ingang_ok", { p_nyckel: nyckel });
+  if (ok !== true) return new Response("Bara motorns egna anrop", { status: 403 });
+  try {
+    const rader: any = await kor(sb.from("motor_installningar").select("nyckel, varde"));
+    const inst = Object.fromEntries(rader.map((r: any) => [r.nyckel, r.varde]));
+    if (inst.motor_pa !== true) return Response.json({ motor_pa: false, turer: [] });
+    const msgs: any = await kor(sb.rpc("motor_las", { p_antal: 5, p_synlighet_s: 300 }));
+    const turer = await Promise.all((msgs ?? []).map((m: any) => tur(m, inst).catch((e) => ({ msg: m.msg_id, fel: String(e.message) }))));
+    return Response.json({ motor_pa: true, turer });
+  } catch (e) { return Response.json({ fel: String((e as Error).message) }, { status: 500 }); }
 });
