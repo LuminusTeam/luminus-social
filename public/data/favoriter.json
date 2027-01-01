@@ -1090,7 +1090,7 @@
   "hugo-lindvall": {
    "smultron": [
     "Fjällnora",
-    "Gamla Uppsala högar",
+    "Gamla Uppsala",
     "Upplandsmuseet"
    ],
    "evenemang": [
@@ -1118,9 +1118,9 @@
     "Österbybruk"
    ],
    "evenemang": [
-    "womad",
     "stockholm-design-week",
-    "salone"
+    "salone",
+    "osterlen-konstrunda"
    ]
   },
   "sanna-rautio": {
@@ -1138,13 +1138,13 @@
   "aurora-velez": {
    "smultron": [
     "Årike Fyris",
-    "Kungsängen",
+    "Uppsala kungsäng",
     "Hågadalen"
    ],
    "evenemang": [
-    "womad",
     "osterlen-konstrunda",
-    "stockholm-design-week"
+    "stockholm-design-week",
+    "olands-skordefest"
    ]
   },
   "jens-holmgaard": {
@@ -1154,21 +1154,21 @@
     "Norra Lunsen"
    ],
    "evenemang": [
-    "tonder",
+    "kelburn",
     "olands-skordefest",
     "osterlen-konstrunda"
    ]
   },
   "ruth-okonjo": {
    "smultron": [
-    "Uppsala domkyrka",
+    "Linnéträdgården",
     "Stadsträdgården",
     "Sala silvergruva"
    ],
    "evenemang": [
-    "womad",
-    "way-out-west",
-    "musikhjalpen"
+    "musikhjalpen",
+    "ystad-jazz",
+    "way-out-west"
    ]
   },
   "mikael-strand-vu": {
@@ -1204,7 +1204,7 @@
    "evenemang": [
     "salone",
     "stockholm-design-week",
-    "womad"
+    "ystad-jazz"
    ]
   },
   "gustav-odman": {
@@ -1226,9 +1226,9 @@
     "Fjällnora"
    ],
    "evenemang": [
-    "riddu-riddu",
-    "jokkmokks-marknad",
-    "urkult"
+    "urkult",
+    "falun-folk",
+    "olands-skordefest"
    ]
   },
   "elias-brandt-nyqvist": {
@@ -1259,17 +1259,17 @@
    "smultron": [
     "Botaniska trädgården",
     "Linnéträdgården",
-    "Vaksala torg"
+    "Linnés Hammarby"
    ],
    "evenemang": [
-    "womad",
     "olands-skordefest",
-    "way-out-west"
+    "way-out-west",
+    "kelburn"
    ]
   },
   "per-olof-danielsson": {
    "smultron": [
-    "Kungsängen",
+    "Uppsala kungsäng",
     "Hjälstaviken",
     "Linnés Hammarby"
    ],
@@ -1305,7 +1305,7 @@
   },
   "hedda-jonsson": {
    "smultron": [
-    "Gamla Uppsala högar",
+    "Gamla Uppsala",
     "Hågadalen",
     "Upplandsmuseet"
    ],
@@ -1317,14 +1317,14 @@
   },
   "rosa-mbeki-larsson": {
    "smultron": [
-    "Vaksala torg",
-    "Uppsala domkyrka",
+    "Upplandsmuseet",
+    "Bror Hjorths hus",
     "Stadsträdgården"
    ],
    "evenemang": [
-    "womad",
     "osterlen-konstrunda",
-    "stockholm-pride"
+    "musikhjalpen",
+    "stockholm-design-week"
    ]
   },
   "signe-arvidsson": {
@@ -1336,7 +1336,7 @@
    "evenemang": [
     "osterlen-konstrunda",
     "jokkmokks-marknad",
-    "riddu-riddu"
+    "urkult"
    ]
   },
   "mateo-rinaldi": {
@@ -1358,21 +1358,21 @@
     "Lövstabruk"
    ],
    "evenemang": [
-    "womad",
+    "bokmassan",
     "osterlen-konstrunda",
-    "bokmassan"
+    "stockholm-design-week"
    ]
   },
   "tove-lindqvist": {
    "smultron": [
     "Fjällnora",
     "Sunnerstaåsen",
-    "Färnebofjärden"
+    "Färnebofjärden nationalpark"
    ],
    "evenemang": [
     "jokkmokks-marknad",
-    "riddu-riddu",
-    "way-out-west"
+    "way-out-west",
+    "osterlen-konstrunda"
    ]
   },
   "dex-okafor-lund": {
@@ -1403,12 +1403,12 @@
    "smultron": [
     "Årike Fyris",
     "Stadsskogen",
-    "Uppsala domkyrka"
+    "Hammarskog"
    ],
    "evenemang": [
-    "womad",
     "bokmassan",
-    "musikhjalpen"
+    "musikhjalpen",
+    "ars-electronica"
    ]
   },
   "jakob-fernandez": {
@@ -1439,7 +1439,7 @@
    "smultron": [
     "Österbybruk",
     "Forsmarks bruk",
-    "Biotopia"
+    "Biotopia i Uppsala"
    ],
    "evenemang": [
     "glastonbury",
@@ -1449,7 +1449,7 @@
   },
   "wilhelmina-sjostedt": {
    "smultron": [
-    "Biotopia",
+    "Biotopia i Uppsala",
     "Linnéträdgården",
     "Hjälstaviken"
    ],
@@ -1499,18 +1499,18 @@
    "smultron": [
     "Ekoln",
     "Fjällnora",
-    "Färnebofjärden"
+    "Färnebofjärden nationalpark"
    ],
    "evenemang": [
     "falun-folk",
-    "jokkmokks-marknad",
-    "bokmassan"
+    "bokmassan",
+    "kaustinen"
    ]
   },
   "samira-haddad": {
    "smultron": [
-    "Carolina Rediviva",
-    "Stadsträdgården",
+    "Gustavianum",
+    "Engelska parken i Uppsala",
     "Årike Fyris"
    ],
    "evenemang": [
