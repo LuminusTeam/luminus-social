@@ -1,5 +1,5 @@
--- Barken: inte läst
--- Körd: nej
+-- Barken: Fristående AI-granskare, 2027-01-01
+-- Körd: 2027-01-01
 -- 011 Motorn, piloten: det som saknades av kraven M02, M07, M12 och M28, och lyft som når fram.
 -- Mattias 2027-01-01: "Fortsätt med nästa steg av AI-motorn". Körs efter hans ok (kod i drift kräver ok).
 --   1. Modellfördelningen som data och motor_modeller: modellen som ligger längst efter sin andel väljs, billigare som reserv (M28, M22).

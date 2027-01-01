@@ -85,6 +85,12 @@ function kontroll(s) {
   ok('offentligaKort', /kan läsas av alla/.test(m.bygg({ profil, medlem: 'x', handelse: { typ: 'kort' } }).system));
   const ix = fs.readFileSync(path.join(rot, 'supabase/functions/luminus-motor/index.ts'), 'utf8');
   ok('mejllyftEgenTrad', /"mejl" \? "mejl" : h\.till/.test(ix) && /avsandare\.eq\.\$\{medlem\},mottagare\.eq/.test(ix));
+  const pm = a({ typ: 'svara', text: 'Jag stämmer av det och återkommer.' }, { nu: Date.parse('2027-01-01T21:35:00Z') }).utfor;
+  ok('loftePaminnelse', pm.length === 2 && pm[1].typ === 'vackarklocka' && pm[1].lofte && pm[1].tid === '2027-01-02T07:00:00.000Z' && /stämmer av/.test(pm[1].arende));
+  ok('lofteInteDubbelt', g({ val: 'agera', handlingar: [{ typ: 'svara', text: 'Jag återkommer.' }, { typ: 'vackarklocka', tid: new Date(Date.now() + 9e6).toISOString(), arende: 'x' }] }).utfor.length === 2
+    && a({ typ: 'svara', text: 'Jag återkommer.' }, { typ: 'vackarklocka' }).utfor.length === 1 && a({ typ: 'svara', text: 'Det blir liggande format.' }).utfor.length === 1);
+  ok('lofteIMejl', g({ val: 'agera', handlingar: [{ typ: 'mejl', text: 'Jag hör av mig.' }] }, mejl).utfor.map((x) => x.typ + (x.till || '')).join() === 'mejl,lyftmattias');
+  ok('lofteTid', m.lofteTid(Date.parse('2027-01-02T09:00:00Z')) === '2027-01-02T12:00:00.000Z' && m.lofteTid(Date.parse('2027-01-02T02:00:00Z')) === '2027-01-02T07:00:00.000Z');
   ok('pilotSql', kontroll(pilot).filter((x) => !/mejlen är inte av/.test(x)).length === 0);
   ok('hogstaKostnad', m.hogstaKostnad('claude-sonnet-5-6', 10000) >= m.kostnad({ input_tokens: 0, cache_creation_input_tokens: 10000, output_tokens: 1500 }, 'claude-sonnet-5-6'));
   const allt = Object.values(ut).every(Boolean);

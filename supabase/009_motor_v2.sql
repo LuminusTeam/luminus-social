@@ -1,5 +1,5 @@
--- Barken: inte läst
--- Körd: nej
+-- Barken: Fristående AI-granskare, 2027-01-01
+-- Körd: 2027-01-01
 -- 009 Motorn för Vretas medlemmar v2.0, steg 2 och 3 (kravspec v3 och gapanalysen 2027-01-01) och mejl för alla 112.
 -- Mattias 2027-01-01: "Ja, bygg motorn", "Fortsätt med ai-motorn" och "Öppna upp så att alla kan mejla och ta emot mejl".
 -- Körs först efter hans ok (kod i drift kräver ok). Inget startar av sig självt: huvudbrytaren motor_pa och

@@ -77,9 +77,11 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
     return "kort";
   }
   if (h.typ === "vackarklocka") {
-    const finns: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("tid", h.tid).eq("arende", h.arende).limit(1));
+    // Ett löftes tid räknas om vid ett nytt försök, så där räcker ärendet för att hitta dubbletten.
+    const samma = sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("arende", h.arende);
+    const finns: any = await kor((h.lofte ? samma.eq("status", "vantar") : samma.eq("tid", h.tid)).limit(1));
     const vantar: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").limit(3));
-    if (!finns.length && vantar.length >= 3) return "väckarklocka hoppad: tre väntar redan";
+    if (!finns.length && vantar.length >= 3 && !h.lofte) return "väckarklocka hoppad: tre väntar redan";
     if (!finns.length) await kor(sb.from("motor_vackarklockor").insert({ medlem, tid: h.tid, arende: h.arende, koppling: handelse.kalla ?? {} }));
     return "väckarklocka";
   }
@@ -118,10 +120,12 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
 }
 
 async function tur(msg: any, inst: Record<string, unknown>) {
-  const handelse = msg.message ?? {};
+  const handelse = { ...(msg.message ?? {}) };
   const start: any = await kor(sb.rpc("motor_borja_tur", { p_msg_id: msg.msg_id, p_handelse: handelse }));
   if (start.skjut_upp) { await kor(sb.rpc("motor_skjut_upp", { p_msg_id: msg.msg_id, p_sekunder: start.skjut_upp })); return { msg: msg.msg_id, vantar: true }; }
   if (start.arkivera) { await kor(sb.rpc("motor_arkivera", { p_msg_id: msg.msg_id })); return { msg: msg.msg_id, arkiverad: start.arkivera }; }
+  // En påminnelse om ett samtal väcker medlemmen i samma tråd, så att svaret når den som frågade.
+  if (handelse.kalla?.collection === "motor_vackarklockor" && handelse.koppling?.collection === "motor_samtal") handelse.kalla = handelse.koppling;
   const turId = start.tur;
   const medlem = String(handelse.mottagare);
   const satt = (rad: any) => kor(sb.from("motor_turer").update(rad).eq("id", turId));
