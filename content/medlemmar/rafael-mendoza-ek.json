@@ -261,20 +261,21 @@
   "kalla": "Mattias 2027-01-01: \"Identifiera förebild för samtliga\"",
   "inspirationer": [
    {
-    "namn": "Stephen Biesty",
-    "land": "Storbritannien",
+    "namn": "David Macaulay",
+    "land": "USA",
     "svensk": false,
     "domaner": [
      "sektioner",
-     "teknisk illustration"
+     "teknisk illustration",
+     "byggnader"
     ],
     "kanaler": [],
     "status": "att verifiera",
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Incredible Cross-Sections",
-      "insikt": "En genomskärning låter barn och ingenjörer läsa samma bild.",
+      "verk": "Böckerna Mill och The Way Things Work",
+      "insikt": "När man ritar hur något byggs, steg för steg, förstår fler hur det fungerar.",
       "typ": "sajt",
       "bidrag": "En genomskärning av huset och ateljén."
      }

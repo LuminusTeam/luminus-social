@@ -270,15 +270,15 @@
     "svensk": true,
     "domaner": [
      "vävning",
-     "ull"
+     "textilhistoria"
     ],
     "kanaler": [],
     "status": "att verifiera",
     "linkedin": false,
     "exempel": [
      {
-      "verk": "Handvävda textilier i svensk ull",
-      "insikt": "Materialets ursprung märks i den färdiga väven.",
+      "verk": "Artikeln om handväverskan Ebba von Eckermann i tidskriften Handwoven",
+      "insikt": "Ett vävt tyg får ett längre liv när någon berättar vem som vävde det.",
       "typ": "verkstad",
       "bidrag": "En väv i ull från gårdar nära Vreta."
      }
