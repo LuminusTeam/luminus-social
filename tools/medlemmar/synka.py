@@ -6,6 +6,7 @@ Allt annat byggs härifrån:
   python3 tools/medlemmar/synka.py --kontroll   fel om sajten skiljer sig från källan
   python3 tools/medlemmar/synka.py --sql        skriv SQL som synkar profilreglerna,
                                                 kalendrarna och just nu i Supabase
+  python3 tools/medlemmar/synka.py --sql-andringar F   SQL för bara det som skiljer sig mot exporten F
   python3 tools/medlemmar/synka.py --jamfor F   jämför en export av profilreglerna (JSON {id: data})
   python3 tools/medlemmar/synka.py --komplett   lista fält som saknas per medarbetare
 
@@ -108,7 +109,7 @@ def spegel_i_teamet(o, alla):
 def profilregel(o, alla=None):
     alla = alla if alla is not None else las()
     d = {k: v for k, v in (o['regler'] or {}).items() if k not in HARLEDDA}
-    d['bakgrund'] = bakgrund(o)
+    # Bakgrunden står på sajten (Om-fliken) och läses därifrån; databasen får ingen kopia.
     d['spegel_i_teamet'] = spegel_i_teamet(o, alla)
     d.update(namn=o['namn'], roll=o['roll'], team=o['team'], karaktar=o['karaktar'], element=o['element'],
              elementfordelning=o['fordelning'])
@@ -149,6 +150,31 @@ _MALL = (
         "  (select json_agg(id) from public.docs d where d.collection = 'profilregler'\n"
         "     and d.id not in (select id from kalla)) profilregler_utanfor_kallan;\n"
     )
+
+
+def sql_andringar(fil):
+    """SQL som bara rör det som skiljer sig mot en export av profilreglerna ({id: data}).
+    Ändrade fält skrivs, fält som inte finns i källan tas bort ur posten. Ingen rad raderas."""
+    db = json.loads(pathlib.Path(fil).read_text(encoding='utf-8'))
+    alla = las()
+    rader = []
+    for o in alla:
+        if not o['medlem']:
+            continue
+        ny, gammal = profilregel(o, alla), db.get(o['id'])
+        if gammal is None:
+            data = json.dumps(ny, ensure_ascii=False).replace("'", "''")
+            rader.append(f"insert into public.docs (collection, id, data, owner) values ('profilregler', '{o['id']}', '{data}'::jsonb, null) on conflict (collection, id) do nothing;")
+            continue
+        andrat = {k: v for k, v in ny.items() if gammal.get(k) != v}
+        bort = [k for k in gammal if k not in ny]
+        if not andrat and not bort:
+            continue
+        p = json.dumps(andrat, ensure_ascii=False).replace("'", "''")
+        b = ', '.join("'" + k.replace("'", "''") + "'" for k in bort)
+        uttr = f"(data - array[{b}]::text[])" if bort else 'data'
+        rader.append(f"update public.docs set data = {uttr} || '{p}'::jsonb where collection = 'profilregler' and id = '{o['id']}';")
+    return '\n'.join(rader) + ('\n' if rader else '-- Inget att synka\n')
 
 
 def jamfor(fil):
@@ -212,6 +238,8 @@ def main(a):
         print('Sajten stämmer med medlemsregistret')
     elif a[0] == '--sql':
         sys.stdout.write(sql())
+    elif a[0] == '--sql-andringar':
+        sys.stdout.write(sql_andringar(a[1]))
     elif a[0] == '--jamfor':
         fel = jamfor(a[1])
         print('\n'.join(fel) or 'Databasen stämmer med medlemsregistret')

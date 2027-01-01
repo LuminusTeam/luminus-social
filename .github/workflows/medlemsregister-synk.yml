@@ -37,5 +37,5 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          if [ -z "$DATABASE_URL" ]; then echo "Hemligheten SUPABASE_DB_URL saknas. Se content/medlemmar/README.md."; exit 1; fi
+          if [ -z "$DATABASE_URL" ]; then echo "::notice::Hemligheten SUPABASE_DB_URL saknas, så agenterna synkar databasen med synka.py --sql-andringar. Se content/medlemmar/README.md."; exit 0; fi
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f synk.sql
