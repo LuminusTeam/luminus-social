@@ -4,6 +4,8 @@
 --   1. motor_minnen: högst hälften av platserna går först till medlemmens egna minnen, resten till det som bäst passar sökningen (M07).
 --      Förut tävlade egna minnen på samma villkor som alla andras och försvann i mängden.
 --   2. motor_modeller: en modell som nekade räknas också, så att den inte väljs varje gång (M28).
+--   3. motor_minnen_in: hämtar medlemmarnas lärdomar, milstolpar och reflektioner till deras egna minnen, varje natt kl. 23.15 UTC.
+--      Varje rad hämtas en gång och syns bara för medlemmen själv. Rader som en inloggad besökare skrivit tas aldrig med (M19).
 -- Filen slår inte på steg 2. Det görs med en egen rad när Mattias säger till. Ingen rad raderas. AI-skapat (B-051).
 -- Direction, Ideas, text and design by MS, editing and generation by AI
 
@@ -55,4 +57,33 @@ returns text[] language sql stable security definer set search_path = public, pg
   select array_agg(a.modell order by a.steg desc) from andel a, val where a.steg <= val.steg
 $$;
 revoke all on function public.motor_modeller(text, text) from public, anon, authenticated;
+create or replace function public.motor_minnen_in()
+returns int language plpgsql security definer set search_path = public, pg_temp as $$
+declare n int;
+begin
+  insert into public.minne (id, lager, typ, titel, kalla, personer, team, datum, innehall, vikt, agare, synlighet, fts)
+  select 'docs:' || d.collection || ':' || d.id,
+    case d.collection when 'lardomar' then 'semantiskt' else 'episodiskt' end,
+    case d.collection when 'lardomar' then 'lardom' when 'milstolpar' then 'milstolpe' else 'reflektion' end,
+    left(coalesce(nullif(d.data ->> 'titel', ''), 'Reflektion ' || coalesce(d.data ->> 'datum', '')), 160), 'docs:' || d.collection,
+    array[d.data ->> 'person'], case when d.data ->> 'team' is null then '{}'::text[] else array[d.data ->> 'team'] end,
+    case when d.data ->> 'datum' ~ '^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$' then (left(d.data ->> 'datum', 7) || '-01')::date + right(d.data ->> 'datum', 2)::int - 1 end,
+    left(d.data ->> 'text', 2000), case d.collection when 'lardomar' then 0.7 when 'milstolpar' then 0.5 else 0.4 end, d.data ->> 'person', 'egen',
+    to_tsvector('swedish', coalesce(d.data ->> 'titel', '') || ' ' || left(d.data ->> 'text', 2000))
+  from public.docs d
+  where d.collection in ('lardomar', 'milstolpar', 'reflektioner') and d.owner is null and coalesce(d.data ->> 'text', '') <> ''
+    and exists (select 1 from public.docs r where r.collection = 'profilregler' and r.id = d.data ->> 'person')
+  on conflict (id) do nothing;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.motor_minnen_in() from public, anon, authenticated;
+select public.motor_minnen_in();
+create index if not exists minne_agare on public.minne (agare) where agare is not null;
+do $$ begin
+  if exists (select 1 from pg_namespace where nspname = 'cron') then
+    perform cron.schedule('luminus-motor-minnen', '15 23 * * *', 'select public.motor_minnen_in()');
+  end if;
+end $$;
+
 grant execute on function public.motor_minnen(text, text, integer), public.motor_modeller(text, text) to service_role;
