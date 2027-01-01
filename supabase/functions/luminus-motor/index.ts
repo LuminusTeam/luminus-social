@@ -4,7 +4,7 @@
 // (motor_ingang_ok). Funktionen läggs ut med verify_jwt = false, eftersom nyckeln prövas här.
 // AI-skapat (B-051). Direction, Ideas, text and design by MS, editing and generation by AI
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, kandaModeller, anropaModell, kanSvara, klockLed, sidtext, beslutUr } from "./logik.js";
+import { VERKTYG, MAX_UT, bygg, byggMejl, granska, hogstaKostnad, kostnad, mejlform, kandaModeller, anropaModell, kanSvara, klockLed, lofteKoppling, sidtext, beslutUr } from "./logik.js";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const iso = (t = Date.now()) => new Date(t).toISOString();
@@ -83,12 +83,12 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
     const lofte = h.lofteNr != null;
     let koppling: any = { ...(handelse.kalla ?? {}), led };
     if (lofte) {
-      // Löftet kopplas till den egna repliken, så att svaret når rätt person. En påminnelse per samtal räcker.
+      // Löftet kopplas till den egna repliken, så att svaret når rätt person. En påminnelse per samtal och mottagare räcker.
       const egen = id.replace(/\d+$/, String(h.lofteNr));
-      const s: any = await kor(sb.from("motor_samtal").select("trad").eq("id", egen).maybeSingle());
-      koppling = s ? { collection: "motor_samtal", id: egen, trad: s.trad, led, lofte: true } : { ...koppling, trad: `${koppling.collection}--${koppling.id}`, lofte: true };
-      const redan: any = await kor(sb.from("motor_vackarklockor").select("id").eq("medlem", medlem).eq("status", "vantar").eq("koppling->>trad", koppling.trad).limit(1));
-      if (redan.length) return "påminnelse finns redan";
+      const s: any = await kor(sb.from("motor_samtal").select("trad, mottagare").eq("id", egen).maybeSingle());
+      const vantar: any = await kor(sb.from("motor_vackarklockor").select("koppling").eq("medlem", medlem).eq("status", "vantar").not("koppling->>lofte", "is", null));
+      koppling = lofteKoppling({ rad: s, egen, kalla: koppling, led, vantar: vantar.map((x: any) => x.koppling) });
+      if (!koppling) return "påminnelse finns redan";
     } else {
       // En klocka som hör till ett samtal fortsätter kedjan. Ryms inget svar när den ringer sätts den inte.
       if (["motor_samtal", "comments"].includes(koppling.collection) && klockLed(koppling) >= Number(inst.max_led ?? 5)) return "väckarklocka hoppad: kedjan är slut";
@@ -186,7 +186,7 @@ async function tur(msg: any, inst: Record<string, unknown>) {
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
       svarbar: ctx.svarbar, egnaKort: ctx.kort.map((x: any) => x.id), pagaendeKort: ctx.kort.filter((x: any) => x.status === "pagar").length });
     const logg = { val: beslut?.val ?? null, skal: beslut?.skal ?? null, minnen: ctx.minnen.map((m: any) => m.id) };
-    if (g.fel.length) { await satt({ ...logg, val: null, handling: { avvisat: beslut ?? null } }); throw new Error(g.fel.join("; ")); }
+    if (g.fel.length) { await satt({ ...logg, val: null, handling: { avvisat: beslut ?? null, modellfel } }); throw new Error(g.fel.join("; ")); }
     await satt({ ...logg, handling: { beslut, modellfel } });
     const gjort: string[] = [];
     let i = 0;

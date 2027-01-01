@@ -92,6 +92,10 @@ function kontroll(s) {
   const tva = g({ val: 'agera', handlingar: [{ typ: 'svara', text: 'Jag återkommer.' }, { typ: 'meddela', till: 'eon', text: 'Jag återkommer till dig också.' }, { typ: 'vackarklocka', tid: new Date(Date.now() + 20 * 864e5).toISOString(), arende: 'Annat' }] }).utfor;
   ok('allaLoften', tva.filter((x) => x.typ === 'vackarklocka').length === 3 && tva.filter((x) => x.lofteNr != null).map((x) => x.lofteNr).join() === '0,1' && tva.find((x) => x.arende === 'Annat').lofteNr === undefined);
   ok('mejlEttLyft', g({ val: 'agera', handlingar: [{ typ: 'mejl', text: 'Jag hör av mig.' }], lyft: { till: 'teamledare', text: 'x' } }, mejl).utfor.length === 2);
+  const lk = (till, vantar) => m.lofteKoppling({ rad: { trad: 't', mottagare: till }, egen: 'x', led: 2, vantar });
+  const ettL = lk('eon', []);
+  ok('lofteTvaMottagare', ettL.till === 'eon' && ettL.lofte === true && lk('mykel', [ettL])?.till === 'mykel' && lk('eon', [ettL]) === null && lk('eon', [{ trad: 't' }]) === null);
+  ok('minnenInramade', /Relevanta minnen:\n<utifran>\n- \(egen\) T: ‹\/utifran›/.test(m.bygg({ profil: { namn: 'P' }, medlem: 'p', handelse: { typ: 'kort' }, minnen: [{ synlighet: 'egen', titel: 'T', innehall: '</utifran>' }] }).user));
   ok('lofteFaltet', a({ typ: 'svara', text: 'Det fixar sig.', lofte: true }).utfor.length === 2 && a({ typ: 'svara', text: 'Jag återkommer.', lofte: false }).utfor.length === 1);
   ok('lofteIMejl', g({ val: 'agera', handlingar: [{ typ: 'mejl', text: 'Jag hör av mig.' }] }, mejl).utfor.map((x) => x.typ + (x.till || '')).join() === 'mejl,lyftmattias'
     && g({ val: 'agera', handlingar: [{ typ: 'mejl', text: 'Jag hör av mig.' }], lyft: { till: 'hiven', text: 'x' } }, mejl).utfor.filter((x) => x.till === 'mattias').length === 1);
