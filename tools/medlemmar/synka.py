@@ -82,24 +82,6 @@ def dumpa(team):
 HARLEDDA = ('bakgrund', 'spegel_i_teamet')
 
 
-def bakgrund(o):
-    """Bakgrunden i profilreglerna byggs ur sajtens avsnitt, så att texten bara finns på ett ställe."""
-    sek = {x['title']: x['items'] for x in (o.get('sajt') or {}).get('sections') or []}
-    b = {i.get('label'): i['text'] for i in sek.get('Bakgrund', [])}
-    delar = []
-    mening = lambda s: s.strip().rstrip('.') + '.'
-    if b.get('Ursprung'):
-        delar.append(mening('Ursprung: ' + b['Ursprung']))
-    if b.get('Bor i'):
-        delar.append(mening('Bor i ' + b['Bor i']))
-    if b.get('Utbildning'):
-        delar.append(mening('Utbildning: ' + b['Utbildning']))
-    jobb = [i['text'].strip().rstrip('.') for i in sek.get('Tidigare jobb', [])]
-    if jobb:
-        delar.append(mening('Tidigare jobb: ' + '; '.join(jobb)))
-    return ' '.join(delar)
-
-
 def spegel_i_teamet(o, alla):
     s = (o.get('regler') or {}).get('spegel')
     return sorted(x['namn'] for x in alla if x['id'] != o['id'] and s and x['karaktar'] == s
@@ -152,28 +134,39 @@ _MALL = (
     )
 
 
-def sql_andringar(fil):
+def _q(s):
+    return "'" + str(s).replace("'", "''") + "'"
+
+
+def sql_andringar(fil, db=None):
     """SQL som bara rör det som skiljer sig mot en export av profilreglerna ({id: data}).
-    Ändrade fält skrivs, fält som inte finns i källan tas bort ur posten. Ingen rad raderas."""
-    db = json.loads(pathlib.Path(fil).read_text(encoding='utf-8'))
+    Ändrade fält skrivs, fält som inte finns i källan tas bort ur posten. Saknade poster läggs in,
+    och en ny medarbetare får också kalender och just nu. Ingen rad raderas."""
+    if db is None:
+        db = json.loads(pathlib.Path(fil).read_text(encoding='utf-8'))
     alla = las()
     rader = []
     for o in alla:
         if not o['medlem']:
             continue
-        ny, gammal = profilregel(o, alla), db.get(o['id'])
+        ny, gammal, i = profilregel(o, alla), db.get(o['id']), _q(o['id'])
         if gammal is None:
-            data = json.dumps(ny, ensure_ascii=False).replace("'", "''")
-            rader.append(f"insert into public.docs (collection, id, data, owner) values ('profilregler', '{o['id']}', '{data}'::jsonb, null) on conflict (collection, id) do nothing;")
+            data = _q(json.dumps(ny, ensure_ascii=False))
+            rader.append(f"insert into public.docs (collection, id, data, owner) values ('profilregler', {i}, {data}::jsonb, null) on conflict (collection, id) do nothing;")
+            rader.append(f"insert into public.docs (collection, id, data, owner) values ('calendars', {i}, jsonb_build_object('handelser', '[]'::jsonb, 'kalla', 'Skapad av medlemsregistret'), null) on conflict (collection, id) do nothing;")
+            rader.append(f"insert into public.docs (collection, id, data, owner) values ('just_nu', {i}, jsonb_build_object('kalla', 'Skapad av medlemsregistret'), null) on conflict (collection, id) do nothing;")
             continue
-        andrat = {k: v for k, v in ny.items() if gammal.get(k) != v}
+        andrat = {k: v for k, v in ny.items() if k not in gammal or gammal[k] != v}
         bort = [k for k in gammal if k not in ny]
         if not andrat and not bort:
             continue
-        p = json.dumps(andrat, ensure_ascii=False).replace("'", "''")
-        b = ', '.join("'" + k.replace("'", "''") + "'" for k in bort)
-        uttr = f"(data - array[{b}]::text[])" if bort else 'data'
-        rader.append(f"update public.docs set data = {uttr} || '{p}'::jsonb where collection = 'profilregler' and id = '{o['id']}';")
+        p = _q(json.dumps(andrat, ensure_ascii=False))
+        uttr = f"(data - array[{', '.join(_q(k) for k in bort)}]::text[])" if bort else 'data'
+        rader.append(f"update public.docs set data = {uttr} || {p}::jsonb where collection = 'profilregler' and id = {i};")
+    for r in rader:
+        mall = re.sub(r"'(?:[^']|'')*'", "''", r)
+        if re.search(r'\b(delete|drop|truncate)\b', mall, re.I):
+            raise SystemExit('SQL:en innehåller en radering. Avbryter.')
     return '\n'.join(rader) + ('\n' if rader else '-- Inget att synka\n')
 
 

@@ -13,7 +13,7 @@ python3 tools/medlemmar/synka.py --komplett   # fält som saknas
 
 Provet `tests/medlemsregister.test.cjs` stoppar bygget om sajten skiljer sig från registret.
 
-Databasen synkas efter varje sammanslagning som ändrar registret: agenten exporterar profilreglerna, kör `synka.py --sql-andringar <export.json>` och kör den SQL:en mot Supabase, och kontrollerar sedan med `--jamfor` att inget skiljer sig. GitHub-flödet `.github/workflows/medlemsregister-synk.yml` gör samma sak av sig självt om hemligheten `SUPABASE_DB_URL` någon gång läggs in; utan den hoppar det över synken. SQL:en raderar aldrig någon rad.
+Databasen synkas efter varje sammanslagning som ändrar registret: agenten exporterar profilreglerna, kör `synka.py --sql-andringar <export.json>` och kör den SQL:en mot Supabase, och kontrollerar sedan med `--jamfor` att inget skiljer sig. GitHub-flödet `.github/workflows/medlemsregister-synk.yml` ger samma resultat av sig självt (det skriver hela posten) om hemligheten `SUPABASE_DB_URL` någon gång läggs in; utan den hoppar det över synken. SQL:en raderar aldrig någon rad.
 
 ## Fälten
 

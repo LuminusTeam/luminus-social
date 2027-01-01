@@ -1,6 +1,6 @@
 # Synkar Supabase (profilreglerna, kalendrarna och just nu) från medlemsregistret i content/medlemmar/
 # varje gång registret ändras på main. Beslut av Mattias 2027-01-01: en källa, aldrig missmatch.
-# Kräver hemligheten SUPABASE_DB_URL (Supabase → Connect → Session pooler, med lösenordet ifyllt).
+# Körs bara om hemligheten SUPABASE_DB_URL finns; annars synkar agenterna med synka.py --sql-andringar.
 # SQL:en raderar aldrig något: den uppdaterar och lägger till, och en andra körning ändrar inget.
 # Direction, Ideas, text and design by MS, editing and generation by AI
 name: Medlemsregister till Supabase
@@ -31,11 +31,10 @@ jobs:
         run: python3 tools/medlemmar/synka.py --kontroll
       - name: Bygg SQL
         run: python3 tools/medlemmar/synka.py --sql > synk.sql
-      - name: Installera psql
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
       - name: Synka Supabase
         env:
           DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           if [ -z "$DATABASE_URL" ]; then echo "::notice::Hemligheten SUPABASE_DB_URL saknas, så agenterna synkar databasen med synka.py --sql-andringar. Se content/medlemmar/README.md."; exit 0; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f synk.sql
