@@ -9,7 +9,7 @@ function kontroll(html, fav, ui) {
   r.minstTvaJobbOchPrestationer = P.every(p => ['Tidigare jobb', 'Achievements'].every(t => p.sections.find(x => x.title === t).items.length >= 2));
   r.elementSummerarTillHundra = P.every(p => Object.values(p.profil.fordelning).reduce((a, b) => a + b, 0) === 100 && p.profil.nasta.length >= 2);
   r.favoriterForAlla = P.every(p => fav.personer[p.id]) && !fav.personer['mattias-seger'];
-  r.veckoblaedring = html.includes('const CAL_BAKAT=4;') && html.includes('data-calvecka="${off+1}"${off>=CAL_BAKAT?\' disabled\':\'\'}') && html.includes("Math.max(0,Math.min(CAL_BAKAT,cv.dataset.calvecka|0))");
+  r.veckoblaedring = html.includes('const CAL_BAKAT=4;') && html.includes('aria-describedby="calvrub" data-calvecka="${off+1}"${off>=CAL_BAKAT?\' disabled\':\'\'}') && html.includes("Math.max(0,Math.min(CAL_BAKAT,cv.dataset.calvecka|0))");
   r.veckanFiltreras = html.includes('b<now&&a<vb.getTime()&&b>va.getTime()');
   r.tillganglig = html.includes('aria-label="Bläddra bland veckor"') && html.includes('.chip:disabled{opacity:.45');
   // Veckologiken körs på riktigt, i svensk tid: årsskifte, ny vecka och veckan då sommartiden börjar
