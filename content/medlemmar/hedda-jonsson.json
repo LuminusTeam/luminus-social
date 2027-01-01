@@ -341,8 +341,8 @@
  "arskalender": [
   [
    "ledig",
-   "2027-01-04T00:00:00+01:00",
-   "2027-01-10T23:59:00+01:00",
+   "2027-01-18T00:00:00+01:00",
+   "2027-01-24T23:59:00+01:00",
    "Dalarna",
    "Sverige",
    "Ledig vecka – Vinterstuga"
@@ -362,6 +362,14 @@
    "Jämtland",
    "Sverige",
    "Ledig vecka – Hos familjen i Jämtland"
+  ],
+  [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Uppsala",
+   "Sverige",
+   "Påsk"
   ],
   [
    "ledig",
@@ -450,6 +458,22 @@
    "Upplandsleden",
    "Sverige",
    "Ledig vecka – Höstvandring"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Uppsala",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Jämtland",
+   "Sverige",
+   "Julafton"
   ],
   [
    "hogtid",

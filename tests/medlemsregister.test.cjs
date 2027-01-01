@@ -66,6 +66,11 @@ function kontroll(html, filer) {
   for (const o of alla.filter((x) => x.medlem)) {
     const k = o.arskalender || [], v = o.favoriter || {};
     if (k.length < 12 || k.some((e) => e.length !== 6 || !['ledig', 'hogtid'].includes(e[0]) || !(Date.parse(e[2]) > Date.parse(e[1])) || !e[3] || !e[4] || !e[5])) fel.push(o.id + ': årskalendern saknas eller är ofullständig');
+    // Tiderna ska vara svensk tid (sommartid 28 mars–31 oktober 2027), och två lediga veckor får inte krocka.
+    const vagg = (x) => new Date(x).toLocaleString('sv-SE', { timeZone: 'Europe/Stockholm' }).replace(' ', 'T');
+    if (k.some((e) => vagg(e[1]) !== e[1].slice(0, 19) || vagg(e[2]) !== e[2].slice(0, 19))) fel.push(o.id + ': årskalendern har fel tidszon');
+    const led = k.filter((e) => e[0] === 'ledig').map((e) => [Date.parse(e[1]), Date.parse(e[2])]).sort((x, y) => x[0] - y[0]);
+    if (led.some((e, n) => n && e[0] < led[n - 1][1])) fel.push(o.id + ': två lediga veckor krockar');
     if ((v.smultron || []).length !== 3 || (v.evenemang || []).length !== 3) fel.push(o.id + ': favoriterna saknas');
   }
   const ordning = alla.map((o) => o.ordning);
@@ -114,6 +119,8 @@ const fall = [
   ['två med samma mejladress', html, filer.map(([n, x]) => { if (n !== 'leila-osman.json') return [n, x]; const o = JSON.parse(x); o.namn = 'Polly'; o.epost = 'polly@vretacollective.com'; return [n, JSON.stringify(o)]; })],
   ['medlem utan förebild', html, filer.map(([n, x]) => { if (n !== 'hedda-jonsson.json') return [n, x]; const o = JSON.parse(x); delete o.inspiration; return [n, JSON.stringify(o)]; })],
   ['medlem utan årskalender', html, filer.map(([n, x]) => { if (n !== 'omar-haddadi.json') return [n, x]; const o = JSON.parse(x); delete o.arskalender; return [n, JSON.stringify(o)]; })],
+  ['kalender med fel tidszon', html, filer.map(([n, x]) => { if (n !== 'omar-haddadi.json') return [n, x]; const o = JSON.parse(x); const e = o.arskalender.find((y) => y[1].endsWith('+02:00')); e[1] = e[1].replace('+02:00', '+01:00'); return [n, JSON.stringify(o)]; })],
+  ['två lediga veckor som krockar', html, filer.map(([n, x]) => { if (n !== 'omar-haddadi.json') return [n, x]; const o = JSON.parse(x); o.arskalender.push(o.arskalender.find((y) => y[0] === 'ledig')); return [n, JSON.stringify(o)]; })],
   ['medlem med två smultronställen', html, filer.map(([n, x]) => { if (n !== 'kelda.json') return [n, x]; const o = JSON.parse(x); o.favoriter.smultron.pop(); return [n, JSON.stringify(o)]; })],
   ['medlem med två förebilder', html, filer.map(([n, x]) => { if (n !== 'omar-haddadi.json') return [n, x]; const o = JSON.parse(x); o.inspiration.inspirationer.length = 2; return [n, JSON.stringify(o)]; })],
   ['förebild utan exempel', html, filer.map(([n, x]) => { if (n !== 'eon.json') return [n, x]; const o = JSON.parse(x); o.inspiration.inspirationer[0].exempel = []; return [n, JSON.stringify(o)]; })],

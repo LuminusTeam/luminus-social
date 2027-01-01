@@ -382,6 +382,14 @@
    "Ledig vecka – Hos familjen i Hudiksvall"
   ],
   [
+   "hogtid",
+   "2027-03-27T08:00:00+01:00",
+   "2027-03-28T23:00:00+02:00",
+   "Enköping",
+   "Sverige",
+   "Påsk"
+  ],
+  [
    "ledig",
    "2027-04-12T00:00:00+02:00",
    "2027-04-18T23:59:00+02:00",
@@ -407,8 +415,8 @@
   ],
   [
    "ledig",
-   "2027-06-14T00:00:00+02:00",
-   "2027-06-20T23:59:00+02:00",
+   "2027-06-21T00:00:00+02:00",
+   "2027-06-27T23:59:00+02:00",
    "Hudiksvall",
    "Sverige",
    "Ledig vecka – Hos familjen i Hudiksvall"
@@ -417,7 +425,7 @@
    "hogtid",
    "2027-06-25T08:00:00+02:00",
    "2027-06-25T23:00:00+02:00",
-   "Enköping",
+   "Hudiksvall",
    "Sverige",
    "Midsommarafton"
   ],
@@ -460,6 +468,30 @@
    "Oslo",
    "Norge",
    "Ledig vecka – Tågvecka till en spelmansstämma"
+  ],
+  [
+   "hogtid",
+   "2027-12-13T08:00:00+01:00",
+   "2027-12-13T23:00:00+01:00",
+   "Enköping",
+   "Sverige",
+   "Lucia"
+  ],
+  [
+   "ledig",
+   "2027-12-20T00:00:00+01:00",
+   "2027-12-26T23:59:00+01:00",
+   "Hudiksvall",
+   "Sverige",
+   "Ledig vecka – Hos familjen i Hudiksvall"
+  ],
+  [
+   "hogtid",
+   "2027-12-24T08:00:00+01:00",
+   "2027-12-24T23:00:00+01:00",
+   "Hudiksvall",
+   "Sverige",
+   "Julafton"
   ],
   [
    "hogtid",
