@@ -84,9 +84,9 @@ do $$ declare n int; i int; v jsonb; m text; dag timestamptz := '2027-01-04 10:0
   delete from docs where id = 'k-mo-11-0'; update docs set data = v where collection = 'profilregler' and id = 'eon';
   -- Teamets initiativ: bara teamledaren, högst tre öppna, och det syns för teamets medlemmar
   delete from pgmq.q_motor_handelser;
-  assert motor_initiativ_nytt('k-mo-20-0','polly','{"titel":"Vinter på Vreta","syfte":"Mål","verksamhet":"vretacollective.com","varde":4,"agare":"polly","lyft":{"av":"hive"}}') = 'initiativ' and motor_initiativ_nytt('k-mo-20-0','polly','{"titel":"Vinter på Vreta","verksamhet":"x"}') = 'initiativ', 'ett initiativ en gång';
+  assert motor_initiativ_nytt('k-mo-20-0','polly','{"titel":"Vinter på Vreta","syfte":"Mål","verksamhet":"Vreta Collective","varde":4,"agare":"polly","lyft":{"av":"hive"}}') = 'initiativ' and motor_initiativ_nytt('k-mo-20-0','polly','{"titel":"Vinter på Vreta","verksamhet":"Luminusprofilen"}') = 'initiativ', 'ett initiativ en gång';
   select data into v from docs where id = 'k-mo-20-0'; assert v ->> 'agare' = 'team:Pollen' and v ->> 'slag' = 'initiativ' and v ->> 'samordnare' = 'polly' and v ->> 'status' = 'pagar' and v ->> 'niva' = 'team' and not v ? 'lyft', 'teamet äger initiativet: '||v::text;
-  assert (select id from motor_initiativ('polly') limit 1) = 'k-mo-20-0' and (select initiativ and verksamhet = 'vretacollective.com' and varde = 4 from motor_initiativ('polly') where id = 'k-mo-20-0') and exists (select 1 from motor_initiativ('hanna-vik') where id = 'k-mo-20-0')
+  assert (select id from motor_initiativ('polly') limit 1) = 'k-mo-20-0' and (select initiativ and verksamhet = 'Vreta Collective' and varde = 4 from motor_initiativ('polly') where id = 'k-mo-20-0') and exists (select 1 from motor_initiativ('hanna-vik') where id = 'k-mo-20-0')
     and not exists (select 1 from motor_initiativ('eon') where id = 'k-mo-20-0'), 'initiativet står först och syns för teamet, inte för andra team';
   assert (select egen and motor and slag = 'initiativ' from motor_tavla('polly') where id = 'k-mo-20-0') and motor_motorkort('polly') = 1, 'ledaren samordnar initiativet, och det räknas inte som eget kort';
   assert motor_kort_andra('i1','k-mo-20-0','polly',null,'Första reportaget är skrivet') = 'kortet uppdaterat' and motor_kort_nytt('k-mo-21-0','polly','{"titel":"Reportage två","initiativ":"k-mo-20-0"}') = 'kort', 'ledaren för initiativet framåt, och ett eget kort bygger på det';
@@ -106,13 +106,14 @@ do $$ declare n int; i int; v jsonb; m text; dag timestamptz := '2027-01-04 10:0
   v := motor_kortandel('polly'); insert into docs (collection, id, data) values ('kanban','k-mo-1-9','{"agare":"polly","kalla":"motor","status":"klar","titel":"Gammalt"}');
   assert motor_kortandel('polly') = v, 'äldre motorkort låser inte regeln: '||motor_kortandel('polly')::text;
   delete from docs where id = 'k-mo-1-9'; delete from pgmq.q_motor_handelser;
-  perform motor_initiativ_nytt('k-mo-22-0','polly','{"titel":"Två","verksamhet":"vretasound.com"}'); perform motor_initiativ_nytt('k-mo-23-0','polly','{"titel":"Tre","verksamhet":"Vreta Solglänta"}');
-  n := 0; begin perform motor_initiativ_nytt('k-mo-24-0','polly','{"titel":"Fyra","verksamhet":"x"}'); exception when others then n := n + 1; end;
-  begin perform motor_initiativ_nytt('k-mo-25-0','hanna-vik','{"titel":"Inte ledare","verksamhet":"x"}'); exception when others then n := n + 1; end;
+  perform motor_initiativ_nytt('k-mo-22-0','polly','{"titel":"Två","verksamhet":"Vreta Sound System"}'); perform motor_initiativ_nytt('k-mo-23-0','polly','{"titel":"Tre","verksamhet":"Sverigespåret"}');
+  n := 0; begin perform motor_initiativ_nytt('k-mo-24-0','polly','{"titel":"Fyra","verksamhet":"Luminusprofilen"}'); exception when others then n := n + 1; end;
+  begin perform motor_initiativ_nytt('k-mo-25-0','hanna-vik','{"titel":"Inte ledare","verksamhet":"Luminusprofilen"}'); exception when others then n := n + 1; end;
   begin perform motor_initiativ_nytt('k-mo-26-0','eon','{"titel":"Utan verksamhet"}'); exception when others then n := n + 1; end;
   begin perform motor_kort_andra('i2','k-mo-20-0','hanna-vik',null,'x'); exception when others then n := n + 1; end;
-  assert n = 4, 'det fjärde initiativet, den som inte är ledare, initiativ utan verksamhet och en annan medlems lägesrad stoppas, stoppade '||n;
-  assert motor_kort_andra('i3','k-mo-20-0','polly','klar','Målet är nått') = 'kortet uppdaterat' and motor_initiativ_nytt('k-mo-24-0','polly','{"titel":"Fyra","verksamhet":"x"}') = 'initiativ', 'klart initiativ ger plats';
+  begin perform motor_initiativ_nytt('k-mo-27-0','polly','{"titel":"Utanför uppdragen","verksamhet":"Något annat"}'); exception when others then n := n + 1; end;
+  assert n = 5, 'det fjärde initiativet, den som inte är ledare, initiativ utan verksamhet och en annan medlems lägesrad stoppas, stoppade '||n;
+  assert motor_kort_andra('i3','k-mo-20-0','polly','klar','Målet är nått') = 'kortet uppdaterat' and motor_initiativ_nytt('k-mo-24-0','polly','{"titel":"Fyra","verksamhet":"Luminusprofilen"}') = 'initiativ', 'klart initiativ ger plats';
   assert not exists (select 1 from pgmq.q_motor_handelser), 'initiativ väcker ingen';
   delete from docs where collection = 'kanban';
   -- Högst tre pågår (R21 punkt 11): det fjärde ställs i kö

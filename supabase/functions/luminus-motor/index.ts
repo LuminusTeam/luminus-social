@@ -149,7 +149,7 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
   return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true, svarbar, kollegor, avvisat,
     sist: (handelse.led ?? 1) >= Number(inst.max_led ?? 5), sparlage: Math.max(Number(andel?.medlem ?? 0), Number(andel?.alla ?? 0)) >= 0.8,
     // Egen tid (M15): intressena står i medlemmens profil på sajten, drivkrafterna och ansvaret i registret.
-    uppdrag: egenTid ? team.map((t) => inst.team_uppdrag?.[t]).filter(Boolean).join(" ") : "", offentligt: egenTid ? sidtext(await sajt(`medlem/${medlem}`)) : "", forslag, teamKort, kortandel }), kort, minnen, svarbar, teamKort, kortandel };
+    uppdrag: egenTid ? team.map((t) => inst.team_roll?.[t]).filter(Boolean).join(" ") : "", uppdragen: Array.isArray(inst.uppdrag) ? inst.uppdrag : [], offentligt: egenTid ? sidtext(await sajt(`medlem/${medlem}`)) : "", forslag, teamKort, kortandel }), kort, minnen, svarbar, teamKort, kortandel };
 }
 
 async function tur(msg: any, inst: Record<string, unknown>) {

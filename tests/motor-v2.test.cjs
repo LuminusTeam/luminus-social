@@ -115,6 +115,10 @@ function kontroll(s) {
   const lm = { ...led, typ: 'ledningsmote' };
   ok('teamInitiativ', !et(ini, lm).fel.length && et(ini, { typ: 'ledningsmote' }).fel.length === 1 && et(ini, { ...lm, oppnaInitiativ: 3 }).fel.length === 1 && et([ini, ini], lm).fel.length > 0 && et({ ...ini, verksamhet: '' }, lm).fel.length === 1 && et({ ...ini, varde: 9 }, lm).fel.length === 1
     && et({ ...ini, text: '' }, lm).fel.length === 1 && et(ini, { ...lm, typ: 'mejl' }).fel.length > 0);
+  const medU = { ...lm, installningar: { uppdrag: ['Vreta Collective', 'Sverigespåret'] } };
+  ok('initiativPekarPaUppdrag', !et({ ...ini, verksamhet: 'Sverigespåret' }, medU).fel.length && et(ini, medU).fel.length === 1 && /Vreta Collective, Sverigespåret/.test(et(ini, medU).fel[0])
+    && /'uppdrag', '\["Vreta Collective","Vreta Sound System","Vreta Regenerative Initiative","Luminusprofilen","Regenerative Voices","Systemic Actions","Sverigespåret","Luminus Journeys"\]'/.test(fs.readFileSync(path.join(rot, 'supabase/013_motor_egen_tid.sql'), 'utf8'))
+    && /Kollektivets uppdrag[^\n]*: A, B\./.test(m.bygg({ profil: { namn: 'P' }, medlem: 'p', handelse: { typ: 'ledningsmote' }, uppdragen: ['A', 'B'] }).user + m.bygg({ profil: { namn: 'P' }, medlem: 'p', handelse: { typ: 'ledningsmote' }, uppdragen: ['A', 'B'] }).system));
   ok('initiativBaraPaLedningsmotet', et(ini, led).fel.length === 1 && /ledningsmöte/.test(et(ini, led).fel[0]) && et(ini, { ...led, typ: 'kort' }).fel.length === 1);
   ok('uppdateraKort', !et({ typ: 'uppdatera_kort', kort: 'k-mo-1', status: 'klar', text: 'Klart.' }).fel.length && !et({ typ: 'uppdatera_kort', kort: 'k-1', text: 'Läget.' }).fel.length && et({ typ: 'uppdatera_kort', kort: 'k-1', status: 'klar', text: 'x' }).fel.length === 1
     && et({ typ: 'uppdatera_kort', kort: 'k-andras', text: 'x' }).fel.length === 1 && et({ typ: 'uppdatera_kort', kort: 'k-mo-1', status: 'arkiverad', text: 'x' }).fel.length === 1 && et({ typ: 'uppdatera_kort', kort: 'k-mo-1' }).fel.length === 1 && et({ typ: 'uppdatera_kort', kort: 'k-mo-1', text: 'x' }, { typ: 'mejl' }).fel.length > 0);
@@ -142,7 +146,7 @@ function kontroll(s) {
     && /förslag ur inspirationen[^\n]*\n<utifran>\n- 2026-12-03 \[omarbeta\] Ljudlabb ‹\/utifran› \(Inspiration från X\)/.test(egenK.user));
   const sql13 = fs.readFileSync(path.join(rot, 'supabase/013_motor_egen_tid.sql'), 'utf8');
   const teamen = JSON.parse(fs.readFileSync(path.join(rot, 'public/index.html'), 'utf8').match(/const TEAM = (\{.*?\});\n/s)[1]).teams;
-  const upp = JSON.parse(sql13.match(/'team_uppdrag', '(.*?)', 'migration 013'/)[1].replace(/''/g, "'"));
+  const upp = JSON.parse(sql13.match(/'team_roll', '(.*?)', 'migration 013'/)[1].replace(/''/g, "'"));
   ok('uppdragSomPaSajten', teamen.length === 9 && teamen.every((t) => upp[t.name] === t.mission)); ok('egenTidAvstangd', /'egna_initiativ_pa', 'false'/.test(sql13) && !/egna_initiativ_pa[^\n]*'true'[^:]/.test(sql13));
   ok('lofteFaltet', a({ typ: 'svara', text: 'Det fixar sig.', lofte: true }).utfor.length === 2 && a({ typ: 'svara', text: 'Jag återkommer.', lofte: false }).utfor.length === 1);
   ok('lofteIMejl', g({ val: 'agera', handlingar: [{ typ: 'mejl', text: 'Jag hör av mig.' }] }, mejl).utfor.map((x) => x.typ + (x.till || '')).join() === 'mejl,lyftmattias'

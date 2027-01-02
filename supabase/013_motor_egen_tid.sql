@@ -21,8 +21,10 @@ insert into public.motor_installningar (nyckel, varde, andrad_av) values
   ('egen_tid_hogst_andel', '0.5', 'migration 013'),
   -- Så stor del av en medlems egna kort ska bygga på teamets initiativ, mål och kort (Mattias 2027-01-02).
   ('andel_teamets', '0.7', 'migration 013'),
-  -- Samma text som teamens mission på sajten. Provet i tests/motor-v2.test.cjs larmar om de skiljer sig.
-  ('team_uppdrag', '{"Etern": "Håller samman, prioriterar och avgör vad som är sant om metoden.", "Källan": "Det allt flyter från: poängmotorn, enkäten, kalibreringen och beviset.", "Myceliet": "Nätverket under ytan som bygger, lagrar, säkrar och släpper – och köket som håller alla igång.", "Blomman": "Det som syns: flöden, skärmar, rapporter, bilder och designsystem.", "Lunden": "Där saker växer i skydd: VCoL, övning, coachning och spel.", "Barken": "Skyddar och släpper inget skadligt igenom; granskar allt innan det når Mattias.", "Pollen": "Sprider och får nytt att gro – får användare in och håller dem kvar, och bär bilderna, berättelsen och musiken.", "Myllan": "Ritar, bygger och odlar Vreta: husen, trädgården och kartan över tomten.", "Frukten": "Gör det som går att ta i och det som går att se: trä, lera, textil, målningar och planscher."}', 'migration 013')
+  -- Uppdragen är de koncept och sajter som Vreta Collective arbetar med och gör sajter av (Mattias 2027-01-02). Varje initiativ pekar på ett av dem.
+  ('uppdrag', '["Vreta Collective","Vreta Sound System","Vreta Regenerative Initiative","Luminusprofilen","Regenerative Voices","Systemic Actions","Sverigespåret","Luminus Journeys","Bevara gjuteriet"]', 'migration 013'),
+  -- Teamets roll: samma text som teamens mission på sajten. Provet i tests/motor-v2.test.cjs larmar om de skiljer sig.
+  ('team_roll', '{"Etern": "Håller samman, prioriterar och avgör vad som är sant om metoden.", "Källan": "Det allt flyter från: poängmotorn, enkäten, kalibreringen och beviset.", "Myceliet": "Nätverket under ytan som bygger, lagrar, säkrar och släpper – och köket som håller alla igång.", "Blomman": "Det som syns: flöden, skärmar, rapporter, bilder och designsystem.", "Lunden": "Där saker växer i skydd: VCoL, övning, coachning och spel.", "Barken": "Skyddar och släpper inget skadligt igenom; granskar allt innan det når Mattias.", "Pollen": "Sprider och får nytt att gro – får användare in och håller dem kvar, och bär bilderna, berättelsen och musiken.", "Myllan": "Ritar, bygger och odlar Vreta: husen, trädgården och kartan över tomten.", "Frukten": "Gör det som går att ta i och det som går att se: trä, lera, textil, målningar och planscher."}', 'migration 013')
 on conflict (nyckel) do nothing;
 
 -- Hur stor del av taket som är använd den här månaden. Räknas på samma summor som spärren motor_reservera i 012:
@@ -63,8 +65,8 @@ end $$;
 revoke all on function public.motor_egen_tid_till_kon(timestamptz) from public, anon, authenticated;
 
 -- 2. Teamets initiativ och medlemmens tavla.
--- Ett initiativ är ett större kort som teamet äger och som pågår över tid (Mattias 2027-01-02). Det skapar värde i någon av de sajter och
--- verksamheter som kollektivet finns till för. Medlemmarna hämtar sina egna aktiviteter därifrån: ungefär 70 procent av en medlems
+-- Ett initiativ är ett större kort som teamet äger och som pågår över tid (Mattias 2027-01-02). Det skapar värde i ett av kollektivets uppdrag,
+-- alltså de koncept och sajter som kollektivet arbetar med (inställningen uppdrag). Medlemmarna hämtar sina egna aktiviteter därifrån: ungefär 70 procent av en medlems
 -- egna kort ska bygga på teamets initiativ, mål och kort.
 create or replace function public.motor_team(p_medlem text)
 returns text[] language sql stable security definer set search_path = public, pg_temp as $$
@@ -179,6 +181,7 @@ declare v jsonb; v_team text;
 begin
   if p_kort !~ '^k-mo-\d+-\d+$' or jsonb_typeof(p_data) is distinct from 'object' or coalesce(p_data ->> 'titel', '') = '' or coalesce(p_data ->> 'verksamhet', '') = '' then raise exception 'initiativet är ofullständigt'; end if;
   if not exists (select 1 from public.docs where collection = 'profilregler' and id = p_medlem and data #>> '{mandat,roll_i_motorn}' = 'teamledare') then raise exception 'bara teamledaren kan skapa ett initiativ'; end if;
+  if jsonb_typeof(public.motor_inst('uppdrag')) = 'array' and not public.motor_inst('uppdrag') ? (p_data ->> 'verksamhet') then raise exception 'initiativet måste gälla ett av kollektivets uppdrag'; end if;
   v_team := (public.motor_team(p_medlem))[1];
   if v_team is null then raise exception 'medlemmen har inget team'; end if;
   perform pg_advisory_xact_lock(hashtext('motor_initiativ:' || v_team));
