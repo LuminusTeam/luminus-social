@@ -9,10 +9,10 @@
   var T = {
     sv: {
       loc: 'sv-SE', src: '/data/relationer.json', k: 'Relationer', h: 'Kollektivets väv',
-      p: 'Varje ansikte är någon i kollektivet. En båge betyder att minst en av dem har kommenterat den andras inlägg. Ju fler kommentarer, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram, och med dem platser, låtar och arbetsprov. De runda skivorna är Vreta Sound Systems utgivna skivor, och bågarna dit visar vem som har varit med.',
+      p: 'Varje punkt är någon i kollektivet, samlad kring sitt team. Ansiktet visas när du väljer någon. En båge betyder att minst en av dem har kommenterat den andras inlägg. Ju fler kommentarer, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram. Romberna är platser, trianglarna band och låtar och rektanglarna arbetsprov. De runda skivorna är Vreta Sound Systems utgivna skivor, och bågarna dit visar vem som har varit med.',
       ai: function (d) { return 'Alla utom Mattias Seger är AI-skapade, och kommentarerna likaså. Räknat till och med ' + d + '.'; },
       s1: 'punkter', s2: 'bågar', s3: 'kommentarer',
-      hint: function (t) { return 'Dra för att snurra, zooma ' + (t ? 'med två fingrar' : 'med plus och minus') + '. Tryck på ett ansikte för att se relationerna, två gånger för att läsa om personen.'; },
+      hint: function (t) { return 'Dra för att snurra, zooma ' + (t ? 'med två fingrar' : 'med plus och minus') + '. Tryck på en punkt för att se ansiktet och relationerna, två gånger för att läsa om personen.'; },
       zin: 'Zooma in', zut: 'Zooma ut', pause: 'Stanna klotet', play: 'Låt klotet snurra', reset: 'Visa hela klotet',
       canvas: 'Ett klot med kollektivets medarbetare, team, favoritplatser, skivor, låtar och arbetsprov som punkter, sammanbundna med bågar. Samma innehåll finns som lista längre ned.',
       filt: 'Visa ett team eller ett slag', alla: 'Alla', list: 'Alla punkter som lista', och: 'och', stang: 'Stäng',
@@ -23,14 +23,14 @@
       las: 'Läs mer', omk: 'Läs om ', prof: 'Till profilen', tprof: 'Till teamet', team: 'Team', med: 'Medlemmar', plats: 'Favoritplatser', musik: 'Band och låtar', prov: 'Arbetsprov',
       delas: 'Favoritplats för', spelar: 'Spelar här', lat: 'Låten hör till', aim: 'AI-skapad musik', paskiva: 'På skivan', skapad: 'Har skapat låten', kor: 'Sjunger i kören', medv: 'Medverkande', latar: 'Låtar', disk: 'Diskografi', tdisk: 'Hela diskografin', tskiva: 'Till skivan', tsang: 'Teamets sång', vss: '/vreta-sound-system', caps: function (l, p) { return pl(l, 'en låt', 'låtar') + ', ' + p + ' medverkande'; }, provav: 'Arbetsprov av', provalt: 'AI-skapat arbetsprov: ', langd: 'Längd ',
       r: { plats: function (a, b) { return b + ' är en av favoritplatserna för ' + a + '.'; }, band: function (a, b) { return a + ' spelar i ' + b + '.'; }, lat: function (a, b) { return 'Låten ”' + b + '” hör till ' + a + '.'; }, prov: function (a, b) { return a + ' har gjort arbetsprovet.'; }, skiva: function (a, b, r) { return a + ' på skivan ' + b + ': ' + r + '.'; }, spar: function (a, b) { return 'Låten ”' + a + '” finns på skivan ' + b + '.'; }, kor: function (a, b) { return a + ' sjunger i kören på ”' + b + '”.'; }, teamlat: function (a, b) { return '”' + b + '” är teamets egen sång.'; } },
-      tips: 'Tryck på ett annat ansikte för att läsa kommentarerna mellan dem.', q1: '”', q2: '”', intern: 'Kommentaren handlar om internt arbete och citeras inte här.', svnot: '', fel: 'Klotet kunde inte laddas. Prova att ladda om sidan.', laddar: 'Klotet laddas …', ljus: 'Ljuset i kollektivet. Avbildas aldrig som människa.'
+      tips: 'Tryck på en annan person för att läsa kommentarerna mellan dem.', q1: '”', q2: '”', intern: 'Kommentaren handlar om internt arbete och citeras inte här.', svnot: '', fel: 'Klotet kunde inte laddas. Prova att ladda om sidan.', laddar: 'Klotet laddas …', ljus: 'Ljuset i kollektivet. Avbildas aldrig som människa.'
     },
     en: {
       loc: 'en-GB', src: '/data/en/relationer.json', k: 'Relations', h: 'The weave of the collective',
-      p: 'Each face is someone in the collective. An arc means at least one of them has commented on the other’s posts. The more comments, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear, and with them places, songs and work samples. The round discs are the albums released by Vreta Sound System, and their arcs show who took part.',
+      p: 'Each dot is someone in the collective, gathered around their team. The face shows when you select someone. An arc means at least one of them has commented on the other’s posts. The more comments, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear. Diamonds are places, triangles are bands and songs, and rectangles are work samples. The round discs are the albums released by Vreta Sound System, and their arcs show who took part.',
       ai: function (d) { return 'Everyone except Mattias Seger is AI-created, and so are the comments. Counted up to ' + d + '.'; },
       s1: 'points', s2: 'arcs', s3: 'comments',
-      hint: function (t) { return 'Drag to spin, zoom ' + (t ? 'with two fingers' : 'with plus and minus') + '. Press a face to see its relations, twice to read about the person.'; },
+      hint: function (t) { return 'Drag to spin, zoom ' + (t ? 'with two fingers' : 'with plus and minus') + '. Press a dot to see the face and its relations, twice to read about the person.'; },
       zin: 'Zoom in', zut: 'Zoom out', pause: 'Stop the globe', play: 'Let the globe spin', reset: 'Show the whole globe',
       canvas: 'A globe with the members, teams, favourite places, albums, songs and work samples of the collective as points, joined by arcs. The same content is available as a list further down.',
       filt: 'Show one team or one kind', alla: 'All', list: 'All points as a list', och: 'and', stang: 'Close',
@@ -41,7 +41,7 @@
       las: 'Read more', omk: 'Read about ', prof: 'Go to the profile', tprof: 'Go to the team', team: 'Team', med: 'Members', plats: 'Favourite places', musik: 'Bands and songs', prov: 'Work sample',
       delas: 'A favourite place of', spelar: 'Play here', lat: 'The song belongs to', aim: 'AI-created music', paskiva: 'On the album', skapad: 'Made the song', kor: 'Sing in the choir', medv: 'Credits', latar: 'Songs', disk: 'Discography', tdisk: 'The full discography', tskiva: 'Go to the album', tsang: 'The team’s song', vss: '/vreta-sound-system/en', caps: function (l, p) { return pl(l, 'one song', 'songs') + ', ' + p + ' credited'; }, provav: 'Work sample by', provalt: 'AI-created work sample: ', langd: 'Length ',
       r: { plats: function (a, b) { return b + ' is one of the favourite places of ' + a + '.'; }, band: function (a, b) { return a + ' plays in ' + b + '.'; }, lat: function (a, b) { return 'The song “' + b + '” belongs to ' + a + '.'; }, prov: function (a, b) { return a + ' made the work sample.'; }, skiva: function (a, b, r) { return a + ' on the album ' + b + ': ' + r + '.'; }, spar: function (a, b) { return 'The song “' + a + '” is on the album ' + b + '.'; }, kor: function (a, b) { return a + ' sings in the choir on “' + b + '”.'; }, teamlat: function (a, b) { return '“' + b + '” is the team’s own song.'; } },
-      tips: 'Press another face to read the comments between them.', q1: '“', q2: '”', intern: 'The comment is about internal work and is not quoted here.', svnot: 'Comments that have not been translated are shown in Swedish.', fel: 'The globe could not be loaded. Try reloading the page.', laddar: 'Loading the globe …', ljus: 'The light of the collective. Never depicted as a human.'
+      tips: 'Press another person to read the comments between them.', q1: '“', q2: '”', intern: 'The comment is about internal work and is not quoted here.', svnot: 'Comments that have not been translated are shown in Swedish.', fel: 'The globe could not be loaded. Try reloading the page.', laddar: 'Loading the globe …', ljus: 'The light of the collective. Never depicted as a human.'
     }
   };
   /* teamfärgerna ur Väven 3.1 (public/css/vaven.css) */
@@ -76,13 +76,27 @@
     N.forEach(function (n) { var a = rnd() * 6.283, b = Math.acos(2 * rnd() - 1), r = 1.7 + rnd() * 1.3; n.s0 = [r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)]; n.dl = rnd() * 0.35; });
     var maxc = Math.max.apply(null, N.map(function (n) { return n.c; }).concat([1]));
     N.forEach(function (n) { n.r = n.g === 'team' ? 9 : n.g === 'skiva' ? 8.5 : n.pr ? 9.5 + 7 * Math.sqrt(n.c / maxc) : 5; });
+    /* Teamen sprids jämnt över klotet och medarbetarna samlas kring sitt första team, de med flest kommentarer närmast mitten.
+       Platser, musik, skivor och arbetsprov ligger kvar där underlaget lagt dem. */
+    (function () {
+      var lag = N.filter(function (n) { return n.g === 'team'; });
+      lag.forEach(function (t, i) { var y = 1 - (i + 0.5) / lag.length * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996; t.p = [Math.cos(a) * r, y, Math.sin(a) * r]; t.r = 13; });
+      lag.forEach(function (t) {
+        var m = N.filter(function (n) { return n.pr && n.h === t.id; }).sort(function (a, b) { return b.c - a.c; }), c = t.p;
+        var u = Math.abs(c[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], d = u[0] * c[0] + u[1] * c[1] + u[2] * c[2];
+        u = [u[0] - c[0] * d, u[1] - c[1] * d, u[2] - c[2] * d]; var ul = Math.hypot(u[0], u[1], u[2]); u = [u[0] / ul, u[1] / ul, u[2] / ul];
+        var v = [c[1] * u[2] - c[2] * u[1], c[2] * u[0] - c[0] * u[2], c[0] * u[1] - c[1] * u[0]];
+        m.forEach(function (n, i) { var w = 0.11 + 0.054 * Math.sqrt(i), f = i * 2.39996, sx = Math.sin(w) * Math.cos(f), sy = Math.sin(w) * Math.sin(f), cw = Math.cos(w);
+          n.p = [c[0] * cw + u[0] * sx + v[0] * sy, c[1] * cw + u[1] * sx + v[1] * sy, c[2] * cw + u[2] * sx + v[2] * sy]; });
+      });
+    })();
     var totalt = E.reduce(function (s, e) { return s + (e[3] === 'samtal' ? e[2] : 0); }, 0);
 
     var RAD = 0.335, W = 0, H = 0, dpr = 1, k0 = 1, zoom = 1, zt = 1, ZMIN = 0.75, ZMAX = 2.6, yaw = 0, pitch = 0.2, vy = 0, vp = 0, sel = -1, sel2 = -1, hov = -1, filt = null;
     var tgt = null, intro = 0, t0 = 0, last = 0, lastTouch = 0, spin = true, vis = false, dirty = true, raf = 0, hold = 0, slapp = 0;
     var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false }, calm = mq.matches;
     var pulses = [], lastDraw = 0, draws = 0;
-    /* börja med det mest samtalande ansiktet framåt */
+    /* börja med den som har flest kommentarer framåt */
     (function () { var b = N[N.reduce(function (m, n, j) { return n.c > N[m].c ? j : m; }, 0)].p; yaw = Math.atan2(-b[0], b[2]) - 0.3; pitch = Math.max(-0.5, Math.min(0.5, Math.atan2(b[1], Math.hypot(b[0], b[2])) - 0.1)); })();
     var ark = new Image(), arkOk = false; ark.onload = function () { arkOk = true; kick(); }; ark.src = D.ark.src;
 
@@ -126,7 +140,8 @@
       else ctx.rect(x - r, y - r * 0.8, r * 2, r * 1.6);
       ctx.closePath(); ctx.fill();
     }
-    function rad(n, q, j) { return n.r * k0 * q[2] * (zoom > 1 ? Math.pow(zoom, n.pr ? 0.55 : 0.2) : zoom) * (j === sel || j === sel2 ? 1.3 : 1) * (j === hov ? 1.12 : 1); }
+    function ansikte(j) { return j === hov || j === sel || j === sel2 || (sel >= 0 && akt[j]); }
+    function rad(n, q, j) { return (!n.pr || n.s ? 1 : !ansikte(j) ? 0.4 : j === sel || j === sel2 || j === hov ? 1 : 0.62) * n.r * k0 * q[2] * (zoom > 1 ? Math.pow(zoom, n.pr ? 0.55 : 0.2) : zoom) * (j === sel || j === sel2 ? 1.3 : 1) * (j === hov ? 1.12 : 1); }
 
     function draw(now) {
       var k = intro, j, n, q, s, e, B = {}, R = W * RAD * zoom;
@@ -136,7 +151,7 @@
       stroke(B);
       var P = N.map(function (o) { return proj(rot(pos(o, k), 1)); });
       var ak = ease((k - 0.55) / 0.45);
-      for (j = 0; j < N.length; j++) nf[j] = N[j].pr || N[j].g === 'team' || N[j].g === 'skiva' ? 1 : clamp((zoom - 1.2) / 0.3);
+      for (j = 0; j < N.length; j++) nf[j] = N[j].pr || N[j].g === 'team' || N[j].g === 'skiva' ? 1 : Math.max(0.62, clamp((zoom - 1.2) / 0.3));
       if (ak > 0) {
         B = {}; ctx.lineJoin = 'round';
         for (j = 0; j < E.length; j++) {
@@ -160,7 +175,10 @@
       for (var o = 0; o < ord.length; o++) {
         j = ord[o]; n = N[j]; q = P[j]; var act = akt[j], front = q[3] > 0, a = (front ? 1 : 0.22 + 0.5 * clamp(1 + q[3] * 4)) * (act ? 1 : 0.13) * (act && (sel >= 0 || filt) ? 1 : nf[j]), r = rad(n, q, j), c = farg(n);
         if (a < 0.02 || q[0] < -r || q[0] > W + r || q[1] < -r || q[1] > H + r) continue;
-        if (n.pr && !n.s) {
+        if (n.pr && !n.s && !ansikte(j)) { /* en punkt i teamets färg; ansiktet visas först när noden väljs */
+          ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill();
+          ctx.strokeStyle = rgba(INK, a * 0.9); ctx.lineWidth = 1.5; ctx.stroke(); /* ljus kant, så att också de mörka teamfärgerna syns */
+        } else if (n.pr && !n.s) {
           ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.arc(q[0], q[1], r + 2, 0, 6.2832); ctx.fill();
           if (arkOk) { ctx.globalAlpha = a; ctx.fillStyle = BG; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill(); ctx.drawImage(ark, (n.a % D.ark.k) * D.ark.s, ((n.a / D.ark.k) | 0) * D.ark.s, D.ark.s, D.ark.s, q[0] - r, q[1] - r, r * 2, r * 2); ctx.globalAlpha = 1; }
         } else if (n.pr) { ctx.fillStyle = rgba('#E8B54A', 0.25 * a); ctx.beginPath(); ctx.arc(q[0], q[1], r * 1.7, 0, 6.2832); ctx.fill(); ctx.fillStyle = rgba(INK, a); ctx.beginPath(); ctx.arc(q[0], q[1], r * 0.6, 0, 6.2832); ctx.fill(); }
@@ -299,7 +317,7 @@
     hint.textContent = L.hint(!!window.matchMedia && matchMedia('(pointer: coarse)').matches); pane.innerHTML = start();
 
     /* ---------- händelser ---------- */
-    function pick(x, y) { var P = cv._P, best = -1, bd = 1e9; if (!P) return -1; for (var j = 0; j < N.length; j++) { var q = P[j]; if (q[3] < -0.02 || (nf[j] < 0.4 && !(akt[j] && (sel >= 0 || filt))) || (sel >= 0 && !akt[j] && nf[j] < 0.4)) continue; var d = Math.hypot(q[0] - x, q[1] - y), r = rad(N[j], q, j), v = d - r * 0.6 - (akt[j] ? 3 : 0); if (d < Math.max(r + 5, 20) && v < bd) { bd = v; best = j; } } return best; }
+    function pick(x, y) { var P = cv._P, best = -1, bd = 1e9; if (!P) return -1; for (var j = 0; j < N.length; j++) { var q = P[j]; if (q[3] < -0.02 || (nf[j] < 0.4 && !(akt[j] && (sel >= 0 || filt))) || (sel >= 0 && !akt[j] && nf[j] < 0.4)) continue; var d = Math.hypot(q[0] - x, q[1] - y), r = rad(N[j], q, j), v = d - r * 0.6 - (akt[j] ? 3 : 0) + (1 - Math.min(1, Math.max(0, q[3]))) * 8; /* en nod i klotets kant ska inte ta klicket från en som ligger framför */ if (d < Math.max(r + 5, 20) && v < bd) { bd = v; best = j; } } return best; }
     var drag = null, pt2 = {}, pinch = null, tap = { i: -1, t: 0 };
     function np() { return Object.keys(pt2).length; }
     function pd() { var a = Object.keys(pt2).map(function (q) { return pt2[q]; }); return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); }

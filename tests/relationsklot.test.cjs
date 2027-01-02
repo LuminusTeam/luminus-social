@@ -25,6 +25,8 @@ function kod(html, js, css) {
   return {
     inkopplad: html.includes('<a href="#relationer">Relationer</a>') && html.includes('<script src="/js/relationsklot.js"></script>') && html.includes('/css/relationsklot.css') && html.includes('id="relvy"'),
     lugntLage: js.includes('prefers-reduced-motion: reduce'),
+    // Medarbetarna är punkter kring sitt team; ansiktet ritas bara för den som är vald, dess relationer och den man pekar på.
+    punkterKringTeam: /function ansikte\(j\) \{ return j === hov \|\| j === sel \|\| j === sel2 \|\| \(sel >= 0 && akt\[j\]\); \}/.test(js) && /if \(n\.pr && !n\.s && !ansikte\(j\)\)/.test(js) && /n\.pr && n\.h === t\.id/.test(js),
     pausarDold: js.includes('visibilitychange') && js.includes('IntersectionObserver'),
     ingenLagring: !/localStorage|sessionStorage|document\.cookie/.test(js),
     ingetExternt: !/https?:\/\//.test(js) && !/https?:\/\/|@import/.test(css),
@@ -35,6 +37,6 @@ const r = { ...data(sv), ...kod(html, js, css) };
 r.engelskaLika = Object.values(data(en)).every(Boolean) && en.n.length === sv.n.length && en.e.every((e, k) => e[0] === sv.e[k][0] && e[1] === sv.e[k][1] && e[2] === sv.e[k][2]);
 r.arketFinns = fs.existsSync('public' + sv.ark.src);
 const fel1 = JSON.parse(JSON.stringify(sv)); fel1.e.push([fel1.n.findIndex(n => n.id === 'mattias-seger'), 0, 1, 'plats', []]);
-r.testetFangar = !data(fel1).mattiasSkyddad && !kod(html.replace('id="relvy"', ''), js, css).inkopplad && !kod(html, js + 'localStorage', css).ingenLagring;
+r.testetFangar = !data(fel1).mattiasSkyddad && !kod(html.replace('id="relvy"', ''), js, css).inkopplad && !kod(html, js + 'localStorage', css).ingenLagring && !kod(html, js.replace('if (n.pr && !n.s && !ansikte(j))', 'if (false)'), css).punkterKringTeam;
 r.ok = Object.values(r).every(Boolean);
 console.log(JSON.stringify(r)); process.exit(r.ok ? 0 : 1);
