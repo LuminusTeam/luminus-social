@@ -1,4 +1,4 @@
-// luminus-motor v2.0 (steg 2 och mejl, 2027-01-01): tar händelser ur kön motor_handelser, väcker medlemmen, låter den
+// luminus-motor v2.1 (steg 4: ledningsmöte och större förslag, 2027-01-02): tar händelser ur kön motor_handelser, väcker medlemmen, låter den
 // välja att agera, fråga, avstå eller lyfta, kontrollerar valet i kod och skriver turloggen.
 // Läggs ut först efter Mattias ok. Ingången kräver nyckeln motor_ingang, som bara finns i databasens valv
 // (motor_ingang_ok). Funktionen läggs ut med verify_jwt = false, eftersom nyckeln prövas här.
@@ -84,6 +84,11 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
       skapad: iso(), klar: null, dator: false, verktyg: [], beroenden: [], varde: h.varde, komplexitet: h.komplexitet, kapacitet: h.kapacitet,
       logg: [{ av: profil.namn, tid: iso(), andring: "Nytt initiativ från motorn." }] } }));
   }
+  if (h.typ === "skicka_forslag") {
+    // Förslaget läggs i den låsta tabellen motor_forslag, och Etern väcks av databasen.
+    return await kor(sb.rpc("motor_forslag_nytt", { p_id: `fs-${id}`, p_medlem: medlem, p_data: { titel: h.titel, verksamhet: h.verksamhet, kravspec: h.kravspec, nytta: h.nytta, demo: h.demo } }));
+  }
+  if (h.typ === "besluta_forslag") return await kor(sb.rpc("motor_forslag_beslut", { p_id: id, p_forslag: h.forslag, p_medlem: medlem, p_beslut: h.beslut, p_text: h.text, p_led: led + 1, p_tur: turId }));
   if (h.typ === "uppdatera_kort") return await kor(sb.rpc("motor_kort_andra", { p_id: id, p_kort: h.kort, p_medlem: medlem, p_status: h.status ?? null, p_text: h.text }));
   if (h.typ === "vackarklocka") {
     const lofte = h.lofteNr != null;
@@ -120,7 +125,7 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
     const mejl: any = await kor(sb.from("motor_mejl").select("amne, text, motpart, skapad").eq("id", k.id).eq("medlem", medlem).single());
     const trad: any = await kor(sb.from("motor_mejl").select("riktning, text, skapad").eq("medlem", medlem).eq("motpart", mejl.motpart)
       .lt("skapad", mejl.skapad).in("status", ["mottaget", "skickat"]).order("skapad", { ascending: false }).limit(4));
-    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)), avvisat }), kort: [], minnen: [], svarbar: true, teamKort: [], kortandel: null };
+    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)), avvisat }), kort: [], minnen: [], svarbar: true, teamKort: [], kortandel: null, storforslag: null };
   }
   // Hela medlemmens tavla (R21): kort som medlemmen äger eller medverkar i, i tavlans ordning.
   const kort: any[] = (await kor(sb.rpc("motor_tavla", { p_medlem: medlem }))) ?? [];
@@ -135,6 +140,9 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
   const kortandel: any = await kor(sb.rpc("motor_kortandel", { p_medlem: medlem }));
   let kallaText = "";
   let begaran: any = null;
+  // Ledningsmötet (steg 4): medlemmarnas förslag och teamets större förslag. Ett förslag till Etern läses av den som leder Etern.
+  const ledning: any = handelse.typ === "ledningsmote" ? await kor(sb.rpc("motor_ledning_underlag", { p_medlem: medlem })) : null;
+  const storforslag: any = handelse.typ === "forslag" && k.collection === "motor_forslag" ? await kor(sb.rpc("motor_forslag_las", { p_forslag: k.id, p_medlem: medlem })) : null;
   if (k.collection === "motor_samtal") {
     const s: any = await kor(sb.from("motor_samtal").select("trad").eq("id", k.id).single());
     const rader: any = await kor(sb.from("motor_samtal").select("avsandare, text").eq("trad", s.trad).or(`avsandare.eq.${medlem},mottagare.eq.${medlem}`).order("skapad", { ascending: false }).limit(6)); // M12
@@ -149,7 +157,7 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
   return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true, svarbar, kollegor, avvisat,
     sist: (handelse.led ?? 1) >= Number(inst.max_led ?? 5), sparlage: Math.max(Number(andel?.medlem ?? 0), Number(andel?.alla ?? 0)) >= 0.8,
     // Egen tid (M15): intressena står i medlemmens profil på sajten, drivkrafterna och ansvaret i registret.
-    uppdrag: egenTid ? team.map((t) => inst.team_roll?.[t]).filter(Boolean).join(" ") : "", uppdragen: Array.isArray(inst.uppdrag) ? inst.uppdrag : [], offentligt: egenTid ? sidtext(await sajt(`medlem/${medlem}`)) : "", forslag, teamKort, kortandel }), kort, minnen, svarbar, teamKort, kortandel };
+    uppdrag: egenTid ? team.map((t) => inst.team_roll?.[t]).filter(Boolean).join(" ") : "", uppdragen: Array.isArray(inst.uppdrag) ? inst.uppdrag : [], offentligt: egenTid ? sidtext(await sajt(`medlem/${medlem}`)) : "", forslag, teamKort, kortandel, ledning, storforslag }), kort, minnen, svarbar, teamKort, kortandel, storforslag };
 }
 
 async function tur(msg: any, inst: Record<string, unknown>) {
@@ -208,7 +216,7 @@ async function tur(msg: any, inst: Record<string, unknown>) {
     const redan: string[] = ny ? [] : (beslut?.handlingar ?? []).filter((x: any) => x?.typ === "uppdatera_kort" && typeof x.kort === "string").map((x: any) => x.kort);
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
       svarbar: ctx.svarbar, egnaKort: [...ctx.kort.filter((x: any) => x.egen).map((x: any) => x.id), ...redan], motorKort: [...ctx.kort.filter((x: any) => x.motor).map((x: any) => x.id), ...redan],
-      teamKort: ctx.teamKort.map((x: any) => x.id), farFritt: !ny || ctx.kortandel?.far_fritt === true,
+      teamKort: ctx.teamKort.map((x: any) => x.id), forslagId: ctx.storforslag?.status === "skickat" || (!ny && ctx.storforslag) ? ctx.storforslag.id : null, farFritt: !ny || ctx.kortandel?.far_fritt === true,
       oppnaInitiativ: ctx.teamKort.filter((x: any) => x.initiativ && !String(x.id).startsWith(`k-mo-${msg.msg_id}-`)).length,
       pagaendeKort: Number(await kor(sb.rpc("motor_motorkort", { p_medlem: medlem, p_utom: `k-mo-${msg.msg_id}-` }))) });
     const logg = { val: beslut?.val ?? null, skal: beslut?.skal ?? null, minnen: ctx.minnen.map((m: any) => m.id) };
