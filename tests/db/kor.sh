@@ -18,3 +18,5 @@ $P -f supabase/012_motor_steg2.sql >/dev/null 2>&1; $P -f supabase/012_motor_ste
 $P -f tests/db/motor-steg2.sql
 $P -f supabase/013_motor_egen_tid.sql >/dev/null 2>&1; $P -f supabase/013_motor_egen_tid.sql >/dev/null
 $P -f tests/db/motor-egen-tid.sql
+$P -f supabase/014_motor_ledning.sql >/dev/null 2>&1; $P -f supabase/014_motor_ledning.sql >/dev/null
+$P -f tests/db/motor-ledning.sql
