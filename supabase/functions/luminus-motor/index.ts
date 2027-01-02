@@ -74,10 +74,10 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
     return "lyft";
   }
   if (h.typ === "skapa_kort") {
-    await lagg("docs", { collection: "kanban", id: `k-${id}`, owner: null, data: { kalla: "motor", tur: turId, ai: AI, id: `k-${id}`, titel: h.titel, syfte: h.text ?? "", agare: medlem, ansvarig: profil.namn,
-      team: team[0] ?? null, personer: [medlem], status: "planerad", niva: "medlem", grund: h.grund ? { typ: h.grund, text: h.varfor ?? "", ur: h.ur ?? null } : null, skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: h.varde ?? 2, komplexitet: h.komplexitet ?? 1, kapacitet: h.kapacitet ?? "S", prioritet: null, // prioriteten räknas av Varpen (R21 punkt 3)
-      logg: [{ av: profil.namn, tid: iso(), andring: "Nytt kort från motorn." }] } }, "collection,id");
-    return "kort";
+    // Databasen sätter id, ägare, källa och läge och håller gränsen på tre öppna motorkort under lås.
+    return await kor(sb.rpc("motor_kort_nytt", { p_kort: `k-${id}`, p_medlem: medlem, p_data: { tur: turId, ai: AI, titel: h.titel, syfte: h.text ?? "", ansvarig: profil.namn,
+      team: team[0] ?? null, grund: h.grund ? { typ: h.grund, text: h.varfor ?? "", ur: h.ur ?? null } : null, skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: h.varde ?? 2, komplexitet: h.komplexitet ?? 1, kapacitet: h.kapacitet ?? "S", prioritet: null, // prioriteten räknas av Varpen (R21 punkt 3)
+      logg: [{ av: profil.namn, tid: iso(), andring: "Nytt kort från motorn." }] } }));
   }
   if (h.typ === "uppdatera_kort") return await kor(sb.rpc("motor_kort_andra", { p_id: id, p_kort: h.kort, p_medlem: medlem, p_status: h.status ?? null, p_text: h.text }));
   if (h.typ === "vackarklocka") {
@@ -118,7 +118,7 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
     return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)), avvisat }), kort: [], minnen: [], svarbar: true };
   }
   // Hela medlemmens tavla (R21): kort som medlemmen äger eller medverkar i, i tavlans ordning.
-  const kort: any = await kor(sb.rpc("motor_tavla", { p_medlem: medlem }));
+  const kort: any[] = (await kor(sb.rpc("motor_tavla", { p_medlem: medlem }))) ?? [];
   const team = [].concat(profil.team ?? []) as string[];
   const egenTid = handelse.typ === "egen_tid";
   // Medlemmens egna förslag ur inspirationen (R24, R25) och hur de gick i granskningen.
@@ -195,9 +195,12 @@ async function tur(msg: any, inst: Record<string, unknown>) {
       await satt({ kostnad_usd: kostnad(out.usage, svar.modell) });
       beslut = beslutUr(out);
     }
+    // Ett beslut som koden redan har godkänt får gå klart: kort som det redan har skapat eller gjort klara fäller inte omförsöket.
+    // Databasen prövar ändå ägaren varje gång.
+    const redan: string[] = ny ? [] : (beslut?.handlingar ?? []).filter((x: any) => x?.typ === "uppdatera_kort" && typeof x.kort === "string").map((x: any) => x.kort);
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
-      svarbar: ctx.svarbar, egnaKort: ctx.kort.filter((x: any) => x.egen).map((x: any) => x.id), motorKort: ctx.kort.filter((x: any) => x.motor).map((x: any) => x.id),
-      pagaendeKort: ctx.kort.filter((x: any) => x.motor).length });
+      svarbar: ctx.svarbar, egnaKort: [...ctx.kort.filter((x: any) => x.egen).map((x: any) => x.id), ...redan], motorKort: [...ctx.kort.filter((x: any) => x.motor).map((x: any) => x.id), ...redan],
+      pagaendeKort: Number(await kor(sb.rpc("motor_motorkort", { p_medlem: medlem, p_utom: `k-mo-${msg.msg_id}-` }))) });
     const logg = { val: beslut?.val ?? null, skal: beslut?.skal ?? null, minnen: ctx.minnen.map((m: any) => m.id) };
     if (g.fel.length) { await satt({ ...logg, val: null, handling: { avvisat: beslut ?? null, modellfel } }); throw new Error(g.fel.join("; ")); }
     await satt({ ...logg, handling: { beslut, modellfel } });

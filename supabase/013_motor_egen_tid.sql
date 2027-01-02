@@ -9,20 +9,23 @@
 --      motor_kort_andra: medlemmen skriver lägesrader på kort den äger och för sina egna motorkort framåt. Högst tre pågår (R21 punkt 11).
 --   3. Notis till Mattias när en medlem eller hela motorn har använt 80 procent av månadens tak (kravspecen, När pengarna tar slut).
 --   4. motor_minnen: ett hämtat minne visas inte heller när källradens text har tömts.
--- Kör den här filen före funktionen luminus-motor. Ingen rad raderas. AI-skapat (B-051).
+-- Kör den här filen före funktionen luminus-motor. Läggs funktionen ut först faller alla turer utom mejl, eftersom motor_tavla saknas. Ingen rad raderas. AI-skapat (B-051).
 -- Direction, Ideas, text and design by MS, editing and generation by AI
 
 insert into public.motor_installningar (nyckel, varde, andrad_av) values
   ('egna_initiativ_pa', 'false', 'migration 013'),
+  -- Egen tid ges bara medan högst hälften av taket är använt, så att svar till kollegor alltid har plats.
+  ('egen_tid_hogst_andel', '0.5', 'migration 013'),
   -- Samma text som teamens mission på sajten. Provet i tests/motor-v2.test.cjs larmar om de skiljer sig.
   ('team_uppdrag', '{"Etern": "Håller samman, prioriterar och avgör vad som är sant om metoden.", "Källan": "Det allt flyter från: poängmotorn, enkäten, kalibreringen och beviset.", "Myceliet": "Nätverket under ytan som bygger, lagrar, säkrar och släpper – och köket som håller alla igång.", "Blomman": "Det som syns: flöden, skärmar, rapporter, bilder och designsystem.", "Lunden": "Där saker växer i skydd: VCoL, övning, coachning och spel.", "Barken": "Skyddar och släpper inget skadligt igenom; granskar allt innan det når Mattias.", "Pollen": "Sprider och får nytt att gro – får användare in och håller dem kvar, och bär bilderna, berättelsen och musiken.", "Myllan": "Ritar, bygger och odlar Vreta: husen, trädgården och kartan över tomten.", "Frukten": "Gör det som går att ta i och det som går att se: trä, lera, textil, målningar och planscher."}', 'migration 013')
 on conflict (nyckel) do nothing;
 
--- Hur stor del av taket som är använd den här månaden: medlemmens eget eller hela motorns, det som är störst.
+-- Hur stor del av taket som är använd den här månaden. Räknas på samma summor som spärren motor_reservera i 012:
+-- alla turer, också mejl, mot det gemensamma taket med mejlens del borträknad.
 create or replace function public.motor_andel(p_medlem text)
 returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
   with s as (
-    select coalesce(sum(kostnad_usd) filter (where medlem = p_medlem), 0) as egen, coalesce(sum(kostnad_usd) filter (where handelse ->> 'typ' is distinct from 'mejl'), 0) as ovriga
+    select coalesce(sum(kostnad_usd) filter (where medlem = p_medlem), 0) as egen, coalesce(sum(kostnad_usd), 0) as ovriga
     from public.motor_turer where startad >= date_trunc('month', now() at time zone 'Europe/Stockholm') at time zone 'Europe/Stockholm'
   ), t as (
     select (public.motor_inst('modelltak_usd_manad') ->> case when d.data #>> '{mandat,roll_i_motorn}' = 'teamledare' then 'teamledare' else 'medlem' end)::numeric as egen,
@@ -45,7 +48,7 @@ begin
              and not exists (select 1 from public.motor_handelse_nycklar k where k.nyckel = 'egen_tid:' || d.id || ':' || v_nu::date::text)
              and not exists (select 1 from public.motor_turer t where t.medlem = d.id and t.startad > now() - interval '6 hours')
              and not exists (select 1 from pgmq.q_motor_handelser q where q.message ->> 'mottagare' = d.id)
-             and greatest((public.motor_andel(d.id) ->> 'medlem')::numeric, (public.motor_andel(d.id) ->> 'alla')::numeric) < 0.8
+             and greatest((public.motor_andel(d.id) ->> 'medlem')::numeric, (public.motor_andel(d.id) ->> 'alla')::numeric) < coalesce((public.motor_inst('egen_tid_hogst_andel') #>> '{}')::numeric, 0.5)
            order by d.id limit 1 loop
     perform public.motor_lagg_i_kon(jsonb_build_object('typ', 'egen_tid', 'orsak', 'egen tid', 'mottagare', r.id, 'led', 1), 'egen_tid:' || r.id || ':' || v_nu::date::text);
     n := n + 1;
@@ -58,19 +61,46 @@ revoke all on function public.motor_egen_tid_till_kon(timestamptz) from public, 
 create or replace function public.motor_tavla(p_medlem text)
 returns table (id text, titel text, status text, forfaller text, egen boolean, motor boolean, grund text, varde int, lyft boolean, begard boolean)
 language sql stable security definer set search_path = public, pg_temp as $$
-  select d.id, d.data ->> 'titel', d.data ->> 'status', d.data ->> 'forfaller', coalesce(d.data ->> 'agare' = p_medlem, false),
-    coalesce(d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor', false), d.data #>> '{grund,typ}',
-    case when d.data ->> 'varde' ~ '^[1-5]$' then (d.data ->> 'varde')::int end, coalesce(jsonb_typeof(d.data -> 'lyft') = 'object', false),
-    coalesce(d.data ->> 'begard_av' is not null or jsonb_typeof(d.data -> 'begaran') = 'object', false)
-  from public.docs d
-  where d.collection = 'kanban' and d.data ->> 'status' not in ('klar', 'arkiverad')
-    and (d.data ->> 'agare' = p_medlem or (jsonb_typeof(d.data -> 'personer') = 'array' and d.data -> 'personer' ? p_medlem))
-  order by coalesce(jsonb_typeof(d.data -> 'lyft') = 'object', false) desc, coalesce(d.data ->> 'agare' = p_medlem, false) desc,
-    case when d.data ->> 'egen_ordning' ~ '^\d{1,6}$' then (d.data ->> 'egen_ordning')::int end nulls last,
-    case when d.data ->> 'prioritet' ~ '^\d{1,6}$' then (d.data ->> 'prioritet')::int end nulls last, d.id
-  limit 20
+  select t.id, t.titel, t.status, t.forfaller, t.egen, t.motor, t.grund, t.varde, t.lyft, t.begard from (
+    select d.id, d.data ->> 'titel' as titel, d.data ->> 'status' as status, d.data ->> 'forfaller' as forfaller, coalesce(d.data ->> 'agare' = p_medlem, false) as egen,
+      coalesce(d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor', false) as motor, d.data #>> '{grund,typ}' as grund,
+      case when d.data ->> 'varde' ~ '^[1-5]$' then (d.data ->> 'varde')::int end as varde, coalesce(jsonb_typeof(d.data -> 'lyft') = 'object', false) as lyft,
+      coalesce(d.data ->> 'begard_av' is not null or jsonb_typeof(d.data -> 'begaran') = 'object', false) as begard,
+      row_number() over (order by coalesce(jsonb_typeof(d.data -> 'lyft') = 'object', false) desc, coalesce(d.data ->> 'agare' = p_medlem, false) desc,
+        case when d.data ->> 'egen_ordning' ~ '^\d{1,6}$' then (d.data ->> 'egen_ordning')::int end nulls last,
+        case when d.data ->> 'prioritet' ~ '^\d{1,6}$' then (d.data ->> 'prioritet')::int end nulls last, d.id) as nr
+    from public.docs d
+    where d.collection = 'kanban' and d.data ->> 'status' not in ('klar', 'arkiverad')
+      and (d.data ->> 'agare' = p_medlem or (jsonb_typeof(d.data -> 'personer') = 'array' and d.data -> 'personer' ? p_medlem))
+  ) t
+  -- De tjugo första i tavlans ordning. Medlemmens egna motorkort visas alltid, så att de går att föra framåt.
+  where t.nr <= 20 or t.motor
+  order by t.nr
 $$;
 revoke all on function public.motor_tavla(text) from public, anon, authenticated;
+
+-- Öppna kort som medlemmen själv har skapat i motorn. Kort från den pågående händelsen (p_utom) räknas inte, så att ett omförsök inte fäller sig självt.
+create or replace function public.motor_motorkort(p_medlem text, p_utom text default null)
+returns int language sql stable security definer set search_path = public, pg_temp as $$
+  select count(*)::int from public.docs d where d.collection = 'kanban' and d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor'
+    and coalesce(d.data ->> 'status', '') not in ('klar', 'arkiverad') and (p_utom is null or left(d.id, length(p_utom)) <> p_utom)
+$$;
+revoke all on function public.motor_motorkort(text, text) from public, anon, authenticated;
+
+-- Nytt eget kort. Gränsen på tre öppna motorkort hålls här, under samma lås som motor_kort_andra, så att två turer inte kan passera den ihop.
+-- Samma kort (p_kort) skapas en gång.
+create or replace function public.motor_kort_nytt(p_kort text, p_medlem text, p_data jsonb)
+returns text language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if p_kort !~ '^k-mo-\d+-\d+$' or jsonb_typeof(p_data) is distinct from 'object' or coalesce(p_data ->> 'titel', '') = '' then raise exception 'kortet är ofullständigt'; end if;
+  perform pg_advisory_xact_lock(hashtext('motor_kort:' || p_medlem));
+  if exists (select 1 from public.docs where collection = 'kanban' and id = p_kort) then return 'kort'; end if;
+  if public.motor_motorkort(p_medlem) >= 3 then raise exception 'medlemmen har redan tre egna kort från motorn'; end if;
+  insert into public.docs (collection, id, owner, data)
+  values ('kanban', p_kort, null, p_data || jsonb_build_object('id', p_kort, 'agare', p_medlem, 'personer', jsonb_build_array(p_medlem), 'kalla', 'motor', 'status', 'planerad', 'niva', 'medlem', 'prioritet', null));
+  return 'kort';
+end $$;
+revoke all on function public.motor_kort_nytt(text, text, jsonb) from public, anon, authenticated;
 
 -- En lägesrad går att skriva på kort som medlemmen äger. Läget ändras bara på medlemmens egna motorkort, och bara framåt.
 -- Pågår redan tre egna kort ställs kortet i kö. Samma handling (p_id) skrivs en gång.
@@ -88,14 +118,14 @@ begin
     if v ->> 'kalla' is distinct from 'motor' then raise exception 'läget går bara att ändra på medlemmens egna motorkort'; end if;
     if p_status not in ('pagar', 'klar') then raise exception 'ogiltig status'; end if;
     v_till := p_status;
-    if p_status = 'pagar' and v_fran <> 'pagar' and (select count(*) from public.docs k where k.collection = 'kanban' and k.id <> p_kort and k.data ->> 'agare' = p_medlem and k.data ->> 'status' = 'pagar') >= 3 then
+    if p_status = 'pagar' and v_fran is distinct from 'pagar' and (select count(*) from public.docs k where k.collection = 'kanban' and k.id <> p_kort and k.data ->> 'agare' = p_medlem and k.data ->> 'status' = 'pagar') >= 3 then
       v_till := 'ko';
     end if;
   end if;
   select data ->> 'namn' into v_namn from public.docs where collection = 'profilregler' and id = p_medlem;
   update public.docs set data = v || jsonb_build_object('status', v_till)
-      || case when v_till = 'pagar' and v_fran <> 'pagar' then jsonb_build_object('pagar_sedan', now()) else '{}'::jsonb end
-      || case when v_till = 'ko' and v_fran <> 'ko' then jsonb_build_object('ko_sedan', now()) else '{}'::jsonb end
+      || case when v_till = 'pagar' and v_fran is distinct from 'pagar' then jsonb_build_object('pagar_sedan', now()) else '{}'::jsonb end
+      || case when v_till = 'ko' and v_fran is distinct from 'ko' then jsonb_build_object('ko_sedan', now()) else '{}'::jsonb end
       || case when v_till = 'klar' then jsonb_build_object('klar', now()) else '{}'::jsonb end
       || jsonb_build_object('logg', case jsonb_typeof(v -> 'logg') when 'array' then v -> 'logg' else '[]'::jsonb end
            || jsonb_build_array(jsonb_build_object('id', p_id, 'av', coalesce(v_namn, p_medlem), 'tid', now(), 'andring', left(p_text, 1200))))
@@ -110,12 +140,12 @@ returns int language plpgsql security definer set search_path = public, pg_temp 
 declare n int; v_manad text := to_char(now() at time zone 'Europe/Stockholm', 'YYYY-MM');
 begin
   insert into public.motor_samtal (id, trad, avsandare, lyft_till, text)
-  select 'tak80-' || x.id || '-' || v_manad, 'kostnad--' || x.id, x.id, 'mattias', x.namn || ' har använt ' || round((x.a ->> 'medlem')::numeric * 100) || ' procent av sitt tak för månaden. Egen tid är pausad till månadsskiftet.'
+  select 'tak80-' || x.id || '-' || v_manad, 'kostnad--' || x.id, x.id, 'mattias', x.namn || ' har använt ' || round((x.a ->> 'medlem')::numeric * 100) || ' procent av sitt tak för månaden.'
     from (select d.id, d.data ->> 'namn' as namn, public.motor_andel(d.id) as a from public.docs d
           where d.collection = 'profilregler' and exists (select 1 from public.motor_turer t where t.medlem = d.id and t.startad > now() - interval '1 day')) x
    where (x.a ->> 'medlem')::numeric >= 0.8
   union all
-  select 'tak80-alla-' || v_manad, 'kostnad--alla', 'motorn', 'mattias', 'Motorn har använt ' || round(y.a * 100) || ' procent av månadens gemensamma tak, mejlens del borträknad. Egen tid är pausad till månadsskiftet.'
+  select 'tak80-alla-' || v_manad, 'kostnad--alla', 'motorn', 'mattias', 'Motorn har använt ' || round(y.a * 100) || ' procent av månadens gemensamma tak för annat än mejl. Vid 100 procent stannar svar till kollegor till månadsskiftet.'
     from (select (public.motor_andel((select id from public.docs where collection = 'profilregler' order by id limit 1)) ->> 'alla')::numeric as a) y where y.a >= 0.8
   on conflict (id) do nothing;
   get diagnostics n = row_count;
@@ -161,7 +191,7 @@ begin
   -- Tillägg i 013. Ett fel här får aldrig stoppa mejl och samtal.
   begin
     perform public.motor_egen_tid_till_kon();
-    perform public.motor_kostnad_notis();
+    if extract(minute from now())::int = 7 then perform public.motor_kostnad_notis(); end if; -- en gång i timmen räcker
   exception when others then raise warning 'motor_kor 013: %', sqlerrm;
   end;
   if not exists (select 1 from pgmq.q_motor_handelser where vt <= now()) then return 'tom'; end if;
@@ -172,4 +202,4 @@ begin
 end $$;
 revoke all on function public.motor_kor() from public, anon, authenticated;
 
-grant execute on function public.motor_andel(text), public.motor_tavla(text), public.motor_kort_andra(text, text, text, text, text), public.motor_minnen(text, text, integer), public.motor_kor() to service_role;
+grant execute on function public.motor_andel(text), public.motor_tavla(text), public.motor_motorkort(text, text), public.motor_kort_nytt(text, text, jsonb), public.motor_kort_andra(text, text, text, text, text), public.motor_minnen(text, text, integer), public.motor_kor() to service_role;
