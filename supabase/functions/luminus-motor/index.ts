@@ -216,7 +216,7 @@ async function tur(msg: any, inst: Record<string, unknown>) {
     const redan: string[] = ny ? [] : (beslut?.handlingar ?? []).filter((x: any) => x?.typ === "uppdatera_kort" && typeof x.kort === "string").map((x: any) => x.kort);
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
       svarbar: ctx.svarbar, egnaKort: [...ctx.kort.filter((x: any) => x.egen).map((x: any) => x.id), ...redan], motorKort: [...ctx.kort.filter((x: any) => x.motor).map((x: any) => x.id), ...redan],
-      teamKort: ctx.teamKort.map((x: any) => x.id), forslagId: ctx.storforslag?.status === "skickat" || (!ny && ctx.storforslag) ? ctx.storforslag.id : null, farFritt: !ny || ctx.kortandel?.far_fritt === true,
+      teamKort: ctx.teamKort.map((x: any) => x.id), forstudierFullt: ny && !!ctx.storforslag && Number(ctx.storforslag.pagaende) >= Number(ctx.storforslag.hogst), forslagId: ctx.storforslag?.status === "skickat" || (!ny && ctx.storforslag) ? ctx.storforslag.id : null, farFritt: !ny || ctx.kortandel?.far_fritt === true,
       oppnaInitiativ: ctx.teamKort.filter((x: any) => x.initiativ && !String(x.id).startsWith(`k-mo-${msg.msg_id}-`)).length,
       pagaendeKort: Number(await kor(sb.rpc("motor_motorkort", { p_medlem: medlem, p_utom: `k-mo-${msg.msg_id}-` }))) });
     const logg = { val: beslut?.val ?? null, skal: beslut?.skal ?? null, minnen: ctx.minnen.map((m: any) => m.id) };

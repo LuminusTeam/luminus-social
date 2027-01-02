@@ -1,7 +1,7 @@
--- Barken: inte läst
--- Körd: nej
+-- Barken: Fristående AI-granskare, 2027-01-02
+-- Körd: 2027-01-02
 -- 013 Motorn, steg 3: egen tid, egna kort som går att föra framåt och kostnadsnotis. Mattias 2027-01-02: "Bygg vidare på AI motorn".
--- Obs: motor_begar omdefinieras här. Körs 011 om efter den här filen återställs den gamla versionen; kör då den här filen igen.
+-- Obs: motor_begar omdefinieras här. Körs 011 om efter den här filen återställs den gamla versionen; kör då den här filen igen. Körs den här filen om efter 014 måste 014 köras igen.
 --   1. Egen tid (M15): en teamledare som haft lugnt i sex timmar väcks högst en gång per dag, kl. 09–16 svensk tid, och väljer själv
 --      ur sin egen tavla, som bygger på de egna intressena, drivkrafterna och ansvaret (Mattias 2027-01-02).
 --      Nya idéer kommer ur inspiration, förväntningar, analys och önskemål, och också ett kort ur ett eget intresse vägs mot värde,

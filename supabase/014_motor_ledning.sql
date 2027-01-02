@@ -10,6 +10,8 @@
 --   2. motor_forslag: större förslag med kravspec, nyttoanalys och demo. Tabellen är låst, som motor_samtal.
 --   3. Etern beslutar: förstudie eller avslag. En förstudie blir ett kort som teamet äger, med frist vid Varpens demotillfälle.
 --      Mattias får ett lyft vid varje förstudie och kan stoppa den (motor_forslag_stoppa, körs bara på hans ord).
+-- Obs: motor_samordnar och motor_kor omdefinieras här. Körs 013 om efter den här filen återställs de gamla versionerna: då upphör
+-- ledningsmötena och förstudier går inte att samordna. Kör i så fall den här filen igen.
 -- Kör den här filen före funktionen luminus-motor. Feedbackrundan efter demon byggs i nästa steg. Ingen rad raderas. AI-skapat (B-051).
 -- Direction, Ideas, text and design by MS, editing and generation by AI
 
@@ -65,6 +67,48 @@ returns timestamptz language sql stable security definer set search_path = publi
     and x.t >= p_nu + interval '2 days'
 $$;
 revoke all on function public.motor_demo_nasta(timestamptz) from public, anon, authenticated;
+
+-- En förstudie håller sin plats tills den har visats: när demotiden har passerat eller kortet är klart blir förslaget visat.
+create or replace function public.motor_forstudier_visade()
+returns int language plpgsql security definer set search_path = public, pg_temp as $$
+declare n int;
+begin
+  update public.motor_forslag s set status = 'visat'
+   where s.status = 'forstudie' and (s.demo_tid < now()
+      or exists (select 1 from public.docs k where k.collection = 'kanban' and k.id = s.kort and k.data ->> 'status' in ('klar', 'arkiverad')));
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.motor_forstudier_visade() from public, anon, authenticated, service_role;
+
+create or replace function public.motor_forstudier_pagar()
+returns int language sql stable security definer set search_path = public, pg_temp as $$
+  select count(*)::int from public.motor_forslag s
+   where s.status = 'forstudie' and s.demo_tid >= now()
+     and not exists (select 1 from public.docs k where k.collection = 'kanban' and k.id = s.kort and k.data ->> 'status' in ('klar', 'arkiverad'))
+$$;
+revoke all on function public.motor_forstudier_pagar() from public, anon, authenticated, service_role;
+
+-- Ett förslag som väntar på Etern tas upp igen en gång per vardag, kl. 09–16, ett i taget: när Etern inte fanns, när turen föll,
+-- eller när Etern avstod för att inga platser var lediga. Så länge alla platser är upptagna väcks ingen.
+create or replace function public.motor_forslag_vack(p_nu timestamptz default now())
+returns int language plpgsql security definer set search_path = public, pg_temp as $$
+declare r record; n int := 0; v_nu timestamp := p_nu at time zone 'Europe/Stockholm'; v_etern text := public.motor_etern();
+begin
+  if v_etern is null or not coalesce(public.motor_inst('motor_pa') = 'true'::jsonb, false) or extract(isodow from v_nu) > 5 or v_nu::time < '09:00' or v_nu::time >= '16:00'
+     or public.motor_forstudier_pagar() >= coalesce((public.motor_inst('forstudier_hogst') #>> '{}')::int, 2) then return 0; end if;
+  for r in select s.id, s.team from public.motor_forslag s
+           where s.status = 'skickat' and s.skapad < p_nu - interval '20 hours'
+             and not exists (select 1 from public.motor_handelse_nycklar k where k.nyckel = 'forslag:' || s.id || ':' || v_nu::date::text)
+             and not exists (select 1 from pgmq.q_motor_handelser q where q.message #>> '{kalla,id}' = s.id)
+           order by s.skapad limit 1 loop
+    perform public.motor_lagg_i_kon(jsonb_build_object('typ', 'forslag', 'orsak', 'större förslag från ' || r.team || ' väntar på beslut', 'mottagare', v_etern, 'led', 1,
+      'kalla', jsonb_build_object('collection', 'motor_forslag', 'id', r.id)), 'forslag:' || r.id || ':' || v_nu::date::text);
+    n := n + 1;
+  end loop;
+  return n;
+end $$;
+revoke all on function public.motor_forslag_vack(timestamptz) from public, anon, authenticated, service_role;
 
 -- 1. Ledningsmötet. En teamledare i taget, en gång per ledare och vecka, på mötesdagen från angivet klockslag till kl. 16.
 create or replace function public.motor_ledningsmote_till_kon(p_nu timestamptz default now())
@@ -136,7 +180,7 @@ revoke all on function public.motor_forslag_nytt(text, text, jsonb) from public,
 -- Förslaget kan läsas av den som skickade det och av den som leder Etern.
 create or replace function public.motor_forslag_las(p_forslag text, p_medlem text)
 returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
-  select to_jsonb(s) || jsonb_build_object('pagaende', (select count(*) from public.motor_forslag x where x.status = 'forstudie'),
+  select to_jsonb(s) || jsonb_build_object('pagaende', public.motor_forstudier_pagar(),
       'hogst', coalesce((public.motor_inst('forstudier_hogst') #>> '{}')::int, 2), 'demo_nasta', public.motor_demo_nasta())
   from public.motor_forslag s where s.id = p_forslag and p_medlem in (s.fran, public.motor_etern())
 $$;
@@ -170,7 +214,8 @@ begin
     values (p_id, 'forslag--' || p_forslag, p_medlem, s.fran, left('Etern har avslagit förslaget ' || s.titel || '. Skäl: ' || p_text, 1300), p_led, p_tur) on conflict (id) do nothing;
     return 'förslaget avslaget';
   end if;
-  if (select count(*) from public.motor_forslag where status = 'forstudie') >= coalesce((public.motor_inst('forstudier_hogst') #>> '{}')::int, 2) then
+  perform public.motor_forstudier_visade();
+  if public.motor_forstudier_pagar() >= coalesce((public.motor_inst('forstudier_hogst') #>> '{}')::int, 2) then
     raise exception 'det pågår redan så många förstudier som ryms, avslå eller vänta';
   end if;
   v_demo := public.motor_demo_nasta(); v_kort := 'k-' || p_forslag; v_dag := to_char(v_demo at time zone 'Europe/Stockholm', 'YYYY-MM-DD');
@@ -209,7 +254,7 @@ begin
   values ('stopp-' || p_forslag, 'forslag--' || p_forslag, 'motorn', s.fran, left('Mattias har stoppat förstudien av ' || s.titel || '. ' || coalesce(p_text, ''), 1300)) on conflict (id) do nothing;
   return 'förstudien stoppad';
 end $$;
-revoke all on function public.motor_forslag_stoppa(text, text) from public, anon, authenticated;
+revoke all on function public.motor_forslag_stoppa(text, text) from public, anon, authenticated, service_role;
 
 -- Samma som i 013, med ledningsmötet.
 create or replace function public.motor_kor()
@@ -222,9 +267,14 @@ begin
   -- Tillägg i 013 och 014. Ett fel här får aldrig stoppa mejl och samtal.
   begin
     perform public.motor_egen_tid_till_kon();
-    perform public.motor_ledningsmote_till_kon();
     if extract(minute from now())::int = 7 then perform public.motor_kostnad_notis(); end if; -- en gång i timmen räcker
   exception when others then raise warning 'motor_kor 013: %', sqlerrm;
+  end;
+  begin
+    perform public.motor_ledningsmote_till_kon();
+    if extract(minute from now())::int = 7 then perform public.motor_forstudier_visade(); end if;
+    perform public.motor_forslag_vack();
+  exception when others then raise warning 'motor_kor 014: %', sqlerrm;
   end;
   if not exists (select 1 from pgmq.q_motor_handelser where vt <= now()) then return 'tom'; end if;
   select decrypted_secret into v_nyckel from vault.decrypted_secrets where name = 'motor_ingang';
