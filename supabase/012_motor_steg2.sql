@@ -1,5 +1,5 @@
--- Barken: inte läst
--- Körd: nej
+-- Barken: Fristående AI-granskare, 2027-01-01
+-- Körd: 2027-01-01
 -- 012 Motorn, inför pilotens steg 2 (alla nio teamledare). Mattias 2027-01-01: "Nästa steg i AI motorn". Körs efter hans ok.
 --   1. motor_minnen: högst hälften av platserna går först till medlemmens egna minnen, resten till det som bäst passar sökningen (M07).
 --      Förut tävlade egna minnen på samma villkor som alla andras och försvann i mängden.

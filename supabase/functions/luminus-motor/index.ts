@@ -75,10 +75,11 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
   }
   if (h.typ === "skapa_kort") {
     await lagg("docs", { collection: "kanban", id: `k-${id}`, owner: null, data: { kalla: "motor", tur: turId, ai: AI, id: `k-${id}`, titel: h.titel, syfte: h.text ?? "", agare: medlem, ansvarig: profil.namn,
-      team: team[0] ?? null, personer: [medlem], status: "planerad", skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: 2, komplexitet: 1, kapacitet: "S", prioritet: 0,
+      team: team[0] ?? null, personer: [medlem], status: "planerad", niva: "medlem", grund: h.grund ? { typ: h.grund, text: h.varfor ?? "" } : null, skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: 2, komplexitet: 1, kapacitet: "S", prioritet: 0,
       logg: [{ av: profil.namn, tid: iso(), andring: "Nytt kort från motorn." }] } }, "collection,id");
     return "kort";
   }
+  if (h.typ === "uppdatera_kort") return await kor(sb.rpc("motor_kort_andra", { p_id: id, p_kort: h.kort, p_medlem: medlem, p_status: h.status ?? null, p_text: h.text }));
   if (h.typ === "vackarklocka") {
     const lofte = h.lofteNr != null;
     let koppling: any = { ...(handelse.kalla ?? {}), led };
@@ -108,16 +109,19 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
   throw new Error(`okänd handling ${h.typ}`);
 }
 
-async function kontext(medlem: string, profil: any, handelse: any, inst: any, kollegor: string[]) {
+async function kontext(medlem: string, profil: any, handelse: any, inst: any, kollegor: string[], avvisat: string) {
   const k = handelse.kalla ?? {};
   if (handelse.typ === "mejl") {
     const mejl: any = await kor(sb.from("motor_mejl").select("amne, text, motpart, skapad").eq("id", k.id).eq("medlem", medlem).single());
     const trad: any = await kor(sb.from("motor_mejl").select("riktning, text, skapad").eq("medlem", medlem).eq("motpart", mejl.motpart)
       .lt("skapad", mejl.skapad).in("status", ["mottaget", "skickat"]).order("skapad", { ascending: false }).limit(4));
-    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)) }), kort: [], minnen: [], svarbar: true };
+    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)), avvisat }), kort: [], minnen: [], svarbar: true };
   }
-  const kortRader: any = await kor(sb.from("docs").select("id, data").eq("collection", "kanban").eq("data->>agare", medlem).neq("data->>status", "klar").limit(20));
-  const kort = kortRader.map((x: any) => ({ id: x.id, titel: x.data?.titel, status: x.data?.status, forfaller: x.data?.forfaller }));
+  // Hela medlemmens tavla (R21): kort som medlemmen äger eller medverkar i, i tavlans ordning.
+  const kort: any = await kor(sb.rpc("motor_tavla", { p_medlem: medlem }));
+  const team = [].concat(profil.team ?? []) as string[];
+  const egenTid = handelse.typ === "egen_tid";
+  const andel: any = await kor(sb.rpc("motor_andel", { p_medlem: medlem }));
   let kallaText = "";
   let begaran: any = null;
   if (k.collection === "motor_samtal") {
@@ -131,7 +135,10 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
   }
   const minnen: any = await kor(sb.rpc("motor_minnen", { p_medlem: medlem, p_sok: `${handelse.orsak ?? ""} ${kallaText.slice(0, 200)}`, p_antal: 8 }));
   const svarbar = kanSvara(handelse, begaran);
-  return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true, svarbar, kollegor }), kort, minnen, svarbar };
+  return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true, svarbar, kollegor, avvisat,
+    sist: (handelse.led ?? 1) >= Number(inst.max_led ?? 5), sparlage: Math.max(Number(andel?.medlem ?? 0), Number(andel?.alla ?? 0)) >= 0.8,
+    // Egen tid (M15): intressena står i medlemmens profil på sajten, drivkrafterna och ansvaret i registret.
+    uppdrag: egenTid ? team.map((t) => inst.team_uppdrag?.[t]).filter(Boolean).join(" ") : "", offentligt: egenTid ? sidtext(await sajt(`medlem/${medlem}`)) : "" }), kort, minnen, svarbar };
 }
 
 async function tur(msg: any, inst: Record<string, unknown>) {
@@ -153,9 +160,11 @@ async function tur(msg: any, inst: Record<string, unknown>) {
     const profil = pr.data;
     const reg: any = await kor(sb.from("docs").select("id, mandat:data->mandat").eq("collection", "profilregler"));
     const kollegor = reg.filter((x: any) => x.id !== medlem && x.mandat?.pilot && x.mandat.pilot_steg <= Number(inst.pilot_steg ?? 0)).map((x: any) => x.id);
-    const ctx = await kontext(medlem, profil, handelse, inst, kollegor);
     // Ett beslut som redan är godkänt av koden men inte hann utföras klart används igen, i stället för att fråga modellen på nytt.
-    const tidigare: any = await kor(sb.from("motor_turer").select("handling, modell").eq("handelse_id", msg.msg_id).eq("medlem", medlem).eq("utfall", "fel").order("id", { ascending: false }));
+    const tidigare: any = await kor(sb.from("motor_turer").select("handling, modell, fel").eq("handelse_id", msg.msg_id).eq("medlem", medlem).eq("utfall", "fel").order("id", { ascending: false }));
+    // Ett avvisat val berättas för modellen, så att nästa försök inte gör om samma fel.
+    const avvisat = tidigare[0]?.handling?.avvisat ? String(tidigare[0].fel ?? "").slice(0, 300) : "";
+    const ctx = await kontext(medlem, profil, handelse, inst, kollegor, avvisat);
     let beslut = tidigare.find((t: any) => t.handling?.beslut)?.handling.beslut;
     let modellfel: string[] = []; // modeller som nekade innan en annan tog över
     const ny = !beslut;
@@ -184,14 +193,15 @@ async function tur(msg: any, inst: Record<string, unknown>) {
       beslut = beslutUr(out);
     }
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
-      svarbar: ctx.svarbar, egnaKort: ctx.kort.map((x: any) => x.id), pagaendeKort: ctx.kort.filter((x: any) => x.status === "pagar").length });
+      svarbar: ctx.svarbar, egnaKort: ctx.kort.filter((x: any) => x.egen).map((x: any) => x.id), motorKort: ctx.kort.filter((x: any) => x.motor).map((x: any) => x.id),
+      pagaendeKort: ctx.kort.filter((x: any) => x.motor).length });
     const logg = { val: beslut?.val ?? null, skal: beslut?.skal ?? null, minnen: ctx.minnen.map((m: any) => m.id) };
     if (g.fel.length) { await satt({ ...logg, val: null, handling: { avvisat: beslut ?? null, modellfel } }); throw new Error(g.fel.join("; ")); }
     await satt({ ...logg, handling: { beslut, modellfel } });
     const gjort: string[] = [];
     let i = 0;
     for (const h of g.utfor) gjort.push(await utfor(medlem, profil, h, handelse, turId, `mo-${msg.msg_id}-${i++}`, inst));
-    if (beslut.minne) gjort.push(await utfor(medlem, profil, { typ: "spara_minne", text: beslut.minne }, handelse, turId, `mo-${msg.msg_id}-m`, inst));
+    if (g.minne) gjort.push(await utfor(medlem, profil, { typ: "spara_minne", text: g.minne }, handelse, turId, `mo-${msg.msg_id}-m`, inst));
     for (const h of g.vantarOk) await kor(sb.from("motor_vantar_ok").insert({ medlem, tur_id: turId, handling: h, skal: beslut.skal }));
     const vantar = g.vantarOk.length > 0 || gjort.includes("mejl vantar_ok");
     await satt({ klar: iso(), handling: { beslut, gjort, modellfel }, extern: gjort.some((x) => x.startsWith("mejl")), utfall: vantar ? "vantar_ok" : "klar" });

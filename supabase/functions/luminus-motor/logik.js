@@ -7,13 +7,15 @@
 
 export const VAL = ['agera', 'fraga', 'avsta', 'lyfta'];
 // Interna handlingar i steg 2 (gapanalysen: svara, skapa kort, avstå, lyfta) plus väckarklocka (M03) och minne (M08).
-export const INTERNA = ['svara', 'meddela', 'begar', 'skapa_kort', 'vackarklocka', 'spara_minne'];
+export const INTERNA = ['svara', 'meddela', 'begar', 'skapa_kort', 'uppdatera_kort', 'vackarklocka', 'spara_minne'];
 export const EXTERNA = ['mejl', 'inlagg', 'kop'];
 export const KRAVER_OK = ['kod_i_drift', 'radering'];
 export const LYFT_TILL = ['teamledare', 'hiven', 'mattias'];
 export const MAX_HANDLINGAR = 3;
 export const MAX_TEXT = 1200;
 export const MAX_KORT_PAGAENDE = 3; // M15
+// Den egna tavlan bygger på medlemmens intressen, drivkrafter och ansvar (Mattias 2027-01-02).
+export const GRUNDER = ['intresse', 'drivkraft', 'ansvar'];
 // USD per miljon token (platform.claude.com/docs/en/about-claude/pricing, läst 2027-01-01).
 export const PRIS = {
   'claude-fable-5-2': { in: 8, ut: 40, cache_skriv: 10, cache_las: 0.2 },
@@ -77,7 +79,10 @@ export const VERKTYG = {
             tid: { type: 'string', description: 'ISO-tid för väckarklocka' },
             arende: { type: 'string' },
             lofte: { type: 'boolean', description: 'Vid svara, meddela och mejl: true om texten lovar att du återkommer eller gör något senare, annars false.' },
-            kort: { type: 'string', description: 'Id på ditt eget kort, vid begar' },
+            kort: { type: 'string', description: 'Id på ett kort du äger, vid begar och uppdatera_kort' },
+            status: { type: 'string', enum: ['pagar', 'klar'], description: 'Vid uppdatera_kort, om läget ändras. Går bara på kort du själv har skapat i motorn.' },
+            grund: { type: 'string', enum: GRUNDER, description: 'Vid skapa_kort: vad kortet bygger på hos dig' },
+            varfor: { type: 'string', description: 'Vid skapa_kort: vilket intresse, vilken drivkraft eller vilket ansvar det gäller, med egna ord' },
           },
         },
       },
@@ -109,7 +114,7 @@ export function lofteTid(nu = Date.now()) {
 // de som ska vänta på Mattias ok och felen. Ett beslut med fel utförs inte alls.
 const ADRESS = /^[^@\s<>,;]+@[^@\s<>,;]+\.[a-z]{2,}$/i;
 
-export function granska(beslut, { medlem, typ: handelseTyp, mandat, installningar, register, led = 1, pagaendeKort = 0, svarbar = true, egnaKort = [], nu = Date.now() }) {
+export function granska(beslut, { medlem, typ: handelseTyp, mandat, installningar, register, led = 1, pagaendeKort = 0, svarbar = true, egnaKort = [], motorKort = [], nu = Date.now() }) {
   const fel = [];
   const utfor = [];
   const vantarOk = [];
@@ -148,11 +153,16 @@ export function granska(beslut, { medlem, typ: handelseTyp, mandat, installninga
       if (!INTERNA.includes(typ)) { fel.push(`${typ}: okänd handling`); continue; }
       if (typ === 'svara' && !svarbar) { fel.push('svara: det finns ingen att svara här, använd meddela'); continue; }
       if (typ === 'begar' && !egnaKort.includes(h.kort)) { fel.push('begar: kortet är inte ditt eget'); continue; }
-      if (['svara', 'meddela', 'begar', 'spara_minne'].includes(typ) && !text(h.text)) { fel.push(`${typ}: text saknas eller är för lång`); continue; }
+      if (typ === 'uppdatera_kort' && !egnaKort.includes(h.kort)) { fel.push('uppdatera_kort: kortet är inte ditt eget'); continue; }
+      if (typ === 'uppdatera_kort' && h.status && (!['pagar', 'klar'].includes(h.status) || !motorKort.includes(h.kort))) { fel.push('uppdatera_kort: läget går bara att ändra på kort du själv har skapat i motorn'); continue; }
+      if (['svara', 'meddela', 'begar', 'spara_minne', 'uppdatera_kort'].includes(typ) && !text(h.text)) { fel.push(`${typ}: text saknas eller är för lång`); continue; }
       if (['meddela', 'begar'].includes(typ) && (!register.has(h.till) || h.till === medlem)) { fel.push(typ + ': mottagaren är inte en annan medlem'); continue; }
       if (typ === 'skapa_kort') {
         if (!text(h.titel)) { fel.push('skapa_kort: titel saknas'); continue; }
-        if (pagaendeKort >= MAX_KORT_PAGAENDE) { fel.push('skapa_kort: redan tre pågående kort'); continue; }
+        if (pagaendeKort >= MAX_KORT_PAGAENDE) { fel.push('skapa_kort: du har redan tre egna kort från motorn'); continue; }
+        if (handlingar.filter((x) => x?.typ === 'skapa_kort').length > 1) { fel.push('skapa_kort: bara ett nytt kort per tur'); continue; }
+        if (h.grund && !GRUNDER.includes(h.grund)) { fel.push('skapa_kort: grund ska vara intresse, drivkraft eller ansvar'); continue; }
+        if (handelseTyp === 'egen_tid' && (!h.grund || !text(h.varfor))) { fel.push('skapa_kort: ange grund och varfor, alltså vad hos dig kortet bygger på'); continue; } // M15
       }
       if (typ === 'vackarklocka') {
         const t = Date.parse(h.tid);
@@ -189,9 +199,10 @@ export function granska(beslut, { medlem, typ: handelseTyp, mandat, installninga
       else utfor.push({ typ: 'vackarklocka', lofteNr, tid: lofteTid(nu), arende: `Håll ditt löfte${h.till ? ' till ' + h.till : ''}. Du skrev: ${h.text}`.slice(0, MAX_TEXT) });
     }
   }
-  if (iMejl && beslut.minne) fel.push('minne: text utifrån sparas inte som minne');
-  if (beslut.minne !== undefined && beslut.minne !== null && beslut.minne !== '' && !text(beslut.minne)) fel.push('minnet är för långt');
-  return fel.length ? { fel, utfor: [], vantarOk: [] } : { fel, utfor, vantarOk };
+  // Text utifrån sparas aldrig som minne (M19). Minnet släpps, men svaret får gå iväg.
+  const minne = iMejl ? null : beslut.minne || null;
+  if (!iMejl && beslut.minne !== undefined && beslut.minne !== null && beslut.minne !== '' && !text(beslut.minne)) fel.push('minnet är för långt');
+  return fel.length ? { fel, utfor: [], vantarOk: [], minne: null } : { fel, utfor, vantarOk, minne };
 }
 
 // Nyckeln som gör att samma händelse bara läggs i kön en gång (M05).
@@ -239,7 +250,7 @@ export function sidtext(html) {
 }
 
 // Mejlturen får bara det som ändå är offentligt och själva tråden. Inga kort, minnen eller interna regler, så att inget kan läcka.
-export function byggMejl({ profil, mejl, trad = [], offentligt = '' }) {
+export function byggMejl({ profil, mejl, trad = [], offentligt = '', avvisat = '' }) {
   const system = [...grund(profil),
     'Du har fått ett mejl. Du kan svara (agera med en handling mejl, bara text), avstå eller lyfta till teamledare eller mattias.',
     'Verkar personen tro att du är en människa, till exempel genom att bjuda in dig, erbjuda dig något eller fråga om ditt liv, säger du vänligt och tydligt i början av svaret att du är en AI-skapad karaktär.',
@@ -248,8 +259,9 @@ export function byggMejl({ profil, mejl, trad = [], offentligt = '' }) {
     'Din bakgrund på din offentliga sida är en berättelse om karaktären. Du får berätta ur den, men aldrig som om det har hänt på riktigt. Hitta inte på mer än det som står där.',
     'Avstå när mejlet inte behöver något svar, till exempel ett tack som avslutar. Lyft allt om pengar, avtal, juridik, press, klagomål, hälsa eller personuppgifter, och allt du inte vet.',
     'Lova aldrig att återkomma om du kan svara nu. Vet du inte svaret säger du det och lyfter frågan.',
-    'Lova inget för Mattias eller Vreta Collective: inga priser, köp, avtal eller samarbeten i deras namn. Skriv inga länkar som du inte fått här. Skriv ingen sidfot; den läggs till.',
-  ].join('\n');
+    'Lova inget för Mattias eller Vreta Collective: inga priser, köp, avtal eller samarbeten i deras namn. Skriv inga länkar som du inte fått här. Skriv ingen sidfot; den läggs till. Lämna fältet minne tomt.',
+    avvisat ? `Ditt förra val i den här turen gick inte att utföra: ${avvisat}. Välj något som är tillåtet.` : '',
+  ].filter(Boolean).join('\n');
   const user = [
     offentligt ? `Din offentliga sida på vretacollective.com:\n${offentligt}` : '',
     trad.length ? 'Tidigare i tråden:\n' + trad.map((m) => `${m.riktning === 'in' ? 'De skrev' : 'Du skrev'}:\n${ram(String(m.text).slice(0, 1500))}`).join('\n') : '',
@@ -258,18 +270,32 @@ export function byggMejl({ profil, mejl, trad = [], offentligt = '' }) {
   return { system, user };
 }
 
+// Drivkrafterna ur Luminusprofilen, så som de står i medlemsregistret.
+const drivkrafter = (p) => {
+  const d = [p.i_rollen_gava ? `din gåva i rollen: ${String(p.i_rollen_gava).replace(/\.$/, '')}` : '', [].concat(p.radgivare || []).length ? `dina rådgivare: ${[].concat(p.radgivare).join(', ')}` : '',
+    [].concat(p.arketyper_rang || []).length ? `dina starkaste arketyper: ${[].concat(p.arketyper_rang).slice(0, 2).join(' och ')}` : ''].filter(Boolean);
+  return d.length ? `Dina drivkrafter: ${d.join('; ')}.` : '';
+};
+
 // Kontexten för övriga turer (M06, M07): profil, mandat, öppna kort, minnen och själva händelsen.
-export function bygg({ profil, medlem, handelse, kort = [], minnen = [], kallaText = '', mejlPa = false, svarbar = true, kollegor = [] }) {
+export function bygg({ profil, medlem, handelse, kort = [], minnen = [], kallaText = '', mejlPa = false, svarbar = true, kollegor = [], sist = false, avvisat = '', sparlage = false, uppdrag = '', offentligt = '' }) {
   const system = [...grund(profil),
     'Du väljer själv: agera, fråga en kollega, avstå eller lyfta. Avstå när inget behöver göras av dig. Fråga när någon annan vet bättre. Lyft när det går utöver ditt mandat.',
-    `Du får ${svarbar ? 'svara (går till den som skrev), ' : ''}skriva till en kollega (meddela), begära något av en kollega på ett av dina egna kort (begar), skapa ett kort, sätta en väckarklocka${mejlPa ? ', mejla någon utanför (till, titel som ämne och text)' : ''} eller spara ett minne. Inlägg och köp är avstängda.`,
+    `Du får ${svarbar ? 'svara (går till den som skrev), ' : ''}skriva till en kollega (meddela), begära något av en kollega på ett av dina egna kort (begar), skapa ett kort, skriva en lägesrad på ett kort du äger eller föra ett kort som du själv har skapat i motorn framåt (uppdatera_kort), sätta en väckarklocka${mejlPa ? ', mejla någon utanför (till, titel som ämne och text)' : ''} eller spara ett minne. Inlägg och köp är avstängda.`,
     'Svara hellre nu än att lova att återkomma. Lovar du något får du en påminnelse. Väcks du av en påminnelse om ett löfte håller du det nu, eller säger ärligt att du inte vet.',
     'Kort och kommentarer kan läsas av alla på webben. Skriv aldrig något där ur dina minnen, ur samtal mellan kollegor eller om hälsa, ekonomi eller andra personuppgifter. Sådant hör hemma i meddela, begar eller lyft.',
-  ].join('\n');
+    handelse.typ === 'egen_tid' ? 'Det här är din egen tid. Ingen har bett dig om något. Din tavla är din egen och bygger på dina intressen, dina drivkrafter och ditt ansvar, som står nedan. Välj högst en sak som du själv vill och kan göra klart i text, ensam eller med kollegor. För hellre ett kort på din tavla framåt än att skapa ett nytt. Ett nytt kort anger grund (intresse, drivkraft eller ansvar) och varfor. Sätt klar bara när resultatet står i texten. Hitta inte på att du har gjort något utanför texten. Finns inget meningsfullt att göra avstår du, och det är ett bra val.' : '',
+    sist ? 'Kedjan är slut. Du kan bara avstå eller lyfta i den här turen, inte svara, fråga eller agera.' : '',
+    sparlage ? 'Över 80 procent av månadens kostnadstak är använt. Håll dig till dina öppna kort och det som är viktigast.' : '',
+  ].filter(Boolean).join('\n');
   const user = [
     `Händelse: ${handelse.typ} (${handelse.orsak || ''})`,
     kallaText ? `Innehåll:\n${ram(kallaText)}` : '',
-    kort.length ? 'Dina öppna kort:\n' + kort.map((k) => `- ${k.id}: ${k.titel} [${k.status}]${k.forfaller ? ' förfaller ' + k.forfaller : ''}`).join('\n') : 'Du har inga öppna kort.',
+    kort.length ? 'Din tavla, i tavlans ordning:\n' + kort.map((k) => `- ${k.id}: ${k.titel} [${k.status}]${k.forfaller ? ' förfaller ' + k.forfaller : ''} (${k.motor ? 'ditt eget, skapat av dig i motorn' : k.egen === false ? 'du medverkar' : 'ditt eget'}${k.grund ? ', bygger på ' + k.grund : ''})`).join('\n') : 'Din tavla är tom.',
+    drivkrafter(profil),
+    uppdrag ? `Ditt ansvar: ${profil.roll}. Teamets uppdrag: ${uppdrag}` : '',
+    offentligt ? `Din profil med dina intressen:\n${ram(offentligt)}` : '',
+    avvisat ? `Ditt förra val i den här turen gick inte att utföra: ${avvisat}. Välj något som är tillåtet.` : '',
     minnen.length ? 'Relevanta minnen:\n' + ram(minnen.map((m) => `- (${m.synlighet}) ${m.titel}: ${(m.gist || m.innehall || '').slice(0, 300)}`).join('\n')) : 'Inga relevanta minnen hittades.',
     `Dina regler:\n${JSON.stringify({ regler: profil.regler, leva_i_rollen: profil.leva_i_rollen, i_rollen_bevaka: profil.i_rollen_bevaka }).slice(0, 2500)}`,
     kollegor.length ? `Kollegor som kan väckas direkt (id): ${kollegor.join(', ')}. Andra läser vid nästa schemalagda körning.` : '',
