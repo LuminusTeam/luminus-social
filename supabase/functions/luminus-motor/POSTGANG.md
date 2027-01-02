@@ -33,7 +33,7 @@ Databasen sorterar till rätt medlem, tar bort dubbletter, känner igen STOPP oc
 Frågorna gäller det som är nyare än `postgang_senast` (P):
 
 - `select id, medlem, motpart, amne, text from public.motor_mejl where status = 'vantar_ok' and skapad > P`
-- `select medlem, text from public.motor_samtal where lyft_till = 'mattias' and skapad > P`
+- `select avsandare, text from public.motor_samtal where lyft_till = 'mattias' and skapad > P` (här kommer också motorns notis om kostnadstaket, med avsändaren `motorn` eller medlemmen)
 - `select * from public.motor_fellista where tid > P::timestamptz - interval '2 days'` (ett fel kan dyka upp långt efter att mejlet skapades, så samma rad kan komma igen; nämn den bara en gång per dygn)
 - den första veckan även `select medlem, motpart, text from public.motor_mejl where riktning = 'ut' and status = 'skickat' and skickad > P`
 - `select count(*) from public.motor_mejl where status = 'osaker' and skapad > P`

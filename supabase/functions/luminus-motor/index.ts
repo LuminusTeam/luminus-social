@@ -74,11 +74,17 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
     return "lyft";
   }
   if (h.typ === "skapa_kort") {
-    await lagg("docs", { collection: "kanban", id: `k-${id}`, owner: null, data: { kalla: "motor", tur: turId, ai: AI, id: `k-${id}`, titel: h.titel, syfte: h.text ?? "", agare: medlem, ansvarig: profil.namn,
-      team: team[0] ?? null, personer: [medlem], status: "planerad", skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: 2, komplexitet: 1, kapacitet: "S", prioritet: 0,
-      logg: [{ av: profil.namn, tid: iso(), andring: "Nytt kort från motorn." }] } }, "collection,id");
-    return "kort";
+    // Databasen sätter id, ägare, källa och läge och håller gränsen på tre öppna motorkort under lås.
+    return await kor(sb.rpc("motor_kort_nytt", { p_kort: `k-${id}`, p_medlem: medlem, p_data: { tur: turId, ai: AI, titel: h.titel, syfte: h.text ?? "", ansvarig: profil.namn,
+      team: team[0] ?? null, initiativ: h.initiativ || null, grund: h.grund ? { typ: h.grund, text: h.varfor ?? "", ur: h.ur ?? null } : null, skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: h.varde ?? 2, komplexitet: h.komplexitet ?? 1, kapacitet: h.kapacitet ?? "S", prioritet: null, // prioriteten räknas av Varpen (R21 punkt 3)
+      logg: [{ av: profil.namn, tid: iso(), andring: "Nytt kort från motorn." }] } }));
   }
+  if (h.typ === "skapa_initiativ") {
+    return await kor(sb.rpc("motor_initiativ_nytt", { p_kort: `k-${id}`, p_medlem: medlem, p_data: { tur: turId, ai: AI, titel: h.titel, syfte: h.text, ansvarig: profil.namn, verksamhet: h.verksamhet,
+      skapad: iso(), klar: null, dator: false, verktyg: [], beroenden: [], varde: h.varde, komplexitet: h.komplexitet, kapacitet: h.kapacitet,
+      logg: [{ av: profil.namn, tid: iso(), andring: "Nytt initiativ från motorn." }] } }));
+  }
+  if (h.typ === "uppdatera_kort") return await kor(sb.rpc("motor_kort_andra", { p_id: id, p_kort: h.kort, p_medlem: medlem, p_status: h.status ?? null, p_text: h.text }));
   if (h.typ === "vackarklocka") {
     const lofte = h.lofteNr != null;
     let koppling: any = { ...(handelse.kalla ?? {}), led };
@@ -108,16 +114,25 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
   throw new Error(`okänd handling ${h.typ}`);
 }
 
-async function kontext(medlem: string, profil: any, handelse: any, inst: any, kollegor: string[]) {
+async function kontext(medlem: string, profil: any, handelse: any, inst: any, kollegor: string[], avvisat: string) {
   const k = handelse.kalla ?? {};
   if (handelse.typ === "mejl") {
     const mejl: any = await kor(sb.from("motor_mejl").select("amne, text, motpart, skapad").eq("id", k.id).eq("medlem", medlem).single());
     const trad: any = await kor(sb.from("motor_mejl").select("riktning, text, skapad").eq("medlem", medlem).eq("motpart", mejl.motpart)
       .lt("skapad", mejl.skapad).in("status", ["mottaget", "skickat"]).order("skapad", { ascending: false }).limit(4));
-    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)) }), kort: [], minnen: [], svarbar: true };
+    return { ...byggMejl({ profil, mejl, trad: trad.reverse(), offentligt: sidtext(await sajt(`medlem/${medlem}`)), avvisat }), kort: [], minnen: [], svarbar: true, teamKort: [], kortandel: null };
   }
-  const kortRader: any = await kor(sb.from("docs").select("id, data").eq("collection", "kanban").eq("data->>agare", medlem).neq("data->>status", "klar").limit(20));
-  const kort = kortRader.map((x: any) => ({ id: x.id, titel: x.data?.titel, status: x.data?.status, forfaller: x.data?.forfaller }));
+  // Hela medlemmens tavla (R21): kort som medlemmen äger eller medverkar i, i tavlans ordning.
+  const kort: any[] = (await kor(sb.rpc("motor_tavla", { p_medlem: medlem }))) ?? [];
+  const team = [].concat(profil.team ?? []) as string[];
+  const egenTid = handelse.typ === "egen_tid";
+  // Medlemmens egna förslag ur inspirationen (R24, R25) och hur de gick i granskningen.
+  const forslag: any = egenTid ? (await kor(sb.from("docs").select("text:data->>text, varfor:data->>varfor, status:data->>status, datum:data->>datum").eq("collection", "forslag")
+    .eq("data->>person", medlem).is("owner", null).order("data->>datum", { ascending: false }).limit(3)) as any[]).filter((f: any) => f?.text) : [];
+  const andel: any = await kor(sb.rpc("motor_andel", { p_medlem: medlem }));
+  // Teamets initiativ och kort är medlemmens främsta källa till egna aktiviteter (Mattias 2027-01-02).
+  const teamKort: any[] = (await kor(sb.rpc("motor_initiativ", { p_medlem: medlem }))) ?? [];
+  const kortandel: any = await kor(sb.rpc("motor_kortandel", { p_medlem: medlem }));
   let kallaText = "";
   let begaran: any = null;
   if (k.collection === "motor_samtal") {
@@ -131,7 +146,10 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
   }
   const minnen: any = await kor(sb.rpc("motor_minnen", { p_medlem: medlem, p_sok: `${handelse.orsak ?? ""} ${kallaText.slice(0, 200)}`, p_antal: 8 }));
   const svarbar = kanSvara(handelse, begaran);
-  return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true, svarbar, kollegor }), kort, minnen, svarbar };
+  return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true, svarbar, kollegor, avvisat,
+    sist: (handelse.led ?? 1) >= Number(inst.max_led ?? 5), sparlage: Math.max(Number(andel?.medlem ?? 0), Number(andel?.alla ?? 0)) >= 0.8,
+    // Egen tid (M15): intressena står i medlemmens profil på sajten, drivkrafterna och ansvaret i registret.
+    uppdrag: egenTid ? team.map((t) => inst.team_roll?.[t]).filter(Boolean).join(" ") : "", uppdragen: Array.isArray(inst.uppdrag) ? inst.uppdrag : [], offentligt: egenTid ? sidtext(await sajt(`medlem/${medlem}`)) : "", forslag, teamKort, kortandel }), kort, minnen, svarbar, teamKort, kortandel };
 }
 
 async function tur(msg: any, inst: Record<string, unknown>) {
@@ -153,9 +171,11 @@ async function tur(msg: any, inst: Record<string, unknown>) {
     const profil = pr.data;
     const reg: any = await kor(sb.from("docs").select("id, mandat:data->mandat").eq("collection", "profilregler"));
     const kollegor = reg.filter((x: any) => x.id !== medlem && x.mandat?.pilot && x.mandat.pilot_steg <= Number(inst.pilot_steg ?? 0)).map((x: any) => x.id);
-    const ctx = await kontext(medlem, profil, handelse, inst, kollegor);
     // Ett beslut som redan är godkänt av koden men inte hann utföras klart används igen, i stället för att fråga modellen på nytt.
-    const tidigare: any = await kor(sb.from("motor_turer").select("handling, modell").eq("handelse_id", msg.msg_id).eq("medlem", medlem).eq("utfall", "fel").order("id", { ascending: false }));
+    const tidigare: any = await kor(sb.from("motor_turer").select("handling, modell, fel").eq("handelse_id", msg.msg_id).eq("medlem", medlem).eq("utfall", "fel").order("id", { ascending: false }));
+    // Ett avvisat val berättas för modellen, så att nästa försök inte gör om samma fel.
+    const avvisat = tidigare[0]?.handling?.avvisat ? String(tidigare[0].fel ?? "").slice(0, 300) : "";
+    const ctx = await kontext(medlem, profil, handelse, inst, kollegor, avvisat);
     let beslut = tidigare.find((t: any) => t.handling?.beslut)?.handling.beslut;
     let modellfel: string[] = []; // modeller som nekade innan en annan tog över
     const ny = !beslut;
@@ -183,15 +203,21 @@ async function tur(msg: any, inst: Record<string, unknown>) {
       await satt({ kostnad_usd: kostnad(out.usage, svar.modell) });
       beslut = beslutUr(out);
     }
+    // Ett beslut som koden redan har godkänt får gå klart: kort som det redan har skapat eller gjort klara fäller inte omförsöket.
+    // Databasen prövar ändå ägaren varje gång.
+    const redan: string[] = ny ? [] : (beslut?.handlingar ?? []).filter((x: any) => x?.typ === "uppdatera_kort" && typeof x.kort === "string").map((x: any) => x.kort);
     const g = granska(beslut, { medlem, typ: handelse.typ, mandat: profil.mandat, installningar: inst, register: new Set(reg.map((x: any) => x.id)), led: handelse.led ?? 1,
-      svarbar: ctx.svarbar, egnaKort: ctx.kort.map((x: any) => x.id), pagaendeKort: ctx.kort.filter((x: any) => x.status === "pagar").length });
+      svarbar: ctx.svarbar, egnaKort: [...ctx.kort.filter((x: any) => x.egen).map((x: any) => x.id), ...redan], motorKort: [...ctx.kort.filter((x: any) => x.motor).map((x: any) => x.id), ...redan],
+      teamKort: ctx.teamKort.map((x: any) => x.id), farFritt: !ny || ctx.kortandel?.far_fritt === true,
+      oppnaInitiativ: ctx.teamKort.filter((x: any) => x.initiativ && !String(x.id).startsWith(`k-mo-${msg.msg_id}-`)).length,
+      pagaendeKort: Number(await kor(sb.rpc("motor_motorkort", { p_medlem: medlem, p_utom: `k-mo-${msg.msg_id}-` }))) });
     const logg = { val: beslut?.val ?? null, skal: beslut?.skal ?? null, minnen: ctx.minnen.map((m: any) => m.id) };
     if (g.fel.length) { await satt({ ...logg, val: null, handling: { avvisat: beslut ?? null, modellfel } }); throw new Error(g.fel.join("; ")); }
     await satt({ ...logg, handling: { beslut, modellfel } });
     const gjort: string[] = [];
     let i = 0;
     for (const h of g.utfor) gjort.push(await utfor(medlem, profil, h, handelse, turId, `mo-${msg.msg_id}-${i++}`, inst));
-    if (beslut.minne) gjort.push(await utfor(medlem, profil, { typ: "spara_minne", text: beslut.minne }, handelse, turId, `mo-${msg.msg_id}-m`, inst));
+    if (g.minne) gjort.push(await utfor(medlem, profil, { typ: "spara_minne", text: g.minne }, handelse, turId, `mo-${msg.msg_id}-m`, inst));
     for (const h of g.vantarOk) await kor(sb.from("motor_vantar_ok").insert({ medlem, tur_id: turId, handling: h, skal: beslut.skal }));
     const vantar = g.vantarOk.length > 0 || gjort.includes("mejl vantar_ok");
     await satt({ klar: iso(), handling: { beslut, gjort, modellfel }, extern: gjort.some((x) => x.startsWith("mejl")), utfall: vantar ? "vantar_ok" : "klar" });
