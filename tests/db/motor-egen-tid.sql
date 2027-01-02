@@ -70,13 +70,18 @@ do $$ declare n int; i int; v jsonb; m text; dag timestamptz := '2027-01-04 10:0
   update docs set data = data - 'status' where id = 'k-mo-6-0'; n := 0; begin perform motor_kort_andra('d2','k-mo-6-0','polly','pagar','x'); exception when others then n := 1; end;
   assert (select data ->> 'status' from docs where id = 'k-mo-6-0') = 'ko', 'kort utan läge går inte förbi kön';
   -- 70 procent bygger på teamets arbete: av fyra kort är tre teamets, så det fjärde fick vara fritt. Nästa fria stoppas.
-  assert motor_kortandel('polly') = '{"kort":4,"fria":1,"far_fritt":false}'::jsonb and motor_kortandel('eon') = '{"kort":0,"fria":0,"far_fritt":false}'::jsonb, 'andelen: '||motor_kortandel('polly')::text;
+  assert motor_kortandel('polly') = '{"kort":4,"fria":1,"far_fritt":false}'::jsonb and motor_kortandel('eon') = '{"kort":0,"fria":0,"far_fritt":true}'::jsonb, 'andelen: '||motor_kortandel('polly')::text;
   update docs set data = data || '{"status":"klar"}' where id in ('k-mo-5-0','k-mo-6-0');
   n := 0; begin perform motor_kort_nytt('k-mo-10-0','polly','{"titel":"Fritt igen"}'); exception when others then n := n + 1; end;
   begin perform motor_kort_nytt('k-mo-10-0','polly','{"titel":"Fel team","initiativ":"k-v1"}'); exception when others then n := n + 1; end;
-  begin perform motor_kort_nytt('k-mo-10-0','eon','{"titel":"Eons första, fritt"}'); exception when others then n := n + 1; end;
   begin perform motor_kort_nytt('k-mo-10-0','eon','{"titel":"Annat teams kort","initiativ":"k-team"}'); exception when others then n := n + 1; end;
-  assert n = 4, 'fria kort över 30 procent, kort som inte är teamets och andra teams kort stoppas, stoppade '||n;
+  assert n = 3, 'fria kort över 30 procent, kort som inte är teamets och andra teams kort stoppas, stoppade '||n;
+  -- Ett team utan öppna kort låser ingen: då får kortet vara fritt
+  select data into v from docs where collection = 'profilregler' and id = 'eon';
+  update docs set data = data || '{"team":["Tomteamet"]}' where collection = 'profilregler' and id = 'eon';
+  assert (motor_kortandel('eon') ->> 'far_fritt')::boolean, 'team utan kort: fritt kort tillåts';
+  assert motor_kort_nytt('k-mo-11-0','eon','{"titel":"Fritt när teamet saknar kort"}') = 'kort', 'kortet skapas';
+  delete from docs where id = 'k-mo-11-0'; update docs set data = v where collection = 'profilregler' and id = 'eon';
   -- Teamets initiativ: bara teamledaren, högst tre öppna, och det syns för teamets medlemmar
   delete from pgmq.q_motor_handelser;
   assert motor_initiativ_nytt('k-mo-20-0','polly','{"titel":"Vinter på Vreta","syfte":"Mål","verksamhet":"vretacollective.com","varde":4,"agare":"polly","lyft":{"av":"hive"}}') = 'initiativ' and motor_initiativ_nytt('k-mo-20-0','polly','{"titel":"Vinter på Vreta","verksamhet":"x"}') = 'initiativ', 'ett initiativ en gång';

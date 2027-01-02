@@ -1,6 +1,7 @@
 -- Barken: inte läst
 -- Körd: nej
 -- 013 Motorn, steg 3: egen tid, egna kort som går att föra framåt och kostnadsnotis. Mattias 2027-01-02: "Bygg vidare på AI motorn".
+-- Obs: motor_begar omdefinieras här. Körs 011 om efter den här filen återställs den gamla versionen; kör då den här filen igen.
 --   1. Egen tid (M15): en teamledare som haft lugnt i sex timmar väcks högst en gång per dag, kl. 09–16 svensk tid, och väljer själv
 --      ur sin egen tavla, som bygger på de egna intressena, drivkrafterna och ansvaret (Mattias 2027-01-02).
 --      Nya idéer kommer ur inspiration, förväntningar, analys och önskemål, och också ett kort ur ett eget intresse vägs mot värde,
@@ -89,12 +90,14 @@ $$;
 revoke all on function public.motor_initiativ(text) from public, anon, authenticated;
 
 -- Hur många av medlemmens egna motorkort som bygger på teamets initiativ och kort, och om nästa kort får vara fritt.
+-- Har teamet inga öppna kort att bygga på får kortet vara fritt, så att ingen blir låst innan teamet har haft sitt ledningsmöte.
 -- Bara kort som är skapade med regeln räknas (motor_kort_nytt sätter alltid fältet initiativ), så att äldre motorkort inte låser den.
 create or replace function public.motor_kortandel(p_medlem text)
 returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
   select jsonb_build_object('kort', count(*), 'fria', count(*) filter (where d.data ->> 'initiativ' is null),
     'far_fritt', (count(*) filter (where d.data ->> 'initiativ' is null) + 1)
-      <= (1 - coalesce((public.motor_inst('andel_teamets') #>> '{}')::numeric, 0.7)) * (count(*) + 1))
+      <= (1 - coalesce((public.motor_inst('andel_teamets') #>> '{}')::numeric, 0.7)) * (count(*) + 1)
+      or not exists (select 1 from public.motor_initiativ(p_medlem)))
   from public.docs d where d.collection = 'kanban' and d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor' and d.data ? 'initiativ'
 $$;
 revoke all on function public.motor_kortandel(text) from public, anon, authenticated;
