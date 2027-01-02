@@ -51,22 +51,48 @@ do $$ declare n int; i int; v jsonb; m text; dag timestamptz := '2027-01-04 10:0
   begin perform motor_kort_andra('b','saknas','polly','klar','x'); exception when others then n := n + 1; end;
   begin perform motor_kort_andra('b','k-lyft','polly',null,'x'); exception when others then n := n + 1; end;
   assert n = 5, 'andras, teamets, klara och okända kort går inte att ändra, och Varpens kort byter inte läge. Stoppade '||n;
+  update docs set data = data || '{"team":["Pollen"]}' where collection = 'profilregler' and id = 'polly';
   -- Nya kort: tre öppna motorkort som mest, räknat i databasen, och samma kort skapas en gång
   delete from docs where collection = 'kanban';
   insert into docs (collection, id, data) select 'kanban','k-v'||x, jsonb_build_object('titel','V'||x,'agare','polly','status','pagar','kalla','Varpen','prioritet',x) from generate_series(1,22) x; delete from pgmq.q_motor_handelser;
-  assert motor_kort_nytt('k-mo-5-0','polly','{"titel":"Ett","agare":"eon","status":"klar","kalla":"Varpen","prioritet":1}') = 'kort' and motor_kort_nytt('k-mo-5-0','polly','{"titel":"Ett"}') = 'kort', 'samma kort en gång';
-  select data into v from docs where id = 'k-mo-5-0'; assert v ->> 'agare' = 'polly' and v ->> 'status' = 'planerad' and v ->> 'kalla' = 'motor' and v -> 'prioritet' = 'null'::jsonb and v -> 'personer' = '["polly"]', 'databasen sätter ägare, källa och läge: '||v::text;
-  perform motor_kort_nytt('k-mo-6-0','polly','{"titel":"Två"}'); perform motor_kort_nytt('k-mo-7-0','polly','{"titel":"Tre"}');
-  assert (select count(*) from motor_tavla('polly')) = 23 and (select count(*) from motor_tavla('polly') where motor) = 3, 'motorkorten syns fast tavlan är full: '||(select count(*) from motor_tavla('polly'));
+  insert into docs (collection, id, data) values ('kanban','k-team','{"titel":"Teamets","agare":"team:Pollen","status":"pagar","prioritet":3}');
+  assert motor_kort_nytt('k-mo-5-0','polly','{"titel":"Ett","initiativ":"k-team","agare":"eon","status":"klar","kalla":"Varpen","prioritet":1,"lyft":{"av":"hive"},"begaran":{"till":"eon"},"egen_ordning":1,"samordnare":"eon"}') = 'kort' and motor_kort_nytt('k-mo-5-0','polly','{"titel":"Ett"}') = 'kort', 'samma kort en gång';
+  select data into v from docs where id = 'k-mo-5-0'; assert v ->> 'agare' = 'polly' and v ->> 'status' = 'planerad' and v ->> 'kalla' = 'motor' and v -> 'prioritet' = 'null'::jsonb and v -> 'personer' = '["polly"]' and v ->> 'initiativ' = 'k-team' and not v ?| array['lyft','begaran','egen_ordning','samordnare'], 'databasen sätter ägare, källa och läge och tar bara kända fält: '||v::text;
+  perform motor_kort_nytt('k-mo-6-0','polly','{"titel":"Två","initiativ":"k-team"}'); perform motor_kort_nytt('k-mo-7-0','polly','{"titel":"Tre","initiativ":"k-team"}');
+  assert (select bygger_pa = 'k-team' from motor_tavla('polly') where id = 'k-mo-6-0') and (select count(*) from motor_tavla('polly')) = 23 and (select count(*) from motor_tavla('polly') where motor) = 3, 'motorkorten syns fast tavlan är full: '||(select count(*) from motor_tavla('polly'));
   assert motor_motorkort('polly') = 3 and motor_motorkort('polly', 'k-mo-7-') = 2 and motor_motorkort('eon') = 0, 'räknas utan tavlans gräns';
-  n := 0; begin perform motor_kort_nytt('k-mo-8-0','polly','{"titel":"Fyra"}'); exception when others then n := n + 1; end;
+  n := 0; begin perform motor_kort_nytt('k-mo-8-0','polly','{"titel":"Fyra","initiativ":"k-team"}'); exception when others then n := n + 1; end;
   begin perform motor_kort_nytt('k-annat','polly','{"titel":"Fel id"}'); exception when others then n := n + 1; end;
   begin perform motor_kort_nytt('k-mo-9-0','eon','{}'); exception when others then n := n + 1; end;
-  assert n = 3 and motor_kort_nytt('k-mo-7-0','polly','{"titel":"Tre"}') = 'kort', 'det fjärde stoppas, omförsök av det tredje går igenom';
-  perform motor_kort_andra('d1','k-mo-7-0','polly','klar','Klart'); assert motor_kort_andra('d1','k-mo-7-0','polly','klar','Klart') = 'kortet uppdaterat' and motor_kort_nytt('k-mo-8-0','polly','{"titel":"Fyra"}') = 'kort', 'klart kort ger plats, och omförsöket av klar går igenom';
+  assert n = 3 and motor_kort_nytt('k-mo-7-0','polly','{"titel":"Tre","initiativ":"k-team"}') = 'kort', 'det fjärde stoppas, omförsök av det tredje går igenom';
+  perform motor_kort_andra('d1','k-mo-7-0','polly','klar','Klart'); assert motor_kort_andra('d1','k-mo-7-0','polly','klar','Klart') = 'kortet uppdaterat' and motor_kort_nytt('k-mo-8-0','polly','{"titel":"Fyra"}') = 'kort', 'klart kort ger plats, och det fjärde kortet får vara fritt, och omförsöket av klar går igenom';
   assert not exists (select 1 from pgmq.q_motor_handelser), 'nya egna kort väcker ingen';
   update docs set data = data - 'status' where id = 'k-mo-6-0'; n := 0; begin perform motor_kort_andra('d2','k-mo-6-0','polly','pagar','x'); exception when others then n := 1; end;
   assert (select data ->> 'status' from docs where id = 'k-mo-6-0') = 'ko', 'kort utan läge går inte förbi kön';
+  -- 70 procent bygger på teamets arbete: av fyra kort är tre teamets, så det fjärde fick vara fritt. Nästa fria stoppas.
+  assert motor_kortandel('polly') = '{"kort":4,"fria":1,"far_fritt":false}'::jsonb and motor_kortandel('eon') = '{"kort":0,"fria":0,"far_fritt":false}'::jsonb, 'andelen: '||motor_kortandel('polly')::text;
+  update docs set data = data || '{"status":"klar"}' where id in ('k-mo-5-0','k-mo-6-0');
+  n := 0; begin perform motor_kort_nytt('k-mo-10-0','polly','{"titel":"Fritt igen"}'); exception when others then n := n + 1; end;
+  begin perform motor_kort_nytt('k-mo-10-0','polly','{"titel":"Fel team","initiativ":"k-v1"}'); exception when others then n := n + 1; end;
+  begin perform motor_kort_nytt('k-mo-10-0','eon','{"titel":"Eons första, fritt"}'); exception when others then n := n + 1; end;
+  begin perform motor_kort_nytt('k-mo-10-0','eon','{"titel":"Annat teams kort","initiativ":"k-team"}'); exception when others then n := n + 1; end;
+  assert n = 4, 'fria kort över 30 procent, kort som inte är teamets och andra teams kort stoppas, stoppade '||n;
+  -- Teamets initiativ: bara teamledaren, högst tre öppna, och det syns för teamets medlemmar
+  delete from pgmq.q_motor_handelser;
+  assert motor_initiativ_nytt('k-mo-20-0','polly','{"titel":"Vinter på Vreta","syfte":"Mål","verksamhet":"vretacollective.com","varde":4,"agare":"polly","lyft":{"av":"hive"}}') = 'initiativ' and motor_initiativ_nytt('k-mo-20-0','polly','{"titel":"Vinter på Vreta","verksamhet":"x"}') = 'initiativ', 'ett initiativ en gång';
+  select data into v from docs where id = 'k-mo-20-0'; assert v ->> 'agare' = 'team:Pollen' and v ->> 'slag' = 'initiativ' and v ->> 'samordnare' = 'polly' and v ->> 'status' = 'pagar' and v ->> 'niva' = 'team' and not v ? 'lyft', 'teamet äger initiativet: '||v::text;
+  assert (select id from motor_initiativ('polly') limit 1) = 'k-mo-20-0' and (select initiativ and verksamhet = 'vretacollective.com' and varde = 4 from motor_initiativ('polly') where id = 'k-mo-20-0') and exists (select 1 from motor_initiativ('hanna-vik') where id = 'k-mo-20-0')
+    and not exists (select 1 from motor_initiativ('eon') where id = 'k-mo-20-0'), 'initiativet står först och syns för teamet, inte för andra team';
+  assert (select egen and motor and slag = 'initiativ' from motor_tavla('polly') where id = 'k-mo-20-0') and motor_motorkort('polly') = 1, 'ledaren samordnar initiativet, och det räknas inte som eget kort';
+  assert motor_kort_andra('i1','k-mo-20-0','polly',null,'Första reportaget är skrivet') = 'kortet uppdaterat' and motor_kort_nytt('k-mo-21-0','polly','{"titel":"Reportage två","initiativ":"k-mo-20-0"}') = 'kort', 'ledaren för initiativet framåt, och ett eget kort bygger på det';
+  perform motor_initiativ_nytt('k-mo-22-0','polly','{"titel":"Två","verksamhet":"vretasound.com"}'); perform motor_initiativ_nytt('k-mo-23-0','polly','{"titel":"Tre","verksamhet":"Vreta Solglänta"}');
+  n := 0; begin perform motor_initiativ_nytt('k-mo-24-0','polly','{"titel":"Fyra","verksamhet":"x"}'); exception when others then n := n + 1; end;
+  begin perform motor_initiativ_nytt('k-mo-25-0','hanna-vik','{"titel":"Inte ledare","verksamhet":"x"}'); exception when others then n := n + 1; end;
+  begin perform motor_initiativ_nytt('k-mo-26-0','eon','{"titel":"Utan verksamhet"}'); exception when others then n := n + 1; end;
+  begin perform motor_kort_andra('i2','k-mo-20-0','hanna-vik',null,'x'); exception when others then n := n + 1; end;
+  assert n = 4, 'det fjärde initiativet, den som inte är ledare, initiativ utan verksamhet och en annan medlems lägesrad stoppas, stoppade '||n;
+  assert motor_kort_andra('i3','k-mo-20-0','polly','klar','Målet är nått') = 'kortet uppdaterat' and motor_initiativ_nytt('k-mo-24-0','polly','{"titel":"Fyra","verksamhet":"x"}') = 'initiativ', 'klart initiativ ger plats';
+  assert not exists (select 1 from pgmq.q_motor_handelser), 'initiativ väcker ingen';
   delete from docs where collection = 'kanban';
   -- Högst tre pågår (R21 punkt 11): det fjärde ställs i kö
   insert into docs (collection, id, data) select 'kanban','k-p'||x, jsonb_build_object('agare','polly','status','pagar','kalla','Varpen') from generate_series(1,3) x;
@@ -78,7 +104,7 @@ do $$ declare n int; i int; v jsonb; m text; dag timestamptz := '2027-01-04 10:0
   insert into docs (collection, id, data) values ('lardomar','l20','{"person":"polly","titel":"Töms","text":"Ordet skymningsblå"}'); perform motor_minnen_in(); assert exists (select 1 from motor_minnen('polly','skymningsblå',20) x where x.id = 'docs:lardomar:l20'), 'finns först';
   update docs set data = data || '{"text":""}' where id = 'l20'; assert not exists (select 1 from motor_minnen('polly','skymningsblå',20) x where x.id = 'docs:lardomar:l20'), 'tömd text visas inte';
   assert motor_kor() is not null, 'motor_kor fungerar';
-  assert not has_function_privilege('anon','public.motor_kort_andra(text,text,text,text,text)','execute') and not has_function_privilege('authenticated','public.motor_egen_tid_till_kon(timestamptz)','execute') and not has_function_privilege('anon','public.motor_andel(text)','execute') and not has_function_privilege('anon','public.motor_tavla(text)','execute') and not has_function_privilege('anon','public.motor_kort_nytt(text,text,jsonb)','execute') and not has_function_privilege('authenticated','public.motor_motorkort(text,text)','execute') and not has_function_privilege('anon','public.motor_kostnad_notis()','execute') and not has_function_privilege('anon','public.motor_kor()','execute'), 'stängda';
-  assert has_function_privilege('service_role','public.motor_kort_andra(text,text,text,text,text)','execute') and has_function_privilege('service_role','public.motor_andel(text)','execute') and has_function_privilege('service_role','public.motor_tavla(text)','execute') and has_function_privilege('service_role','public.motor_kort_nytt(text,text,jsonb)','execute') and has_function_privilege('service_role','public.motor_motorkort(text,text)','execute'), 'motorn når dem';
+  assert not has_function_privilege('anon','public.motor_kort_andra(text,text,text,text,text)','execute') and not has_function_privilege('authenticated','public.motor_egen_tid_till_kon(timestamptz)','execute') and not has_function_privilege('anon','public.motor_andel(text)','execute') and not has_function_privilege('anon','public.motor_tavla(text)','execute') and not has_function_privilege('anon','public.motor_kort_nytt(text,text,jsonb)','execute') and not has_function_privilege('anon','public.motor_initiativ_nytt(text,text,jsonb)','execute') and not has_function_privilege('anon','public.motor_initiativ(text)','execute') and not has_function_privilege('anon','public.motor_kortandel(text)','execute') and not has_function_privilege('anon','public.motor_team(text)','execute') and not has_function_privilege('authenticated','public.motor_motorkort(text,text)','execute') and not has_function_privilege('anon','public.motor_kostnad_notis()','execute') and not has_function_privilege('anon','public.motor_kor()','execute'), 'stängda';
+  assert has_function_privilege('service_role','public.motor_kort_andra(text,text,text,text,text)','execute') and has_function_privilege('service_role','public.motor_andel(text)','execute') and has_function_privilege('service_role','public.motor_tavla(text)','execute') and has_function_privilege('service_role','public.motor_kort_nytt(text,text,jsonb)','execute') and has_function_privilege('service_role','public.motor_initiativ_nytt(text,text,jsonb)','execute') and has_function_privilege('service_role','public.motor_initiativ(text)','execute') and has_function_privilege('service_role','public.motor_kortandel(text)','execute') and has_function_privilege('service_role','public.motor_motorkort(text,text)','execute'), 'motorn når dem';
 end $$;
 select 'OK motor-egen-tid mot PostgreSQL';

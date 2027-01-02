@@ -7,6 +7,8 @@
 --      komplexitet och omfattning. Avstängd (egna_initiativ_pa = false) tills Mattias säger till.
 --   2. motor_tavla: hela medlemmens tavla enligt R21, kort som medlemmen äger eller medverkar i, i tavlans ordning.
 --      motor_kort_andra: medlemmen skriver lägesrader på kort den äger och för sina egna motorkort framåt. Högst tre pågår (R21 punkt 11).
+--      Teamets initiativ: teamledaren kan skapa större initiativ som teamet äger (högst tre öppna). Ungefär 70 procent av en medlems
+--      egna kort ska bygga på teamets initiativ, mål och kort. Databasen håller andelen.
 --   3. Notis till Mattias när en medlem eller hela motorn har använt 80 procent av månadens tak (kravspecen, När pengarna tar slut).
 --   4. motor_minnen: ett hämtat minne visas inte heller när källradens text har tömts.
 -- Kör den här filen före funktionen luminus-motor. Läggs funktionen ut först faller alla turer utom mejl, eftersom motor_tavla saknas. Ingen rad raderas. AI-skapat (B-051).
@@ -16,6 +18,8 @@ insert into public.motor_installningar (nyckel, varde, andrad_av) values
   ('egna_initiativ_pa', 'false', 'migration 013'),
   -- Egen tid ges bara medan högst hälften av taket är använt, så att svar till kollegor alltid har plats.
   ('egen_tid_hogst_andel', '0.5', 'migration 013'),
+  -- Så stor del av en medlems egna kort ska bygga på teamets initiativ, mål och kort (Mattias 2027-01-02).
+  ('andel_teamets', '0.7', 'migration 013'),
   -- Samma text som teamens mission på sajten. Provet i tests/motor-v2.test.cjs larmar om de skiljer sig.
   ('team_uppdrag', '{"Etern": "Håller samman, prioriterar och avgör vad som är sant om metoden.", "Källan": "Det allt flyter från: poängmotorn, enkäten, kalibreringen och beviset.", "Myceliet": "Nätverket under ytan som bygger, lagrar, säkrar och släpper – och köket som håller alla igång.", "Blomman": "Det som syns: flöden, skärmar, rapporter, bilder och designsystem.", "Lunden": "Där saker växer i skydd: VCoL, övning, coachning och spel.", "Barken": "Skyddar och släpper inget skadligt igenom; granskar allt innan det når Mattias.", "Pollen": "Sprider och får nytt att gro – får användare in och håller dem kvar, och bär bilderna, berättelsen och musiken.", "Myllan": "Ritar, bygger och odlar Vreta: husen, trädgården och kartan över tomten.", "Frukten": "Gör det som går att ta i och det som går att se: trä, lera, textil, målningar och planscher."}', 'migration 013')
 on conflict (nyckel) do nothing;
@@ -57,21 +61,61 @@ begin
 end $$;
 revoke all on function public.motor_egen_tid_till_kon(timestamptz) from public, anon, authenticated;
 
--- 2. Medlemmens tavla (R21 punkt 2 och 11): lyfta kort först, sedan egna före dem medlemmen medverkar i, egen ordning och prioritet.
-create or replace function public.motor_tavla(p_medlem text)
-returns table (id text, titel text, status text, forfaller text, egen boolean, motor boolean, grund text, varde int, lyft boolean, begard boolean)
+-- 2. Teamets initiativ och medlemmens tavla.
+-- Ett initiativ är ett större kort som teamet äger och som pågår över tid (Mattias 2027-01-02). Det skapar värde i någon av de sajter och
+-- verksamheter som kollektivet finns till för. Medlemmarna hämtar sina egna aktiviteter därifrån: ungefär 70 procent av en medlems
+-- egna kort ska bygga på teamets initiativ, mål och kort.
+create or replace function public.motor_team(p_medlem text)
+returns text[] language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce((select array_agg(x) from jsonb_array_elements_text(case jsonb_typeof(d.data -> 'team') when 'array' then d.data -> 'team'
+      when 'string' then jsonb_build_array(d.data -> 'team') else '[]'::jsonb end) x), '{}'::text[])
+  from public.docs d where d.collection = 'profilregler' and d.id = p_medlem
+$$;
+revoke all on function public.motor_team(text) from public, anon, authenticated;
+
+-- Öppna kort som medlemmens team äger. Initiativen står först.
+create or replace function public.motor_initiativ(p_medlem text)
+returns table (id text, titel text, status text, initiativ boolean, varde int, verksamhet text)
 language sql stable security definer set search_path = public, pg_temp as $$
-  select t.id, t.titel, t.status, t.forfaller, t.egen, t.motor, t.grund, t.varde, t.lyft, t.begard from (
-    select d.id, d.data ->> 'titel' as titel, d.data ->> 'status' as status, d.data ->> 'forfaller' as forfaller, coalesce(d.data ->> 'agare' = p_medlem, false) as egen,
-      coalesce(d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor', false) as motor, d.data #>> '{grund,typ}' as grund,
+  select d.id, d.data ->> 'titel', d.data ->> 'status', coalesce(d.data ->> 'slag' = 'initiativ', false),
+    case when d.data ->> 'varde' ~ '^[1-5]$' then (d.data ->> 'varde')::int end, d.data ->> 'verksamhet'
+  from public.docs d
+  where d.collection = 'kanban' and d.data ->> 'status' not in ('klar', 'arkiverad')
+    and d.data ->> 'agare' in (select 'team:' || t from unnest(public.motor_team(p_medlem)) t)
+  order by coalesce(d.data ->> 'slag' = 'initiativ', false) desc,
+    case when d.data ->> 'prioritet' ~ '^\d{1,6}$' then (d.data ->> 'prioritet')::int end nulls last, d.id
+  limit 12
+$$;
+revoke all on function public.motor_initiativ(text) from public, anon, authenticated;
+
+-- Hur många av medlemmens egna motorkort som bygger på teamets initiativ och kort, och om nästa kort får vara fritt.
+create or replace function public.motor_kortandel(p_medlem text)
+returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
+  select jsonb_build_object('kort', count(*), 'fria', count(*) filter (where d.data ->> 'initiativ' is null),
+    'far_fritt', (count(*) filter (where d.data ->> 'initiativ' is null) + 1)
+      <= (1 - coalesce((public.motor_inst('andel_teamets') #>> '{}')::numeric, 0.7)) * (count(*) + 1))
+  from public.docs d where d.collection = 'kanban' and d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor'
+$$;
+revoke all on function public.motor_kortandel(text) from public, anon, authenticated;
+
+-- Medlemmens tavla (R21 punkt 2 och 11): lyfta kort först, sedan egna före dem medlemmen medverkar i, egen ordning och prioritet.
+-- Ett initiativ som medlemmen samordnar räknas som eget, så att teamledaren kan föra det framåt.
+create or replace function public.motor_tavla(p_medlem text)
+returns table (id text, titel text, status text, forfaller text, egen boolean, motor boolean, grund text, varde int, lyft boolean, begard boolean, slag text, bygger_pa text)
+language sql stable security definer set search_path = public, pg_temp as $$
+  select t.id, t.titel, t.status, t.forfaller, t.egen, t.motor, t.grund, t.varde, t.lyft, t.begard, t.slag, t.bygger_pa from (
+    select d.id, d.data ->> 'titel' as titel, d.data ->> 'status' as status, d.data ->> 'forfaller' as forfaller, x.egen,
+      x.egen and coalesce(d.data ->> 'kalla' = 'motor', false) as motor, d.data #>> '{grund,typ}' as grund,
       case when d.data ->> 'varde' ~ '^[1-5]$' then (d.data ->> 'varde')::int end as varde, coalesce(jsonb_typeof(d.data -> 'lyft') = 'object', false) as lyft,
       coalesce(d.data ->> 'begard_av' is not null or jsonb_typeof(d.data -> 'begaran') = 'object', false) as begard,
-      row_number() over (order by coalesce(jsonb_typeof(d.data -> 'lyft') = 'object', false) desc, coalesce(d.data ->> 'agare' = p_medlem, false) desc,
+      d.data ->> 'slag' as slag, d.data ->> 'initiativ' as bygger_pa,
+      row_number() over (order by coalesce(jsonb_typeof(d.data -> 'lyft') = 'object', false) desc, x.egen desc,
         case when d.data ->> 'egen_ordning' ~ '^\d{1,6}$' then (d.data ->> 'egen_ordning')::int end nulls last,
         case when d.data ->> 'prioritet' ~ '^\d{1,6}$' then (d.data ->> 'prioritet')::int end nulls last, d.id) as nr
     from public.docs d
+    cross join lateral (select coalesce(d.data ->> 'agare' = p_medlem or (d.data ->> 'slag' = 'initiativ' and d.data ->> 'samordnare' = p_medlem and d.data ->> 'kalla' = 'motor'), false) as egen) x
     where d.collection = 'kanban' and d.data ->> 'status' not in ('klar', 'arkiverad')
-      and (d.data ->> 'agare' = p_medlem or (jsonb_typeof(d.data -> 'personer') = 'array' and d.data -> 'personer' ? p_medlem))
+      and (x.egen or (jsonb_typeof(d.data -> 'personer') = 'array' and d.data -> 'personer' ? p_medlem))
   ) t
   -- De tjugo första i tavlans ordning. Medlemmens egna motorkort visas alltid, så att de går att föra framåt.
   where t.nr <= 20 or t.motor
@@ -87,30 +131,65 @@ returns int language sql stable security definer set search_path = public, pg_te
 $$;
 revoke all on function public.motor_motorkort(text, text) from public, anon, authenticated;
 
--- Nytt eget kort. Gränsen på tre öppna motorkort hålls här, under samma lås som motor_kort_andra, så att två turer inte kan passera den ihop.
--- Samma kort (p_kort) skapas en gång.
+-- Nytt eget kort. Gränsen på tre öppna motorkort och andelen som ska bygga på teamets arbete hålls här, under samma lås som
+-- motor_kort_andra, så att två turer inte kan passera dem ihop. Bara kända fält tas med. Samma kort (p_kort) skapas en gång.
 create or replace function public.motor_kort_nytt(p_kort text, p_medlem text, p_data jsonb)
 returns text language plpgsql security definer set search_path = public, pg_temp as $$
+declare v jsonb; v_init text := nullif(p_data ->> 'initiativ', '');
 begin
   if p_kort !~ '^k-mo-\d+-\d+$' or jsonb_typeof(p_data) is distinct from 'object' or coalesce(p_data ->> 'titel', '') = '' then raise exception 'kortet är ofullständigt'; end if;
   perform pg_advisory_xact_lock(hashtext('motor_kort:' || p_medlem));
   if exists (select 1 from public.docs where collection = 'kanban' and id = p_kort) then return 'kort'; end if;
   if public.motor_motorkort(p_medlem) >= 3 then raise exception 'medlemmen har redan tre egna kort från motorn'; end if;
+  if v_init is not null then
+    if not exists (select 1 from public.docs d where d.collection = 'kanban' and d.id = v_init and d.data ->> 'status' not in ('klar', 'arkiverad')
+        and d.data ->> 'agare' in (select 'team:' || t from unnest(public.motor_team(p_medlem)) t)) then
+      raise exception 'initiativet är inte ett öppet kort hos medlemmens team';
+    end if;
+  elsif not (public.motor_kortandel(p_medlem) ->> 'far_fritt')::boolean then
+    raise exception 'kortet måste bygga på ett av teamets initiativ eller kort: högst 30 procent av medlemmens egna kort får vara fria';
+  end if;
+  select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) into v from jsonb_each(p_data) e
+   where e.key in ('tur', 'ai', 'titel', 'syfte', 'ansvarig', 'team', 'grund', 'skapad', 'klar', 'pagar_sedan', 'dator', 'verktyg', 'beroenden', 'varde', 'komplexitet', 'kapacitet', 'logg');
   insert into public.docs (collection, id, owner, data)
-  values ('kanban', p_kort, null, p_data || jsonb_build_object('id', p_kort, 'agare', p_medlem, 'personer', jsonb_build_array(p_medlem), 'kalla', 'motor', 'status', 'planerad', 'niva', 'medlem', 'prioritet', null));
+  values ('kanban', p_kort, null, v || jsonb_build_object('id', p_kort, 'agare', p_medlem, 'personer', jsonb_build_array(p_medlem), 'kalla', 'motor', 'status', 'planerad',
+    'niva', 'medlem', 'prioritet', null, 'initiativ', v_init));
   return 'kort';
 end $$;
 revoke all on function public.motor_kort_nytt(text, text, jsonb) from public, anon, authenticated;
 
--- En lägesrad går att skriva på kort som medlemmen äger. Läget ändras bara på medlemmens egna motorkort, och bara framåt.
--- Pågår redan tre egna kort ställs kortet i kö. Samma handling (p_id) skrivs en gång.
+-- Nytt initiativ för teamet. Bara teamledaren i motorn kan skapa det, och teamet har högst tre öppna initiativ.
+create or replace function public.motor_initiativ_nytt(p_kort text, p_medlem text, p_data jsonb)
+returns text language plpgsql security definer set search_path = public, pg_temp as $$
+declare v jsonb; v_team text;
+begin
+  if p_kort !~ '^k-mo-\d+-\d+$' or jsonb_typeof(p_data) is distinct from 'object' or coalesce(p_data ->> 'titel', '') = '' or coalesce(p_data ->> 'verksamhet', '') = '' then raise exception 'initiativet är ofullständigt'; end if;
+  if not exists (select 1 from public.docs where collection = 'profilregler' and id = p_medlem and data #>> '{mandat,roll_i_motorn}' = 'teamledare') then raise exception 'bara teamledaren kan skapa ett initiativ'; end if;
+  v_team := (public.motor_team(p_medlem))[1];
+  if v_team is null then raise exception 'medlemmen har inget team'; end if;
+  perform pg_advisory_xact_lock(hashtext('motor_initiativ:' || v_team));
+  if exists (select 1 from public.docs where collection = 'kanban' and id = p_kort) then return 'initiativ'; end if;
+  if (select count(*) from public.docs d where d.collection = 'kanban' and d.data ->> 'agare' = 'team:' || v_team and d.data ->> 'slag' = 'initiativ'
+        and coalesce(d.data ->> 'status', '') not in ('klar', 'arkiverad')) >= 3 then raise exception 'teamet har redan tre öppna initiativ'; end if;
+  select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) into v from jsonb_each(p_data) e
+   where e.key in ('tur', 'ai', 'titel', 'syfte', 'ansvarig', 'verksamhet', 'skapad', 'klar', 'dator', 'verktyg', 'beroenden', 'varde', 'komplexitet', 'kapacitet', 'logg');
+  insert into public.docs (collection, id, owner, data)
+  values ('kanban', p_kort, null, v || jsonb_build_object('id', p_kort, 'agare', 'team:' || v_team, 'team', v_team, 'slag', 'initiativ', 'niva', 'team', 'samordnare', p_medlem,
+    'personer', jsonb_build_array(p_medlem), 'kalla', 'motor', 'status', 'pagar', 'pagar_sedan', now(), 'prioritet', null));
+  return 'initiativ';
+end $$;
+revoke all on function public.motor_initiativ_nytt(text, text, jsonb) from public, anon, authenticated;
+
+-- En lägesrad går att skriva på kort som medlemmen äger och på initiativ som medlemmen samordnar. Läget ändras bara på kort från motorn,
+-- och bara framåt. Pågår redan tre egna kort ställs kortet i kö. Samma handling (p_id) skrivs en gång.
 create or replace function public.motor_kort_andra(p_id text, p_kort text, p_medlem text, p_status text, p_text text)
 returns text language plpgsql security definer set search_path = public, pg_temp as $$
-declare v jsonb; v_fran text; v_till text; v_namn text;
+declare v jsonb; v_fran text; v_till text; v_namn text; v_init boolean;
 begin
   perform pg_advisory_xact_lock(hashtext('motor_kort:' || p_medlem));
   select data into v from public.docs where collection = 'kanban' and id = p_kort for update;
-  if v is null or v ->> 'agare' is distinct from p_medlem then raise exception 'kortet är inte medlemmens eget'; end if;
+  v_init := coalesce(v ->> 'slag' = 'initiativ' and v ->> 'samordnare' = p_medlem and v ->> 'kalla' = 'motor', false);
+  if v is null or (v ->> 'agare' is distinct from p_medlem and not v_init) then raise exception 'kortet är inte medlemmens eget'; end if;
   if exists (select 1 from jsonb_array_elements(case jsonb_typeof(v -> 'logg') when 'array' then v -> 'logg' else '[]'::jsonb end) l where l ->> 'id' = p_id) then return 'kortet uppdaterat'; end if;
   v_fran := v ->> 'status'; v_till := v_fran;
   if v_fran = 'klar' then raise exception 'kortet är redan klart'; end if;
@@ -118,7 +197,7 @@ begin
     if v ->> 'kalla' is distinct from 'motor' then raise exception 'läget går bara att ändra på medlemmens egna motorkort'; end if;
     if p_status not in ('pagar', 'klar') then raise exception 'ogiltig status'; end if;
     v_till := p_status;
-    if p_status = 'pagar' and v_fran is distinct from 'pagar' and (select count(*) from public.docs k where k.collection = 'kanban' and k.id <> p_kort and k.data ->> 'agare' = p_medlem and k.data ->> 'status' = 'pagar') >= 3 then
+    if not v_init and p_status = 'pagar' and v_fran is distinct from 'pagar' and (select count(*) from public.docs k where k.collection = 'kanban' and k.id <> p_kort and k.data ->> 'agare' = p_medlem and k.data ->> 'status' = 'pagar') >= 3 then
       v_till := 'ko';
     end if;
   end if;
@@ -202,4 +281,5 @@ begin
 end $$;
 revoke all on function public.motor_kor() from public, anon, authenticated;
 
-grant execute on function public.motor_andel(text), public.motor_tavla(text), public.motor_motorkort(text, text), public.motor_kort_nytt(text, text, jsonb), public.motor_kort_andra(text, text, text, text, text), public.motor_minnen(text, text, integer), public.motor_kor() to service_role;
+grant execute on function public.motor_andel(text), public.motor_tavla(text), public.motor_motorkort(text, text), public.motor_kort_nytt(text, text, jsonb), public.motor_initiativ_nytt(text, text, jsonb),
+  public.motor_team(text), public.motor_initiativ(text), public.motor_kortandel(text), public.motor_kort_andra(text, text, text, text, text), public.motor_minnen(text, text, integer), public.motor_kor() to service_role;

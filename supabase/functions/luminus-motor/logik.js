@@ -7,7 +7,7 @@
 
 export const VAL = ['agera', 'fraga', 'avsta', 'lyfta'];
 // Interna handlingar i steg 2 (gapanalysen: svara, skapa kort, avstå, lyfta) plus väckarklocka (M03) och minne (M08).
-export const INTERNA = ['svara', 'meddela', 'begar', 'skapa_kort', 'uppdatera_kort', 'vackarklocka', 'spara_minne'];
+export const INTERNA = ['svara', 'meddela', 'begar', 'skapa_kort', 'skapa_initiativ', 'uppdatera_kort', 'vackarklocka', 'spara_minne'];
 export const EXTERNA = ['mejl', 'inlagg', 'kop'];
 export const KRAVER_OK = ['kod_i_drift', 'radering'];
 export const LYFT_TILL = ['teamledare', 'hiven', 'mattias'];
@@ -84,6 +84,8 @@ export const VERKTYG = {
             lofte: { type: 'boolean', description: 'Vid svara, meddela och mejl: true om texten lovar att du återkommer eller gör något senare, annars false.' },
             kort: { type: 'string', description: 'Id på ett kort du äger, vid begar och uppdatera_kort' },
             status: { type: 'string', enum: ['pagar', 'klar'], description: 'Vid uppdatera_kort, om läget ändras. Går bara på kort du själv har skapat i motorn.' },
+            initiativ: { type: 'string', description: 'Vid skapa_kort: id på det av teamets initiativ eller kort som ditt kort bygger på. Lämnas tomt bara när kortet är helt ditt eget.' },
+            verksamhet: { type: 'string', description: 'Vid skapa_initiativ: vilken sajt eller verksamhet initiativet skapar värde i' },
             grund: { type: 'string', enum: GRUNDER, description: 'Vid skapa_kort: vad kortet bygger på hos dig' },
             varfor: { type: 'string', description: 'Vid skapa_kort: vilket intresse, vilken drivkraft eller vilket ansvar det gäller, och vad idén kommer ur, med egna ord' },
             ur: { type: 'string', enum: IDEKALLOR, description: 'Vid skapa_kort: vad idén kommer ur. inspiration (en förebild eller något du sett), forvantan (vad andra väntar sig av dig och teamet), analys (vad du ser i läget, dina lärdomar och din tavla) eller onskemal (något någon har bett om eller önskat)' },
@@ -123,7 +125,7 @@ export function lofteTid(nu = Date.now()) {
 // de som ska vänta på Mattias ok och felen. Ett beslut med fel utförs inte alls.
 const ADRESS = /^[^@\s<>,;]+@[^@\s<>,;]+\.[a-z]{2,}$/i;
 
-export function granska(beslut, { medlem, typ: handelseTyp, mandat, installningar, register, led = 1, pagaendeKort = 0, svarbar = true, egnaKort = [], motorKort = [], nu = Date.now() }) {
+export function granska(beslut, { medlem, typ: handelseTyp, mandat, installningar, register, led = 1, pagaendeKort = 0, svarbar = true, egnaKort = [], motorKort = [], teamKort = [], farFritt = true, oppnaInitiativ = 0, nu = Date.now() }) {
   const fel = [];
   const utfor = [];
   const vantarOk = [];
@@ -166,10 +168,21 @@ export function granska(beslut, { medlem, typ: handelseTyp, mandat, installninga
       if (typ === 'uppdatera_kort' && h.status && (!['pagar', 'klar'].includes(h.status) || !motorKort.includes(h.kort))) { fel.push('uppdatera_kort: läget går bara att ändra på kort du själv har skapat i motorn'); continue; }
       if (['svara', 'meddela', 'begar', 'spara_minne', 'uppdatera_kort'].includes(typ) && !text(h.text)) { fel.push(`${namn(typ)}: text saknas eller är för lång`); continue; }
       if (['meddela', 'begar'].includes(typ) && (!register.has(h.till) || h.till === medlem)) { fel.push(typ + ': mottagaren är inte en annan medlem'); continue; }
+      if (typ === 'skapa_initiativ') {
+        // Teamets initiativ: större, pågår över tid och skapar värde i en sajt eller verksamhet (Mattias 2027-01-02).
+        if (mandat?.roll_i_motorn !== 'teamledare') { fel.push('skapa_initiativ: bara teamledaren kan skapa ett initiativ för teamet'); continue; }
+        if (!text(h.titel) || !text(h.text) || !text(h.verksamhet) || h.verksamhet.length > 120) { fel.push('skapa_initiativ: ange titel, text med målet och verksamhet'); continue; }
+        if (![h.varde, h.komplexitet].every((x) => Number.isInteger(x) && x >= 1 && x <= 5) || !KAPACITET.includes(h.kapacitet)) { fel.push('skapa_initiativ: ange varde, komplexitet och kapacitet'); continue; }
+        if (oppnaInitiativ >= MAX_KORT_PAGAENDE) { fel.push('skapa_initiativ: teamet har redan tre öppna initiativ'); continue; }
+        if (handlingar.filter((x) => x?.typ === 'skapa_initiativ').length > 1) { fel.push('skapa_initiativ: bara ett nytt initiativ per tur'); continue; }
+        utfor.push(h); continue;
+      }
       if (typ === 'skapa_kort') {
         if (!text(h.titel) || (h.text !== undefined && h.text !== '' && !text(h.text)) || (h.varfor !== undefined && h.varfor !== '' && !text(h.varfor))) { fel.push('skapa_kort: titel saknas, eller så är en text för lång'); continue; }
         if (pagaendeKort >= MAX_KORT_PAGAENDE) { fel.push('skapa_kort: du har redan tre egna kort från motorn'); continue; }
         if (handlingar.filter((x) => x?.typ === 'skapa_kort').length > 1) { fel.push('skapa_kort: bara ett nytt kort per tur'); continue; }
+        // Ungefär 70 procent av medlemmens egna kort bygger på teamets initiativ, mål och kort (Mattias 2027-01-02).
+        if (h.initiativ ? !teamKort.includes(h.initiativ) : !farFritt) { fel.push(h.initiativ ? 'skapa_kort: initiativ ska vara ett av teamets öppna initiativ eller kort' : 'skapa_kort: det här kortet måste bygga på ett av teamets initiativ eller kort, ange det i initiativ'); continue; }
         if (h.grund && !GRUNDER.includes(h.grund)) { fel.push('skapa_kort: grund ska vara intresse, drivkraft eller ansvar'); continue; }
         if (handelseTyp === 'egen_tid' && (!h.grund || !text(h.varfor))) { fel.push('skapa_kort: ange grund och varfor, alltså vad hos dig kortet bygger på'); continue; } // M15
         const heltal = (x) => Number.isInteger(x) && x >= 1 && x <= 5;
@@ -293,12 +306,14 @@ const drivkrafter = (p) => {
 };
 
 // Kontexten för övriga turer (M06, M07): profil, mandat, öppna kort, minnen och själva händelsen.
-export function bygg({ profil, medlem, handelse, kort = [], minnen = [], kallaText = '', mejlPa = false, svarbar = true, kollegor = [], sist = false, avvisat = '', sparlage = false, uppdrag = '', offentligt = '', forslag = [] }) {
+export function bygg({ profil, medlem, handelse, kort = [], minnen = [], kallaText = '', mejlPa = false, svarbar = true, kollegor = [], sist = false, avvisat = '', sparlage = false, uppdrag = '', offentligt = '', forslag = [], teamKort = [], kortandel = null }) {
   const system = [...grund(profil),
     'Du väljer själv: agera, fråga en kollega, avstå eller lyfta. Avstå när inget behöver göras av dig. Fråga när någon annan vet bättre. Lyft när det går utöver ditt mandat.',
-    `Du får ${svarbar ? 'svara (går till den som skrev), ' : ''}skriva till en kollega (meddela), begära något av en kollega på ett av dina egna kort (begar), skapa ett kort, skriva en lägesrad på ett kort du äger eller föra ett kort som du själv har skapat i motorn framåt (uppdatera_kort), sätta en väckarklocka${mejlPa ? ', mejla någon utanför (till, titel som ämne och text)' : ''} eller spara ett minne. Inlägg och köp är avstängda.`,
+    `Du får ${svarbar ? 'svara (går till den som skrev), ' : ''}skriva till en kollega (meddela), begära något av en kollega på ett av dina egna kort (begar), skapa ett kort, ${profil.mandat?.roll_i_motorn === 'teamledare' ? 'skapa ett initiativ för teamet (skapa_initiativ), ' : ''}skriva en lägesrad på ett kort du äger eller föra ett kort som du själv har skapat i motorn framåt (uppdatera_kort), sätta en väckarklocka${mejlPa ? ', mejla någon utanför (till, titel som ämne och text)' : ''} eller spara ett minne. Inlägg och köp är avstängda.`,
     'Svara hellre nu än att lova att återkomma. Lovar du något får du en påminnelse. Väcks du av en påminnelse om ett löfte håller du det nu, eller säger ärligt att du inte vet.',
     'Kort och kommentarer kan läsas av alla på webben. Skriv aldrig något där ur dina minnen, ur samtal mellan kollegor eller om hälsa, ekonomi eller andra personuppgifter. Sådant hör hemma i meddela, begar eller lyft.',
+    'Teamet driver initiativ: större arbeten som pågår över tid och skapar värde i de sajter och verksamheter som Vreta Collective finns till för. De är din främsta källa till egna aktiviteter. Ungefär 70 procent av dina egna kort ska bygga på teamets initiativ, mål och kort, och då anger du det i initiativ. Resten får vara helt dina egna.',
+    profil.mandat?.roll_i_motorn === 'teamledare' ? 'Som teamledare kan du skapa ett initiativ för teamet när något större behövs. Teamet har högst tre öppna initiativ. Ett initiativ anger vilken sajt eller verksamhet det gör nytta i, målet i texten och en ärlig vägning.' : '',
     handelse.typ === 'egen_tid' ? 'Det här är din egen tid. Ingen har bett dig om något. Din tavla är din egen och bygger på dina intressen, dina drivkrafter och ditt ansvar, som står nedan. Välj högst en sak som du själv vill och kan göra klart i text, ensam eller med kollegor. Väg först: för hellre ett kort med högt värde på din tavla framåt än att skapa ett nytt. En ny idé får komma ur inspiration, ur vad andra förväntar sig, ur din egen analys av läget eller ur ett önskemål, och du anger vilket i ur. Också en idé ur ett eget intresse vägs som alla andra kort: ange varde, komplexitet och kapacitet ärligt, och skapa kortet bara om det står sig mot det som redan ligger på tavlan. Ett nytt kort anger också grund (intresse, drivkraft eller ansvar) och varfor. Ordningen på tavlan räknas sedan ut vid Varpens avstämning. Sätt klar bara när resultatet står i texten. Hitta inte på att du har gjort något utanför texten. Finns inget som är värt det avstår du, och det är ett bra val.' : '',
     sist ? 'Kedjan är slut. Du kan bara avstå eller lyfta i den här turen, inte svara, fråga eller agera.' : '',
     sparlage ? 'Över 80 procent av månadens kostnadstak är använt. Håll dig till dina öppna kort och det som är viktigast.' : '',
@@ -306,7 +321,9 @@ export function bygg({ profil, medlem, handelse, kort = [], minnen = [], kallaTe
   const user = [
     `Händelse: ${handelse.typ} (${handelse.orsak || ''})`,
     kallaText ? `Innehåll:\n${ram(kallaText)}` : '',
-    kort.length ? 'Din tavla, i tavlans ordning:\n' + kort.map((k) => `- ${k.id}: ${k.titel} [${k.status}]${k.forfaller ? ' förfaller ' + k.forfaller : ''} (${k.motor ? 'ditt eget, skapat av dig i motorn' : k.egen === false ? 'du medverkar' : 'ditt eget'}${k.grund ? ', bygger på ' + k.grund : ''}${k.varde ? ', värde ' + k.varde : ''}${k.lyft ? ', lyft' : ''}${k.begard ? ', begärt av en kollega' : ''})`).join('\n') : 'Din tavla är tom.',
+    kort.length ? 'Din tavla, i tavlans ordning:\n' + kort.map((k) => `- ${k.id}: ${k.titel} [${k.status}]${k.forfaller ? ' förfaller ' + k.forfaller : ''} (${k.slag === 'initiativ' ? (k.egen ? 'teamets initiativ, du samordnar' : 'teamets initiativ') : k.motor ? 'ditt eget, skapat av dig i motorn' : k.egen === false ? 'du medverkar' : 'ditt eget'}${k.bygger_pa ? ', bygger på ' + k.bygger_pa : ''}${k.grund ? ', bygger på ' + k.grund : ''}${k.varde ? ', värde ' + k.varde : ''}${k.lyft ? ', lyft' : ''}${k.begard ? ', begärt av en kollega' : ''})`).join('\n') : 'Din tavla är tom.',
+    teamKort.length ? 'Teamets initiativ och kort, som dina egna kort kan bygga på:\n' + ram(teamKort.map((k) => `- ${k.id}: ${k.titel} [${k.status}]${k.initiativ ? ' (initiativ' + (k.verksamhet ? ', ' + k.verksamhet : '') + ')' : ''}${k.varde ? ', värde ' + k.varde : ''}`).join('\n')) : 'Teamet har inga öppna initiativ eller kort just nu.',
+    kortandel && !kortandel.kort ? 'Du har inga egna kort från motorn än. Ditt första kort ska bygga på teamets initiativ eller kort.' : kortandel ? `Av dina ${kortandel.kort} egna kort från motorn bygger ${kortandel.kort - kortandel.fria} på teamets arbete. ${kortandel.far_fritt ? 'Nästa kort får vara helt ditt eget.' : 'Nästa kort ska bygga på teamets initiativ eller kort.'}` : '',
     drivkrafter(profil),
     uppdrag ? `Ditt ansvar: ${profil.roll}. Teamets uppdrag: ${uppdrag}` : '',
     offentligt ? `Din profil med dina intressen:\n${ram(offentligt)}` : '',
