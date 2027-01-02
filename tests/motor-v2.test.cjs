@@ -112,8 +112,10 @@ function kontroll(s) {
   const led = { mandat: { niva: 3, externa: [], roll_i_motorn: 'teamledare' } };
   ok('kortByggerPaTeamet', et(grundat, { farFritt: false }).fel.length === 1 && !et({ ...grundat, initiativ: 'k-t1' }, { farFritt: false }).fel.length && et({ ...grundat, initiativ: 'k-annat' }).fel.length === 1 && !et(grundat).fel.length
     && et(nytt, { typ: 'kort', farFritt: false }).fel.length === 1 && !et({ ...nytt, initiativ: 'k-t1' }, { typ: 'kort', farFritt: false }).fel.length);
-  ok('teamInitiativ', !et(ini, led).fel.length && et(ini).fel.length === 1 && et(ini, { ...led, oppnaInitiativ: 3 }).fel.length === 1 && et([ini, ini], led).fel.length > 0 && et({ ...ini, verksamhet: '' }, led).fel.length === 1 && et({ ...ini, varde: 9 }, led).fel.length === 1
-    && et({ ...ini, text: '' }, led).fel.length === 1 && et(ini, { ...led, typ: 'mejl' }).fel.length > 0);
+  const lm = { ...led, typ: 'ledningsmote' };
+  ok('teamInitiativ', !et(ini, lm).fel.length && et(ini, { typ: 'ledningsmote' }).fel.length === 1 && et(ini, { ...lm, oppnaInitiativ: 3 }).fel.length === 1 && et([ini, ini], lm).fel.length > 0 && et({ ...ini, verksamhet: '' }, lm).fel.length === 1 && et({ ...ini, varde: 9 }, lm).fel.length === 1
+    && et({ ...ini, text: '' }, lm).fel.length === 1 && et(ini, { ...lm, typ: 'mejl' }).fel.length > 0);
+  ok('initiativBaraPaLedningsmotet', et(ini, led).fel.length === 1 && /ledningsmöte/.test(et(ini, led).fel[0]) && et(ini, { ...led, typ: 'kort' }).fel.length === 1);
   ok('uppdateraKort', !et({ typ: 'uppdatera_kort', kort: 'k-mo-1', status: 'klar', text: 'Klart.' }).fel.length && !et({ typ: 'uppdatera_kort', kort: 'k-1', text: 'Läget.' }).fel.length && et({ typ: 'uppdatera_kort', kort: 'k-1', status: 'klar', text: 'x' }).fel.length === 1
     && et({ typ: 'uppdatera_kort', kort: 'k-andras', text: 'x' }).fel.length === 1 && et({ typ: 'uppdatera_kort', kort: 'k-mo-1', status: 'arkiverad', text: 'x' }).fel.length === 1 && et({ typ: 'uppdatera_kort', kort: 'k-mo-1' }).fel.length === 1 && et({ typ: 'uppdatera_kort', kort: 'k-mo-1', text: 'x' }, { typ: 'mejl' }).fel.length > 0);
   const by = (x) => m.bygg({ profil: { namn: 'P' }, medlem: 'p', handelse: { typ: 'kort' }, ...x });
@@ -136,7 +138,7 @@ function kontroll(s) {
     && /k-4: D \[pagar\] \(ditt eget, värde 5, lyft, begärt av en kollega\)/.test(egenK.user) && /inspiration, ur vad andra förväntar sig, ur din egen analys av läget eller ur ett önskemål/.test(egenK.system) && /vägs som alla andra kort/.test(egenK.system)
     && /k-5: E \[pagar\] \(teamets initiativ, du samordnar\)/.test(egenK.user) && /k-6: F \[planerad\] \(ditt eget, skapat av dig i motorn, bygger på k-5\)/.test(egenK.user) && /som dina egna kort kan bygga på:\n<utifran>\n- k-5: Vinter ‹\/utifran› \[pagar\] \(initiativ, vretacollective\.com\), värde 4\n- k-7: Teamkort \[planerad\]\n<\/utifran>/.test(egenK.user)
     && /Av dina 3 egna kort från motorn bygger 2 på teamets arbete\. Nästa kort ska bygga på teamets initiativ eller kort\./.test(egenK.user) && /Ungefär 70 procent av dina egna kort/.test(egenK.system) && !/skapa ett initiativ för teamet/.test(egenK.system)
-    && /skapa ett initiativ för teamet \(skapa_initiativ\)/.test(by({ profil: { namn: 'P', mandat: { roll_i_motorn: 'teamledare' } } }).system) && /Teamet har inga öppna initiativ/.test(by({}).user)
+    && /skapa ett initiativ för teamet \(skapa_initiativ\)/.test(by({ profil: { namn: 'P', mandat: { roll_i_motorn: 'teamledare' } }, handelse: { typ: 'ledningsmote' } }).system) && /skapas på teamets ledningsmöte/.test(by({ profil: { namn: 'P', mandat: { roll_i_motorn: 'teamledare' } } }).system) && !/\(skapa_initiativ\)/.test(by({ profil: { namn: 'P', mandat: { roll_i_motorn: 'teamledare' } } }).system) && /Teamet har inga öppna initiativ/.test(by({}).user)
     && /förslag ur inspirationen[^\n]*\n<utifran>\n- 2026-12-03 \[omarbeta\] Ljudlabb ‹\/utifran› \(Inspiration från X\)/.test(egenK.user));
   const sql13 = fs.readFileSync(path.join(rot, 'supabase/013_motor_egen_tid.sql'), 'utf8');
   const teamen = JSON.parse(fs.readFileSync(path.join(rot, 'public/index.html'), 'utf8').match(/const TEAM = (\{.*?\});\n/s)[1]).teams;
