@@ -26,12 +26,12 @@ do $$ declare n int; i int; v jsonb; m text; dag timestamptz := '2027-01-04 10:0
 
   -- Den egna tavlan
   delete from docs where collection = 'kanban';
-  insert into docs (collection, id, data) values ('kanban','k-mo-1','{"titel":"Eget","agare":"polly","kalla":"motor","status":"planerad","prioritet":9,"grund":{"typ":"intresse","text":"Gatufoto"},"logg":[]}'),
+  insert into docs (collection, id, data) values ('kanban','k-mo-1','{"titel":"Eget","agare":"polly","kalla":"motor","status":"planerad","prioritet":9,"varde":4,"grund":{"typ":"intresse","text":"Gatufoto"},"logg":[]}'),
     ('kanban','k-varpen','{"titel":"Varpens","agare":"polly","kalla":"Varpen","status":"planerad","prioritet":2,"personer":["polly"]}'), ('kanban','k-eons','{"titel":"Eons","agare":"eon","kalla":"motor","status":"planerad","prioritet":1,"personer":["eon","polly"]}'),
     ('kanban','k-lyft','{"titel":"Lyft","agare":"team:Pollen","status":"pagar","prioritet":50,"personer":["polly"],"lyft":{"av":"hive"}}'), ('kanban','k-klart','{"titel":"Klart","agare":"polly","status":"klar"}'), ('kanban','k-annan','{"titel":"Annan","agare":"eon","status":"pagar","personer":"polly"}');
   delete from pgmq.q_motor_handelser;
   assert (select string_agg(id, ',') from motor_tavla('polly')) = 'k-lyft,k-varpen,k-mo-1,k-eons', 'tavlans ordning: '||(select string_agg(id, ',') from motor_tavla('polly'));
-  assert (select egen and motor and grund = 'intresse' from motor_tavla('polly') where id = 'k-mo-1') and (select egen and not motor from motor_tavla('polly') where id = 'k-varpen') and (select not egen and not motor from motor_tavla('polly') where id = 'k-eons'), 'eget, motor och medverkan';
+  assert (select egen and motor and grund = 'intresse' and varde = 4 and not lyft and not begard from motor_tavla('polly') where id = 'k-mo-1') and (select lyft and varde is null from motor_tavla('polly') where id = 'k-lyft') and (select egen and not motor from motor_tavla('polly') where id = 'k-varpen') and (select not egen and not motor from motor_tavla('polly') where id = 'k-eons'), 'eget, motor och medverkan';
   perform motor_kort_andra('a1','k-mo-1','polly','pagar','Börjat'); perform motor_kort_andra('a1','k-mo-1','polly','pagar','Börjat'); perform motor_kort_andra('a2','k-mo-1','polly',null,'Halvvägs');
   select data into v from docs where id = 'k-mo-1'; assert v ->> 'status' = 'pagar' and v ->> 'pagar_sedan' is not null and jsonb_array_length(v -> 'logg') = 2 and v #>> '{logg,0,av}' = 'Polly', 'kortet förs framåt en gång per handling: '||v::text;
   perform motor_kort_andra('a3','k-mo-1','polly','klar','Klart'); select data into v from docs where id = 'k-mo-1'; assert v ->> 'status' = 'klar' and v ->> 'klar' is not null, 'klart';

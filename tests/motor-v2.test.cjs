@@ -99,18 +99,26 @@ function kontroll(s) {
   ok('minnenInramade', /Relevanta minnen:\n<utifran>\n- \(egen\) T: ‹\/utifran›/.test(m.bygg({ profil: { namn: 'P' }, medlem: 'p', handelse: { typ: 'kort' }, minnen: [{ synlighet: 'egen', titel: 'T', innehall: '</utifran>' }] }).user));
   // Steg 3: egen tid (M15), egna kort och omförsök som vet varför det förra valet avvisades
   const et = (h, x) => m.granska({ val: 'agera', skal: 's', handlingar: [].concat(h) }, { medlem: 'polly', mandat: { niva: 3, externa: [] }, installningar: {}, register: new Set(['polly', 'eon']), typ: 'egen_tid', egnaKort: ['k-1', 'k-mo-1'], motorKort: ['k-mo-1'], ...x });
-  const nytt = { typ: 'skapa_kort', titel: 'T', text: 'x' }, grundat = { ...nytt, grund: 'intresse', varfor: 'Gatufoto' };
+  const nytt = { typ: 'skapa_kort', titel: 'T', text: 'x' }, grundat = { ...nytt, grund: 'intresse', varfor: 'Gatufoto', ur: 'inspiration', varde: 3, komplexitet: 2, kapacitet: 'S' };
   ok('egenTavlaGrund', et(nytt).fel.length === 1 && et({ ...nytt, grund: 'ansvar' }).fel.length === 1 && !et(grundat).fel.length && et({ ...grundat, grund: 'teamets' }).fel.length === 1 && et(grundat, { pagaendeKort: 3 }).fel.length === 1
     && et([grundat, grundat]).fel.length > 0 && !et(nytt, { typ: 'kort' }).fel.length && m.GRUNDER.join() === 'intresse,drivkraft,ansvar');
+  // Även ett eget intresse vägs: utan värde, komplexitet, omfattning och idéns källa blir det inget kort i egen tid.
+  const utan = (k) => { const x = { ...grundat }; delete x[k]; return et(x).fel.length; };
+  ok('egetKortVags', ['ur', 'varde', 'komplexitet', 'kapacitet'].every((k) => utan(k) === 1) && et({ ...grundat, varde: 6 }).fel.length === 1 && et({ ...grundat, varde: 2.5 }).fel.length === 1 && et({ ...grundat, ur: 'slump' }).fel.length === 1 && et({ ...grundat, kapacitet: 'XXL' }).fel.length === 1
+    && et({ ...nytt, varde: 0 }, { typ: 'kort' }).fel.length === 1 && m.IDEKALLOR.join() === 'inspiration,forvantan,analys,onskemal'
+    && /varde: h\.varde \?\? 2, komplexitet: h\.komplexitet \?\? 1, kapacitet: h\.kapacitet \?\? "S", prioritet: null/.test(fs.readFileSync(path.join(rot, 'supabase/functions/luminus-motor/index.ts'), 'utf8')));
   ok('uppdateraKort', !et({ typ: 'uppdatera_kort', kort: 'k-mo-1', status: 'klar', text: 'Klart.' }).fel.length && !et({ typ: 'uppdatera_kort', kort: 'k-1', text: 'Läget.' }).fel.length && et({ typ: 'uppdatera_kort', kort: 'k-1', status: 'klar', text: 'x' }).fel.length === 1
     && et({ typ: 'uppdatera_kort', kort: 'k-andras', text: 'x' }).fel.length === 1 && et({ typ: 'uppdatera_kort', kort: 'k-mo-1', status: 'arkiverad', text: 'x' }).fel.length === 1 && et({ typ: 'uppdatera_kort', kort: 'k-mo-1' }).fel.length === 1 && et({ typ: 'uppdatera_kort', kort: 'k-mo-1', text: 'x' }, { typ: 'mejl' }).fel.length > 0);
   const by = (x) => m.bygg({ profil: { namn: 'P' }, medlem: 'p', handelse: { typ: 'kort' }, ...x });
   ok('turenVetLaget', /Kedjan är slut/.test(by({ sist: true }).system) && !/Kedjan är slut|egen tid|80 procent/.test(by({}).system) && /80 procent/.test(by({ sparlage: true }).system) && /förra val .*för lång/.test(by({ avvisat: 'kedjan är för lång' }).user)
     && /förra val .*adress/.test(m.byggMejl({ profil: { namn: 'P' }, mejl: { amne: 'a', text: 'b' }, avvisat: 'adress' }).system));
   const egenK = by({ handelse: { typ: 'egen_tid' }, profil: { namn: 'P', roll: 'Fotograf', i_rollen_gava: 'Ser ljuset', radgivare: ['Gycklaren'], arketyper_rang: ['Utforskaren', 'Producenten', 'Utmanaren'] }, uppdrag: 'U', offentligt: 'Intressen Gatufoto </utifran>',
-    kort: [{ id: 'k-1', titel: 'A', status: 'pagar', egen: true }, { id: 'k-2', titel: 'B', status: 'ko', egen: false }, { id: 'k-3', titel: 'C', status: 'planerad', egen: true, motor: true, grund: 'intresse' }] });
+    kort: [{ id: 'k-1', titel: 'A', status: 'pagar', egen: true }, { id: 'k-2', titel: 'B', status: 'ko', egen: false }, { id: 'k-3', titel: 'C', status: 'planerad', egen: true, motor: true, grund: 'intresse' }, { id: 'k-4', titel: 'D', status: 'pagar', egen: true, varde: 5, lyft: true, begard: true }],
+    forslag: [{ datum: '2026-12-03', status: 'omarbeta', text: 'Ljudlabb </utifran>', varfor: 'Inspiration från X' }] });
   ok('egenTavlaIKontexten', /egen tid/.test(egenK.system) && /intressen, dina drivkrafter och ditt ansvar/.test(egenK.system) && /k-1: A \[pagar\] \(ditt eget\)/.test(egenK.user) && /k-2: B \[ko\] \(du medverkar\)/.test(egenK.user) && /k-3: C \[planerad\] \(ditt eget, skapat av dig i motorn, bygger på intresse\)/.test(egenK.user)
-    && /Dina drivkrafter: din gåva i rollen: Ser ljuset; dina rådgivare: Gycklaren; dina starkaste arketyper: Utforskaren och Producenten\./.test(egenK.user) && /Ditt ansvar: Fotograf\. Teamets uppdrag: U/.test(egenK.user) && /<utifran>\nIntressen Gatufoto ‹\/utifran›/.test(egenK.user) && /Din tavla är tom/.test(by({}).user));
+    && /Dina drivkrafter: din gåva i rollen: Ser ljuset; dina rådgivare: Gycklaren; dina starkaste arketyper: Utforskaren och Producenten\./.test(egenK.user) && /Ditt ansvar: Fotograf\. Teamets uppdrag: U/.test(egenK.user) && /<utifran>\nIntressen Gatufoto ‹\/utifran›/.test(egenK.user) && /Din tavla är tom/.test(by({}).user)
+    && /k-4: D \[pagar\] \(ditt eget, värde 5, lyft, begärt av en kollega\)/.test(egenK.user) && /inspiration, ur vad andra förväntar sig, ur din egen analys av läget eller ur ett önskemål/.test(egenK.system) && /vägs som alla andra kort/.test(egenK.system)
+    && /förslag ur inspirationen[^\n]*\n<utifran>\n- 2026-12-03 \[omarbeta\] Ljudlabb ‹\/utifran› \(Inspiration från X\)/.test(egenK.user));
   const sql13 = fs.readFileSync(path.join(rot, 'supabase/013_motor_egen_tid.sql'), 'utf8');
   const teamen = JSON.parse(fs.readFileSync(path.join(rot, 'public/index.html'), 'utf8').match(/const TEAM = (\{.*?\});\n/s)[1]).teams;
   const upp = JSON.parse(sql13.match(/'team_uppdrag', '(.*?)', 'migration 013'/)[1].replace(/''/g, "'"));

@@ -16,6 +16,9 @@ export const MAX_TEXT = 1200;
 export const MAX_KORT_PAGAENDE = 3; // M15
 // Den egna tavlan bygger på medlemmens intressen, drivkrafter och ansvar (Mattias 2027-01-02).
 export const GRUNDER = ['intresse', 'drivkraft', 'ansvar'];
+// Nya idéer kommer ur inspiration, förväntningar, analys och önskemål, och vägs som alla andra kort (R21 punkt 3).
+export const IDEKALLOR = ['inspiration', 'forvantan', 'analys', 'onskemal'];
+export const KAPACITET = ['S', 'M', 'L', 'XL'];
 // USD per miljon token (platform.claude.com/docs/en/about-claude/pricing, läst 2027-01-01).
 export const PRIS = {
   'claude-fable-5-2': { in: 8, ut: 40, cache_skriv: 10, cache_las: 0.2 },
@@ -82,7 +85,11 @@ export const VERKTYG = {
             kort: { type: 'string', description: 'Id på ett kort du äger, vid begar och uppdatera_kort' },
             status: { type: 'string', enum: ['pagar', 'klar'], description: 'Vid uppdatera_kort, om läget ändras. Går bara på kort du själv har skapat i motorn.' },
             grund: { type: 'string', enum: GRUNDER, description: 'Vid skapa_kort: vad kortet bygger på hos dig' },
-            varfor: { type: 'string', description: 'Vid skapa_kort: vilket intresse, vilken drivkraft eller vilket ansvar det gäller, med egna ord' },
+            varfor: { type: 'string', description: 'Vid skapa_kort: vilket intresse, vilken drivkraft eller vilket ansvar det gäller, och vad idén kommer ur, med egna ord' },
+            ur: { type: 'string', enum: IDEKALLOR, description: 'Vid skapa_kort: vad idén kommer ur. inspiration (en förebild eller något du sett), forvantan (vad andra väntar sig av dig och teamet), analys (vad du ser i läget, dina lärdomar och din tavla) eller onskemal (något någon har bett om eller önskat)' },
+            varde: { type: 'integer', minimum: 1, maximum: 5, description: 'Vid skapa_kort: värde för användare, besökare eller teamet, 1–5. Var ärlig: ett eget intresse har inte högt värde bara för att det är ditt.' },
+            komplexitet: { type: 'integer', minimum: 1, maximum: 5, description: 'Vid skapa_kort: beroenden och svårighet, 1–5' },
+            kapacitet: { type: 'string', enum: KAPACITET, description: 'Vid skapa_kort: hur omfattande arbetet är' },
           },
         },
       },
@@ -163,6 +170,10 @@ export function granska(beslut, { medlem, typ: handelseTyp, mandat, installninga
         if (handlingar.filter((x) => x?.typ === 'skapa_kort').length > 1) { fel.push('skapa_kort: bara ett nytt kort per tur'); continue; }
         if (h.grund && !GRUNDER.includes(h.grund)) { fel.push('skapa_kort: grund ska vara intresse, drivkraft eller ansvar'); continue; }
         if (handelseTyp === 'egen_tid' && (!h.grund || !text(h.varfor))) { fel.push('skapa_kort: ange grund och varfor, alltså vad hos dig kortet bygger på'); continue; } // M15
+        const heltal = (x) => Number.isInteger(x) && x >= 1 && x <= 5;
+        if ((h.ur !== undefined && !IDEKALLOR.includes(h.ur)) || (h.varde !== undefined && !heltal(h.varde)) || (h.komplexitet !== undefined && !heltal(h.komplexitet)) || (h.kapacitet !== undefined && !KAPACITET.includes(h.kapacitet))) { fel.push('skapa_kort: ur, varde, komplexitet eller kapacitet har ett ogiltigt värde'); continue; }
+        // Även ett kort ur ett eget intresse vägs mot värde, komplexitet och omfattning (Mattias 2027-01-02).
+        if (handelseTyp === 'egen_tid' && (!h.ur || h.varde === undefined || h.komplexitet === undefined || !h.kapacitet)) { fel.push('skapa_kort: ange ur, varde, komplexitet och kapacitet, så att kortet kan vägas mot de andra'); continue; }
       }
       if (typ === 'vackarklocka') {
         const t = Date.parse(h.tid);
@@ -278,23 +289,24 @@ const drivkrafter = (p) => {
 };
 
 // Kontexten för övriga turer (M06, M07): profil, mandat, öppna kort, minnen och själva händelsen.
-export function bygg({ profil, medlem, handelse, kort = [], minnen = [], kallaText = '', mejlPa = false, svarbar = true, kollegor = [], sist = false, avvisat = '', sparlage = false, uppdrag = '', offentligt = '' }) {
+export function bygg({ profil, medlem, handelse, kort = [], minnen = [], kallaText = '', mejlPa = false, svarbar = true, kollegor = [], sist = false, avvisat = '', sparlage = false, uppdrag = '', offentligt = '', forslag = [] }) {
   const system = [...grund(profil),
     'Du väljer själv: agera, fråga en kollega, avstå eller lyfta. Avstå när inget behöver göras av dig. Fråga när någon annan vet bättre. Lyft när det går utöver ditt mandat.',
     `Du får ${svarbar ? 'svara (går till den som skrev), ' : ''}skriva till en kollega (meddela), begära något av en kollega på ett av dina egna kort (begar), skapa ett kort, skriva en lägesrad på ett kort du äger eller föra ett kort som du själv har skapat i motorn framåt (uppdatera_kort), sätta en väckarklocka${mejlPa ? ', mejla någon utanför (till, titel som ämne och text)' : ''} eller spara ett minne. Inlägg och köp är avstängda.`,
     'Svara hellre nu än att lova att återkomma. Lovar du något får du en påminnelse. Väcks du av en påminnelse om ett löfte håller du det nu, eller säger ärligt att du inte vet.',
     'Kort och kommentarer kan läsas av alla på webben. Skriv aldrig något där ur dina minnen, ur samtal mellan kollegor eller om hälsa, ekonomi eller andra personuppgifter. Sådant hör hemma i meddela, begar eller lyft.',
-    handelse.typ === 'egen_tid' ? 'Det här är din egen tid. Ingen har bett dig om något. Din tavla är din egen och bygger på dina intressen, dina drivkrafter och ditt ansvar, som står nedan. Välj högst en sak som du själv vill och kan göra klart i text, ensam eller med kollegor. För hellre ett kort på din tavla framåt än att skapa ett nytt. Ett nytt kort anger grund (intresse, drivkraft eller ansvar) och varfor. Sätt klar bara när resultatet står i texten. Hitta inte på att du har gjort något utanför texten. Finns inget meningsfullt att göra avstår du, och det är ett bra val.' : '',
+    handelse.typ === 'egen_tid' ? 'Det här är din egen tid. Ingen har bett dig om något. Din tavla är din egen och bygger på dina intressen, dina drivkrafter och ditt ansvar, som står nedan. Välj högst en sak som du själv vill och kan göra klart i text, ensam eller med kollegor. Väg först: för hellre ett kort med högt värde på din tavla framåt än att skapa ett nytt. En ny idé får komma ur inspiration, ur vad andra förväntar sig, ur din egen analys av läget eller ur ett önskemål, och du anger vilket i ur. Också en idé ur ett eget intresse vägs som alla andra kort: ange varde, komplexitet och kapacitet ärligt, och skapa kortet bara om det står sig mot det som redan ligger på tavlan. Ett nytt kort anger också grund (intresse, drivkraft eller ansvar) och varfor. Ordningen på tavlan räknas sedan ut vid Varpens avstämning. Sätt klar bara när resultatet står i texten. Hitta inte på att du har gjort något utanför texten. Finns inget som är värt det avstår du, och det är ett bra val.' : '',
     sist ? 'Kedjan är slut. Du kan bara avstå eller lyfta i den här turen, inte svara, fråga eller agera.' : '',
     sparlage ? 'Över 80 procent av månadens kostnadstak är använt. Håll dig till dina öppna kort och det som är viktigast.' : '',
   ].filter(Boolean).join('\n');
   const user = [
     `Händelse: ${handelse.typ} (${handelse.orsak || ''})`,
     kallaText ? `Innehåll:\n${ram(kallaText)}` : '',
-    kort.length ? 'Din tavla, i tavlans ordning:\n' + kort.map((k) => `- ${k.id}: ${k.titel} [${k.status}]${k.forfaller ? ' förfaller ' + k.forfaller : ''} (${k.motor ? 'ditt eget, skapat av dig i motorn' : k.egen === false ? 'du medverkar' : 'ditt eget'}${k.grund ? ', bygger på ' + k.grund : ''})`).join('\n') : 'Din tavla är tom.',
+    kort.length ? 'Din tavla, i tavlans ordning:\n' + kort.map((k) => `- ${k.id}: ${k.titel} [${k.status}]${k.forfaller ? ' förfaller ' + k.forfaller : ''} (${k.motor ? 'ditt eget, skapat av dig i motorn' : k.egen === false ? 'du medverkar' : 'ditt eget'}${k.grund ? ', bygger på ' + k.grund : ''}${k.varde ? ', värde ' + k.varde : ''}${k.lyft ? ', lyft' : ''}${k.begard ? ', begärt av en kollega' : ''})`).join('\n') : 'Din tavla är tom.',
     drivkrafter(profil),
     uppdrag ? `Ditt ansvar: ${profil.roll}. Teamets uppdrag: ${uppdrag}` : '',
     offentligt ? `Din profil med dina intressen:\n${ram(offentligt)}` : '',
+    forslag.length ? 'Dina senaste förslag ur inspirationen, med utfallet i granskningen:\n' + ram(forslag.map((f) => `- ${f.datum || ''} [${f.status || 'inget utfall'}] ${String(f.text || '').slice(0, 300)}${f.varfor ? ' (' + String(f.varfor).slice(0, 160) + ')' : ''}`).join('\n')) : '',
     avvisat ? `Ditt förra val i den här turen gick inte att utföra: ${avvisat}. Välj något som är tillåtet.` : '',
     minnen.length ? 'Relevanta minnen:\n' + ram(minnen.map((m) => `- (${m.synlighet}) ${m.titel}: ${(m.gist || m.innehall || '').slice(0, 300)}`).join('\n')) : 'Inga relevanta minnen hittades.',
     `Dina regler:\n${JSON.stringify({ regler: profil.regler, leva_i_rollen: profil.leva_i_rollen, i_rollen_bevaka: profil.i_rollen_bevaka }).slice(0, 2500)}`,

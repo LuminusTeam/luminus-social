@@ -3,7 +3,8 @@
 -- 013 Motorn, steg 3: egen tid, egna kort som går att föra framåt och kostnadsnotis. Mattias 2027-01-02: "Bygg vidare på AI motorn".
 --   1. Egen tid (M15): en teamledare som haft lugnt i sex timmar väcks högst en gång per dag, kl. 09–16 svensk tid, och väljer själv
 --      ur sin egen tavla, som bygger på de egna intressena, drivkrafterna och ansvaret (Mattias 2027-01-02).
---      Avstängd (egna_initiativ_pa = false) tills Mattias säger till.
+--      Nya idéer kommer ur inspiration, förväntningar, analys och önskemål, och också ett kort ur ett eget intresse vägs mot värde,
+--      komplexitet och omfattning. Avstängd (egna_initiativ_pa = false) tills Mattias säger till.
 --   2. motor_tavla: hela medlemmens tavla enligt R21, kort som medlemmen äger eller medverkar i, i tavlans ordning.
 --      motor_kort_andra: medlemmen skriver lägesrader på kort den äger och för sina egna motorkort framåt. Högst tre pågår (R21 punkt 11).
 --   3. Notis till Mattias när en medlem eller hela motorn har använt 80 procent av månadens tak (kravspecen, När pengarna tar slut).
@@ -55,10 +56,12 @@ revoke all on function public.motor_egen_tid_till_kon(timestamptz) from public, 
 
 -- 2. Medlemmens tavla (R21 punkt 2 och 11): lyfta kort först, sedan egna före dem medlemmen medverkar i, egen ordning och prioritet.
 create or replace function public.motor_tavla(p_medlem text)
-returns table (id text, titel text, status text, forfaller text, egen boolean, motor boolean, grund text)
+returns table (id text, titel text, status text, forfaller text, egen boolean, motor boolean, grund text, varde int, lyft boolean, begard boolean)
 language sql stable security definer set search_path = public, pg_temp as $$
   select d.id, d.data ->> 'titel', d.data ->> 'status', d.data ->> 'forfaller', coalesce(d.data ->> 'agare' = p_medlem, false),
-    coalesce(d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor', false), d.data #>> '{grund,typ}'
+    coalesce(d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor', false), d.data #>> '{grund,typ}',
+    case when d.data ->> 'varde' ~ '^[1-5]$' then (d.data ->> 'varde')::int end, coalesce(jsonb_typeof(d.data -> 'lyft') = 'object', false),
+    coalesce(d.data ->> 'begard_av' is not null or jsonb_typeof(d.data -> 'begaran') = 'object', false)
   from public.docs d
   where d.collection = 'kanban' and d.data ->> 'status' not in ('klar', 'arkiverad')
     and (d.data ->> 'agare' = p_medlem or (jsonb_typeof(d.data -> 'personer') = 'array' and d.data -> 'personer' ? p_medlem))

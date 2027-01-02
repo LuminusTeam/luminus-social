@@ -75,7 +75,7 @@ async function utfor(medlem: string, profil: any, h: any, handelse: any, turId: 
   }
   if (h.typ === "skapa_kort") {
     await lagg("docs", { collection: "kanban", id: `k-${id}`, owner: null, data: { kalla: "motor", tur: turId, ai: AI, id: `k-${id}`, titel: h.titel, syfte: h.text ?? "", agare: medlem, ansvarig: profil.namn,
-      team: team[0] ?? null, personer: [medlem], status: "planerad", niva: "medlem", grund: h.grund ? { typ: h.grund, text: h.varfor ?? "" } : null, skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: 2, komplexitet: 1, kapacitet: "S", prioritet: 0,
+      team: team[0] ?? null, personer: [medlem], status: "planerad", niva: "medlem", grund: h.grund ? { typ: h.grund, text: h.varfor ?? "", ur: h.ur ?? null } : null, skapad: iso(), klar: null, pagar_sedan: null, dator: false, verktyg: [], beroenden: [], varde: h.varde ?? 2, komplexitet: h.komplexitet ?? 1, kapacitet: h.kapacitet ?? "S", prioritet: null, // prioriteten räknas av Varpen (R21 punkt 3)
       logg: [{ av: profil.namn, tid: iso(), andring: "Nytt kort från motorn." }] } }, "collection,id");
     return "kort";
   }
@@ -121,6 +121,9 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
   const kort: any = await kor(sb.rpc("motor_tavla", { p_medlem: medlem }));
   const team = [].concat(profil.team ?? []) as string[];
   const egenTid = handelse.typ === "egen_tid";
+  // Medlemmens egna förslag ur inspirationen (R24, R25) och hur de gick i granskningen.
+  const forslag: any = egenTid ? (await kor(sb.from("docs").select("text:data->>text, varfor:data->>varfor, status:data->>status, datum:data->>datum").eq("collection", "forslag")
+    .eq("data->>person", medlem).is("owner", null).order("data->>datum", { ascending: false }).limit(3)) as any[]).filter((f: any) => f?.text) : [];
   const andel: any = await kor(sb.rpc("motor_andel", { p_medlem: medlem }));
   let kallaText = "";
   let begaran: any = null;
@@ -138,7 +141,7 @@ async function kontext(medlem: string, profil: any, handelse: any, inst: any, ko
   return { ...bygg({ profil, medlem, handelse, kort, minnen, kallaText, mejlPa: inst.mejl_pa === true, svarbar, kollegor, avvisat,
     sist: (handelse.led ?? 1) >= Number(inst.max_led ?? 5), sparlage: Math.max(Number(andel?.medlem ?? 0), Number(andel?.alla ?? 0)) >= 0.8,
     // Egen tid (M15): intressena står i medlemmens profil på sajten, drivkrafterna och ansvaret i registret.
-    uppdrag: egenTid ? team.map((t) => inst.team_uppdrag?.[t]).filter(Boolean).join(" ") : "", offentligt: egenTid ? sidtext(await sajt(`medlem/${medlem}`)) : "" }), kort, minnen, svarbar };
+    uppdrag: egenTid ? team.map((t) => inst.team_uppdrag?.[t]).filter(Boolean).join(" ") : "", offentligt: egenTid ? sidtext(await sajt(`medlem/${medlem}`)) : "", forslag }), kort, minnen, svarbar };
 }
 
 async function tur(msg: any, inst: Record<string, unknown>) {
