@@ -85,6 +85,22 @@ do $$ declare n int; i int; v jsonb; m text; dag timestamptz := '2027-01-04 10:0
     and not exists (select 1 from motor_initiativ('eon') where id = 'k-mo-20-0'), 'initiativet står först och syns för teamet, inte för andra team';
   assert (select egen and motor and slag = 'initiativ' from motor_tavla('polly') where id = 'k-mo-20-0') and motor_motorkort('polly') = 1, 'ledaren samordnar initiativet, och det räknas inte som eget kort';
   assert motor_kort_andra('i1','k-mo-20-0','polly',null,'Första reportaget är skrivet') = 'kortet uppdaterat' and motor_kort_nytt('k-mo-21-0','polly','{"titel":"Reportage två","initiativ":"k-mo-20-0"}') = 'kort', 'ledaren för initiativet framåt, och ett eget kort bygger på det';
+  -- Begäran på ett initiativ som ledaren samordnar går igenom (tavlan visar det som eget), men inte för en vanlig medlem i teamet
+  perform motor_begar('bi1','k-mo-20-0','polly','hanna-vik','Kan du ta bilderna?', 1, null);
+  assert exists (select 1 from motor_samtal where id = 'bi1' and mottagare = 'hanna-vik'), 'ledaren ber om hjälp på teamets initiativ';
+  n := 0; begin perform motor_begar('bi2','k-mo-20-0','hanna-vik','polly','x', 1, null); exception when others then n := n + 1; end;
+  assert n = 1, 'en medlem som inte samordnar kan inte begära på initiativet';
+  -- Byter teamet ledare följer initiativet med: den nya ledaren ser det som eget och kan föra det framåt
+  select data into v from docs where collection = 'profilregler' and id = 'hanna-vik';
+  update docs set data = data || jsonb_build_object('team', '["Pollen"]'::jsonb, 'mandat', coalesce(data -> 'mandat', '{}'::jsonb) || '{"roll_i_motorn":"teamledare"}') where collection = 'profilregler' and id = 'hanna-vik';
+  assert (select egen from motor_tavla('hanna-vik') where id = 'k-mo-20-0'), 'ny teamledare ser teamets initiativ som eget';
+  assert motor_kort_andra('i1b','k-mo-20-0','hanna-vik',null,'Ny ledare tar vid') = 'kortet uppdaterat', 'ny teamledare för initiativet framåt';
+  update docs set data = v where collection = 'profilregler' and id = 'hanna-vik';
+  assert not coalesce((select egen from motor_tavla('hanna-vik') where id = 'k-mo-20-0'), false), 'utan ledarrollen är initiativet inte eget';
+  -- Motorkort från före regeln (utan fältet initiativ) räknas inte i andelen
+  v := motor_kortandel('polly'); insert into docs (collection, id, data) values ('kanban','k-mo-1-9','{"agare":"polly","kalla":"motor","status":"klar","titel":"Gammalt"}');
+  assert motor_kortandel('polly') = v, 'äldre motorkort låser inte regeln: '||motor_kortandel('polly')::text;
+  delete from docs where id = 'k-mo-1-9'; delete from pgmq.q_motor_handelser;
   perform motor_initiativ_nytt('k-mo-22-0','polly','{"titel":"Två","verksamhet":"vretasound.com"}'); perform motor_initiativ_nytt('k-mo-23-0','polly','{"titel":"Tre","verksamhet":"Vreta Solglänta"}');
   n := 0; begin perform motor_initiativ_nytt('k-mo-24-0','polly','{"titel":"Fyra","verksamhet":"x"}'); exception when others then n := n + 1; end;
   begin perform motor_initiativ_nytt('k-mo-25-0','hanna-vik','{"titel":"Inte ledare","verksamhet":"x"}'); exception when others then n := n + 1; end;

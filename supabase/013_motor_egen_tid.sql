@@ -89,14 +89,25 @@ $$;
 revoke all on function public.motor_initiativ(text) from public, anon, authenticated;
 
 -- Hur många av medlemmens egna motorkort som bygger på teamets initiativ och kort, och om nästa kort får vara fritt.
+-- Bara kort som är skapade med regeln räknas (motor_kort_nytt sätter alltid fältet initiativ), så att äldre motorkort inte låser den.
 create or replace function public.motor_kortandel(p_medlem text)
 returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
   select jsonb_build_object('kort', count(*), 'fria', count(*) filter (where d.data ->> 'initiativ' is null),
     'far_fritt', (count(*) filter (where d.data ->> 'initiativ' is null) + 1)
       <= (1 - coalesce((public.motor_inst('andel_teamets') #>> '{}')::numeric, 0.7)) * (count(*) + 1))
-  from public.docs d where d.collection = 'kanban' and d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor'
+  from public.docs d where d.collection = 'kanban' and d.data ->> 'agare' = p_medlem and d.data ->> 'kalla' = 'motor' and d.data ? 'initiativ'
 $$;
 revoke all on function public.motor_kortandel(text) from public, anon, authenticated;
+
+-- Medlemmen samordnar ett initiativ om den skapade det, eller om den är teamledare i motorn för det team som äger det. Då följer
+-- initiativet med när teamet byter ledare.
+create or replace function public.motor_samordnar(p_medlem text, p_kort jsonb)
+returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce(p_kort ->> 'slag' = 'initiativ' and p_kort ->> 'kalla' = 'motor' and (p_kort ->> 'samordnare' = p_medlem
+    or (p_kort ->> 'agare' = 'team:' || (public.motor_team(p_medlem))[1]
+      and exists (select 1 from public.docs r where r.collection = 'profilregler' and r.id = p_medlem and r.data #>> '{mandat,roll_i_motorn}' = 'teamledare'))), false)
+$$;
+revoke all on function public.motor_samordnar(text, jsonb) from public, anon, authenticated;
 
 -- Medlemmens tavla (R21 punkt 2 och 11): lyfta kort först, sedan egna före dem medlemmen medverkar i, egen ordning och prioritet.
 -- Ett initiativ som medlemmen samordnar räknas som eget, så att teamledaren kan föra det framåt.
@@ -113,7 +124,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
         case when d.data ->> 'egen_ordning' ~ '^\d{1,6}$' then (d.data ->> 'egen_ordning')::int end nulls last,
         case when d.data ->> 'prioritet' ~ '^\d{1,6}$' then (d.data ->> 'prioritet')::int end nulls last, d.id) as nr
     from public.docs d
-    cross join lateral (select coalesce(d.data ->> 'agare' = p_medlem or (d.data ->> 'slag' = 'initiativ' and d.data ->> 'samordnare' = p_medlem and d.data ->> 'kalla' = 'motor'), false) as egen) x
+    cross join lateral (select coalesce(d.data ->> 'agare' = p_medlem, false) or public.motor_samordnar(p_medlem, d.data) as egen) x
     where d.collection = 'kanban' and d.data ->> 'status' not in ('klar', 'arkiverad')
       and (x.egen or (jsonb_typeof(d.data -> 'personer') = 'array' and d.data -> 'personer' ? p_medlem))
   ) t
@@ -188,7 +199,7 @@ declare v jsonb; v_fran text; v_till text; v_namn text; v_init boolean;
 begin
   perform pg_advisory_xact_lock(hashtext('motor_kort:' || p_medlem));
   select data into v from public.docs where collection = 'kanban' and id = p_kort for update;
-  v_init := coalesce(v ->> 'slag' = 'initiativ' and v ->> 'samordnare' = p_medlem and v ->> 'kalla' = 'motor', false);
+  v_init := public.motor_samordnar(p_medlem, v);
   if v is null or (v ->> 'agare' is distinct from p_medlem and not v_init) then raise exception 'kortet är inte medlemmens eget'; end if;
   if exists (select 1 from jsonb_array_elements(case jsonb_typeof(v -> 'logg') when 'array' then v -> 'logg' else '[]'::jsonb end) l where l ->> 'id' = p_id) then return 'kortet uppdaterat'; end if;
   v_fran := v ->> 'status'; v_till := v_fran;
@@ -212,6 +223,26 @@ begin
   return case when v_till = 'ko' and p_status = 'pagar' then 'kortet står i kö, tre pågår redan' else 'kortet uppdaterat' end;
 end $$;
 revoke all on function public.motor_kort_andra(text, text, text, text, text) from public, anon, authenticated;
+
+-- Begäran går att göra på egna kort och på initiativ som medlemmen samordnar (tavlan visar dem som egna). Ersätter versionen i 011.
+create or replace function public.motor_begar(p_id text, p_kort text, p_medlem text, p_till text, p_text text, p_led int, p_tur bigint)
+returns text language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_ny text;
+begin
+  if p_till = p_medlem or not exists (select 1 from public.docs where collection = 'profilregler' and id = p_till) then raise exception 'begäran: mottagaren är inte en annan medlem'; end if;
+  if not exists (select 1 from public.docs where collection = 'kanban' and id = p_kort and (data ->> 'agare' = p_medlem or public.motor_samordnar(p_medlem, data))) then raise exception 'begäran: kortet är inte medlemmens eget'; end if;
+  insert into public.motor_samtal (id, trad, avsandare, mottagare, text, fraga, led, tur_id)
+  values (p_id, 'kort--' || p_kort || '--' || least(p_medlem, p_till) || '--' || greatest(p_medlem, p_till), p_medlem, p_till, left('Begäran på kortet ' || p_kort || ': ' || p_text, 1300), true, p_led, p_tur)
+  on conflict (id) do nothing returning id into v_ny;
+  if v_ny is not null then
+    update public.docs d set data = d.data || jsonb_build_object('logg', case jsonb_typeof(d.data -> 'logg') when 'array' then d.data -> 'logg' else '[]'::jsonb end
+        || jsonb_build_array(jsonb_build_object('av', (select r.data ->> 'namn' from public.docs r where r.collection = 'profilregler' and r.id = p_medlem), 'tid', now(),
+             'andring', 'Bad ' || (select r.data ->> 'namn' from public.docs r where r.collection = 'profilregler' and r.id = p_till) || ' om hjälp.')))
+     where d.collection = 'kanban' and d.id = p_kort;
+  end if;
+  return 'begäran';
+end $$;
+revoke all on function public.motor_begar(text, text, text, text, text, int, bigint) from public, anon, authenticated;
 
 -- 3. En notis per medlem och månad, och en för hela motorn. Den väcker ingen.
 create or replace function public.motor_kostnad_notis()
